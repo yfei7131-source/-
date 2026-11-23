@@ -6,6 +6,7 @@
 - [实验数据与证据边界](EVIDENCE.md)
 - [七项任务逐种子准确率](task_results.csv)
 - [语言建模结果](lm_results.csv)
+- [Gemini 原始 PyTorch 代码（ATRA、FV-DSR，字节一致）](ricp_v6_pytorch.py)
 - [复现约束与原始资产指纹](PROVENANCE.md)
 - [第七轮研究路线](../../ROADMAP.md)
 
