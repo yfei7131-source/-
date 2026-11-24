@@ -1,0 +1,10 @@
+model,apache_frozen_bpc,apache_online_bpc,statistics_py313_frozen_bpc,statistics_py313_online_bpc
+NGram_k3,3.4773,2.9548,5.0429,2.7640
+VMM_k5,3.7185,3.0141,5.2963,2.4941
+PPM_C_k5,3.0115,2.4686,3.9494,2.1508
+Sequitur_Online,4.8709,3.5883,5.3518,3.0005
+FullyTrained_Transformer,3.6675,3.6245,5.2223,4.2868
+Independent_S4D_SSM,3.6258,3.5752,4.9520,3.3322
+Omega_VKG_NoPPM,3.9571,3.9369,4.8878,4.3426
+Omega_VKG_NoGate,2.9489,2.5098,3.8697,2.2819
+Omega_VKG_Full,2.9557,2.4851,3.9180,2.1810
