@@ -1,0 +1,8 @@
+task,seed42,seed137,seed256,seed512,seed1024,mean_acc_pct
+id_retrieval,100,100,100,100,100,100
+low_surprise_high_val,100,100,100,100,100,100
+high_surprise_zero_val,100,100,100,100,100,100
+conflict_memory,100,100,100,100,100,100
+2hop,100,100,100,100,100,100
+3hop,100,100,100,100,100,100
+4hop,100,100,100,100,100,100
