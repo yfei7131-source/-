@@ -1,0 +1,4 @@
+model,apache_frozen_bpc,apache_online_bpc,statistics_py313_frozen_bpc,statistics_py313_online_bpc
+Literal_PPMC,3.0115,2.4686,3.9494,2.1508
+Pure_Struct_PPMV,5.6675,5.6530,4.6788,4.5964
+Omega_PPMV_Dual,2.9944,2.4620,3.7073,2.1280
