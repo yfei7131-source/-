@@ -1,0 +1,2 @@
+task,model,seed42,seed137,seed256,seed512,seed1024,mean_acc_pct
+TaskC_Unordered2Hop,Omega-Learn(B)+OmegaCore,100,100,70,92,100,92.4
