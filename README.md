@@ -1,22 +1,17 @@
 # PROJECT Ω | 后 Transformer 智能计算研究
 
-目标：由AI主导从第一性原理探索更强、更高效、不依赖CUDA的智能计算体系；结论服从数学与实验，不预设黎曼猜想成立或必然带来计算收益。
+目标：AI 主导，从第一性原理发现新智能计算规律；CPU 优先、硬件无关、非 CUDA 依赖，待数学机制及模型验证成熟后才研发专用硬件。不预设任何猜想或候选机制成立。
 
-## 当前阶段 Gen-12
-- Ω-VKG：PPM-C + 固定变量槽触发器 + 对角SSM + 熵门控。7项测试通过，完整CPU基准独立重跑28.36秒。
-- 法律文本冻结：Ω无门控2.9489 BPC，Transformer3.6675，PPM3.0115。技术文本在线：PPM2.1508，Ω完整2.1810（独立重跑）。
-- 独立变量槽消融：冻结无贡献，在线单种子收益极小；未见符号100%依赖人工键值规则。33%神经步跳过不等于整体成本同比减少。发现运行时预算反例。
-- 研究尚未建立独立原创数学原语、全面超越Transformer或能耗优势。Gen13优先探索可学习的符号不变结构与低成本预测。
+## 当前阶段 Gen-14
+Gen1–13 由 Gemini 执行，ChatGPT 进行阶段性独立审查（实际复现范围见各轮）；Gen14 由 GPT-6.2 执行与自审，待 Gemini 独立复现。
+- 30 个 CNF、120 次计数算法运行，重复结构获益，随机结构规范化反而慢；已有对称分量缓存先例。
+- CPU 字节模型训练、保存、加载和生成闭环建立，但结构候选弱于普通字面模型，不能对话。
+- 尚无原创基础数学原语、统一智能架构、全面超越 Transformer 或能耗优势证据。
+- Gen15：Gemini 独立复现、精确低秩边界表示、成本驱动计算选择、统一学习机制的可证伪测试。
 
-## 研究记录
-- [Gen-6](rounds/gen06/README.md)
-- [Gen-7](rounds/gen07/README.md)
-- [Gen-8](rounds/gen08/README.md)
-- [Gen-9](rounds/gen09/README.md)
-- [Gen-10](rounds/gen10/README.md)
-- [Gen-11](rounds/gen11/README.md)
-- [Gen-12](rounds/gen12/README.md)
-- [Gen-13优先任务](rounds/gen12/GEN13_PLAN.md)
-- [早期路线图](ROADMAP.md)
+## 档案
+[Gen6](rounds/gen06/README.md) · [Gen7](rounds/gen07/README.md) · [Gen8](rounds/gen08/README.md) · [Gen9](rounds/gen09/README.md) · [Gen10](rounds/gen10/README.md) · [Gen11](rounds/gen11/README.md) · [Gen12](rounds/gen12/README.md) · [Gen13](rounds/gen13/README.md) · [Gen14](rounds/gen14/README.md)
 
-各轮独立保存证据、反例、审查与复现。原始压缩包尚未全部入库，审查摘要不等于原始文件镜像。通过独立分支及PR审查新候选，保留失败记录。
+[Gen15 执行指令](rounds/gen14/GEN15_GEMINI.md) · [原始包指纹与归档边界](rounds/gen14/PROVENANCE.md) · [早期路线图](ROADMAP.md)
+
+GitHub 保存审查证据与选定核心源码，不等于历轮完整 ZIP 镜像。保留失败，独立验证，不按轮数虚构进度。
