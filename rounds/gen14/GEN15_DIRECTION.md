@@ -1,0 +1,5 @@
+# Gen15 research gates
+1. Independent replication, strong CDCL/#SAT/treewidth baselines, same memory/time, external test tasks. Repair full system resource constraints.
+2. Investigate signed low-rank boundary representation and multiple cut directions (inspired by recent ETH paper, not implemented in Gen14). Exact identity, restoration and bit complexity, compare tensor networks, rank DP and classical decomposition; reject if no net gain.
+3. Cost-conditioned abstraction selector: model expected hits vs normalization, search, cache and recovery overhead. Validate on independent distributions against fixed heuristics.
+4. Keep CPU byte LM as weak reference, not final architecture. Test stronger PPM/actual compression and copy-capable Transformer; only scale if evidence warrants. Prove unified mechanism by ablation. CPU-first, hardware-agnostic IR; no ASIC yet. Energy unmeasured.

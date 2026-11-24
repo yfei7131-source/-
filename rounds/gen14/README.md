@@ -1,0 +1,2 @@
+# Gen14 CPU exploratory research — partial
+2026-11-24. ChatGPT independent exploratory run. 9 tests passed; exact counts consistent; structural cache benefits on repeated components but loses on random input. Byte model trained, saved/reloaded, yet worse than literal baseline. No new mathematical primitive or unified AI architecture established. See REPORT.md, results.csv and GEN15_DIRECTION.md. Full local ZIP not mirrored here.

@@ -1,0 +1,9 @@
+family,n,mode,mean_nodes,mean_ms
+repeated,18,dpll,1335,7.661
+repeated,18,decompose,77.8,0.599
+repeated,18,exact,71.8,0.588
+repeated,18,rank,24.4,0.466
+random,18,dpll,559.2,3.760
+random,18,decompose,464,4.259
+random,18,exact,365.4,4.230
+random,18,rank,316.6,16.534

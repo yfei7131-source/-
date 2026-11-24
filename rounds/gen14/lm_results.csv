@@ -1,0 +1,5 @@
+model,protocol,weighted_bits_per_byte,training_bytes,test_bytes,context_cap
+literal,frozen,4.119257,36000,12094,4096
+struct,frozen,4.184584,36000,12094,4096
+literal,online,2.873451,36000,12094,4096
+struct,online,3.206718,36000,12094,4096
