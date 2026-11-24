@@ -1,0 +1,14 @@
+test_checkpoint (__main__.Tests.test_checkpoint) ... ok
+test_free_vars (__main__.Tests.test_free_vars) ... ok
+test_memory_negative (__main__.Tests.test_memory_negative) ... ok
+test_rank_boundary (__main__.Tests.test_rank_boundary) ... ok
+test_roles (__main__.Tests.test_roles) ... ok
+test_scan_budget (__main__.Tests.test_scan_budget) ... ok
+test_sentinel (__main__.Tests.test_sentinel) ... ok
+test_solver_random (__main__.Tests.test_solver_random) ... ok
+test_synth (__main__.Tests.test_synth) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.086s
+
+OK
