@@ -1,0 +1,6 @@
+[PASS] test_1_nested_object_memory_counterexample (Gen16_shallow=212B vs true_deep=365414B -> REJECTED)
+[PASS] test_2_post_timeout_zero_ops_counterexample (0 post-timeout ops, sticky latch verified)
+[PASS] test_3_os_subprocess_rlimit_as (triggered=True, ru_maxrss=30.7 MB)
+[PASS] test_4_prob_norm_and_checkpoint_roundtrip (diff=0.00e+00)
+[PASS] test_5_t5_3hop_conflict_fixed_and_ood_sanity (T5=100.0%, OOD1=100.0%, OOD2_6Hop=100.0%)
+=== ALL 5 GEN-17 AUTOMATED TESTS PASSED ===

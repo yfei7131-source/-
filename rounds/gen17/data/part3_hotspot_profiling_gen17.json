@@ -1,0 +1,36 @@
+{
+  "gen16_archived_python_code_train_ms_18kb": 7951.8,
+  "gen17_optimized_python_code_train_ms_18kb": 2662.7,
+  "training_speedup_gen17_over_gen16": 2.99,
+  "gen17_eval_frozen_ms_5kb": 520.78,
+  "gen17_op_counters_after_train_and_eval": {
+    "ppmd_lookups": 46220,
+    "suffix_anchor_lookups": 20150,
+    "cross_anchor_lookups": 22859,
+    "atq_queries": 23000,
+    "stabilizer_role_scans": 22876,
+    "mdl_bayes_gate_calls": 4819,
+    "coherent_mix_calls": 3868
+  },
+  "cprofile_top12_tottime": "         5200006 function calls in 2.663 seconds\n\n   Ordered by: internal time\n   List reduced from 41 to 12 due to restriction <12>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n    18000    0.540    0.000    0.790    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:36(extract_stabilizer_roles_multipass_single_scan)\n    18000    0.349    0.000    0.637    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:442(_pointer_predict)\n    18000    0.340    0.000    0.612    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:602(_learn_tables_optimized)\n  1442412    0.200    0.000    0.200    0.000 {method 'get' of 'dict' objects}\n    48018    0.162    0.000    0.255    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:586(_update_bayesian_evidence)\n   794622    0.156    0.000    0.156    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:32(_is_var_byte)\n        1    0.134    0.134    2.663    2.663 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:697(train_bytes)\n    18000    0.109    0.000    0.139    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:162(predict_prob)\n    13198    0.102    0.000    0.143    0.000 {built-in method builtins.sorted}\n    18000    0.072    0.000    0.140    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:93(update)\n   737706    0.066    0.000    0.066    0.000 {method 'append' of 'list' objects}\n    18000    0.058    0.000    0.075    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN17/src/omega_uqm_gen17.py:431(_index_stream_pos)\n\n\n",
+  "conditional_cnf_workload": {
+    "LadderGrid_16v": {
+      "exact_count": 928,
+      "oracle_verified": true,
+      "dp_ms": 0.2927,
+      "dp_ops": 112,
+      "arithmetic": "exact_int"
+    },
+    "LadderGrid_24v": {
+      "exact_count": 66851,
+      "dp_ms": 0.415,
+      "dp_ops": 176,
+      "arithmetic": "exact_int"
+    },
+    "Random3SAT_18v_Hard": {
+      "exact_count": 0,
+      "bruteforce_ms": 48.8786,
+      "status": "HIGH_TREEWIDTH_RESIDUAL"
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "omega_h_workload_ir_gen17_v1",
+  "baseline_commit": "5bcdf6019b9faf48ac9371310d48f91de174f026",
+  "policy": "CPU-first, hardware-agnostic IR; no GPU/FPGA/ASIC freeze; energy unmeasured (no physical RAPL sensors).",
+  "energy_status": "UNMEASURED (\u80fd\u8017\u5c1a\u672a\u5b9e\u6d4b)",
+  "python_vs_algorithmic_caveat": "Measured latencies reflect pure CPython 3.11 dict/tuple dispatch (~10-30x interpreter overhead vs C++/Rust). H00-01 MUST benchmark compiled CPU baselines before concluding any dedicated hardware accelerator is justified.",
+  "workloads": {
+    "open_real_lm_training_and_inference": [
+      {
+        "domain": "Real_English_Prose",
+        "model": "OmegaUQM_Gen17_CoherentMix",
+        "budget_tier": "Budget_A_Fast",
+        "train_bytes": 16000,
+        "test_bytes": 4500,
+        "frozen_bpc": 2.3561,
+        "online_bpc": 1.9932,
+        "mean_alpha_frozen": 0.0208,
+        "mean_alpha_online": 0.0169,
+        "train_ms": 6531.695,
+        "eval_frozen_ms": 4947.47,
+        "eval_online_ms": 5854.04,
+        "ms_per_byte_eval": 1.09944,
+        "ops_per_byte_eval": 10.0,
+        "train_py_heap_kb": 22900.46,
+        "os_vm_hwm_mb": 106.54
+      },
+      {
+        "domain": "Real_Python_Code",
+        "model": "OmegaUQM_Gen17_CoherentMix",
+        "budget_tier": "Budget_A_Fast",
+        "train_bytes": 18000,
+        "test_bytes": 5000,
+        "frozen_bpc": 4.2343,
+        "online_bpc": 2.6801,
+        "mean_alpha_frozen": 0.1145,
+        "mean_alpha_online": 0.0097,
+        "train_ms": 7319.128,
+        "eval_frozen_ms": 5376.244,
+        "eval_online_ms": 5883.949,
+        "ms_per_byte_eval": 1.07525,
+        "ops_per_byte_eval": 10.0,
+        "train_py_heap_kb": 25528.65,
+        "os_vm_hwm_mb": 134.3
+      },
+      {
+        "domain": "Real_C_Headers",
+        "model": "OmegaUQM_Gen17_CoherentMix",
+        "budget_tier": "Budget_A_Fast",
+        "train_bytes": 14000,
+        "test_bytes": 4000,
+        "frozen_bpc": 2.7658,
+        "online_bpc": 2.0042,
+        "mean_alpha_frozen": 0.0519,
+        "mean_alpha_online": 0.0379,
+        "train_ms": 5445.287,
+        "eval_frozen_ms": 4717.865,
+        "eval_online_ms": 5373.022,
+        "ms_per_byte_eval": 1.17947,
+        "ops_per_byte_eval": 10.0,
+        "train_py_heap_kb": 17629.82,
+        "os_vm_hwm_mb": 137.92
+      }
+    ],
+    "ood_structural_reasoning": [
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "T1_Copy_Needle",
+        "acc_1byte_mean": 1.0,
+        "acc_full_mean": 1.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 40.48
+      },
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "T4_Unseen_Math_Rewrite",
+        "acc_1byte_mean": 1.0,
+        "acc_full_mean": 1.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 47.7
+      },
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "T5_3Hop_MultiStep",
+        "acc_1byte_mean": 1.0,
+        "acc_full_mean": 1.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 57.37
+      },
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "OOD_1_UnseenDelim_MultiCharKV",
+        "acc_1byte_mean": 1.0,
+        "acc_full_mean": 1.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 42.37
+      },
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+        "acc_1byte_mean": 1.0,
+        "acc_full_mean": 1.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 90.24
+      },
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "OOD_3_VarLen_Copy_LongDistractor",
+        "acc_1byte_mean": 0.0,
+        "acc_full_mean": 0.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 100.48
+      },
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "OOD_4_MultiTask_Interleaved",
+        "acc_1byte_mean": 1.0,
+        "acc_full_mean": 1.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 62.3
+      },
+      {
+        "model": "OmegaUQM_Gen17_Full",
+        "task": "OOD_5_Procedural_Rewrite",
+        "acc_1byte_mean": 1.0,
+        "acc_full_mean": 1.0,
+        "acc_full_std": 0.0,
+        "mean_seed_ms": 42.5
+      }
+    ],
+    "conditional_cnf_exact_int": {
+      "LadderGrid_16v": {
+        "exact_count": 928,
+        "oracle_verified": true,
+        "dp_ms": 0.2927,
+        "dp_ops": 112,
+        "arithmetic": "exact_int"
+      },
+      "LadderGrid_24v": {
+        "exact_count": 66851,
+        "dp_ms": 0.415,
+        "dp_ops": 176,
+        "arithmetic": "exact_int"
+      },
+      "Random3SAT_18v_Hard": {
+        "exact_count": 0,
+        "bruteforce_ms": 48.8786,
+        "status": "HIGH_TREEWIDTH_RESIDUAL"
+      }
+    }
+  },
+  "operators_ir": [
+    {
+      "op": "PPMD_SUFFIX_TRIE",
+      "calls_observed": 46220,
+      "precision": "int32/int64 counts + float64 Method-D escape",
+      "data_layout": "Order 0..5 LRU hash tables (max 16,384 contexts/order)",
+      "memory_access": "Irregular random hash lookup; high branch density on exclusion sets",
+      "working_set_est_mb": "2.0 - 8.0 (MEASURED Python heap; ~0.5-2.0 MB compact C struct DERIVED)",
+      "provenance": "MEASURED_OPS / DERIVED_COMPACT_FOOTPRINT"
+    },
+    {
+      "op": "ATQ_DIRECTED_GRAPH",
+      "calls_observed": 23000,
+      "precision": "exact byte-span keys",
+      "data_layout": "Episode-scoped hash map (sep_byte, src_span) -> dst_span",
+      "memory_access": "O(1) hash lookup, tiny working set (< 64 KB)",
+      "working_set_est_mb": "< 0.1 (MEASURED)",
+      "provenance": "MEASURED"
+    },
+    {
+      "op": "STABILIZER_ROLE_QUOTIENT",
+      "calls_observed": 22876,
+      "precision": "int16 canonical role IDs",
+      "data_layout": "Sparse pattern table (<= 12,288 patterns, L=4..12)",
+      "memory_access": "Sequential 12-byte scan + hash probe; primary Python training hotspot",
+      "working_set_est_mb": "1.0 - 4.0 (MEASURED Python heap)",
+      "provenance": "MEASURED"
+    },
+    {
+      "op": "MDL_BAYES_GATE_AND_COHERENT_MIX",
+      "calls_observed": 8687,
+      "precision": "float64 (FP32 tolerance NOT YET VERIFIED - do not freeze FP32)",
+      "data_layout": "Contiguous 256-element float64 vectors",
+      "memory_access": "Unit-stride SIMD-friendly vector sqrt/fma/reduction",
+      "working_set_est_mb": "< 0.01 (L1 cache resident)",
+      "provenance": "MEASURED"
+    },
+    {
+      "op": "CNF_EXACT_INT_BOUNDARY_DP",
+      "calls_observed": 176,
+      "precision": "arbitrary-precision exact int (up to O(n) bits; float64 fails cancellation)",
+      "data_layout": "Dense 2^w boundary table (w <= 12)",
+      "memory_access": "Regular table contraction",
+      "working_set_est_mb": "< 1.0 for w<=12",
+      "provenance": "MEASURED"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+=== PROJECT OMEGA-H / H00-01: Real Gen-16 Per-Operator Profiling & Oracle Capture ===
+
+--- Domain: English_Prose (train=14000 B, test=4000 B, OS VmHWM=74.44 MB) ---
+  Train: 8354.0 ms (heap peak 19.99 MB) | Hotspots (ms): {'ppmd_trie': 373.93, 'cross_anchor': 1546.4, 'stabilizer_quotient': 2733.01, 'suffix_anchor': 1349.31, 'mdl_bayes_gate': 459.76}
+  Train Hotspot Shares (MEASURED Python): {'stabilizer_quotient': '42.3%', 'cross_anchor': '23.9%', 'suffix_anchor': '20.9%', 'mdl_bayes_gate': '7.1%', 'ppmd_trie': '5.8%'}
+  Frozen Linear  : 4.0118 BPC (144.2 ms) | Hotspots (ms): {'ppmd_trie': 21.48, 'cross_anchor': 8.98, 'stabilizer_quotient': 55.28, 'suffix_anchor': 16.64, 'mdl_bayes_gate': 18.35}
+  Frozen Coherent: 3.8995 BPC (463.6 ms, delta=-0.1123) | Hotspots (ms): {'ppmd_trie': 282.52, 'cross_anchor': 11.89, 'stabilizer_quotient': 51.21, 'suffix_anchor': 20.0, 'mdl_bayes_gate': 22.94, 'coherent_phase_mix': 43.03}
+
+--- Domain: Python_Code (train=18000 B, test=5000 B, OS VmHWM=79.54 MB) ---
+  Train: 10603.5 ms (heap peak 22.34 MB) | Hotspots (ms): {'ppmd_trie': 459.35, 'cross_anchor': 2021.07, 'stabilizer_quotient': 3471.15, 'suffix_anchor': 1752.64, 'mdl_bayes_gate': 589.43}
+  Train Hotspot Shares (MEASURED Python): {'stabilizer_quotient': '41.9%', 'cross_anchor': '24.4%', 'suffix_anchor': '21.1%', 'mdl_bayes_gate': '7.1%', 'ppmd_trie': '5.5%'}
+  Frozen Linear  : 3.1623 BPC (176.4 ms) | Hotspots (ms): {'ppmd_trie': 23.31, 'cross_anchor': 24.4, 'stabilizer_quotient': 55.67, 'suffix_anchor': 20.1, 'mdl_bayes_gate': 23.25}
+  Frozen Coherent: 3.0490 BPC (602.3 ms, delta=-0.1133) | Hotspots (ms): {'ppmd_trie': 359.82, 'cross_anchor': 28.36, 'stabilizer_quotient': 61.45, 'suffix_anchor': 25.14, 'mdl_bayes_gate': 29.43, 'coherent_phase_mix': 56.04}
+
+--- Domain: Chinese_Tech (train=12000 B, test=3500 B, OS VmHWM=79.55 MB) ---
+  Train: 5811.7 ms (heap peak 6.26 MB) | Hotspots (ms): {'ppmd_trie': 198.83, 'cross_anchor': 1387.03, 'stabilizer_quotient': 1944.61, 'suffix_anchor': 939.89, 'mdl_bayes_gate': 214.41}
+  Train Hotspot Shares (MEASURED Python): {'stabilizer_quotient': '41.5%', 'cross_anchor': '29.6%', 'suffix_anchor': '20.1%', 'mdl_bayes_gate': '4.6%', 'ppmd_trie': '4.2%'}
+  Frozen Linear  : 4.2921 BPC (90.1 ms) | Hotspots (ms): {'ppmd_trie': 20.99, 'cross_anchor': 3.33, 'stabilizer_quotient': 30.68, 'suffix_anchor': 11.95, 'mdl_bayes_gate': 9.41}
+  Frozen Coherent: 4.1792 BPC (342.9 ms, delta=-0.1129) | Hotspots (ms): {'ppmd_trie': 237.86, 'cross_anchor': 4.56, 'stabilizer_quotient': 33.4, 'suffix_anchor': 14.43, 'mdl_bayes_gate': 11.97, 'coherent_phase_mix': 21.55}
+
+[Conditional CNF Wide-Integer Exact Workloads (MEASURED Python)]
+  Repeated_18v        : BSQE=  0.95ms (refused=False, bits=0) | TensorNet=  0.99ms (refused=False)
+  LadderGrid_24v      : BSQE=  5.93ms (refused=False, bits=5) | TensorNet=  1.13ms (refused=False)
+  Random3SAT_20v_Hard : BSQE=  3.22ms (refused=True, bits=0) | TensorNet=  1.23ms (refused=True)

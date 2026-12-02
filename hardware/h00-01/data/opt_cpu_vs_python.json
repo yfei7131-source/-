@@ -1,0 +1,58 @@
+{
+  "kernels": [
+    {
+      "operator": "stabilizer_quotient_6L_18KB",
+      "python_ms": 170.309,
+      "c_o3_ms": 4.375,
+      "speedup_x": 38.9,
+      "c_ns_per_byte": 243.1,
+      "oracle_exact": true,
+      "working_set_kb": 1.0
+    },
+    {
+      "operator": "suffix_anchor_3L_18KB",
+      "python_ms": 25.609,
+      "c_o3_ms": 2.544,
+      "speedup_x": 10.1,
+      "c_ns_per_byte": 141.4,
+      "oracle_exact": true,
+      "working_set_kb": 1280.0
+    },
+    {
+      "operator": "coherent_phase_mix_5000x256_fp64",
+      "python_ms": 31.951,
+      "c_o3_ms": 5.39,
+      "speedup_x": 5.9,
+      "c_ns_per_byte": 1078.0,
+      "oracle_exact": true,
+      "working_set_kb": 6.0
+    },
+    {
+      "operator": "coherent_phase_mix_5000x256_fp32",
+      "python_ms": 31.951,
+      "c_o3_ms": 2.768,
+      "speedup_x": 11.5,
+      "c_ns_per_byte": 553.5,
+      "oracle_exact": true,
+      "working_set_kb": 3.0
+    },
+    {
+      "operator": "wide_int128_fwht_contract_50x1024",
+      "python_ms": 65.576,
+      "c_o3_ms": 0.973,
+      "speedup_x": 67.4,
+      "c_ns_per_byte": 19.0,
+      "oracle_exact": true,
+      "working_set_kb": 32.0
+    }
+  ],
+  "precision_audit": {
+    "fp64_max_abs_err": 8.326672684688674e-17,
+    "fp32_max_abs_err": 9.655622212889625e-08,
+    "fp32_kl_divergence_bits": -9.1e-07,
+    "fp16_kl_divergence_bits": 0.0,
+    "fp16_underflow_zeros_out_of_256": 5,
+    "verdict": "FP32 preserves CoherentPhaseMix to <1e-6 max abs err and <1e-7 bits KL drift; FP16 suffers 5/256 tail underflows to exact 0.0 (unsuitable without log-domain scaling)."
+  },
+  "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+}

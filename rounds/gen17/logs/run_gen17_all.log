@@ -1,0 +1,46 @@
+
+=== Part 1 Open Real Text: Real_English_Prose (train=16000B, test=4500B) ===
+  Untrained_Graph_Template       [Budget_ZeroTrain  ] | Frz=5.9128 Onl=5.9128 | tr=    0.0ms ev= 240.6ms | HWM=40.1MB
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.7592 Onl=3.7487 | tr=  130.2ms ev= 310.2ms | HWM=40.4MB
+  Strong_PPMD                    [Budget_A_Fast     ] | Frz=2.5427 Onl=2.0343 | tr=  305.7ms ev= 100.9ms | HWM=50.2MB
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.3154 Onl=3.7929 | tr= 1323.2ms ev= 308.7ms | HWM=61.0MB
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=4.8381 Onl=5.3876 | tr= 4766.7ms ev=3211.5ms | HWM=67.6MB
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=4.7739 Onl=5.2170 | tr=10270.0ms ev=2202.4ms | HWM=67.6MB
+  OmegaUQM_Gen17_Linear          [Budget_A_Fast     ] | Frz=2.4273 Onl=2.0295 | tr= 6662.0ms ev=1072.8ms | HWM=99.6MB
+  OmegaUQM_Gen17_CoherentMix     [Budget_A_Fast     ] | Frz=2.3561 Onl=1.9932 | tr= 6531.7ms ev=4947.5ms | HWM=106.5MB
+
+=== Part 1 Open Real Text: Real_Python_Code (train=18000B, test=5000B) ===
+  Untrained_Graph_Template       [Budget_ZeroTrain  ] | Frz=4.9766 Onl=4.9766 | tr=    0.0ms ev= 114.5ms | HWM=106.5MB
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=4.2911 Onl=4.1985 | tr=   70.7ms ev= 275.0ms | HWM=106.5MB
+  Strong_PPMD                    [Budget_A_Fast     ] | Frz=5.0396 Onl=2.7281 | tr=  216.9ms ev= 164.9ms | HWM=106.5MB
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=6.1527 Onl=4.4658 | tr= 1023.1ms ev= 156.4ms | HWM=108.1MB
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.6766 Onl=6.1354 | tr= 3295.0ms ev=2381.0ms | HWM=108.1MB
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.6831 Onl=6.1761 | tr= 8007.7ms ev=2383.2ms | HWM=108.1MB
+  OmegaUQM_Gen17_Linear          [Budget_A_Fast     ] | Frz=4.3958 Onl=2.7234 | tr= 7425.3ms ev=1412.9ms | HWM=116.0MB
+  OmegaUQM_Gen17_CoherentMix     [Budget_A_Fast     ] | Frz=4.2343 Onl=2.6801 | tr= 7319.1ms ev=5376.2ms | HWM=134.3MB
+
+=== Part 1 Open Real Text: Real_C_Headers (train=14000B, test=4000B) ===
+  Untrained_Graph_Template       [Budget_ZeroTrain  ] | Frz=5.1375 Onl=5.1375 | tr=    0.0ms ev=  91.4ms | HWM=134.3MB
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.5158 Onl=3.4785 | tr=   56.9ms ev= 318.5ms | HWM=134.3MB
+  Strong_PPMD                    [Budget_A_Fast     ] | Frz=3.1473 Onl=2.0715 | tr=  158.0ms ev=  81.9ms | HWM=134.3MB
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.8030 Onl=3.8166 | tr=  765.7ms ev= 155.3ms | HWM=134.3MB
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.7722 Onl=6.1328 | tr= 3263.4ms ev=1900.9ms | HWM=134.3MB
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.4529 Onl=6.6222 | tr= 8026.2ms ev=1912.2ms | HWM=134.3MB
+  OmegaUQM_Gen17_Linear          [Budget_A_Fast     ] | Frz=2.8814 Onl=2.0505 | tr= 5694.8ms ev=1065.5ms | HWM=137.9MB
+  OmegaUQM_Gen17_CoherentMix     [Budget_A_Fast     ] | Frz=2.7658 Onl=2.0042 | tr= 5445.3ms ev=4717.9ms | HWM=137.9MB
+
+Checkpoint Roundtrip Verify: {"file": "checkpoints/omega_uqm_gen17_python_code.json", "size_bytes": 1384550, "bpc_before": 4.234286633874201, "bpc_after_reload": 4.234286633874201, "abs_diff": 0.0, "bit_exact": true}
+
+=== Part 2 Legacy Regression + Independent OOD Suite (5 seeds, FULL Multi-Step Exact Match) ===
+  Untrained_Graph_Template  | T5=100.0% | OOD1=100.0% OOD2(6H)=100.0% OOD3=  0.0% OOD4= 66.7% OOD5=  0.0% | OOD_Avg= 53.3%
+  LZ77_Retrieval            | T5=  0.0% | OOD1=100.0% OOD2(6H)=  0.0% OOD3=  0.0% OOD4=  0.0% OOD5=  0.0% | OOD_Avg= 20.0%
+  Strong_PPMD               | T5=  0.0% | OOD1=  0.0% OOD2(6H)=  0.0% OOD3=  0.0% OOD4=  0.0% OOD5=  0.0% | OOD_Avg=  0.0%
+  Modern_Small_TF_CPU       | T5=  0.0% | OOD1= 16.8% OOD2(6H)=  0.0% OOD3=  0.0% OOD4= 19.3% OOD5=  0.0% | OOD_Avg=  7.2%
+  OmegaUQM_Gen17_NoATQ      | T5= 88.0% | OOD1=100.0% OOD2(6H)=  0.0% OOD3=  0.0% OOD4= 93.3% OOD5=100.0% | OOD_Avg= 58.7%
+  OmegaUQM_Gen17_Full       | T5=100.0% | OOD1=100.0% OOD2(6H)=100.0% OOD3=  0.0% OOD4=100.0% OOD5=100.0% | OOD_Avg= 80.0%
+
+=== Part 3 Profiling Summary ===
+Gen-16 train (18KB): 7951.8 ms -> Gen-17 train (18KB): 2662.7 ms (2.99x speedup)
+Conditional CNF: {"LadderGrid_16v": {"exact_count": 928, "oracle_verified": true, "dp_ms": 0.2927, "dp_ops": 112, "arithmetic": "exact_int"}, "LadderGrid_24v": {"exact_count": 66851, "dp_ms": 0.415, "dp_ops": 176, "arithmetic": "exact_int"}, "Random3SAT_18v_Hard": {"exact_count": 0, "bruteforce_ms": 48.8786, "status": "HIGH_TREEWIDTH_RESIDUAL"}}
+
+=== ALL GEN-17 EXPERIMENTS COMPLETED ===

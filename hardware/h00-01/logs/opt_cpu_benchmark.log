@@ -1,0 +1,11 @@
+=== PROJECT OMEGA-H / H00-01: Compiled C-O3 Optimized CPU Baseline vs Python Gen-16 ===
+Compiler: gcc -O3 -march=native | Real workload: Python_Code (18000 B train, 5000 B test)
+  stabilizer_quotient_6L_18KB        | Py=  170.31ms | C-O3= 4.375ms | Speedup=  38.9x | C_ns/op= 243.1ns | exact=True
+  suffix_anchor_3L_18KB              | Py=   25.61ms | C-O3= 2.544ms | Speedup=  10.1x | C_ns/op= 141.4ns | exact=True
+  coherent_phase_mix_5000x256_fp64   | Py=   31.95ms | C-O3= 5.390ms | Speedup=   5.9x | C_ns/op=1078.0ns | exact=True
+  coherent_phase_mix_5000x256_fp32   | Py=   31.95ms | C-O3= 2.768ms | Speedup=  11.5x | C_ns/op= 553.5ns | exact=True
+  wide_int128_fwht_contract_50x1024  | Py=   65.58ms | C-O3= 0.973ms | Speedup=  67.4x | C_ns/op=  19.0ns | exact=True
+
+[Precision Sensitivity Audit (MEASURED)]
+  FP64 max_err=8.33e-17 | FP32 max_err=9.66e-08, KL=-9.10e-07 bits
+  FP16 underflows=5/256, KL=0.00000 bits -> FP32 preserves CoherentPhaseMix to <1e-6 max abs err and <1e-7 bits KL drift; FP16 suffers 5/256 tail underflows to exact 0.0 (unsuitable without log-domain scaling).

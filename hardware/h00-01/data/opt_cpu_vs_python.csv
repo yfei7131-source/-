@@ -1,0 +1,6 @@
+operator,python_ms,c_o3_ms,speedup_x,c_ns_per_byte,oracle_exact,working_set_kb
+stabilizer_quotient_6L_18KB,170.309,4.375,38.9,243.1,True,1.0
+suffix_anchor_3L_18KB,25.609,2.544,10.1,141.4,True,1280.0
+coherent_phase_mix_5000x256_fp64,31.951,5.39,5.9,1078.0,True,6.0
+coherent_phase_mix_5000x256_fp32,31.951,2.768,11.5,553.5,True,3.0
+wide_int128_fwht_contract_50x1024,65.576,0.973,67.4,19.0,True,32.0

@@ -1,0 +1,10 @@
+=== PROJECT OMEGA-H / H00-01: Executable Architecture Performance Model (MEASURED CPU vs MODELLED Candidates) ===
+Measured C-O3 1-Core L2-resident byte step: 1.338 us/byte (stab=0.243, anchor=0.141, coh_fp32=0.553, ppmd+gate_est=0.400)
+
+--- Regime: Working Set = 2 MB (irregular miss frac=0.05) ---
+  [B=   1] OptCPU_1C=   1.38us (  0.72MB/s) | GPU=  15.56us ( 0.09x) | NPU=  13.27us ( 0.10x) | FPGA=   6.08us ( 0.23x) | OmegaH_SRAM=  0.29us ( 4.76x)
+  [B= 256] OptCPU_1C= 353.28us (  0.72MB/s) | GPU=  15.56us (22.71x) | NPU= 337.02us ( 1.05x) | FPGA=   7.44us (47.48x) | OmegaH_SRAM=  0.57us (619.79x)
+
+--- Regime: Working Set = 64 MB (irregular miss frac=0.70) ---
+  [B=   1] OptCPU_1C=   1.93us (  0.52MB/s) | GPU=  16.96us ( 0.11x) | NPU=  13.77us ( 0.14x) | FPGA=   6.08us ( 0.32x) | OmegaH_SRAM=  0.29us ( 6.64x)
+  [B= 256] OptCPU_1C= 493.06us (  0.52MB/s) | GPU=  16.96us (29.07x) | NPU= 465.61us ( 1.06x) | FPGA=  17.04us (28.94x) | OmegaH_SRAM=  0.81us (608.71x)

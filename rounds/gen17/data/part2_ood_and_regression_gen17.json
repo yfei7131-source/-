@@ -1,0 +1,386 @@
+[
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "T1_Copy_Needle",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 2.17
+  },
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "T4_Unseen_Math_Rewrite",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.83
+  },
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "T5_3Hop_MultiStep",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 2.97
+  },
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "OOD_1_UnseenDelim_MultiCharKV",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 3.5
+  },
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 11.8
+  },
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "OOD_3_VarLen_Copy_LongDistractor",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 6.08
+  },
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "OOD_4_MultiTask_Interleaved",
+    "acc_1byte_mean": 0.6667,
+    "acc_full_mean": 0.6667,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 3.65
+  },
+  {
+    "model": "Untrained_Graph_Template",
+    "task": "OOD_5_Procedural_Rewrite",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.89
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "T1_Copy_Needle",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.02
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "T4_Unseen_Math_Rewrite",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.63
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "T5_3Hop_MultiStep",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.71
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "OOD_1_UnseenDelim_MultiCharKV",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.83
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 9.31
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "OOD_3_VarLen_Copy_LongDistractor",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 2.79
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "OOD_4_MultiTask_Interleaved",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.63
+  },
+  {
+    "model": "LZ77_Retrieval",
+    "task": "OOD_5_Procedural_Rewrite",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 1.24
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "T1_Copy_Needle",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 5.35
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "T4_Unseen_Math_Rewrite",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 11.64
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "T5_3Hop_MultiStep",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 9.46
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "OOD_1_UnseenDelim_MultiCharKV",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 6.72
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 39.86
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "OOD_3_VarLen_Copy_LongDistractor",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 9.52
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "OOD_4_MultiTask_Interleaved",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 13.21
+  },
+  {
+    "model": "Strong_PPMD",
+    "task": "OOD_5_Procedural_Rewrite",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 8.85
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "T1_Copy_Needle",
+    "acc_1byte_mean": 0.608,
+    "acc_full_mean": 0.304,
+    "acc_full_std": 0.3842,
+    "mean_seed_ms": 773.74
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "T4_Unseen_Math_Rewrite",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 0.032,
+    "acc_full_std": 0.064,
+    "mean_seed_ms": 788.32
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "T5_3Hop_MultiStep",
+    "acc_1byte_mean": 0.312,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 778.27
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "OOD_1_UnseenDelim_MultiCharKV",
+    "acc_1byte_mean": 0.296,
+    "acc_full_mean": 0.168,
+    "acc_full_std": 0.0993,
+    "mean_seed_ms": 778.02
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 872.09
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "OOD_3_VarLen_Copy_LongDistractor",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 806.07
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "OOD_4_MultiTask_Interleaved",
+    "acc_1byte_mean": 0.4933,
+    "acc_full_mean": 0.1933,
+    "acc_full_std": 0.1611,
+    "mean_seed_ms": 918.26
+  },
+  {
+    "model": "Modern_Small_TF_CPU",
+    "task": "OOD_5_Procedural_Rewrite",
+    "acc_1byte_mean": 0.8,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 839.44
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "T1_Copy_Needle",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 41.53
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "T4_Unseen_Math_Rewrite",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 47.05
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "T5_3Hop_MultiStep",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 0.88,
+    "acc_full_std": 0.08,
+    "mean_seed_ms": 59.08
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "OOD_1_UnseenDelim_MultiCharKV",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 45.15
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 114.83
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "OOD_3_VarLen_Copy_LongDistractor",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 90.57
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "OOD_4_MultiTask_Interleaved",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 0.9333,
+    "acc_full_std": 0.0365,
+    "mean_seed_ms": 63.35
+  },
+  {
+    "model": "OmegaUQM_Gen17_NoATQ",
+    "task": "OOD_5_Procedural_Rewrite",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 41.4
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "T1_Copy_Needle",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 40.48
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "T4_Unseen_Math_Rewrite",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 47.7
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "T5_3Hop_MultiStep",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 57.37
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "OOD_1_UnseenDelim_MultiCharKV",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 42.37
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 90.24
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "OOD_3_VarLen_Copy_LongDistractor",
+    "acc_1byte_mean": 0.0,
+    "acc_full_mean": 0.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 100.48
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "OOD_4_MultiTask_Interleaved",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 62.3
+  },
+  {
+    "model": "OmegaUQM_Gen17_Full",
+    "task": "OOD_5_Procedural_Rewrite",
+    "acc_1byte_mean": 1.0,
+    "acc_full_mean": 1.0,
+    "acc_full_std": 0.0,
+    "mean_seed_ms": 42.5
+  }
+]

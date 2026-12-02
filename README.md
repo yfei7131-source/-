@@ -5,12 +5,12 @@
 ## 当前科研阶段（2026-12-02）
 [统一状态](PROJECT_STATUS.md) · [研发路线 V2.0](ROADMAP.md)
 
-- 主线一 PROJECT Ω：Gen-16 原始成果已归档，部分通过；[Gen-17 任务](rounds/gen17/GEMINI_TASK.md)待执行；Agent 在新架构成熟后开发。
-- 主线二 [PROJECT Ω-H](hardware/README.md)：新型经典 AI 算力硬件，H00-01 需求分析待执行。
+- 主线一 PROJECT Ω：Gen-17 原始成果已归档，部分通过；[Gen-18 任务](rounds/gen18/GEMINI_TASK.md)就绪；Agent 在新架构成熟后开发。
+- 主线二 [PROJECT Ω-H](hardware/README.md)：新型经典 AI 算力硬件，H00-01 部分通过；[H00-02](hardware/h00-02/GEMINI_TASK.md)编译型计算引擎任务就绪。
 - [Ω-Q](quantum/README.md)：P00-05-R2 完整归档，阶段性暂缓；未关闭问题保留。
 - CPU-first 仅用于当前科研，正式训练/推理硬件待定；无通用智能、全面超越 Transformer 或实测能耗优势证明。
 
-[Gen-16 原始成果](rounds/gen16/) · [Gen-15 Ω-UQM](rounds/gen15/) · [旧版 Gen-15 审查](audits/gen15/2026-11-24-omega-lm02/)（不同版本）。
+[Gen-17 原始成果](rounds/gen17/) · [H00-01 原始成果](hardware/h00-01/) · [Gen-16 原始成果](rounds/gen16/) · [Gen-15 Ω-UQM](rounds/gen15/) · [旧版 Gen-15 审查](audits/gen15/2026-11-24-omega-lm02/)（不同版本）。
 
 ## Gen-14 历史基线
 Gen1–13 由 Gemini 执行，ChatGPT 进行阶段性独立审查（实际复现范围见各轮）；Gen14 由 GPT-6.2 执行与自审，待 Gemini 独立复现。

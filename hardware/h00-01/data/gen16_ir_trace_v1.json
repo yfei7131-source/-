@@ -1,0 +1,68 @@
+{
+  "ir_schema_version": "omega_h_ir_v1.0",
+  "upstream_commit": "5bcdf6019b9faf48ac9371310d48f91de174f026",
+  "source_workloads": [
+    "Gen-16 OmegaUQMGen16",
+    "Gen-16 CoherentPhaseMix",
+    "Gen-15/16 Conditional CNF BSQE/TensorNet"
+  ],
+  "gen17_compatibility_contract": {
+    "non_binding_to_uqm": true,
+    "supported_future_extensions": [
+      "Variable-length multi-hop graph/relational memory lookup",
+      "Arbitrary-order adaptive context tries (PPM-D / CTW)",
+      "Continuous relative-confidence / MDL-Bayes scalar gating",
+      "Optional dense small-matrix attention/copy fallback"
+    ]
+  },
+  "operators": [
+    {
+      "op_id": "IR_EQUIV_QUOTIENT_OP",
+      "gen16_impl": "canonical_roles_stabilizer (L=4,5,6,8,10,12)",
+      "access_pattern": "REGISTER_ONLY_STREAMING",
+      "precision": "int16_exact + uint64_hash",
+      "measured_c_o3_ns_per_byte": 243.1,
+      "python_to_c_speedup": 38.9
+    },
+    {
+      "op_id": "IR_ASSOC_ANCHOR_OP",
+      "gen16_impl": "exact_anchor_idx (L=2,3,4) + cross_anchor",
+      "access_pattern": "IRREGULAR_OPEN_ADDRESSING_HASH",
+      "precision": "uint64_key + uint32_ring_pos",
+      "measured_c_o3_ns_per_byte": 141.4,
+      "python_to_c_speedup": 10.1,
+      "working_set_kb": 1280.0
+    },
+    {
+      "op_id": "IR_CONTEXT_TRIE_OP",
+      "gen16_impl": "StrongPPMD order-5 (update + full 256B dist)",
+      "access_pattern": "IRREGULAR_TRIE_HASH_CHASE",
+      "precision": "uint32_counts + fp32_prob",
+      "measured_py_share_frozen_coherent_pct": 64.0
+    },
+    {
+      "op_id": "IR_ENTROPY_GATE_OP",
+      "gen16_impl": "MDL-Bayes Gate (_compute_alpha + Bayesian evidence update)",
+      "access_pattern": "SCALAR_CONTROL_FLOW",
+      "precision": "fp32_sufficient",
+      "measured_py_share_train_pct": 7.1
+    },
+    {
+      "op_id": "IR_PHASE_MIX_OP",
+      "gen16_impl": "CoherentPhaseMix (256-byte sqrt + square + normalize)",
+      "access_pattern": "DENSE_SIMD_256_L1_RESIDENT",
+      "precision": "fp32_verified (KL < 1e-6 bits; fp16 FALSIFIED by 5/256 tail underflow)",
+      "measured_c_o3_ns_per_byte": 553.5,
+      "python_to_c_speedup": 11.5
+    },
+    {
+      "op_id": "IR_EXACT_WIDE_INT_CONTRACT",
+      "gen16_impl": "BSQE / TensorNet exact integer contraction",
+      "access_pattern": "STRUCTURED_STRIDED_TENSOR",
+      "precision": "int128_exact (zero float64 cancellation)",
+      "measured_c_o3_ns_per_entry": 19.0,
+      "python_to_c_speedup": 67.4
+    }
+  ],
+  "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+}

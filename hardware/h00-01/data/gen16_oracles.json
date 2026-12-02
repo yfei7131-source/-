@@ -1,0 +1,61 @@
+{
+  "English_Prose": {
+    "train_bytes": 14000,
+    "test_bytes": 4000,
+    "frozen_linear_bpc": 4.011821,
+    "frozen_coherent_bpc": 3.899472,
+    "test_sha256": "e4ff2c36e409bfef482e9ff1c229208f52ed7deb285a10b0220aa97e62ee0f12"
+  },
+  "Python_Code": {
+    "train_bytes": 18000,
+    "test_bytes": 5000,
+    "frozen_linear_bpc": 3.162276,
+    "frozen_coherent_bpc": 3.048975,
+    "test_sha256": "538aba6f78e18d919089907131e9f428bdcac825092be5ca6a470e9be305ce96"
+  },
+  "Chinese_Tech": {
+    "train_bytes": 12000,
+    "test_bytes": 3500,
+    "frozen_linear_bpc": 4.292064,
+    "frozen_coherent_bpc": 4.179208,
+    "test_sha256": "7bf217037d51a9862878dd2899d6e0d0d6fbba1b374b5b3548e179eb92a15e55"
+  },
+  "conditional_cnf": [
+    {
+      "family": "Repeated_18v",
+      "n_vars": 18,
+      "m_clauses": 45,
+      "bsqe_ms": 0.947,
+      "bsqe_refused": false,
+      "bsqe_count": 1000,
+      "tn_ms": 0.993,
+      "tn_refused": false,
+      "tn_count": 1000,
+      "max_signed_bits": 0
+    },
+    {
+      "family": "LadderGrid_24v",
+      "n_vars": 24,
+      "m_clauses": 57,
+      "bsqe_ms": 5.932,
+      "bsqe_refused": false,
+      "bsqe_count": 0,
+      "tn_ms": 1.127,
+      "tn_refused": false,
+      "tn_count": 0,
+      "max_signed_bits": 5
+    },
+    {
+      "family": "Random3SAT_20v_Hard",
+      "n_vars": 20,
+      "m_clauses": 85,
+      "bsqe_ms": 3.217,
+      "bsqe_refused": true,
+      "bsqe_count": null,
+      "tn_ms": 1.225,
+      "tn_refused": true,
+      "tn_count": null,
+      "max_signed_bits": 0
+    }
+  ]
+}

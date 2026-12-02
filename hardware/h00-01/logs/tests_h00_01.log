@@ -1,0 +1,12 @@
+test_c_coherent_phase_mix_fp64_and_fp32_accuracy (tests.test_h00_01_suite.TestOmegaHH0001.test_c_coherent_phase_mix_fp64_and_fp32_accuracy) ... ok
+test_c_stabilizer_roles_oracle_exact (tests.test_h00_01_suite.TestOmegaHH0001.test_c_stabilizer_roles_oracle_exact) ... ok
+test_c_wide_int128_fwht_exact (tests.test_h00_01_suite.TestOmegaHH0001.test_c_wide_int128_fwht_exact) ... ok
+test_ir_trace_schema_and_oracles_exist (tests.test_h00_01_suite.TestOmegaHH0001.test_ir_trace_schema_and_oracles_exist) ... /working_dir/c_5d47c815a0049e82/artifacts/file_generation/ttl=63d/intermediate/omega_h_h00_01_pkg/hardware/h00-01/tests/test_h00_01_suite.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='/working_dir/c_5d47c815a0049e82/artifacts/file_generation/ttl=63d/intermediate/omega_h_h00_01_pkg/hardware/h00-01/data/gen16_ir_trace_v1.json' mode='r' encoding='utf-8'>
+  ir = json.load(open(ir_path, encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.179s
+
+OK
