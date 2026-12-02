@@ -1,0 +1,245 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "setup_s": 0.002680876999988868,
+  "training_s": 1.408422575000003,
+  "train_count": 60,
+  "test_count": 84,
+  "weights": [
+    [
+      -1.207767069005418,
+      -3.93221654664925,
+      -3.7521026738996226
+    ],
+    [
+      0.9230125912678021,
+      -0.05121258054287095,
+      -0.006772048793222214
+    ],
+    [
+      -0.12656040625279663,
+      0.7871728827701937,
+      0.3096849622087504
+    ],
+    [
+      0.0253432997513952,
+      0.016147486380149515,
+      0.394715169650863
+    ],
+    [
+      -2.367303613584351,
+      0.46520034070111027,
+      0.0557914082785852
+    ],
+    [
+      -0.7810852596674992,
+      -0.3044805572497603,
+      -0.17611260406291437
+    ],
+    [
+      -0.11704954098692422,
+      -2.896943547574634,
+      -2.2834348688644246
+    ],
+    [
+      0.6595472784807429,
+      0.4203984811699438,
+      0.5444478875652915
+    ]
+  ],
+  "summary": {
+    "all": {
+      "count": 84,
+      "total_ms": {
+        "dense": 311.28943399999997,
+        "factor": 144.84489200000002,
+        "hybrid": 106.855584,
+        "adaptive": 108.702534
+      },
+      "fastest_fixed": "hybrid",
+      "speed_vs_dense": 2.8636814851068695,
+      "speed_vs_best_fixed": 0.9830091357391907,
+      "choices": {
+        "dense": 23,
+        "hybrid": 52,
+        "factor": 9
+      },
+      "winner_matches": 54,
+      "median_regret": 1.2103360726776704,
+      "max_error": 8.881784197001252e-16
+    },
+    "test": {
+      "count": 60,
+      "total_ms": {
+        "dense": 217.039263,
+        "factor": 90.616259,
+        "hybrid": 54.262181,
+        "adaptive": 54.855079
+      },
+      "fastest_fixed": "hybrid",
+      "speed_vs_dense": 3.956593754973901,
+      "speed_vs_best_fixed": 0.989191556902142,
+      "choices": {
+        "dense": 15,
+        "hybrid": 36,
+        "factor": 9
+      },
+      "winner_matches": 38,
+      "median_regret": 1.2360876718135616,
+      "max_error": 8.881784197001252e-16
+    },
+    "ood": {
+      "count": 24,
+      "total_ms": {
+        "dense": 94.250171,
+        "factor": 54.228633,
+        "hybrid": 52.593403,
+        "adaptive": 53.847455
+      },
+      "fastest_fixed": "hybrid",
+      "speed_vs_dense": 1.7503180233866207,
+      "speed_vs_best_fixed": 0.9767110256185739,
+      "choices": {
+        "hybrid": 16,
+        "dense": 8
+      },
+      "winner_matches": 16,
+      "median_regret": 1.1323943365478328,
+      "max_error": 4.440892098500626e-16
+    },
+    "product": {
+      "count": 12,
+      "total_ms": {
+        "dense": 40.497576,
+        "factor": 4.23714,
+        "hybrid": 4.160863,
+        "adaptive": 4.884841
+      },
+      "fastest_fixed": "hybrid",
+      "speed_vs_dense": 8.29045940287514,
+      "speed_vs_best_fixed": 0.8517908771237386,
+      "choices": {
+        "dense": 3,
+        "hybrid": 9
+      },
+      "winner_matches": 7,
+      "median_regret": 1.194332980010059,
+      "max_error": 5.551115123125783e-17
+    },
+    "blocks": {
+      "count": 12,
+      "total_ms": {
+        "dense": 45.839316,
+        "factor": 5.771131,
+        "hybrid": 5.98741,
+        "adaptive": 6.453411
+      },
+      "fastest_fixed": "factor",
+      "speed_vs_dense": 7.103114306527199,
+      "speed_vs_best_fixed": 0.8942760657890841,
+      "choices": {
+        "dense": 4,
+        "hybrid": 8
+      },
+      "winner_matches": 8,
+      "median_regret": 1.2336721247273632,
+      "max_error": 1.1102230246251565e-16
+    },
+    "clifford": {
+      "count": 12,
+      "total_ms": {
+        "dense": 39.914229,
+        "factor": 40.391413,
+        "hybrid": 1.051232,
+        "adaptive": 1.468752
+      },
+      "fastest_fixed": "hybrid",
+      "speed_vs_dense": 27.17560827151214,
+      "speed_vs_best_fixed": 0.7157314509188752,
+      "choices": {
+        "hybrid": 12
+      },
+      "winner_matches": 12,
+      "median_regret": 1.327923517673228,
+      "max_error": 5.416677968589101e-33
+    },
+    "mixed": {
+      "count": 12,
+      "total_ms": {
+        "dense": 46.815764,
+        "factor": 37.65755,
+        "hybrid": 40.685891,
+        "adaptive": 38.809143
+      },
+      "fastest_fixed": "factor",
+      "speed_vs_dense": 1.2063075961249647,
+      "speed_vs_best_fixed": 0.9703267603719052,
+      "choices": {
+        "dense": 6,
+        "factor": 3,
+        "hybrid": 3
+      },
+      "winner_matches": 7,
+      "median_regret": 1.2103326330197302,
+      "max_error": 1.6653345369377348e-16
+    },
+    "localobs": {
+      "count": 12,
+      "total_ms": {
+        "dense": 43.972378,
+        "factor": 2.559025,
+        "hybrid": 2.376785,
+        "adaptive": 3.238932
+      },
+      "fastest_fixed": "hybrid",
+      "speed_vs_dense": 13.576196721635402,
+      "speed_vs_best_fixed": 0.7338175052764305,
+      "choices": {
+        "dense": 2,
+        "factor": 6,
+        "hybrid": 4
+      },
+      "winner_matches": 4,
+      "median_regret": 1.2111387058441134,
+      "max_error": 8.881784197001252e-16
+    },
+    "hybrid": {
+      "count": 12,
+      "total_ms": {
+        "dense": 47.409294,
+        "factor": 6.7866800000000005,
+        "hybrid": 3.812694,
+        "adaptive": 4.202818
+      },
+      "fastest_fixed": "hybrid",
+      "speed_vs_dense": 11.280358559423702,
+      "speed_vs_best_fixed": 0.9071756140760795,
+      "choices": {
+        "hybrid": 12
+      },
+      "winner_matches": 11,
+      "median_regret": 1.1451624571174124,
+      "max_error": 4.440892098500626e-16
+    },
+    "latebridge": {
+      "count": 12,
+      "total_ms": {
+        "dense": 46.840877,
+        "factor": 47.441953,
+        "hybrid": 48.780709,
+        "adaptive": 49.644637
+      },
+      "fastest_fixed": "dense",
+      "speed_vs_dense": 0.9435234061636909,
+      "speed_vs_best_fixed": 0.9435234061636909,
+      "choices": {
+        "dense": 8,
+        "hybrid": 4
+      },
+      "winner_matches": 5,
+      "median_regret": 1.1202169333835066,
+      "max_error": 6.938893903907228e-17
+    }
+  }
+}

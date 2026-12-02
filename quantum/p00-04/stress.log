@@ -1,0 +1,13 @@
+12 analytic stress cases and 3 identity cases passed; entangled input counterexample verified.
+{'n': 16, 'family': 'product', 'expected': 0.003906250000000004, 'value': 0.0039062499999999952, 'error': 9.107298248878237e-18, 'ms': 1.036559, 'dense_state_bytes': 1048576}
+{'n': 16, 'family': 'ghz', 'expected': 1.0, 'value': 1.0, 'error': 0.0, 'ms': 0.19827, 'dense_state_bytes': 1048576}
+{'n': 16, 'family': 'hybrid', 'expected': 0.06250000000000003, 'value': 0.06249999999999996, 'error': 6.938893903907228e-17, 'ms': 0.225451, 'dense_state_bytes': 1048576}
+{'n': 32, 'family': 'product', 'expected': 1.5258789062500034e-05, 'value': 1.5258789062499961e-05, 'error': 7.284483346386983e-20, 'ms': 0.96955, 'dense_state_bytes': 68719476736}
+{'n': 32, 'family': 'ghz', 'expected': 1.0, 'value': 1.0, 'error': 0.0, 'ms': 0.12109, 'dense_state_bytes': 68719476736}
+{'n': 32, 'family': 'hybrid', 'expected': 0.003906250000000004, 'value': 0.0039062499999999952, 'error': 9.107298248878237e-18, 'ms': 0.445183, 'dense_state_bytes': 68719476736}
+{'n': 64, 'family': 'product', 'expected': 2.3283064365387066e-10, 'value': 2.3283064365386847e-10, 'error': 2.1971985020939798e-24, 'ms': 1.568053, 'dense_state_bytes': 295147905179352825856}
+{'n': 64, 'family': 'ghz', 'expected': 1.0, 'value': 1.0, 'error': 0.0, 'ms': 0.401461, 'dense_state_bytes': 295147905179352825856}
+{'n': 64, 'family': 'hybrid', 'expected': 1.5258789062500034e-05, 'value': 1.5258789062499961e-05, 'error': 7.284483346386983e-20, 'ms': 1.033617, 'dense_state_bytes': 295147905179352825856}
+{'n': 128, 'family': 'product', 'expected': 5.421010862427569e-20, 'value': 5.4210108624274674e-20, 'error': 1.017131751879509e-33, 'ms': 3.645441, 'dense_state_bytes': 5444517870735015415413993718908291383296}
+{'n': 128, 'family': 'ghz', 'expected': 1.0, 'value': 1.0, 'error': 0.0, 'ms': 1.112295, 'dense_state_bytes': 5444517870735015415413993718908291383296}
+{'n': 128, 'family': 'hybrid', 'expected': 2.3283064365387066e-10, 'value': 2.3283064365386847e-10, 'error': 2.1971985020939798e-24, 'ms': 2.531622, 'dense_state_bytes': 5444517870735015415413993718908291383296}
