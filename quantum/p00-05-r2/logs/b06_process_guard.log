@@ -1,0 +1,5 @@
+=== PROJECT OMEGA-Q / P00-05-R2 (B06): True OS Process-Level Memory & Timeout Guard ===
+1. Healthy 8MB NumPy probe (RLIMIT_AS=512MB): status=OK, wall=291.5ms, OS_VmHWM=42.41MB, tracemalloc=17.16MB
+2. 400MB C/NumPy memory bomb (RLIMIT_AS=256MB): status=OOM_OR_MEMORY_LIMIT, rc=137, wall=259.7ms
+3. Infinite loop hang (timeout=0.6s): status=TIMEOUT_KILLED, rc=-9, wall=602.0ms
+B06 Kernel Guard Closure Verdict: PASS

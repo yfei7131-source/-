@@ -1,0 +1,66 @@
+{
+  "exp_a1_born_mps_dequantization": {
+    "L": 8,
+    "chi_complex": 2,
+    "chi_real_exact_sim": 4,
+    "tvd_complex_vs_real_2chi": 2.9514217846198304e-17,
+    "exact_dequantization_verified": true,
+    "prob_matrix_schmidt_rank": 3,
+    "nonneg_rank4_tvd": 0.007298,
+    "finding": "Complex Born-MPS (chi=2) is simulated to machine precision (TVD<1e-15) by Real Born-MPS (chi=4), proving complex phase gives <=2x bond factor (no exponential advantage over real Born-MPS), while Non-Negative NMF rank-4 still has nonzero TVD error due to destructive interference."
+  },
+  "exp_a2_born_mps_on_gen15_code": {
+    "domain": "Gen15_Python_Code_2000B_test",
+    "RealBornMPS_chi16_bpc": 4.3019,
+    "RealBornMPS_train_ms": 171.7,
+    "Strong_PPMD_bpc": 2.9799,
+    "Gen15_OmegaUQM_bpc": 2.6567,
+    "verdict": "FALSIFIED on natural code compression: RealBornMPS (chi=16) achieves 4.3019 BPC, strictly worse than Strong_PPMD (2.9799) and Gen-15 OmegaUQM (2.6567)."
+  },
+  "exp_b_qmmw_equal_capacity": {
+    "Real_SOd_Drift": {
+      "Diagonal_Hedge": {
+        "mean_regret": 36.3592,
+        "mean_wall_ms": 1.5
+      },
+      "Real_Symmetric_MMW": {
+        "mean_regret": 14.1194,
+        "mean_wall_ms": 11.23
+      },
+      "Classical_PGD_Spectrahedron": {
+        "mean_regret": -117.5642,
+        "mean_wall_ms": 11.1
+      },
+      "Q_MMW_Complex": {
+        "mean_regret": 14.1194,
+        "mean_wall_ms": 11.56
+      }
+    },
+    "Complex_SUd_Drift": {
+      "Diagonal_Hedge": {
+        "mean_regret": 49.1291,
+        "mean_wall_ms": 1.44
+      },
+      "Real_Symmetric_MMW": {
+        "mean_regret": 26.9258,
+        "mean_wall_ms": 10.54
+      },
+      "Classical_PGD_Spectrahedron": {
+        "mean_regret": -20.2777,
+        "mean_wall_ms": 11.12
+      },
+      "Q_MMW_Complex": {
+        "mean_regret": 15.4378,
+        "mean_wall_ms": 11.67
+      }
+    }
+  },
+  "exp_c_interference_vs_o1_quotient": {
+    "window_size_W": 512,
+    "classical_OmegaUQM_lookup_ops_per_byte": 3,
+    "quantum_QRAM_load_gates_per_step_lower_bound": 512,
+    "quantum_Grover_oracle_calls": 18,
+    "verdict": "FALSIFIED: Streaming window W=512 requires Omega(512) gates to load/update QRAM per byte plus 18 Grover iterations, strictly dominated by OmegaUQM's O(1) classical hash lookup (3 ops)."
+  },
+  "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+}

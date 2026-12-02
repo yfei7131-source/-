@@ -1,0 +1,12 @@
+test_b03_cumulative_cost_monotonic (tests.test_r2_suite.TestOmegaQR2Closure.test_b03_cumulative_cost_monotonic) ... ok
+test_b04_bhmt_thm13_worst_case_and_qec_l2_switch (tests.test_r2_suite.TestOmegaQR2Closure.test_b04_bhmt_thm13_worst_case_and_qec_l2_switch) ... ok
+test_b06_os_process_oom_and_timeout_kills (tests.test_r2_suite.TestOmegaQR2Closure.test_b06_os_process_oom_and_timeout_kills) ... ok
+test_b07_real_gen15_bsqe_isolated (tests.test_r2_suite.TestOmegaQR2Closure.test_b07_real_gen15_bsqe_isolated) ... ok
+test_dkw_cdf_vs_pmf_4x_correction (tests.test_r2_suite.TestOmegaQR2Closure.test_dkw_cdf_vs_pmf_4x_correction) ... ok
+test_exp_a1_real_vs_complex_born_mps_dequantization (tests.test_r2_suite.TestOmegaQR2Closure.test_exp_a1_real_vs_complex_born_mps_dequantization) ... ok
+test_exp_b_real_mmw_matches_qmmw_on_real_sod_drift (tests.test_r2_suite.TestOmegaQR2Closure.test_exp_b_real_mmw_matches_qmmw_on_real_sod_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.669s
+
+OK

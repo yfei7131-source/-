@@ -1,7 +1,7 @@
-# Gen-16 研究交接 | 2026-12-02
-
-状态：已规划，尚无本轮实验交付。执行者 Gemini；后续由 GPT-6.2 独立审查。CPU-first、硬件无关，物理量子硬件后置。下列历史任务书保留原文，其旧版模型特定结论仅针对 2026-11-24 Ω-LM-0.2。
-
+# Gen-16 | Ω-UQM 原始成果归档
+2026-12-02 Gemini 交付，22 原始文件，21 项 SHA256 清单校验通过，22 Git Blob 与解包文件逐路径匹配。原始 STATE 及研究结论保持不变；此前独立审查部分通过，完整审查运行日志本次未归档。
+[原始 STATE](STATE.md) · [数学推导](MATH_DERIVATIONS_GEN16.md) · [失败记录](FALSIFICATION_AND_FAILURES_GEN16.md) · [真实负载](OMEGA_Q_WORKLOAD_SPEC_GEN16.md) · [统一状态](../../PROJECT_STATUS.md) · [Gen-17](../gen17/GEMINI_TASK.md)
+## 历史交接（非当前任务）
 - [历史完整任务书](../../audits/gen15/2026-11-24-omega-lm02/GEN16_GEMINI.md)
 - [数学前沿、复杂度上下界及 Lean 验证增补](../../audits/gen15/2026-11-24-omega-lm02/GEN16_MATH_EXTENSION.md)
 - [旧版独立审查](../../audits/gen15/2026-11-24-omega-lm02/AUDIT.md)
@@ -9,4 +9,5 @@
 - [新版原始失败记录](../gen15/FALSIFICATION_LOG.md)
 - [当前统一进度及验收边界](../../PROJECT_STATUS.md)
 
-执行前增补：明确区分两个 Gen-15 版本及各自提交、输入包指纹。独立复现最新 UQM；按原始 CSV，局部熵门控 76% 不及纯指针 95%，冻结 BPC 虽优于 PPM-D 但在线 BPC 和运行时间均未超过。加入无训练检索、复制、规则执行及公平强模型对照。逐项确认概率、资源、数学定理的旧版问题是否仍存在，禁止把旧版审查自动移植新版。审查代码的真实训练目标数、梯度、语料来源与隔离、完整成本。只有可重复净收益及真正非复制泛化才进入扩训。旧任务书的外部数学声明须按执行日重查，不默认成立。Ω-Q 仅提供可证伪数学候选，不能绕开 CPU 基线或证明标准。此文件为同步产生的交接说明，不是本轮研究成果。
+
+完整历史交接见 [原提交](https://github.com/yfei7131-source/-/blob/8a9402e367a795a01f71f0bc853bbc15abe57e15/rounds/gen16/README.md)。

@@ -1,0 +1,11 @@
+workload_type,name,model_or_solver,status,refused,metric,wall_ms,os_vm_hwm_mb,tracemalloc_mb,energy_status
+CNF,Repeated_18v,BSQE,OK,False,count=1000,355.976,38.32,10.43,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+CNF,Repeated_18v,DPLL,OK,False,count=1000,377.269,38.13,10.24,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+CNF,LadderGrid_24v,TensorNet,OK,False,count=0,324.784,37.83,10.19,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+CNF,LadderGrid_24v,BSQE,OK,False,count=0,345.23,38.14,10.26,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+CNF,Random3SAT_20v_Hard,BSQE,OK,True,count=None,327.631,38.41,10.46,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+CNF,Random3SAT_20v_Hard,DPLL,OK,False,count=5,337.657,37.87,10.22,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+OmegaUQM,English_Prose,local_gated,OK,False,frozen_bpc=3.9218,2116.349,70.11,28.16,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+OmegaUQM,Python_Code,local_gated,OK,False,frozen_bpc=2.9942,2531.736,72.57,29.88,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+OmegaUQM,Python_Code,Strong_PPMD,OK,False,frozen_bpc=3.3162,627.217,54.38,17.91,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+OmegaUQM,Chinese_Tech,local_gated,OK,False,frozen_bpc=4.4567,1857.174,55.21,18.37,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)

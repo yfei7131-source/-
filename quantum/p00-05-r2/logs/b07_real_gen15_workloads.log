@@ -1,0 +1,16 @@
+=== PROJECT OMEGA-Q / P00-05-R2 (B07): Real Gen-15 Workload Audit (OS-Isolated, No Proxies) ===
+Loaded upstream Gen-15 IR schema: omega_q_interface_v0.2 (5 primitives)
+
+[Real Gen-15 CNF Workloads under OS RLIMIT_AS=512MB, timeout=10s]
+  Repeated_18v         | BSQE       | status=OK   | refused=False | wall=  356.0ms | OS_VmHWM=38.32MB | tm=10.43MB
+  Repeated_18v         | DPLL       | status=OK   | refused=False | wall=  377.3ms | OS_VmHWM=38.13MB | tm=10.24MB
+  LadderGrid_24v       | TensorNet  | status=OK   | refused=False | wall=  324.8ms | OS_VmHWM=37.83MB | tm=10.19MB
+  LadderGrid_24v       | BSQE       | status=OK   | refused=False | wall=  345.2ms | OS_VmHWM=38.14MB | tm=10.26MB
+  Random3SAT_20v_Hard  | BSQE       | status=OK   | refused=True  | wall=  327.6ms | OS_VmHWM=38.41MB | tm=10.46MB
+  Random3SAT_20v_Hard  | DPLL       | status=OK   | refused=False | wall=  337.7ms | OS_VmHWM=37.87MB | tm=10.22MB
+
+[Real Gen-15 Omega-UQM Workloads under OS RLIMIT_AS=512MB, timeout=15s]
+  English_Prose        | local_gated  | status=OK   | bpc=3.9218 | wall= 2116.3ms | OS_VmHWM=70.11MB | tm=28.16MB
+  Python_Code          | local_gated  | status=OK   | bpc=2.9942 | wall= 2531.7ms | OS_VmHWM=72.57MB | tm=29.88MB
+  Python_Code          | Strong_PPMD  | status=OK   | bpc=3.3162 | wall=  627.2ms | OS_VmHWM=54.38MB | tm=17.91MB
+  Chinese_Tech         | local_gated  | status=OK   | bpc=4.4567 | wall= 1857.2ms | OS_VmHWM=55.21MB | tm=18.37MB

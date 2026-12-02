@@ -1,0 +1,25 @@
+=== PROJECT OMEGA-Q / P00-05-R2: Cost Model, DKW-PMF & FTQC QEC Audit ===
+
+[1. DKW CDF vs PMF Correction (eps=1e-3, delta=0.01, V=256)]
+  DKW CDF-only (R1 misapplied): 2,649,159 shots
+  DKW PMF (corrected 4x)      : 10,596,635 shots
+  Hoeffding + Union (PMF)     : 5,421,748 shots
+  Bernstein Uniform (PMF)     : 91,613 shots
+  Weissman L1 TV              : 364,101,697 shots
+  Le Cam Minimax Lower Bound  : 807,232 shots
+  MC Proof (N_DKW_CDF=4612, 4000 trials, eps=0.02, delta=0.05): CDF viol=0.0095 (<=0.05 OK), PMF viol=0.0125, max(PMF_err/CDF_err)=2.000x
+
+[2. B03 Cumulative Multi-Step FLOPs (depth=10, chi=8)]
+  n=12: C_plan=   3,288 | MPS= 2,457,648 | OBD=   3,940,616 | DenseSV=   3,932,160
+  n=16: C_plan=   6,816 | MPS= 3,276,864 | OBD=  20,983,520 | DenseSV=  83,886,080
+  n=20: C_plan=  12,200 | MPS= 4,096,080 | OBD= 104,875,000 | DenseSV=1,677,721,600
+  n=24: C_plan=  19,824 | MPS= 4,915,296 | OBD= 503,341,520 | DenseSV=32,212,254,720
+
+[3. B04 FTQC Surface-Code + Magic-State Factory Audit (p_phys=1e-3, t_cycle=1us)]
+  Gen15_Repeated_18v             (n=18, M=   512, CPU=4.36ms      ): Exact[d=25, L2, 0.87M physQ, 3022770.9ms] | Approx5%[d=23, L2, 0.85M physQ, 108649.3ms]
+  Gen15_LadderGrid_24v           (n=24, M=  4096, CPU=8.56ms      ): Exact[d=29, L2, 0.99M physQ, 106135829.8ms] | Approx5%[d=23, L2, 0.89M physQ, 411096.7ms]
+  Gen15_Random3SAT_20v_Hard      (n=20, M=    12, CPU=24.86ms     ): Exact[d=25, L2, 0.95M physQ, 1741589.9ms] | Approx5%[d=25, L2, 0.95M physQ, 1741589.9ms]
+  WorstCase_DenseHalf_20v_M=N/2  (n=20, M=524288, CPU=24.86ms     ): Exact[d=29, L2, 1.04M physQ, 286882517.9ms] | Approx5%[d=19, L1, 0.24M physQ, 5078.1ms]
+  Scaled_Random3SAT_32v_Hard     (n=32, M=    16, CPU=extrapolated): Exact[d=29, L2, 1.22M physQ, 237218893.8ms] | Approx5%[d=29, L2, 1.22M physQ, 237218893.8ms]
+  Scaled_Random3SAT_44v_Hard     (n=44, M=    16, CPU=extrapolated): Exact[d=33, L2, 1.62M physQ, 23784179737.6ms] | Approx5%[d=33, L2, 1.62M physQ, 23784179737.6ms]
+  Scaled_Random3SAT_56v_Hard     (n=56, M=    16, CPU=extrapolated): Exact[d=39, L2, 2.32M physQ, 2291198519301.1ms] | Approx5%[d=39, L2, 2.32M physQ, 2291198519301.1ms]

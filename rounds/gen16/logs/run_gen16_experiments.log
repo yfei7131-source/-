@@ -1,0 +1,84 @@
+
+--- Part A Domain: English_Prose (train=14000B, test=4000B) ---
+  Strong_PPMD                      | Frozen=3.6426 | Online=2.8202 | a_f=0.000 a_o=0.000 | tr=  159.8ms ev=  88.2ms
+  LZ77_Hybrid                      | Frozen=3.7795 | Online=3.7574 | a_f=0.000 a_o=0.000 | tr=   28.3ms ev= 239.4ms
+  CTW_Bayesian                     | Frozen=5.8872 | Online=5.5559 | a_f=0.000 a_o=0.000 | tr=  866.0ms ev= 164.7ms
+  CopyTransformer_1H_CPU           | Frozen=4.2952 | Online=4.2763 | a_f=0.000 a_o=0.000 | tr= 3254.5ms ev= 860.9ms
+  MultiHead_CopyTransformer_2H_CPU | Frozen=4.2997 | Online=4.3716 | a_f=0.000 a_o=0.000 | tr= 4964.9ms ev=1037.4ms
+  OmegaUQM_Gen15                   | Frozen=3.1799 | Online=2.8361 | a_f=0.186 a_o=0.150 | tr=  912.4ms ev= 709.6ms
+  OmegaUQM_Gen16                   | Frozen=3.4299 | Online=2.8134 | a_f=0.041 a_o=0.004 | tr= 5989.0ms ev= 784.1ms
+
+--- Part A Domain: Python_Code (train=18000B, test=5000B) ---
+  Strong_PPMD                      | Frozen=3.5394 | Online=2.7362 | a_f=0.000 a_o=0.000 | tr=  190.7ms ev=  91.3ms
+  LZ77_Hybrid                      | Frozen=3.7663 | Online=3.7528 | a_f=0.000 a_o=0.000 | tr=   36.5ms ev= 301.8ms
+  CTW_Bayesian                     | Frozen=5.7238 | Online=5.3720 | a_f=0.000 a_o=0.000 | tr= 1074.0ms ev= 205.0ms
+  CopyTransformer_1H_CPU           | Frozen=4.1307 | Online=4.1433 | a_f=0.000 a_o=0.000 | tr= 3180.9ms ev=1064.1ms
+  MultiHead_CopyTransformer_2H_CPU | Frozen=4.2099 | Online=4.2071 | a_f=0.000 a_o=0.000 | tr= 4879.4ms ev=1300.2ms
+  OmegaUQM_Gen15                   | Frozen=3.1849 | Online=2.7146 | a_f=0.145 a_o=0.131 | tr= 1144.0ms ev= 939.5ms
+  OmegaUQM_Gen16                   | Frozen=3.4510 | Online=2.7236 | a_f=0.018 a_o=0.009 | tr= 7951.8ms ev=1122.4ms
+
+--- Part A Domain: Chinese_Tech (train=12000B, test=3500B) ---
+  Strong_PPMD                      | Frozen=4.6628 | Online=1.3616 | a_f=0.000 a_o=0.000 | tr=   84.9ms ev= 135.4ms
+  LZ77_Hybrid                      | Frozen=5.4768 | Online=5.4455 | a_f=0.000 a_o=0.000 | tr=   23.9ms ev= 116.5ms
+  CTW_Bayesian                     | Frozen=5.8212 | Online=4.7978 | a_f=0.000 a_o=0.000 | tr=  626.7ms ev= 106.4ms
+  CopyTransformer_1H_CPU           | Frozen=4.9161 | Online=4.4692 | a_f=0.000 a_o=0.000 | tr= 2906.9ms ev= 748.0ms
+  MultiHead_CopyTransformer_2H_CPU | Frozen=4.9727 | Online=4.6373 | a_f=0.000 a_o=0.000 | tr= 5006.3ms ev= 988.7ms
+  OmegaUQM_Gen15                   | Frozen=4.7643 | Online=1.5282 | a_f=0.335 a_o=0.150 | tr=  723.6ms ev= 663.3ms
+  OmegaUQM_Gen16                   | Frozen=4.5087 | Online=1.2405 | a_f=0.071 a_o=0.256 | tr= 4982.5ms ev= 668.8ms
+
+Checkpoint Roundtrip Verify: {"checkpoint_file": "checkpoints/omega_uqm_gen16_python_code.json", "size_bytes": 1367688, "bpc_before": 3.4510410072201916, "bpc_after_reload": 3.4510410072201916, "abs_diff": 0.0, "bit_exact_passed": true}
+
+--- Part B Zero-Shot Unseen-Symbol Reasoning (5 seeds x 25 test = 125/task) ---
+  Strong_PPMD              | T1-T4 1B=  0.0% | T1=  0.0% (full=  0.0%) | T4 full=  0.0% | T5 full=  0.0% | T1-T5 full=  0.0%
+  CTW_Bayesian             | T1-T4 1B=  0.0% | T1=  0.0% (full=  0.0%) | T4 full=  0.0% | T5 full=  0.0% | T1-T5 full=  0.0%
+  CopyTransformer_1H_CPU   | T1-T4 1B= 56.4% | T1= 31.2% (full= 27.2%) | T4 full= 36.0% | T5 full=  4.0% | T1-T5 full= 32.3%
+  OmegaUQM_Gen15           | T1-T4 1B= 75.0% | T1=  0.0% (full=  0.0%) | T4 full=  0.0% | T5 full=  0.0% | T1-T5 full= 40.0%
+  OmegaUQM_Gen16           | T1-T4 1B=100.0% | T1=100.0% (full=100.0%) | T4 full=100.0% | T5 full= 86.4% | T1-T5 full= 97.3%
+
+--- Part C Quantum-Inspired Primitives Ablation & Falsification ---
+{
+  "born_mps_on_python_code_frozen": {
+    "bpc_base_uqm16": 3.451,
+    "bpc_uqm16_plus_born_mps": 3.4511,
+    "delta_bpc": 7e-05,
+    "final_born_weight": 0.0,
+    "wall_ms": 1811.47
+  },
+  "born_mps_on_chinese_tech_online": {
+    "bpc_base_uqm16": 1.2405,
+    "bpc_uqm16_plus_born_mps": 1.2406,
+    "delta_bpc": 8e-05,
+    "final_born_weight": 0.0,
+    "wall_ms": 1130.68
+  },
+  "coherent_phase_mix_python_code_frozen": {
+    "bpc_linear_mix": 3.451,
+    "bpc_coherent_phase_mix": 3.3429,
+    "delta_bpc": -0.10815,
+    "wall_ms": 723.65
+  },
+  "coherent_phase_mix_chinese_tech_online": {
+    "bpc_linear_mix": 1.2405,
+    "bpc_coherent_phase_mix": 1.2107,
+    "delta_bpc": -0.0298,
+    "wall_ms": 454.05
+  },
+  "qmmw_vs_diagonal_hedge": {
+    "part_a_stationary_byte_stream": {
+      "bpc_diagonal_hedge": 3.38337,
+      "bpc_qmmw_gate": 3.38337,
+      "delta_bpc": -0.0,
+      "hedge_ms": 23.9,
+      "qmmw_ms": 100.69,
+      "verdict": "IDENTICAL_BPC_SLOWER_ON_COMMUTING_STREAM (Q-MMW adds eigendecomp overhead with 0 BPC gain when channel losses are diagonal/commuting)"
+    },
+    "part_b_rotated_noncommuting_drift": {
+      "regret_qmmw": 18.5873,
+      "regret_diagonal_hedge": 141.3818,
+      "regret_reduction_factor": 7.61,
+      "verdict": "QMMW_STRICTLY_SUPERIOR_ON_ROTATED_SUBSPACE_DRIFT (classical CPU density-matrix mirror descent)"
+    }
+  }
+}
+
+=== ALL GEN-16 EXPERIMENTS COMPLETED ===

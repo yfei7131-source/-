@@ -1,0 +1,23 @@
+=== PROJECT OMEGA-Q / P00-05-R2: Quantum-AI First-Principles Math & Equal-Capacity Benchmarks ===
+
+[Exp A1: Exact Real-vs-Complex Born-MPS De-Quantization Theorem (L=8)]
+  TVD(Complex chi=2 vs Real chi=4): 2.951e-17 (exact=True)
+  Equal-rank Non-Negative NMF (rank=4) TVD: 0.007298 (prob Schmidt rank=3)
+
+[Exp A2: Real Born-MPS vs Gen-15 OmegaUQM & Strong_PPMD on Real Python_Code]
+  RealBornMPS(chi=16): 4.3019 BPC (171.7ms) | Strong_PPMD: 2.9799 BPC | Gen15_OmegaUQM: 2.6567 BPC
+
+[Exp B: Equal-Capacity Q-MMW vs Full-Matrix Classical Baselines (d=8, T=250, 5-seed mean)]
+  Regime: Real_SOd_Drift
+    Diagonal_Hedge                : regret= 36.3592 | wall=  1.50ms
+    Real_Symmetric_MMW            : regret= 14.1194 | wall= 11.23ms
+    Classical_PGD_Spectrahedron   : regret=-117.5642 | wall= 11.10ms
+    Q_MMW_Complex                 : regret= 14.1194 | wall= 11.56ms
+  Regime: Complex_SUd_Drift
+    Diagonal_Hedge                : regret= 49.1291 | wall=  1.44ms
+    Real_Symmetric_MMW            : regret= 26.9258 | wall= 10.54ms
+    Classical_PGD_Spectrahedron   : regret=-20.2777 | wall= 11.12ms
+    Q_MMW_Complex                 : regret= 15.4378 | wall= 11.67ms
+
+[Exp C: Quantum Interference / Grover Window Lookup vs Classical O(1) Quotient (W=512)]
+  FALSIFIED: Streaming window W=512 requires Omega(512) gates to load/update QRAM per byte plus 18 Grover iterations, strictly dominated by OmegaUQM's O(1) classical hash lookup (3 ops).

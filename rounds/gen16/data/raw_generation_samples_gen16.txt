@@ -1,0 +1,11 @@
+[OmegaUQM_Gen16 | Python_Code]
+PROMPT: 'def mean(data):\n    '
+OUTPUT: '"""Return the median_high([1, 3, 5, 7])\n                        '
+
+[OmegaUQM_Gen16 | Python_Code]
+PROMPT: 'class Fraction('
+OUTPUT: 'n, d) for d, n in sx_partials[d] += n * (dr*dm)**2 < m * (dr*dm)'
+
+[OmegaUQM_Gen16 | Python_Code]
+PROMPT: 'if n < 1:\n        raise '
+OUTPUT: "StatisticsError('0.0')\n                                         "

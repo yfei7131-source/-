@@ -1,0 +1,191 @@
+{
+  "schema_version": "omega_q_workloads_gen16_v1",
+  "baseline_commit": "339656f74efab01ca27f9dbbd7ef99904ee97936",
+  "cpu_first_policy": true,
+  "hardware_frozen": false,
+  "energy_measured": false,
+  "energy_status": "\u80fd\u8017\u5c1a\u672a\u5b9e\u6d4b (\u5bb9\u5668\u65e0\u7269\u7406 RAPL \u4f20\u611f\u5668)",
+  "measured_lm_workloads": [
+    {
+      "domain": "English_Prose",
+      "model": "OmegaUQM_Gen16",
+      "train_bytes": 14000,
+      "test_bytes": 4000,
+      "frozen_bpc": 3.4299,
+      "online_bpc": 2.8134,
+      "mean_alpha_frozen": 0.0409,
+      "mean_alpha_online": 0.0045,
+      "train_ms": 5989.025,
+      "eval_frozen_ms": 784.083,
+      "eval_online_ms": 1275.824,
+      "ms_per_byte_eval": 0.19602,
+      "ops_per_byte_eval": 12.0,
+      "train_py_heap_kb": 23699.06,
+      "os_vm_hwm_mb": 104.16
+    },
+    {
+      "domain": "Python_Code",
+      "model": "OmegaUQM_Gen16",
+      "train_bytes": 18000,
+      "test_bytes": 5000,
+      "frozen_bpc": 3.451,
+      "online_bpc": 2.7236,
+      "mean_alpha_frozen": 0.0185,
+      "mean_alpha_online": 0.0086,
+      "train_ms": 7951.76,
+      "eval_frozen_ms": 1122.396,
+      "eval_online_ms": 1782.614,
+      "ms_per_byte_eval": 0.22448,
+      "ops_per_byte_eval": 12.0,
+      "train_py_heap_kb": 25732.7,
+      "os_vm_hwm_mb": 125.45
+    },
+    {
+      "domain": "Chinese_Tech",
+      "model": "OmegaUQM_Gen16",
+      "train_bytes": 12000,
+      "test_bytes": 3500,
+      "frozen_bpc": 4.5087,
+      "online_bpc": 1.2405,
+      "mean_alpha_frozen": 0.0715,
+      "mean_alpha_online": 0.2558,
+      "train_ms": 4982.483,
+      "eval_frozen_ms": 668.817,
+      "eval_online_ms": 1022.513,
+      "ms_per_byte_eval": 0.19109,
+      "ops_per_byte_eval": 12.0,
+      "train_py_heap_kb": 9788.66,
+      "os_vm_hwm_mb": 131.29
+    }
+  ],
+  "measured_reasoning_workloads": [
+    {
+      "model": "OmegaUQM_Gen16",
+      "task": "T1_Copy_Needle",
+      "acc_1byte_mean": 1.0,
+      "acc_1byte_std": 0.0,
+      "acc_multistep_exact_mean": 1.0,
+      "acc_multistep_exact_std": 0.0,
+      "mean_seed_ms": 53.58
+    },
+    {
+      "model": "OmegaUQM_Gen16",
+      "task": "T2_Associative_KV",
+      "acc_1byte_mean": 1.0,
+      "acc_1byte_std": 0.0,
+      "acc_multistep_exact_mean": 1.0,
+      "acc_multistep_exact_std": 0.0,
+      "mean_seed_ms": 45.25
+    },
+    {
+      "model": "OmegaUQM_Gen16",
+      "task": "T3_2Hop_Composition",
+      "acc_1byte_mean": 1.0,
+      "acc_1byte_std": 0.0,
+      "acc_multistep_exact_mean": 1.0,
+      "acc_multistep_exact_std": 0.0,
+      "mean_seed_ms": 64.11
+    },
+    {
+      "model": "OmegaUQM_Gen16",
+      "task": "T4_Unseen_Math_Rewrite",
+      "acc_1byte_mean": 1.0,
+      "acc_1byte_std": 0.0,
+      "acc_multistep_exact_mean": 1.0,
+      "acc_multistep_exact_std": 0.0,
+      "mean_seed_ms": 50.04
+    },
+    {
+      "model": "OmegaUQM_Gen16",
+      "task": "T5_3Hop_MultiStep",
+      "acc_1byte_mean": 1.0,
+      "acc_1byte_std": 0.0,
+      "acc_multistep_exact_mean": 0.864,
+      "acc_multistep_exact_std": 0.0543,
+      "mean_seed_ms": 72.16
+    }
+  ],
+  "primitives_inventory": [
+    {
+      "primitive": "STRONG_PPMD_SUFFIX_TRIE",
+      "arithmetic": "exact int counts + float64 escape",
+      "memory_access": "random hash/LRU lookups, O(max_order) per byte",
+      "observed_ops_per_byte": 12.0,
+      "quantum_offload_verdict": "CLASSICAL_OPTIMAL (hash lookups & readout bottleneck destroy QPU advantage)"
+    },
+    {
+      "primitive": "O1_SUFFIX_ANCHOR_AND_CROSS_ANCHOR",
+      "arithmetic": "exact byte-key deque + float64 distance decay",
+      "memory_access": "O(1) amortized inverted index, W=512",
+      "quantum_offload_verdict": "CLASSICAL_OPTIMAL"
+    },
+    {
+      "primitive": "EQUIVARIANT_ROLE_QUOTIENT_S256",
+      "arithmetic": "exact canonical tuple hashing (L=4..12)",
+      "memory_access": "sparse hash table <= 12288 patterns",
+      "quantum_offload_verdict": "CLASSICAL_OPTIMAL"
+    },
+    {
+      "primitive": "MDL_BAYES_STRUCTURAL_GATE",
+      "arithmetic": "scalar float64 entropy + Bayesian log-odds + sigmoid",
+      "memory_access": "O(1) per byte step",
+      "quantum_offload_verdict": "CLASSICAL_OPTIMAL"
+    },
+    {
+      "primitive": "Q_MMW_NONCOMMUTING_DRIFT_SUBSPACE",
+      "arithmetic": "d x d Hermitian eigendecomposition (float64/complex128)",
+      "memory_access": "dense O(d^3) per step",
+      "quantum_offload_verdict": "CLASSICAL_OPTIMAL_FOR_D_LE_1024 (potential \u03a9-Q candidate ONLY if future architecture requires d >= 10^4 non-commuting density-matrix updates)"
+    },
+    {
+      "primitive": "HIGH_TREEWIDTH_COMBINATORIAL_COUNTING_RESIDUAL",
+      "arithmetic": "Boolean CNF oracle + BHMT amplitude estimation",
+      "memory_access": "inherited from Gen-15/P00-05-R1 interface",
+      "quantum_offload_verdict": "CONDITIONAL_ASYMPTOTIC_APPROX_ONLY (only for n >= 60 unstructured high-treewidth residual approx counting)"
+    }
+  ],
+  "quantum_primitives_ablation_summary": {
+    "born_mps_on_python_code_frozen": {
+      "bpc_base_uqm16": 3.451,
+      "bpc_uqm16_plus_born_mps": 3.4511,
+      "delta_bpc": 7e-05,
+      "final_born_weight": 0.0,
+      "wall_ms": 1811.47
+    },
+    "born_mps_on_chinese_tech_online": {
+      "bpc_base_uqm16": 1.2405,
+      "bpc_uqm16_plus_born_mps": 1.2406,
+      "delta_bpc": 8e-05,
+      "final_born_weight": 0.0,
+      "wall_ms": 1130.68
+    },
+    "coherent_phase_mix_python_code_frozen": {
+      "bpc_linear_mix": 3.451,
+      "bpc_coherent_phase_mix": 3.3429,
+      "delta_bpc": -0.10815,
+      "wall_ms": 723.65
+    },
+    "coherent_phase_mix_chinese_tech_online": {
+      "bpc_linear_mix": 1.2405,
+      "bpc_coherent_phase_mix": 1.2107,
+      "delta_bpc": -0.0298,
+      "wall_ms": 454.05
+    },
+    "qmmw_vs_diagonal_hedge": {
+      "part_a_stationary_byte_stream": {
+        "bpc_diagonal_hedge": 3.38337,
+        "bpc_qmmw_gate": 3.38337,
+        "delta_bpc": -0.0,
+        "hedge_ms": 23.9,
+        "qmmw_ms": 100.69,
+        "verdict": "IDENTICAL_BPC_SLOWER_ON_COMMUTING_STREAM (Q-MMW adds eigendecomp overhead with 0 BPC gain when channel losses are diagonal/commuting)"
+      },
+      "part_b_rotated_noncommuting_drift": {
+        "regret_qmmw": 18.5873,
+        "regret_diagonal_hedge": 141.3818,
+        "regret_reduction_factor": 7.61,
+        "verdict": "QMMW_STRICTLY_SUPERIOR_ON_ROTATED_SUBSPACE_DRIFT (classical CPU density-matrix mirror descent)"
+      }
+    }
+  }
+}

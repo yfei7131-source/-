@@ -1,0 +1,44 @@
+{
+  "born_mps_on_python_code_frozen": {
+    "bpc_base_uqm16": 3.451,
+    "bpc_uqm16_plus_born_mps": 3.4511,
+    "delta_bpc": 7e-05,
+    "final_born_weight": 0.0,
+    "wall_ms": 1811.47
+  },
+  "born_mps_on_chinese_tech_online": {
+    "bpc_base_uqm16": 1.2405,
+    "bpc_uqm16_plus_born_mps": 1.2406,
+    "delta_bpc": 8e-05,
+    "final_born_weight": 0.0,
+    "wall_ms": 1130.68
+  },
+  "coherent_phase_mix_python_code_frozen": {
+    "bpc_linear_mix": 3.451,
+    "bpc_coherent_phase_mix": 3.3429,
+    "delta_bpc": -0.10815,
+    "wall_ms": 723.65
+  },
+  "coherent_phase_mix_chinese_tech_online": {
+    "bpc_linear_mix": 1.2405,
+    "bpc_coherent_phase_mix": 1.2107,
+    "delta_bpc": -0.0298,
+    "wall_ms": 454.05
+  },
+  "qmmw_vs_diagonal_hedge": {
+    "part_a_stationary_byte_stream": {
+      "bpc_diagonal_hedge": 3.38337,
+      "bpc_qmmw_gate": 3.38337,
+      "delta_bpc": -0.0,
+      "hedge_ms": 23.9,
+      "qmmw_ms": 100.69,
+      "verdict": "IDENTICAL_BPC_SLOWER_ON_COMMUTING_STREAM (Q-MMW adds eigendecomp overhead with 0 BPC gain when channel losses are diagonal/commuting)"
+    },
+    "part_b_rotated_noncommuting_drift": {
+      "regret_qmmw": 18.5873,
+      "regret_diagonal_hedge": 141.3818,
+      "regret_reduction_factor": 7.61,
+      "verdict": "QMMW_STRICTLY_SUPERIOR_ON_ROTATED_SUBSPACE_DRIFT (classical CPU density-matrix mirror descent)"
+    }
+  }
+}

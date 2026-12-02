@@ -1,0 +1,129 @@
+{
+  "upstream_gen15_ir_schema": "omega_q_interface_v0.2",
+  "upstream_gen15_primitives": 5,
+  "workloads_executed": 10,
+  "all_os_isolated_ok": true,
+  "rows": [
+    {
+      "workload_type": "CNF",
+      "name": "Repeated_18v",
+      "model_or_solver": "BSQE",
+      "status": "OK",
+      "refused": false,
+      "metric": "count=1000",
+      "wall_ms": 355.976,
+      "os_vm_hwm_mb": 38.32,
+      "tracemalloc_mb": 10.43,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "CNF",
+      "name": "Repeated_18v",
+      "model_or_solver": "DPLL",
+      "status": "OK",
+      "refused": false,
+      "metric": "count=1000",
+      "wall_ms": 377.269,
+      "os_vm_hwm_mb": 38.13,
+      "tracemalloc_mb": 10.24,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "CNF",
+      "name": "LadderGrid_24v",
+      "model_or_solver": "TensorNet",
+      "status": "OK",
+      "refused": false,
+      "metric": "count=0",
+      "wall_ms": 324.784,
+      "os_vm_hwm_mb": 37.83,
+      "tracemalloc_mb": 10.19,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "CNF",
+      "name": "LadderGrid_24v",
+      "model_or_solver": "BSQE",
+      "status": "OK",
+      "refused": false,
+      "metric": "count=0",
+      "wall_ms": 345.23,
+      "os_vm_hwm_mb": 38.14,
+      "tracemalloc_mb": 10.26,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "CNF",
+      "name": "Random3SAT_20v_Hard",
+      "model_or_solver": "BSQE",
+      "status": "OK",
+      "refused": true,
+      "metric": "count=None",
+      "wall_ms": 327.631,
+      "os_vm_hwm_mb": 38.41,
+      "tracemalloc_mb": 10.46,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "CNF",
+      "name": "Random3SAT_20v_Hard",
+      "model_or_solver": "DPLL",
+      "status": "OK",
+      "refused": false,
+      "metric": "count=5",
+      "wall_ms": 337.657,
+      "os_vm_hwm_mb": 37.87,
+      "tracemalloc_mb": 10.22,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "OmegaUQM",
+      "name": "English_Prose",
+      "model_or_solver": "local_gated",
+      "status": "OK",
+      "refused": false,
+      "metric": "frozen_bpc=3.9218",
+      "wall_ms": 2116.349,
+      "os_vm_hwm_mb": 70.11,
+      "tracemalloc_mb": 28.16,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "OmegaUQM",
+      "name": "Python_Code",
+      "model_or_solver": "local_gated",
+      "status": "OK",
+      "refused": false,
+      "metric": "frozen_bpc=2.9942",
+      "wall_ms": 2531.736,
+      "os_vm_hwm_mb": 72.57,
+      "tracemalloc_mb": 29.88,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "OmegaUQM",
+      "name": "Python_Code",
+      "model_or_solver": "Strong_PPMD",
+      "status": "OK",
+      "refused": false,
+      "metric": "frozen_bpc=3.3162",
+      "wall_ms": 627.217,
+      "os_vm_hwm_mb": 54.38,
+      "tracemalloc_mb": 17.91,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload_type": "OmegaUQM",
+      "name": "Chinese_Tech",
+      "model_or_solver": "local_gated",
+      "status": "OK",
+      "refused": false,
+      "metric": "frozen_bpc=4.4567",
+      "wall_ms": 1857.174,
+      "os_vm_hwm_mb": 55.21,
+      "tracemalloc_mb": 18.37,
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    }
+  ],
+  "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+}

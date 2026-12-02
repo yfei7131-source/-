@@ -1,0 +1,6 @@
+[PASS] test_1_probability_normalization
+[PASS] test_2_hard_runtime_resource_guards (OP, TIME, LRU_BYTES, OS_RLIMIT_AS)
+[PASS] test_3_t1_seen_delimiter_trap_fixed (Gen15=0.0% -> Gen16 1B=100.0%, Full2B=100.0%)
+[PASS] test_4_checkpoint_bit_exact_roundtrip (diff=0.00e+00)
+[PASS] test_5_online_bpc_beats_or_matches_ppmd (Chinese_Tech online: PPMD=1.3616 vs UQM16=1.2405)
+=== ALL 5 GEN-16 AUTOMATED TESTS PASSED ===

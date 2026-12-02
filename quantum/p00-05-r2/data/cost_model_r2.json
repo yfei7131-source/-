@@ -1,0 +1,273 @@
+{
+  "dkw_cdf_vs_pmf_audit": {
+    "eps": 0.001,
+    "delta": 0.01,
+    "vocab": 256,
+    "N_DKW_CDF_only": 2649159,
+    "N_DKW_PMF_corrected_4x": 10596635,
+    "N_Hoeffding_Union_PMF": 5421748,
+    "N_Bernstein_Uniform_PMF": 91613,
+    "N_Weissman_L1_TV": 364101697,
+    "N_LeCam_Minimax_LowerBound": 807232,
+    "r1_bug_note": "P00-05-R1 cited DKW=2649159 shots for PMF estimation, which is the CDF bound! Correct DKW-PMF bound is 4x larger (10596635 shots), which is strictly looser than Hoeffding+Union (5421748 shots) at V=256.",
+    "mc_verification_eps002_delta005": {
+      "N_DKW_CDF": 4612,
+      "trials": 4000,
+      "cdf_violation_rate": 0.0095,
+      "pmf_violation_rate": 0.0125,
+      "max_observed_pmf_over_cdf_ratio": 2.0
+    }
+  },
+  "b03_cumulative_cost": [
+    {
+      "n_qubits": 12,
+      "depth": 10,
+      "chi": 8,
+      "cut_rank": 8,
+      "C_plan_flops": 3288,
+      "MPS_cumulative_flops": 2457648,
+      "OBD_cumulative_flops": 3940616,
+      "DenseSV_cumulative_flops": 3932160,
+      "MPS_vs_OBD_ratio": 1.6
+    },
+    {
+      "n_qubits": 16,
+      "depth": 10,
+      "chi": 8,
+      "cut_rank": 8,
+      "C_plan_flops": 6816,
+      "MPS_cumulative_flops": 3276864,
+      "OBD_cumulative_flops": 20983520,
+      "DenseSV_cumulative_flops": 83886080,
+      "MPS_vs_OBD_ratio": 6.4
+    },
+    {
+      "n_qubits": 20,
+      "depth": 10,
+      "chi": 8,
+      "cut_rank": 8,
+      "C_plan_flops": 12200,
+      "MPS_cumulative_flops": 4096080,
+      "OBD_cumulative_flops": 104875000,
+      "DenseSV_cumulative_flops": 1677721600,
+      "MPS_vs_OBD_ratio": 25.6
+    },
+    {
+      "n_qubits": 24,
+      "depth": 10,
+      "chi": 8,
+      "cut_rank": 8,
+      "C_plan_flops": 19824,
+      "MPS_cumulative_flops": 4915296,
+      "OBD_cumulative_flops": 503341520,
+      "DenseSV_cumulative_flops": 32212254720,
+      "MPS_vs_OBD_ratio": 102.4
+    }
+  ],
+  "b04_ftqc_surface_code_audit": [
+    {
+      "workload": "Gen15_Repeated_18v",
+      "n_vars": 18,
+      "m_clauses": 45,
+      "true_M": 512,
+      "solution_density_M_over_N": 0.00195312,
+      "cpu_measured_ms": 4.36,
+      "exact_BHMT_Thm13": {
+        "queries": 36397,
+        "total_T_gates": 21983788,
+        "code_distance_d": 25,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 872500,
+        "spacetime_volume_cycles": 368778043700,
+        "ftqc_wall_ms": 3022770.85
+      },
+      "approx_BHMT_Thm15_eps5pct": {
+        "queries": 1422,
+        "total_T_gates": 858888,
+        "code_distance_d": 23,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 849076,
+        "spacetime_volume_cycles": 13255218504,
+        "ftqc_wall_ms": 108649.332
+      },
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload": "Gen15_LadderGrid_24v",
+      "n_vars": 24,
+      "m_clauses": 60,
+      "true_M": 4096,
+      "solution_density_M_over_N": 0.00024414,
+      "cpu_measured_ms": 8.56,
+      "exact_BHMT_Thm13": {
+        "queries": 823550,
+        "total_T_gates": 665428400,
+        "code_distance_d": 29,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 992484,
+        "spacetime_volume_cycles": 17194004427600,
+        "ftqc_wall_ms": 106135829.8
+      },
+      "approx_BHMT_Thm15_eps5pct": {
+        "queries": 4022,
+        "total_T_gates": 3249776,
+        "code_distance_d": 23,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 891396,
+        "spacetime_volume_cycles": 66597659568,
+        "ftqc_wall_ms": 411096.664
+      },
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload": "Gen15_Random3SAT_20v_Hard",
+      "n_vars": 20,
+      "m_clauses": 85,
+      "true_M": 12,
+      "solution_density_M_over_N": 1.144e-05,
+      "cpu_measured_ms": 24.86,
+      "exact_BHMT_Thm13": {
+        "queries": 11599,
+        "total_T_gates": 12666108,
+        "code_distance_d": 25,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 955000,
+        "spacetime_volume_cycles": 327418891800,
+        "ftqc_wall_ms": 1741589.85
+      },
+      "approx_BHMT_Thm15_eps5pct": {
+        "queries": 11599,
+        "total_T_gates": 12666108,
+        "code_distance_d": 25,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 955000,
+        "spacetime_volume_cycles": 327418891800,
+        "ftqc_wall_ms": 1741589.85
+      },
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload": "WorstCase_DenseHalf_20v_M=N/2",
+      "n_vars": 20,
+      "m_clauses": 85,
+      "true_M": 524288,
+      "solution_density_M_over_N": 0.5,
+      "cpu_measured_ms": 24.86,
+      "exact_BHMT_Thm13": {
+        "queries": 1647103,
+        "total_T_gates": 1798636476,
+        "code_distance_d": 29,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 1036216,
+        "spacetime_volume_cycles": 53933913369336,
+        "ftqc_wall_ms": 286882517.922
+      },
+      "approx_BHMT_Thm15_eps5pct": {
+        "queries": 89,
+        "total_T_gates": 97188,
+        "code_distance_d": 19,
+        "factory_level": 1,
+        "n_factories": 4,
+        "total_physical_qubits": 235736,
+        "spacetime_volume_cycles": 954677724,
+        "ftqc_wall_ms": 5078.073
+      },
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload": "Scaled_Random3SAT_32v_Hard",
+      "n_vars": 32,
+      "m_clauses": 136,
+      "true_M": 16,
+      "solution_density_M_over_N": 0.0,
+      "cpu_measured_ms": -1.0,
+      "exact_BHMT_Thm13": {
+        "queries": 848896,
+        "total_T_gates": 1487265792,
+        "code_distance_d": 29,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 1224600,
+        "spacetime_volume_cycles": 71165668147200,
+        "ftqc_wall_ms": 237218893.824
+      },
+      "approx_BHMT_Thm15_eps5pct": {
+        "queries": 848896,
+        "total_T_gates": 1487265792,
+        "code_distance_d": 29,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 1224600,
+        "spacetime_volume_cycles": 71165668147200,
+        "ftqc_wall_ms": 237218893.824
+      },
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload": "Scaled_Random3SAT_44v_Hard",
+      "n_vars": 44,
+      "m_clauses": 187,
+      "true_M": 16,
+      "solution_density_M_over_N": 0.0,
+      "cpu_measured_ms": -1.0,
+      "exact_BHMT_Thm13": {
+        "queries": 54329317,
+        "total_T_gates": 131042312604,
+        "code_distance_d": 33,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 1619514,
+        "spacetime_volume_cycles": 9822866231639538,
+        "ftqc_wall_ms": 23784179737.626
+      },
+      "approx_BHMT_Thm15_eps5pct": {
+        "queries": 54329317,
+        "total_T_gates": 131042312604,
+        "code_distance_d": 33,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 1619514,
+        "spacetime_volume_cycles": 9822866231639538,
+        "ftqc_wall_ms": 23784179737.626
+      },
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    },
+    {
+      "workload": "Scaled_Random3SAT_56v_Hard",
+      "n_vars": 56,
+      "m_clauses": 238,
+      "true_M": 16,
+      "solution_density_M_over_N": -1.0,
+      "cpu_measured_ms": -1.0,
+      "exact_BHMT_Thm13": {
+        "queries": 3477076230,
+        "total_T_gates": 10681578178560,
+        "code_distance_d": 39,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 2317050,
+        "spacetime_volume_cycles": 1202879222633088000,
+        "ftqc_wall_ms": 2291198519301.12
+      },
+      "approx_BHMT_Thm15_eps5pct": {
+        "queries": 3477076230,
+        "total_T_gates": 10681578178560,
+        "code_distance_d": 39,
+        "factory_level": 2,
+        "n_factories": 4,
+        "total_physical_qubits": 2317050,
+        "spacetime_volume_cycles": 1202879222633088000,
+        "ftqc_wall_ms": 2291198519301.12
+      },
+      "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+    }
+  ],
+  "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+}

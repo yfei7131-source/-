@@ -1,0 +1,45 @@
+{
+  "healthy_probe": {
+    "status": "OK",
+    "returncode": 0,
+    "wall_ms": 291.521,
+    "child_max_rss_bytes": 42409984,
+    "child_vm_hwm_bytes": 42409984,
+    "child_tracemalloc_peak_bytes": 17159428,
+    "mem_limit_mb": 512,
+    "timeout_s": 5.0,
+    "payload": {
+      "len": 1048576,
+      "checksum": 1048575.0
+    },
+    "stderr_tail": "",
+    "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+  },
+  "oom_fault_injection": {
+    "status": "OOM_OR_MEMORY_LIMIT",
+    "returncode": 137,
+    "wall_ms": 259.67,
+    "child_max_rss_bytes": 34004992,
+    "child_vm_hwm_bytes": 34099200,
+    "child_tracemalloc_peak_bytes": 428199294,
+    "mem_limit_mb": 256,
+    "timeout_s": 5.0,
+    "payload": null,
+    "stderr_tail": "",
+    "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+  },
+  "timeout_fault_injection": {
+    "status": "TIMEOUT_KILLED",
+    "returncode": -9,
+    "wall_ms": 602.038,
+    "child_max_rss_bytes": 0,
+    "child_vm_hwm_bytes": 0,
+    "child_tracemalloc_peak_bytes": 0,
+    "mem_limit_mb": 256,
+    "timeout_s": 0.6,
+    "payload": null,
+    "stderr_tail": "",
+    "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+  },
+  "b06_all_passed": true
+}

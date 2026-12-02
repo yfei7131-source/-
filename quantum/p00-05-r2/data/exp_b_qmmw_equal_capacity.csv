@@ -1,0 +1,9 @@
+regime,method,mean_regret,mean_wall_ms
+Real_SOd_Drift,Diagonal_Hedge,36.3592,1.5
+Real_SOd_Drift,Real_Symmetric_MMW,14.1194,11.23
+Real_SOd_Drift,Classical_PGD_Spectrahedron,-117.5642,11.1
+Real_SOd_Drift,Q_MMW_Complex,14.1194,11.56
+Complex_SUd_Drift,Diagonal_Hedge,49.1291,1.44
+Complex_SUd_Drift,Real_Symmetric_MMW,26.9258,10.54
+Complex_SUd_Drift,Classical_PGD_Spectrahedron,-20.2777,11.12
+Complex_SUd_Drift,Q_MMW_Complex,15.4378,11.67
