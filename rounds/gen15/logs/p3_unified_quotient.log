@@ -1,0 +1,41 @@
+=== PROJECT OMEGA / Gen-15 P3 & P4: Unified Quotient Machine (Omega-UQM) vs Strong Baselines ===
+
+[Part A: Cross-Domain Byte Prediction (Frozen & Online BPC, identical 256-byte space)]
+
+--- Domain: English_Prose (train=14000 B, test=4000 B) ---
+  Gen14_Literal           : frozen=4.7685 BPC | online=3.9232 BPC | train=  144.9ms | alpha=-1.000
+  Strong_PPMD             : frozen=4.3192 BPC | online=3.4212 BPC | train=  107.8ms | alpha=-1.000
+  CopyTransformer_CPU     : frozen=4.7799 BPC | online=4.7799 BPC | train= 1852.8ms | alpha=-1.000
+  UQM_Literal_Only        : frozen=4.3192 BPC | online=3.4212 BPC | train=  936.6ms | alpha=0.000
+  UQM_Pointer_Only        : frozen=7.2001 BPC | online=7.1783 BPC | train=  879.5ms | alpha=1.000
+  UQM_Global_Mix          : frozen=3.7680 BPC | online=3.3658 BPC | train=  891.5ms | alpha=0.150
+  UQM_Local_Entropy_Gated : frozen=3.9218 BPC | online=3.5929 BPC | train=  898.3ms | alpha=0.373
+
+--- Domain: Python_Code (train=18000 B, test=5000 B) ---
+  Gen14_Literal           : frozen=4.0209 BPC | online=3.1176 BPC | train=  171.2ms | alpha=-1.000
+  Strong_PPMD             : frozen=3.3162 BPC | online=2.7354 BPC | train=  139.2ms | alpha=-1.000
+  CopyTransformer_CPU     : frozen=3.7169 BPC | online=3.7169 BPC | train= 1910.7ms | alpha=-1.000
+  UQM_Literal_Only        : frozen=3.3162 BPC | online=2.7354 BPC | train= 1140.3ms | alpha=0.000
+  UQM_Pointer_Only        : frozen=6.0271 BPC | online=6.0017 BPC | train= 1133.6ms | alpha=1.000
+  UQM_Global_Mix          : frozen=2.9131 BPC | online=2.6597 BPC | train= 1207.0ms | alpha=0.150
+  [Checkpoint Round-Trip] omega_uqm_python_code.json (604381 B): orig=2.994154, reload=2.994154, exact_match=True
+  UQM_Local_Entropy_Gated : frozen=2.9942 BPC | online=2.8117 BPC | train= 1149.3ms | alpha=0.271
+
+--- Domain: Chinese_Tech (train=12000 B, test=3500 B) ---
+  Gen14_Literal           : frozen=5.2001 BPC | online=1.4165 BPC | train=  121.1ms | alpha=-1.000
+  Strong_PPMD             : frozen=4.5987 BPC | online=1.5604 BPC | train=   60.3ms | alpha=-1.000
+  CopyTransformer_CPU     : frozen=5.0836 BPC | online=5.0836 BPC | train= 1719.7ms | alpha=-1.000
+  UQM_Literal_Only        : frozen=4.5987 BPC | online=1.5604 BPC | train=  741.7ms | alpha=0.000
+  UQM_Pointer_Only        : frozen=8.1644 BPC | online=6.5566 BPC | train=  745.0ms | alpha=1.000
+  UQM_Global_Mix          : frozen=3.8482 BPC | online=1.6006 BPC | train=  741.9ms | alpha=0.149
+  UQM_Local_Entropy_Gated : frozen=4.4567 BPC | online=1.8230 BPC | train=  743.9ms | alpha=0.461
+
+[Part B: Zero-Shot Unseen-Symbol Reasoning Accuracy (5-seed mean, disjoint test alphabet)]
+  Model                    | T1_Copy_Need | T2_Associati | T3_2Hop_Comp | T4_Unseen_Ma | Mean
+  Gen14_Literal            |         0.0% |         0.0% |         0.0% |         0.0% |   0.0%
+  Strong_PPMD              |         0.0% |         0.0% |         0.0% |         0.0% |   0.0%
+  CopyTransformer_CPU      |        11.2% |         8.8% |        68.8% |        15.2% |  26.0%
+  UQM_Literal_Only         |         0.0% |         0.0% |         0.0% |         0.0% |   0.0%
+  UQM_Pointer_Only         |       100.0% |       100.0% |       100.0% |        80.0% |  95.0%
+  UQM_Global_Mix           |         0.0% |         0.8% |         0.8% |         0.0% |   0.4%
+  UQM_Local_Entropy_Gated  |        24.0% |       100.0% |       100.0% |        80.0% |  76.0%

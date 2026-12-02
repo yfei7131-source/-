@@ -1,0 +1,3 @@
+model,train_bytes,test_bytes,frozen_bpc,online_bpc,train_ms,frozen_ms,online_ms,energy_status
+literal,36000,12320,4.240044,2.920651,327.66,169.43,280.85,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+struct,36000,12320,6.614983,6.610697,1100.24,696.95,979.35,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)

@@ -1,0 +1,13 @@
+=== PROJECT OMEGA / Gen-15 P2: Cost-Driven Adaptive Computation Selector ===
+
+[Held-Out Hidden Distribution (24 instances/seed, 5-seed mean total ms)]
+  Oracle_LowerBound           :    45.73 ms (overhead= 0.00 ms | regret vs oracle=+  0.0%)
+  Static_Analytical_Threshold :    65.29 ms (overhead=17.09 ms | regret vs oracle=+ 42.8%)
+  Causal_LinUCB               :    74.57 ms (overhead=18.09 ms | regret vs oracle=+ 63.1%)
+  Causal_EXP3                 :   165.35 ms (overhead= 0.04 ms | regret vs oracle=+261.6%)
+  Fixed_TensorNet             :    54.01 ms (overhead= 0.00 ms | regret vs oracle=+ 18.1%)
+  Fixed_BSQE                  :   292.91 ms (overhead= 0.00 ms | regret vs oracle=+540.6%)
+  Fixed_CDCL                  :    80.43 ms (overhead= 0.00 ms | regret vs oracle=+ 75.9%)
+  Fixed_DPLL                  :    95.64 ms (overhead= 0.00 ms | regret vs oracle=+109.1%)
+
+[P2 Gate Verdict] FALSIFIED/REJECTED: Causal_LinUCB did NOT beat Static_Analytical_Threshold (overhead + exploration regret > gain)

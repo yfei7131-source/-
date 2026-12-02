@@ -1,0 +1,42 @@
+{
+  "guard_runtime_branch_limit": {
+    "status": "RUNTIME_BRANCH_LIMIT",
+    "reason": "stage=cross_cut_56, rank=8 > limit=4",
+    "passed": true
+  },
+  "guard_runtime_working_set_limit": {
+    "status": "RUNTIME_WORKING_SET_LIMIT",
+    "reason": "stage=cross_cut_26, req_bytes=12288 > limit=8192",
+    "passed": true
+  },
+  "guard_runtime_wall_time_limit": {
+    "status": "RUNTIME_TIME_LIMIT",
+    "reason": "stage=plan_start, elapsed=0.12ms > limit=0.05ms",
+    "passed": true
+  },
+  "os_rlimit_as_subprocess_test": {
+    "returncode": 0,
+    "os_rlimit_triggered": true,
+    "passed": true
+  },
+  "isolated_subprocess_peak_rss_n18": {
+    "obd_r1": {
+      "mode": "obd",
+      "val": 0.21671229864982455,
+      "wall_ms": 67.46160200054874,
+      "vm_hwm_bytes": 60301312,
+      "ru_maxrss_bytes": 64339968
+    },
+    "dense_sv": {
+      "mode": "dense",
+      "val": 0.21671229864982447,
+      "wall_ms": 455.1309679991391,
+      "vm_hwm_bytes": 89583616,
+      "ru_maxrss_bytes": 89583616
+    },
+    "val_abs_diff": 8.326672684688674e-17,
+    "speedup_dense_over_obd": 6.746518827042338,
+    "passed": true
+  },
+  "all_passed": true
+}

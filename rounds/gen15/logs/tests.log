@@ -1,0 +1,20 @@
+test_checkpoint (tests.test_gen15_suite.TestGen14Regressions.test_checkpoint) ... ok
+test_free_vars (tests.test_gen15_suite.TestGen14Regressions.test_free_vars) ... ok
+test_memory_negative (tests.test_gen15_suite.TestGen14Regressions.test_memory_negative) ... ok
+test_rank_boundary (tests.test_gen15_suite.TestGen14Regressions.test_rank_boundary) ... ok
+test_roles (tests.test_gen15_suite.TestGen14Regressions.test_roles) ... ok
+test_scan_budget (tests.test_gen15_suite.TestGen14Regressions.test_scan_budget) ... ok
+test_sentinel (tests.test_gen15_suite.TestGen14Regressions.test_sentinel) ... ok
+test_solver_random (tests.test_gen15_suite.TestGen14Regressions.test_solver_random) ... ok
+test_synth (tests.test_gen15_suite.TestGen14Regressions.test_synth) ... ok
+test_fwht_parseval_exactness (tests.test_gen15_suite.TestGen15Verification.test_fwht_parseval_exactness) ... ok
+test_hard_byte_budget_enforcement (tests.test_gen15_suite.TestGen15Verification.test_hard_byte_budget_enforcement) ... ok
+test_p1_multi_solver_exactness (tests.test_gen15_suite.TestGen15Verification.test_p1_multi_solver_exactness) ... ok
+test_signed_cancellation_counterexample (tests.test_gen15_suite.TestGen15Verification.test_signed_cancellation_counterexample) ... ok
+test_uqm_zero_shot_unseen_symbols_and_collapse (tests.test_gen15_suite.TestGen15Verification.test_uqm_zero_shot_unseen_symbols_and_collapse) ... ok
+test_wl_permutation_invariance (tests.test_gen15_suite.TestGen15Verification.test_wl_permutation_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.134s
+
+OK

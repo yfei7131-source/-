@@ -1,0 +1,24 @@
+=== PROJECT OMEGA / Gen-15 P0: Gen-14 Independent Replication ===
+Permutation counterexample F=[(1,-2),(2,3)] vs G=[(3,-2),(2,1)]: Gen14 rank_key equal=False (reproduces Gen-14 failure), Gen15 wl_canonical_key equal=True (FIXED).
+
+[CNF n=18 repeated 5-seed mean]
+  dpll      :  36.9213 ms | nodes=  425.0
+  decompose :   3.8800 ms | nodes=   38.2
+  exact     :   4.9210 ms | nodes=   38.2
+  rank      :   2.3210 ms | nodes=   13.4
+  wl_canon  :   7.2721 ms | nodes=   13.4
+
+[CNF n=18 random 5-seed mean]
+  dpll      :  16.7738 ms | nodes=   38.2
+  decompose :  19.6042 ms | nodes=   36.6
+  exact     :  22.6544 ms | nodes=   35.8
+  rank      :  24.3301 ms | nodes=   35.0
+  wl_canon  :  51.5005 ms | nodes=   34.6
+
+[Synthesis mod 7 (5 seeds x 4 worlds)]
+  affine      : accepted=5/5, mean_test_acc=1.0000
+  quadratic   : accepted=5/5, mean_test_acc=1.0000
+  outside     : accepted=0/5, mean_test_acc=0.0000
+  random_map  : accepted=0/5, mean_test_acc=0.0000
+[Gen14 ByteLM literal] frozen=4.2400 BPC (169.4ms), online=2.9207 BPC (280.9ms)
+[Gen14 ByteLM struct ] frozen=6.6150 BPC (697.0ms), online=6.6107 BPC (979.4ms)

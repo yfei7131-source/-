@@ -1,0 +1,7 @@
+=== PROJECT OMEGA / Gen-15 P5: Hardware-Agnostic IR & Omega-Q Workload Extraction ===
+Exported 5 IR primitives to /working_dir/c_5d47c815a0049e82/artifacts/file_generation/ttl=63d/intermediate/gen15_pkg/rounds/gen15/data/omega_q_workloads.json
+  - WL_CANONICAL_QUOTIENT_HASH         | CLASSICAL_OPTIMAL_DO_NOT_OFFLOAD   |    8.93 ms
+  - BOUNDARY_CONTRACT_EXACT_INT        | CLASSICAL_OPTIMAL_DO_NOT_OFFLOAD   |   15.75 ms
+  - HIGH_TREEWIDTH_EXPANDER_COUNTING   | QUANTUM_CANDIDATE_APPROX_COUNTING  |   22.25 ms
+  - O1_SUFFIX_ANCHOR_AND_ROLE_LOOKUP   | CLASSICAL_OPTIMAL_DO_NOT_OFFLOAD   |  634.19 ms
+  - ORDER_AWARE_LOCAL_ENTROPY_GATE     | CLASSICAL_OPTIMAL_DO_NOT_OFFLOAD   |  634.19 ms

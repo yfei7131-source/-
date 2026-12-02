@@ -1,0 +1,59 @@
+{
+  "gen15_archive_status": "BLOCKED_UPSTREAM_UNARCHIVED (rounds/gen15 absent at commit b868600643624dc64962a879c36a924829bdb375)",
+  "local_proxy_sat": [
+    {
+      "workload": "Proxy_LadderGrid_14v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 14,
+      "n_clauses": 24,
+      "exact_count": 955,
+      "bruteforce_ms": 0.7012,
+      "boundary_dp_ms": 0.2482
+    },
+    {
+      "workload": "Proxy_LadderGrid_18v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 18,
+      "n_clauses": 32,
+      "exact_count": 2190,
+      "bruteforce_ms": 19.6315,
+      "boundary_dp_ms": 0.2998
+    },
+    {
+      "workload": "Proxy_LadderGrid_24v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 24,
+      "n_clauses": 44,
+      "exact_count": 20180,
+      "bruteforce_ms": null,
+      "boundary_dp_ms": 0.4017
+    },
+    {
+      "workload": "Proxy_Random3SAT_14v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 14,
+      "n_clauses": 60,
+      "exact_count": 2,
+      "bruteforce_ms": 1.5258,
+      "boundary_dp_ms": null
+    },
+    {
+      "workload": "Proxy_Random3SAT_18v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 18,
+      "n_clauses": 77,
+      "exact_count": 0,
+      "bruteforce_ms": 60.5643,
+      "boundary_dp_ms": null
+    }
+  ],
+  "local_proxy_byte_lm": {
+    "provenance": "LOCAL_PROXY_CLEANROOM",
+    "train_bytes": 36000,
+    "test_bytes": 12000,
+    "train_ms": 9.31,
+    "eval_ms": 3.276,
+    "ms_per_byte_token": 0.000273,
+    "frozen_bpc": 4.8888
+  }
+}

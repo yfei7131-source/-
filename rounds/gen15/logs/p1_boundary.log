@@ -1,0 +1,70 @@
+=== PROJECT OMEGA / Gen-15 P1: Exact Low-Rank Boundary Elimination & Strong Baselines ===
+[Signed Cancellation Proof] M=2^55, true=17: float64=16.0 (err=1.0), exact_int=17 (err=0, bits=57).
+
+--- Family: Repeated_18v ---
+  DPLL        :  37.5480 ms
+  CDCL        :   5.1166 ms
+  CompCache   :   4.9669 ms
+  CanonCache  :   7.5126 ms
+  TreewidthDP :  14.5002 ms
+  TensorNet   :   4.7541 ms
+  BSQE        :   4.3571 ms
+
+--- Family: Permuted_Repeated_18v ---
+  DPLL        :  40.7958 ms
+  CDCL        :   5.3970 ms
+  CompCache   :   5.0160 ms
+  CanonCache  :   7.1685 ms
+  TreewidthDP :  14.5169 ms
+  TensorNet   :   4.4292 ms
+  BSQE        :   4.3380 ms
+
+--- Family: LadderGrid_18v ---
+  DPLL        :   6.3731 ms
+  CDCL        :   5.9561 ms
+  CompCache   :   6.1456 ms
+  CanonCache  :  16.7773 ms
+  TreewidthDP :   9.1961 ms
+  TensorNet   :   5.5738 ms
+  BSQE        :  14.8038 ms
+  [BSQE Signed FWHT vs Primal Support Ratio]: 1.563x (EXPANSION (signed denser than primal))
+
+--- Family: LadderGrid_24v ---
+  DPLL        :  15.0345 ms
+  CDCL        :  10.0404 ms
+  CompCache   :  10.0522 ms
+  CanonCache  :  27.8490 ms
+  TreewidthDP :  13.3490 ms
+  TensorNet   :   8.5573 ms
+  BSQE        :  41.0695 ms
+  [BSQE Signed FWHT vs Primal Support Ratio]: 1.289x (EXPANSION (signed denser than primal))
+
+--- Family: Disconnected_18v ---
+  DPLL        :  34.8419 ms
+  CDCL        :   5.0869 ms
+  CompCache   :   4.9271 ms
+  CanonCache  :  15.5420 ms
+  TreewidthDP :  14.8239 ms
+  TensorNet   :   4.4718 ms
+  BSQE        :   6.9196 ms
+
+--- Family: Random3SAT_16v_Sparse ---
+  DPLL        :  17.6565 ms
+  CDCL        :  27.3905 ms
+  CompCache   :  22.6539 ms
+  CanonCache  :  77.6166 ms
+  TreewidthDP : 127.4085 ms
+  TensorNet   :   6.6631 ms
+  BSQE        : 170.7231 ms [REFUSED 3/5]
+  [BSQE Signed FWHT vs Primal Support Ratio]: 1.701x (EXPANSION (signed denser than primal))
+
+--- Family: Random3SAT_20v_Hard ---
+  DPLL        :  24.8594 ms
+  CDCL        :  33.9032 ms
+  CompCache   :  33.5107 ms
+  CanonCache  :  68.4077 ms
+  TreewidthDP : 6059.0687 ms [REFUSED 2/5]
+  TensorNet   :   9.1111 ms [REFUSED 5/5]
+  BSQE        :  13.5842 ms [REFUSED 5/5]
+
+[Exactness Verification] 230/230 solver runs matched exact reference (100%).

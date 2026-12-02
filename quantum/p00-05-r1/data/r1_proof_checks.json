@@ -1,0 +1,78 @@
+[
+  {
+    "name": "Blocker1_Petz_vs_Observable_Sufficiency",
+    "passed": true,
+    "counterexample_1a_dephasing": {
+      "max_observable_Z_error_50_states": 0.0,
+      "D_rho_sigma_before": 0.2876820724517809,
+      "D_Nrho_Nsigma_after": 0.0,
+      "relative_entropy_loss": 0.2876820724517809,
+      "petz_recovery_trace_distance": 0.2500000000000001,
+      "analytical_D_before": 0.28768207245178085,
+      "analytical_petz_td": 0.25
+    },
+    "counterexample_1b_partial_trace": {
+      "observable_ZA_error": 0.0,
+      "D_rho_sigma_before": 0.4700036292457355,
+      "D_Nrho_Nsigma_after": 0.0,
+      "relative_entropy_loss": 0.4700036292457355,
+      "petz_recovery_trace_distance": 0.3750000000000002,
+      "analytical_D_before": 0.47000362924573563,
+      "analytical_petz_td": 0.375
+    },
+    "positive_isometry_petz_holds": {
+      "rel_entropy_diff": 5.551115123125783e-17,
+      "recovery_trace_distance": 0.0
+    }
+  },
+  {
+    "name": "Blocker2_Cumulative_SVD_Truncation_Bound",
+    "passed": true,
+    "counterexample_2a_coherent_10step": {
+      "m_steps": 10,
+      "eps_per_step": 0.05,
+      "true_l2_error": 0.491880745003598,
+      "false_quadrature_bound": 0.15716314509153578,
+      "quadrature_violation_factor": 3.1297461292029647,
+      "true_linear_cumulative_bound": 0.49699029681447066,
+      "obs_error_coherent": 0.8414709848078972,
+      "false_obs_quad_bound": 0.31432629018307157,
+      "true_obs_linear_bound": 0.9878043229740784
+    },
+    "random_stress_100_circuits": {
+      "n_trials": 100,
+      "renorm_tested": 100,
+      "quadrature_violations_on_random": 45,
+      "linear_l2_violations": 0,
+      "linear_obs_unnorm_violations": 0,
+      "linear_obs_renorm_violations": 0,
+      "max_l2_err_over_linear_bound": 0.5036531760399715,
+      "max_obs_unnorm_over_bound": 0.04975338355932262,
+      "max_obs_renorm_over_bound": 0.024299474099044427
+    }
+  },
+  {
+    "name": "Blocker5_Hoeffding_Upper_vs_LeCam_Lower",
+    "passed": true,
+    "omega_lm_params": {
+      "K": 256,
+      "eps": 0.001,
+      "delta": 0.01
+    },
+    "bounds_shots_per_token": {
+      "hoeffding_union_sufficient_upper": 5421748,
+      "dkw_cdf_sufficient_upper": 2649159,
+      "bernstein_uniform_sufficient_upper": 91613,
+      "lecam_bretagnolle_huber_minimax_lower": 402357,
+      "ratio_hoeffding_over_lecam": 13.474968746660304
+    },
+    "monte_carlo_refutation_of_hoeffding_as_lower_bound": {
+      "eps_mc": 0.02,
+      "delta_mc": 0.05,
+      "hoeffding_union_N": 11543,
+      "tested_N_10pct_of_hoeffding": 1154,
+      "empirical_failure_rate_400_trials": 0.0,
+      "succeeds_below_hoeffding": true
+    }
+  }
+]

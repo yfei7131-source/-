@@ -1,0 +1,117 @@
+=== 1. Blocker 6 Hard Budget Guard Verification ===
+{
+  "guard_runtime_branch_limit": {
+    "status": "RUNTIME_BRANCH_LIMIT",
+    "reason": "stage=cross_cut_56, rank=8 > limit=4",
+    "passed": true
+  },
+  "guard_runtime_working_set_limit": {
+    "status": "RUNTIME_WORKING_SET_LIMIT",
+    "reason": "stage=cross_cut_26, req_bytes=12288 > limit=8192",
+    "passed": true
+  },
+  "guard_runtime_wall_time_limit": {
+    "status": "RUNTIME_TIME_LIMIT",
+    "reason": "stage=plan_start, elapsed=0.12ms > limit=0.05ms",
+    "passed": true
+  },
+  "os_rlimit_as_subprocess_test": {
+    "returncode": 0,
+    "os_rlimit_triggered": true,
+    "passed": true
+  },
+  "isolated_subprocess_peak_rss_n18": {
+    "obd_r1": {
+      "mode": "obd",
+      "val": 0.21671229864982455,
+      "wall_ms": 67.46160200054874,
+      "vm_hwm_bytes": 60301312,
+      "ru_maxrss_bytes": 64339968
+    },
+    "dense_sv": {
+      "mode": "dense",
+      "val": 0.21671229864982447,
+      "wall_ms": 455.1309679991391,
+      "vm_hwm_bytes": 89583616,
+      "ru_maxrss_bytes": 89583616
+    },
+    "val_abs_diff": 8.326672684688674e-17,
+    "speedup_dense_over_obd": 6.746518827042338,
+    "passed": true
+  },
+  "all_passed": true
+}
+
+=== 2. Blocker 3 & 7 Strengthened Internal Baselines & Complexity Matrix ===
+nonclifford_1cut          n=10 | dense=   2.98ms | obd=OK_OBD_R1                (  25.48ms, plan=1.52, cmp=0.00) | mps=   0.79ms | cliff=   Nonems (NOT_CLIFFORD)
+nonclifford_1cut          n=14 | dense=  74.12ms | obd=OK_OBD_R1                (  59.09ms, plan=4.51, cmp=0.00) | mps=  0.966ms | cliff=   Nonems (NOT_CLIFFORD)
+nonclifford_1cut          n=16 | dense= 147.54ms | obd=OK_OBD_R1                (  85.37ms, plan=4.80, cmp=0.00) | mps=   1.14ms | cliff=   Nonems (NOT_CLIFFORD)
+nonclifford_1cut          n=18 | dense= 512.36ms | obd=OK_OBD_R1                (  48.58ms, plan=4.10, cmp=0.00) | mps=   Nonems | cliff=   Nonems (NOT_CLIFFORD)
+nonclifford_2cut          n=14 | dense=   6.43ms | obd=OK_OBD_R1                (  23.76ms, plan=1.99, cmp=0.96) | mps=  1.567ms | cliff=   Nonems (NOT_CLIFFORD)
+nonclifford_2cut          n=18 | dense= 196.48ms | obd=OK_OBD_R1                (  30.33ms, plan=3.40, cmp=1.05) | mps=   Nonems | cliff=   Nonems (NOT_CLIFFORD)
+clifford_1cut             n=14 | dense=   5.97ms | obd=OK_OBD_R1                (  16.86ms, plan=1.91, cmp=0.47) | mps=  0.625ms | cliff=   1.78ms (OK_CLIFFORD_TABLEAU)
+clifford_1cut             n=18 | dense= 192.47ms | obd=OK_OBD_R1                (  23.82ms, plan=3.37, cmp=0.49) | mps=   Nonems | cliff=  0.198ms (OK_CLIFFORD_TABLEAU)
+clifford_volume_cut       n=14 | dense=  76.40ms | obd=REFUSED_FULL_COST_GATE   (   7.09ms, plan=5.35, cmp=0.00) | mps= 72.473ms | cliff=  0.247ms (OK_CLIFFORD_TABLEAU)
+clifford_volume_cut       n=18 | dense= 369.65ms | obd=OK_OBD_R1                (  48.03ms, plan=6.65, cmp=2.41) | mps=   Nonems | cliff=  0.275ms (OK_CLIFFORD_TABLEAU)
+dense_random_nonclifford  n=12 | dense=   7.32ms | obd=REFUSED_FULL_COST_GATE   (   3.17ms, plan=2.92, cmp=0.00) | mps= 61.847ms | cliff=   Nonems (NOT_CLIFFORD)
+
+=== 3. Blocker 7 Local Clean-Room Proxy Workloads ===
+{
+  "gen15_archive_status": "BLOCKED_UPSTREAM_UNARCHIVED (rounds/gen15 absent at commit b868600643624dc64962a879c36a924829bdb375)",
+  "local_proxy_sat": [
+    {
+      "workload": "Proxy_LadderGrid_14v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 14,
+      "n_clauses": 24,
+      "exact_count": 955,
+      "bruteforce_ms": 0.7012,
+      "boundary_dp_ms": 0.2482
+    },
+    {
+      "workload": "Proxy_LadderGrid_18v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 18,
+      "n_clauses": 32,
+      "exact_count": 2190,
+      "bruteforce_ms": 19.6315,
+      "boundary_dp_ms": 0.2998
+    },
+    {
+      "workload": "Proxy_LadderGrid_24v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 24,
+      "n_clauses": 44,
+      "exact_count": 20180,
+      "bruteforce_ms": null,
+      "boundary_dp_ms": 0.4017
+    },
+    {
+      "workload": "Proxy_Random3SAT_14v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 14,
+      "n_clauses": 60,
+      "exact_count": 2,
+      "bruteforce_ms": 1.5258,
+      "boundary_dp_ms": null
+    },
+    {
+      "workload": "Proxy_Random3SAT_18v",
+      "provenance": "LOCAL_PROXY_CLEANROOM",
+      "n_vars": 18,
+      "n_clauses": 77,
+      "exact_count": 0,
+      "bruteforce_ms": 60.5643,
+      "boundary_dp_ms": null
+    }
+  ],
+  "local_proxy_byte_lm": {
+    "provenance": "LOCAL_PROXY_CLEANROOM",
+    "train_bytes": 36000,
+    "test_bytes": 12000,
+    "train_ms": 9.31,
+    "eval_ms": 3.276,
+    "ms_per_byte_token": 0.000273,
+    "frozen_bpc": 4.8888
+  }
+}
