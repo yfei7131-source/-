@@ -1,0 +1,37 @@
+=== Phase 1: Train Calibration (n=8,10,12; seeds 0..2) ===
+Calibrated frozen cost_ratio_threshold tau = 0.1 (36 train cases)
+
+=== Phase 2: Blind Test (n=8,10,12,14; seeds 100..102; 8 families incl. OOD) ===
+Completed 96 blind test cases (all exact <= 1e-10)
+
+=== Phase 3: Large-n Boundary Scaling (n=16,18,20) ===
+  n=16 latebridge_1cut    | dense=  110.72 ms (  5633.6 KB) | OBD= 21.97 ms (  82.7 KB) | speedup=  5.04x | mem_red=  68.1x | err=0.00e+00
+  n=16 sparse_bridge_2cut | dense=  104.24 ms (  5633.6 KB) | OBD= 27.15 ms ( 144.9 KB) | speedup=  3.84x | mem_red=  38.9x | err=1.88e-22
+  n=18 latebridge_1cut    | dense=  480.49 ms ( 22529.6 KB) | OBD= 27.13 ms ( 148.9 KB) | speedup= 17.71x | mem_red= 151.3x | err=1.28e-19
+  n=18 sparse_bridge_2cut | dense=  472.36 ms ( 22529.6 KB) | OBD= 13.76 ms ( 148.6 KB) | speedup= 34.34x | mem_red= 151.6x | err=1.48e-18
+  n=20 latebridge_1cut    | dense= 2545.56 ms ( 90113.6 KB) | OBD= 15.52 ms ( 287.0 KB) | speedup=164.06x | mem_red= 314.0x | err=1.30e-19
+  n=20 sparse_bridge_2cut | dense= 2226.90 ms ( 90113.6 KB) | OBD= 28.20 ms ( 286.4 KB) | speedup= 78.97x | mem_red= 314.6x | err=8.16e-20
+
+=== BLIND TEST SUMMARY ===
+{
+  "count": 96,
+  "dense_ms": 967.7061749999995,
+  "obd_ms": 1237.789299,
+  "speedup_obd_vs_dense_all": 0.7818020205715153,
+  "n14_dense_ms": 646.3424249999999,
+  "n14_obd_ms": 744.8673819999999,
+  "speedup_obd_vs_dense_n14": 0.86772818976788,
+  "obd_max_err": 2.220446049250313e-16,
+  "obd_ok_count": 31,
+  "obd_refused_count": 65
+}
+
+=== BY FAMILY ===
+  dense_random_entangled   | dense=  135.9ms | obd=  173.2ms ( 0.78x) | p04=12/12 | refused=12/12 | mps_chi8_fail=3/3
+  entangled_init_bell      | dense=  115.1ms | obd=  176.8ms ( 0.65x) | p04=0/12  | refused= 9/12 | mps_chi8_fail=0/3
+  entangled_init_ghz       | dense=   97.1ms | obd=  218.5ms ( 0.44x) | p04=0/12  | refused= 6/12 | mps_chi8_fail=0/3
+  global_hamiltonian       | dense=  148.7ms | obd=  129.9ms ( 1.14x) | p04=12/12 | refused= 6/12 | mps_chi8_fail=0/3
+  latebridge_1cut          | dense=  112.6ms | obd=  120.1ms ( 0.94x) | p04=12/12 | refused= 5/12 | mps_chi8_fail=0/3
+  sparse_bridge_2cut       | dense=  116.4ms | obd=  124.9ms ( 0.93x) | p04=12/12 | refused= 8/12 | mps_chi8_fail=0/3
+  sparse_bridge_3cut       | dense=  124.8ms | obd=  167.0ms ( 0.75x) | p04=12/12 | refused=10/12 | mps_chi8_fail=0/3
+  swap_cut                 | dense=  117.1ms | obd=  127.5ms ( 0.92x) | p04=12/12 | refused= 9/12 | mps_chi8_fail=0/3

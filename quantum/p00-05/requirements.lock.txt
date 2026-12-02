@@ -1,0 +1,12 @@
+# Locked environment for PROJECT Ω-Q P00-05
+# Python: 3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]
+# Platform: Linux-6.12.105+-x86_64-with-glibc2.36
+# CPU count: 2
+numpy==2.1.3
+scipy==1.15.2
+pandas==2.2.3
+# Blocked external baselines (offline sandbox VM):
+# qiskit-aer (NOT INSTALLED)
+# quimb (NOT INSTALLED)
+# cotengra (NOT INSTALLED)
+# opt_einsum (NOT INSTALLED)

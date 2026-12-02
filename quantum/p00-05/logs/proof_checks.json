@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Theorem_1_Rank_Distinction",
+      "passed": true,
+      "r_op_CX": 2,
+      "r_op_CZ": 2,
+      "r_op_SWAP": 4,
+      "r_op_RZZ": 2,
+      "chi_state_SWAP_on_00": 1,
+      "chi_final_CX_CX_cancel": 1,
+      "cancel_err": 0.0
+    },
+    {
+      "name": "Theorem_2_Entangled_Init_And_Global_Hamiltonian",
+      "passed": true,
+      "ref": -0.05431847473651693,
+      "obd_err": 6.938893903907228e-18,
+      "mps_err": 5.759281940243e-16,
+      "obd_chi_init": 16,
+      "obd_chi_final": 16,
+      "p00_04_status": "REFUSED_ENTANGLED_INIT"
+    },
+    {
+      "name": "Theorem_3_SVD_Truncation_Bound_50_Trials",
+      "passed": true,
+      "trials": 50,
+      "violations": 0,
+      "max_err_over_bound": 0.12096886149985041
+    },
+    {
+      "name": "Theorem_4_Piveteau_Sutter_QPD_And_Gamma",
+      "passed": true,
+      "max_superop_err": 1.2590943972923435e-16,
+      "gamma_CX": 3.0,
+      "qpu_shots_factor_1cut": 9.0,
+      "qpu_shots_factor_5cuts": 59049.0
+    },
+    {
+      "name": "Counterexample_1_VolumeLaw_Refusal",
+      "passed": true,
+      "status": "REFUSED_BRANCH_BUDGET(op_rank=64>32)",
+      "m_cut": 6,
+      "fallback_err": 2.7755575615628914e-17,
+      "qpu_gamma_sq": 531441.0
+    },
+    {
+      "name": "Counterexample_2_Quantum_Sufficiency_Violation",
+      "passed": true,
+      "dephased_states_equal": true,
+      "post_H_Z_plus": 0.9999999999999996,
+      "post_H_Z_minus": -0.9999999999999996
+    }
+  ]
+}

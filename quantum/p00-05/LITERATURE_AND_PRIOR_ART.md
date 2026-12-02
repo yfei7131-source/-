@@ -1,0 +1,27 @@
+# Literature Survey, Known Prior Art, and Hypothesis Classification
+
+Every mathematical concept used in Ω-Q P00-05 is explicitly separated into **Known Prior Art** vs **Candidate Research Hypotheses** to prevent rediscovery claims.
+
+## 1. Known Prior Art (Established Results)
+1. **Operator Schmidt Decomposition & Entangling Power** — Nielsen et al., *Phys. Rev. A* 67, 052301 (2003); Tyson, *J. Phys. A* 36, 10101 (2003).
+   - Any bipartite unitary $U \in \mathcal{L}(\mathcal{H}_A \otimes \mathcal{H}_B)$ admits $U = \sum_{\alpha=1}^{r_{\text{op}}} \lambda_\alpha A_\alpha \otimes B_\alpha$ with orthogonal Hilbert-Schmidt operators. Specifically, $r_{\text{op}}(\text{CX}) = r_{\text{op}}(\text{CZ}) = r_{\text{op}}(\text{RZZ}(\phi\neq 0)) = 2$, while $r_{\text{op}}(\text{SWAP}) = 4$.
+2. **Cluster Simulation & Wire Cutting** — Peng, Harrow, Ozols, Wu, *Simulating Large Quantum Circuits on a Small Quantum Computer*, *Phys. Rev. Lett.* 125, 150504 (2020) ([arXiv:1904.00102](https://arxiv.org/abs/1904.00102), [PRL](https://link.aps.org/doi/10.1103/PhysRevLett.125.150504)).
+   - Decomposes a clustered quantum circuit across $k$ wire cuts into smaller subcircuits using local measure-and-prepare channels, incurring exponential sampling overhead $O(16^k)$ (without classical communication).
+3. **Circuit Knitting with Quasiprobability Simulation (QPD)** — Piveteau & Sutter, *Circuit Knitting with Classical Communication*, *IEEE Trans. Inf. Theory* (2024) ([arXiv:2205.00016](https://arxiv.org/abs/2205.00016)).
+   - Proves exact optimal LOCC quasiprobability 1-norm $\gamma$ for cutting 2-qubit gates: for $\text{RZZ}(\phi) = e^{-i(\phi/2) Z\otimes Z}$, $\gamma_{\text{LOCC}}(\phi) = 1 + 2|\sin\phi|$, giving $\gamma(\text{CX}) = \gamma(\text{CZ}) = 3$ and QPU sampling overhead $\gamma^2 = 9$ per cut ($9^m$ for $m$ independent cuts).
+4. **Optimal Parallel Wire Cutting** — Brenner, Piveteau, Sutter, *Optimal Wire Cutting with Classical Communication*, *IEEE Trans. Inf. Theory* 71, 7742 (2025) ([arXiv:2302.03366](https://arxiv.org/abs/2302.03366)); Harada, Wada, Yamamoto, *Doubly Optimal Parallel Wire Cutting without Ancilla Qubits*, *PRX Quantum* 5, 040308 (2024) ([PRX Quantum](https://link.aps.org/doi/10.1103/PRXQuantum.5.040308)).
+   - Establishes tight sampling overhead $(2^{k+1}-1)^2$ for $k$ parallel wire cuts using mutually unbiased bases without ancillas.
+5. **Tensor Network Contraction & MPS/TEBD** — Vidal, *Phys. Rev. Lett.* 91, 147902 (2003); Markov & Shi, *SIAM J. Comput.* 38(3), 963–981 (2008).
+   - Exact contraction scales as $O(\exp(\text{tw}(G)))$ in circuit treewidth; 1D MPS scales as $O(n \chi_s^3)$ in State Schmidt Rank $\chi_s$.
+6. **Quantum Sufficiency & Petz Recovery Map** — Petz, *Q. J. Math.* 39, 97–108 (1988); Junge et al., *Universal Recovery Maps and Approximate Sufficiency of Quantum Relative Entropy*, *Commun. Math. Phys.* 364, 909–934 (2018) ([arXiv:1509.07127](https://arxiv.org/abs/1509.07127)); Beigi, Datta, Leditzky, *J. Math. Phys.* 57, 082203 (2016) ([JMP](https://pubs.aip.org/aip/jmp/article/57/8/082203/958803/Decoding-quantum-information-via-the-Petz-recovery)).
+   - A quantum channel $\mathcal{N}$ is sufficient for state family $\{\rho, \sigma\}$ iff $D(\rho\|\sigma) = D(\mathcal{N}(\rho)\|\mathcal{N}(\sigma))$, in which case the Petz transpose map $\mathcal{R}_{\sigma, \mathcal{N}}$ achieves exact recovery $\mathcal{R} \circ \mathcal{N}(\rho) = \rho$.
+7. **Quantum Counting & Fault-Tolerant Overhead** — Brassard, Høyer, Mosca, Tapp (2002); Fowler et al., *Phys. Rev. A* 86, 032324 (2012); Babbush et al., *PRX Quantum* 2, 010103 (2021).
+   - Exact `#SAT` quantum counting requires $\Omega(2^{n/2})$ Grover oracle calls; surface-code fault tolerance imposes large constant-factor $T$-factory and QEC cycle overheads that delay practical quantum advantage on quadratic-speedup workloads to very large $n$.
+
+## 2. Candidate Hypotheses Tested in P00-05 (Status)
+- **H1 (Unified Exact Low-Rank Boundary Representation across Non-Independent Cuts)**: Combining initial-state Schmidt decomposition, Operator Schmidt expansion of cross-cut gates, dynamic QR+SVD boundary compression, and Gram-matrix observable recovery generalizes P00-04 to entangled initial states, cross-cut gates, and global Hamiltonians at exact precision ($\le 10^{-10}$).
+  - **Status**: **Confirmed mathematically and empirically (102/102 exact)**, while explicitly classified as a structured synthesis of known linear-algebraic primitives (NOT a new foundational mathematical primitive).
+- **H2 (Zero-Overhead Analytical Cost Gate Beats Dense Statevector Across Scales)**: A single train-calibrated analytical cost gate + hard branch refusal rule yields net wall-clock speedup over `dense_sv` across $n=8..20$.
+  - **Status**: **Partially Falsified**. Failed at $n=8..14$ (`0.78x` due to planning/SVD overhead), confirmed at $n=16..20$ (`5.04x`–`164.06x` speedup, `38.9x`–`314.6x` peak RAM reduction) on low-cut-rank circuits.
+- **H3 (Low-Rank Boundary Mapping Yields QPU Advantage for PROJECT Ω Gen-14/15 Workloads)**: Mapping PROJECT Ω `BSQE` (`#SAT`) or `Ω-LM-0.2` to fault-tolerant quantum hardware or QPU circuit knitting yields end-to-end speedup.
+  - **Status**: **Falsified at practical scales**. Classical CPU dominates `BSQE` (`LadderGrid_18v/24v`) and `Ω-LM-0.2` by $10^4\times$–$10^{11}\times$; QPU circuit knitting suffers $9^m$ shot blowup.

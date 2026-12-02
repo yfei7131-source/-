@@ -1,0 +1,7 @@
+6 local cone median 3.0 speedup median 2.34 maxerr 2.220446049250313e-16
+6 mixed cone median 5.5 speedup median 1.77 maxerr 3.3306690738754696e-16
+9 local cone median 3.0 speedup median 4.29 maxerr 4.440892098500626e-16
+9 mixed cone median 6.5 speedup median 2.12 maxerr 3.3306690738754696e-16
+12 local cone median 3.0 speedup median 13.59 maxerr 5.551115123125783e-16
+12 mixed cone median 10.5 speedup median 2.7 maxerr 4.440892098500626e-16
+PASS 60

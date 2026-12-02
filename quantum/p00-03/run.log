@@ -1,0 +1,18 @@
+4 clifford median peak 1.0 max peak 1 cap16 error max 6.661338147750939e-16 bound max 0.0
+4 local median peak 29.0 max peak 112 cap16 error max 0.0726556793150497 bound max 2.032655812134463
+4 mixed median peak 72.5 max peak 96 cap16 error max 0.0560364785408632 bound max 4.024764940308536
+6 clifford median peak 1.0 max peak 1 cap16 error max 1.2212453270876722e-15 bound max 0.0
+6 local median peak 44.0 max peak 819 cap16 error max 0.0836431426602776 bound max 6.241054974000511
+6 mixed median peak 116.5 max peak 804 cap16 error max 0.20290726643231327 bound max 4.233134337559917
+8 clifford median peak 1.0 max peak 1 cap16 error max 1.1131875078558223e-31 bound max 0.0
+8 local median peak 1075.5 max peak 3900 cap16 error max 0.04207054300458576 bound max 10.223022981012324
+8 mixed median peak 1011.0 max peak 14580 cap16 error max 0.0516182188113109 bound max 5.527277849524642
+exact agreements 72 max error 1.2212453270876722e-15
+cap16 bound checks 72 error>0.01 19
+product stress 2 4 0.49999999999999994
+product stress 4 16 0.2499999999999999
+product stress 6 64 0.12499999999999994
+product stress 8 256 0.06249999999999989
+product stress 10 1024 0.03125000000000111
+product stress 12 4096 0.01562500000000172
+counterexample: |+>,|-> have Z=0; H maps them to |0>,|1> with Z=+1,-1

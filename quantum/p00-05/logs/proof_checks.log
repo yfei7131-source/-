@@ -1,0 +1,8 @@
+[PASS] Theorem_1_Rank_Distinction: {"r_op_CX": 2, "r_op_CZ": 2, "r_op_SWAP": 4, "r_op_RZZ": 2, "chi_state_SWAP_on_00": 1, "chi_final_CX_CX_cancel": 1, "cancel_err": 0.0}
+[PASS] Theorem_2_Entangled_Init_And_Global_Hamiltonian: {"ref": -0.05431847473651693, "obd_err": 6.938893903907228e-18, "mps_err": 5.759281940243e-16, "obd_chi_init": 16, "obd_chi_final": 16, "p00_04_status": "REFUSED_ENTANGLED_INIT"}
+[PASS] Theorem_3_SVD_Truncation_Bound_50_Trials: {"trials": 50, "violations": 0, "max_err_over_bound": 0.12096886149985041}
+[PASS] Theorem_4_Piveteau_Sutter_QPD_And_Gamma: {"max_superop_err": 1.2590943972923435e-16, "gamma_CX": 3.0, "qpu_shots_factor_1cut": 9.0, "qpu_shots_factor_5cuts": 59049.0}
+[PASS] Counterexample_1_VolumeLaw_Refusal: {"status": "REFUSED_BRANCH_BUDGET(op_rank=64>32)", "m_cut": 6, "fallback_err": 2.7755575615628914e-17, "qpu_gamma_sq": 531441.0}
+[PASS] Counterexample_2_Quantum_Sufficiency_Violation: {"dephased_states_equal": true, "post_H_Z_plus": 0.9999999999999996, "post_H_Z_minus": -0.9999999999999996}
+
+Proof verification overall status: PASS -> /working_dir/c_f4912f57cd12eceb/artifacts/file_generation/ttl=63d/intermediate/quantum/p00-05/logs/proof_checks.json

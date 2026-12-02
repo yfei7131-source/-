@@ -1,0 +1,23 @@
+Wrote 22 rows to /working_dir/c_f4912f57cd12eceb/artifacts/file_generation/ttl=63d/intermediate/quantum/p00-05/data/qpu_cost_audit.csv
+  SharpSAT_LadderGrid_18v      | Exact_Counting_BHMT              | CPU=0.419 ms | QPU=1.3e+04 ms | CPU_WINS
+  SharpSAT_LadderGrid_18v      | Approx_1pct_Optimistic           | CPU=0.419 ms | QPU=8.31e+04 ms | CPU_WINS
+  SharpSAT_LadderGrid_24v      | Exact_Counting_BHMT              | CPU=0.565 ms | QPU=1.76e+05 ms | CPU_WINS
+  SharpSAT_LadderGrid_24v      | Approx_1pct_Optimistic           | CPU=0.565 ms | QPU=3.5e+05 ms | CPU_WINS
+  SharpSAT_Random3SAT_24v_Hard | Exact_Counting_BHMT              | CPU=15 ms | QPU=2.49e+05 ms | CPU_WINS
+  SharpSAT_Random3SAT_24v_Hard | Approx_1pct_Optimistic           | CPU=15 ms | QPU=4.96e+05 ms | CPU_WINS
+  SharpSAT_Random3SAT_36v_Hard | Exact_Counting_BHMT              | CPU=960 ms | QPU=2.9e+07 ms | CPU_WINS
+  SharpSAT_Random3SAT_36v_Hard | Approx_1pct_Optimistic           | CPU=960 ms | QPU=6.58e+06 ms | CPU_WINS
+  SharpSAT_Random3SAT_50v_Hard | Exact_Counting_BHMT              | CPU=1.5e+07 ms | QPU=6.06e+09 ms | CPU_WINS
+  SharpSAT_Random3SAT_50v_Hard | Approx_1pct_Optimistic           | CPU=1.5e+07 ms | QPU=1.23e+08 ms | CPU_WINS
+  SharpSAT_Random3SAT_60v_Hard | Exact_Counting_BHMT              | CPU=1.5e+10 ms | QPU=2.67e+11 ms | CPU_WINS
+  SharpSAT_Random3SAT_60v_Hard | Approx_1pct_Optimistic           | CPU=1.5e+10 ms | QPU=9.02e+08 ms | QPU_POTENTIAL_ASYMPTOTIC
+  Omega_LM02_W256              | No_QRAM_DataLoading_Plus_Readout | CPU=0.05 ms | QPU=3.19e+08 ms | CPU_WINS_DECISIVELY
+  Omega_LM02_W4096             | No_QRAM_DataLoading_Plus_Readout | CPU=0.15 ms | QPU=5.55e+09 ms | CPU_WINS_DECISIVELY
+  Omega_LM02_W65536            | No_QRAM_DataLoading_Plus_Readout | CPU=0.8 ms | QPU=1.03e+11 ms | CPU_WINS_DECISIVELY
+  CircuitKnitting_m1_CX        | QPU_QPD_eps1e-2                  | CPU=0.2 ms | QPU=6.64e+04 ms | QPU_EXPONENTIAL_SHOT_BLOWUP
+  CircuitKnitting_m2_CX        | QPU_QPD_eps1e-2                  | CPU=0.4 ms | QPU=5.98e+05 ms | QPU_EXPONENTIAL_SHOT_BLOWUP
+  CircuitKnitting_m3_CX        | QPU_QPD_eps1e-2                  | CPU=0.8 ms | QPU=5.38e+06 ms | QPU_EXPONENTIAL_SHOT_BLOWUP
+  CircuitKnitting_m4_CX        | QPU_QPD_eps1e-2                  | CPU=1.6 ms | QPU=4.84e+07 ms | QPU_EXPONENTIAL_SHOT_BLOWUP
+  CircuitKnitting_m6_CX        | QPU_QPD_eps1e-2                  | CPU=6.4 ms | QPU=3.92e+09 ms | QPU_EXPONENTIAL_SHOT_BLOWUP
+  CircuitKnitting_m8_CX        | QPU_QPD_eps1e-2                  | CPU=25.6 ms | QPU=3.18e+11 ms | QPU_EXPONENTIAL_SHOT_BLOWUP
+  CircuitKnitting_m10_CX       | QPU_QPD_eps1e-2                  | CPU=102 ms | QPU=2.57e+13 ms | QPU_EXPONENTIAL_SHOT_BLOWUP
