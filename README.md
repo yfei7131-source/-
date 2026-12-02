@@ -2,8 +2,11 @@
 
 目标：AI 主导，从第一性原理发现新智能计算规律；CPU 优先、硬件无关、非 CUDA 依赖，待数学机制及模型验证成熟后才研发专用硬件。不预设任何猜想或候选机制成立。
 
-## 当前阶段 Gen-15（原始成果已归档，部分通过审查）
-Gen-15 的 Gemini 原始交付现存于 [rounds/gen15](rounds/gen15/)：32 个文件，31 项 SHA256 原始校验通过，全部 Git Blob 与 ZIP 解包原件一致。Ω-UQM 为候选架构，尚未冻结；无全面超越 Transformer 或原创基础数学原语的证明。下一步建议 Gen-16，尚未启动。
+## 当前科研阶段（2026-12-02）
+[统一科研进度 PROJECT_STATUS.md](PROJECT_STATUS.md) · [Gen-16 研究交接](rounds/gen16/README.md) · [Ω-Q 量子计算研究](quantum/README.md)
+
+## 当前阶段 Gen-15（2026-12-02 Ω-UQM 原始成果已归档，部分通过审查）
+Gen-15 的 Gemini 原始交付现存于 [rounds/gen15](rounds/gen15/)：32 个文件，31 项 SHA256 原始校验通过，全部 Git Blob 与 ZIP 解包原件一致。Ω-UQM 为候选架构，尚未冻结；无全面超越 Transformer 或原创基础数学原语的证明。下一步 Gen-16 已有任务书，尚无实验交付。2026-11-24 旧版 Ω-LM-0.2 的独立审查另存于 [历史审查档案](audits/gen15/2026-11-24-omega-lm02/)，不得与新版结果混用。
 
 ## Gen-14 历史基线
 Gen1–13 由 Gemini 执行，ChatGPT 进行阶段性独立审查（实际复现范围见各轮）；Gen14 由 GPT-6.2 执行与自审，待 Gemini 独立复现。
