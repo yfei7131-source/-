@@ -1,0 +1,10 @@
+test_abi_version_and_negative_budget_rejected (tests.test_h00_02_suite.TestOmegaHH0002Engine.test_abi_version_and_negative_budget_rejected) ... ok
+test_atq_hard_edge_cap_enforced (tests.test_h00_02_suite.TestOmegaHH0002Engine.test_atq_hard_edge_cap_enforced) ... ok
+test_checkpoint_bit_exact_roundtrip (tests.test_h00_02_suite.TestOmegaHH0002Engine.test_checkpoint_bit_exact_roundtrip) ... ok
+test_multithread_batch_matches_single_thread_exact (tests.test_h00_02_suite.TestOmegaHH0002Engine.test_multithread_batch_matches_single_thread_exact) ... ok
+test_wide_int_overflow_safe_bigint_fallback (tests.test_h00_02_suite.TestOmegaHH0002Engine.test_wide_int_overflow_safe_bigint_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.030s
+
+OK

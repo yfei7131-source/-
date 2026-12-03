@@ -1,0 +1,4 @@
+domain,train_bytes,test_bytes,py_train_ms,cpp_train_ms,train_speedup_x,py_frozen_coh_bpc,cpp_frozen_coh_bpc,py_frozen_coh_ms,cpp_frozen_coh_ms,frozen_coh_speedup_x,cpp_online_coh_bpc,cpp_online_coh_ms,cpp_peak_mem_mb,cpp_hotspot_ppmd_pct,cpp_hotspot_stab_pct,cpp_hotspot_anchor_pct,cpp_hotspot_atq_pct,cpp_hotspot_gatemix_pct,energy_status
+Real_English_Prose,16000,4500,907.65,57.95,15.7,2.6089,2.7532,520.89,15.64,33.3,2.4167,19.6,15.55,41.1,2.6,9.5,3.1,43.7,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+Real_Python_Code,18000,5000,983.04,64.03,15.4,4.1309,4.3637,591.29,17.38,34.0,2.8237,22.04,15.57,39.2,4.0,10.0,2.8,43.9,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+Real_C_Headers,14000,4000,747.22,49.36,15.1,2.5847,2.7543,470.72,13.51,34.8,2.0113,17.01,15.55,39.8,3.0,9.1,3.1,45.0,能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)

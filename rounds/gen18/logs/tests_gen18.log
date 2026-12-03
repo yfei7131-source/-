@@ -1,0 +1,7 @@
+[PASS] test_1_post_insert_mutation_blocked (cached stayed 367B <= 512B despite >1MB caller mutation)
+[PASS] test_2_negative_budget_and_charge_rejected
+[PASS] test_3_bounded_atq_no_unbounded_growth (3000+B no-newline stream, max_edges=6 <= 16)
+[PASS] test_4_zero_post_timeout_and_os_rlimit (0 post-timeout ops, RLIMIT_AS triggered, ru_maxrss=34.0MB)
+[PASS] test_5_sparse_coherent_mix_bit_exact (max_diff=1.11e-16, sum_err=2.22e-16)
+[PASS] test_6_ood3_solved_ood7_refusal_and_math_law (OOD3=100.0%, OOD7_abstain=100.0%, OOD6_mod11=100.0%, RandRefused=True)
+=== ALL 6 GEN-18 AUTOMATED TESTS PASSED ===

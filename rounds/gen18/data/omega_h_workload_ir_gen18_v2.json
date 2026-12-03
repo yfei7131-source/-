@@ -1,0 +1,47 @@
+{
+  "schema_version": "omega_h_workload_ir_gen18_v2",
+  "compatible_with": [
+    "omega_h_ir_v1.0",
+    "omega_h_workload_ir_gen17_v1"
+  ],
+  "baseline_commit": "df890e8c5408af71f396b4d31f1e616b7f693772",
+  "energy_status": "UNMEASURED (\u80fd\u8017\u5c1a\u672a\u5b9e\u6d4b)",
+  "uninstrumented_python_timings_real_python_code": {
+    "train_18kb_ms": 802.76,
+    "eval_coherent_mix_5kb_ms": 815.36,
+    "gen17_eval_coherent_mix_5kb_ref_ms": 5376.2,
+    "coherent_mix_speedup_over_gen17": 6.59,
+    "bpc_fp64_oracle": 4.250166
+  },
+  "fp32_vs_fp64_coherent_mix_max_prob_diff_500b": 1.8675714263949317e-07,
+  "op_counters": {
+    "ppmd_lookups": 39684,
+    "casm_queries": 23500,
+    "atq_queries": 23393,
+    "suffix_anchor_lookups": 22786,
+    "stabilizer_role_scans": 23464,
+    "mdl_bayes_gate_calls": 4826,
+    "coherent_mix_calls": 4342
+  },
+  "cprofile_top10_eval_coherent": "         1238766 function calls in 0.815 seconds\n\n   Ordered by: internal time\n   List reduced from 56 to 10 due to restriction <10>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n     3857    0.190    0.000    0.220    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:105(predict_dist)\n     4966    0.144    0.000    0.212    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:40(extract_stabilizer_roles)\n     5000    0.095    0.000    0.363    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:574(_pointer_predict)\n   340776    0.046    0.000    0.046    0.000 {method 'get' of 'dict' objects}\n        1    0.040    0.040    0.815    0.815 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:806(eval_bpc)\n   207940    0.039    0.000    0.039    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:36(_is_var_byte)\n     4826    0.031    0.000    0.046    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:203(context_entropy_and_count)\n     3857    0.024    0.000    0.039    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:721(_sparse_coherent_prob)\n     5000    0.023    0.000    0.030    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:559(_index_stream_pos)\n     4826    0.021    0.000    0.075    0.000 /working_dir/c_e241683d009ba2d0/artifacts/file_generation/ttl=63d/intermediate/PROJECT_OMEGA_GEN18/src/omega_uqm_gen18.py:685(_compute_alpha)\n\n\n",
+  "new_operators_for_h00_02": [
+    {
+      "op": "CASM_SPAN_MEMORY",
+      "data_layout": "Bounded 64-span ring + 2048-entry anchor binding LRU",
+      "working_set_kb": "< 256 KB",
+      "precision": "exact bytes"
+    },
+    {
+      "op": "BOUNDED_ATQ",
+      "data_layout": "Window-evicted OrderedDict (<= max_edges)",
+      "working_set_kb": "< 64 KB",
+      "precision": "exact bytes + ambiguity flag"
+    },
+    {
+      "op": "SPARSE_COHERENT_MIX",
+      "data_layout": "256-float64 vector + sparse K<=8 pointer support",
+      "working_set_kb": "< 8 KB (L1)",
+      "precision": "FP64 oracle (FP32 max prob diff verified < 1e-6)"
+    }
+  ]
+}

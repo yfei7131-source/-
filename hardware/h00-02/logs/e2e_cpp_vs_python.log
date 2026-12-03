@@ -1,0 +1,31 @@
+=== PROJECT OMEGA-H / H00-02: End-to-End C++17 Engine vs Python Gen-17 Oracle ===
+ABI Version: v1.0 | Compiler: g++ 12.2.0 -O3 -march=native -std=c++17 -pthread
+
+--- Domain: Real_English_Prose (train=16000 B, test=4500 B) ---
+  Train End-to-End      : Py=   907.7ms | C++17= 57.95ms (Speedup=  15.7x, Mem=15.55MB)
+  Frozen Linear         : Py=2.7038 BPC ( 139.6ms) | C++17=2.8355 BPC (11.25ms,  12.4x)
+  Frozen Coherent (FP64): Py=2.6089 BPC ( 520.9ms) | C++17=2.7532 BPC (15.64ms,  33.3x, 0.29 MB/s)
+  Online Coherent (FP64): C++17=2.4167 BPC (19.60ms) | Remaining C++ Hotspots (%): {'ppmd': 41.1, 'stabilizer': 2.6, 'anchor': 9.5, 'atq': 3.1, 'gate_mix': 43.7}
+  Full-Model Precision  : FP64=2.753174 | FP32=2.753174 (delta=-2.04e-07, 13.62ms) | BF16=2.753247 (delta=+7.31e-05, uf=0)
+
+--- Domain: Real_Python_Code (train=18000 B, test=5000 B) ---
+  [Binary Checkpoint Round-Trip] omega_engine_gen17_python_code.bin (15.21 MB): orig=4.363706637315, reload=4.363706637315, bit_exact=True
+  Train End-to-End      : Py=   983.0ms | C++17= 64.03ms (Speedup=  15.4x, Mem=15.57MB)
+  Frozen Linear         : Py=4.3035 BPC ( 169.8ms) | C++17=4.5321 BPC (12.36ms,  13.7x)
+  Frozen Coherent (FP64): Py=4.1309 BPC ( 591.3ms) | C++17=4.3637 BPC (17.38ms,  34.0x, 0.29 MB/s)
+  Online Coherent (FP64): C++17=2.8237 BPC (22.04ms) | Remaining C++ Hotspots (%): {'ppmd': 39.2, 'stabilizer': 4.0, 'anchor': 10.0, 'atq': 2.8, 'gate_mix': 43.9}
+  Full-Model Precision  : FP64=4.363707 | FP32=4.363707 (delta=-1.24e-07, 14.73ms) | BF16=4.363049 (delta=-6.58e-04, uf=0)
+
+--- Domain: Real_C_Headers (train=14000 B, test=4000 B) ---
+  Train End-to-End      : Py=   747.2ms | C++17= 49.36ms (Speedup=  15.1x, Mem=15.55MB)
+  Frozen Linear         : Py=2.7130 BPC ( 131.3ms) | C++17=2.8664 BPC ( 9.54ms,  13.8x)
+  Frozen Coherent (FP64): Py=2.5847 BPC ( 470.7ms) | C++17=2.7543 BPC (13.51ms,  34.8x, 0.30 MB/s)
+  Online Coherent (FP64): C++17=2.0113 BPC (17.01ms) | Remaining C++ Hotspots (%): {'ppmd': 39.8, 'stabilizer': 3.0, 'anchor': 9.1, 'atq': 3.1, 'gate_mix': 45.0}
+  Full-Model Precision  : FP64=2.754258 | FP32=2.754258 (delta=+3.52e-07, 11.54ms) | BF16=2.753808 (delta=-4.50e-04, uf=0)
+
+[End-to-End C++17 Structural & OOD Multi-Step Reasoning (5 seeds x 25 = 125/task)]
+  T5_3Hop_MultiStep                 : full-rollout exact= 53.6%
+  OOD_1_UnseenDelim_MultiCharKV     : full-rollout exact=100.0%
+  OOD_2_LengthExtrap_6Hop_Shuffled  : full-rollout exact= 76.8%
+
+[Overflow-Safe Wide-Integer Contraction] Case1(__int128): exact=True, fallback=False; Case2(>128-bit, 129 bits): exact=True, bigint_fallback_triggered=True

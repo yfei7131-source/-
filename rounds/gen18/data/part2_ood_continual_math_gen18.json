@@ -1,0 +1,204 @@
+{
+  "ood_rows": [
+    {
+      "model": "Untrained_Graph_Template",
+      "task": "OOD_1_UnseenDelim_MultiCharKV",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "Untrained_Graph_Template",
+      "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "Untrained_Graph_Template",
+      "task": "OOD_3_VarLen_Copy_LongDistractor",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "Untrained_Graph_Template",
+      "task": "OOD_5_Procedural_Rewrite",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "Untrained_Graph_Template",
+      "task": "OOD_7_Ambiguity_Refusal",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "LZ77_Retrieval",
+      "task": "OOD_1_UnseenDelim_MultiCharKV",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "LZ77_Retrieval",
+      "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "LZ77_Retrieval",
+      "task": "OOD_3_VarLen_Copy_LongDistractor",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "LZ77_Retrieval",
+      "task": "OOD_5_Procedural_Rewrite",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "LZ77_Retrieval",
+      "task": "OOD_7_Ambiguity_Refusal",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "FastStrongPPMD",
+      "task": "OOD_1_UnseenDelim_MultiCharKV",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "FastStrongPPMD",
+      "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "FastStrongPPMD",
+      "task": "OOD_3_VarLen_Copy_LongDistractor",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "FastStrongPPMD",
+      "task": "OOD_5_Procedural_Rewrite",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "FastStrongPPMD",
+      "task": "OOD_7_Ambiguity_Refusal",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "Modern_Small_TF_CPU",
+      "task": "OOD_1_UnseenDelim_MultiCharKV",
+      "acc_full_mean": 0.312,
+      "acc_full_std": 0.0466
+    },
+    {
+      "model": "Modern_Small_TF_CPU",
+      "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "Modern_Small_TF_CPU",
+      "task": "OOD_3_VarLen_Copy_LongDistractor",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "Modern_Small_TF_CPU",
+      "task": "OOD_5_Procedural_Rewrite",
+      "acc_full_mean": 0.024,
+      "acc_full_std": 0.048
+    },
+    {
+      "model": "Modern_Small_TF_CPU",
+      "task": "OOD_7_Ambiguity_Refusal",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_NoCASM",
+      "task": "OOD_1_UnseenDelim_MultiCharKV",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_NoCASM",
+      "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_NoCASM",
+      "task": "OOD_3_VarLen_Copy_LongDistractor",
+      "acc_full_mean": 0.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_NoCASM",
+      "task": "OOD_5_Procedural_Rewrite",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_NoCASM",
+      "task": "OOD_7_Ambiguity_Refusal",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_Full",
+      "task": "OOD_1_UnseenDelim_MultiCharKV",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_Full",
+      "task": "OOD_2_LengthExtrap_6Hop_Shuffled",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_Full",
+      "task": "OOD_3_VarLen_Copy_LongDistractor",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_Full",
+      "task": "OOD_5_Procedural_Rewrite",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    },
+    {
+      "model": "OmegaUQM_Gen18_Full",
+      "task": "OOD_7_Ambiguity_Refusal",
+      "acc_full_mean": 1.0,
+      "acc_full_std": 0.0
+    }
+  ],
+  "continual_learning": {
+    "OmegaUQM_Gen18_Full": {
+      "TaskA_OOD3_before_BC": 1.0,
+      "TaskA_OOD3_after_BC": 1.0,
+      "forgetting_delta": 0.0,
+      "TaskB_OOD5_after": 1.0,
+      "TaskC_OOD1_after": 1.0
+    },
+    "Modern_Small_TF_CPU": {
+      "TaskA_OOD3_before_BC": 0.0,
+      "TaskA_OOD3_after_BC": 0.0
+    }
+  },
+  "inductive_math_law": {
+    "MDLModularInductionChannel_unseen_mod11_acc": 1.0,
+    "MDLModularInductionChannel_mdl_gain_bits": 74.523,
+    "MDLModularInductionChannel_random_map_status": "REFUSED_NO_MDL_LAW",
+    "Pure_Byte_OmegaUQM_Gen18_unseen_mod11_acc": 0.0,
+    "scientific_conclusion": "Pure byte-level quotient/span/graph memory FAILS on latent modular arithmetic (unseen (x,y)), proving inductive algebraic hypothesis search is a distinct mathematical primitive from associative memory."
+  }
+}

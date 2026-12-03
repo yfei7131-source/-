@@ -1,0 +1,24 @@
+=== PROJECT OMEGA-H / H00-02: Working-Set Scaling (2MB..130MB), Multi-Core Scaling & Revised Hardware Model ===
+Hardware: Intel Xeon Platinum 8481C (2 vCPUs, 48KiB L1d, 2MiB L2, 105MiB L3) | perf_available=False (perf binary not installed in container)
+Energy Status: 能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+
+[1. Real Working-Set Scaling (End-to-End C++17 Frozen Coherent FP32, 5000 B test, 3 repeats)]
+  WS_~2MB_L2       (actual=  2.26 MB): median= 15.02 ms |  3.00 us/B | 0.333 MB/s | BPC=4.3985
+  WS_~16MB_L3      (actual= 15.57 MB): median= 14.98 ms |  3.00 us/B | 0.334 MB/s | BPC=4.3637
+  WS_~64MB_L3      (actual= 50.96 MB): median= 14.97 ms |  2.99 us/B | 0.334 MB/s | BPC=4.3637
+  WS_~130MB_DRAM   (actual= 98.14 MB): median= 14.87 ms |  2.97 us/B | 0.336 MB/s | BPC=4.3637
+
+[2. Real Multi-Core Parallel Batch Scaling (1T vs 2T, Frozen Coherent FP32, 1000 B/stream)]
+  B=  1: 1T=   2.77ms ( 0.36MB/s) | 2T=   2.49ms ( 0.40MB/s) | 2T scaling=1.11x
+  B= 16: 1T=  38.19ms ( 0.42MB/s) | 2T=  20.78ms ( 0.77MB/s) | 2T scaling=1.84x
+  B= 64: 1T= 153.21ms ( 0.42MB/s) | 2T=  78.38ms ( 0.82MB/s) | 2T scaling=1.95x
+  B=256: 1T= 600.15ms ( 0.43MB/s) | 2T= 306.00ms ( 0.84MB/s) | 2T scaling=1.96x
+
+[3. Revised H00-02 Hardware Model (Anchored on REAL End-to-End C++17 CPU, NOT micro-kernels)]
+  Real End-to-End C++17 1-Core: L2(~2MB)=3.00 us/B, DRAM(~130MB)=2.97 us/B | Measured 2-Core Parallel Efficiency=98.1%
+  [2MB_L2     B=  1] 1C=   3.0us | 64C_CPU= 3.00us | GPU=16.80us (0.18x vs 64C) | FPGA= 6.15us (0.49x vs 64C) | NearSRAM=0.33us ( 9.11x vs 64C)
+  [2MB_L2     B= 64] 1C= 192.3us | 64C_CPU= 4.01us | GPU=16.80us (0.24x vs 64C) | FPGA= 6.96us (0.58x vs 64C) | NearSRAM=0.49us ( 8.18x vs 64C)
+  [2MB_L2     B=256] 1C= 769.3us | 64C_CPU=16.03us | GPU=16.80us (0.95x vs 64C) | FPGA= 9.84us (1.63x vs 64C) | NearSRAM=1.21us (13.25x vs 64C)
+  [130MB_DRAM B=  1] 1C=   3.0us | 64C_CPU= 2.97us | GPU=19.20us (0.15x vs 64C) | FPGA= 6.15us (0.48x vs 64C) | NearSRAM=0.33us ( 9.01x vs 64C)
+  [130MB_DRAM B= 64] 1C= 190.3us | 64C_CPU= 3.97us | GPU=19.20us (0.21x vs 64C) | FPGA=11.20us (0.35x vs 64C) | NearSRAM=0.81us ( 4.90x vs 64C)
+  [130MB_DRAM B=256] 1C= 761.3us | 64C_CPU=15.86us | GPU=19.20us (0.83x vs 64C) | FPGA=26.80us (0.59x vs 64C) | NearSRAM=2.49us ( 6.37x vs 64C)

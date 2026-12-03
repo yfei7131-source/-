@@ -1,0 +1,121 @@
+{
+  "perf_available": false,
+  "perf_note": "perf binary not installed in container",
+  "working_set_scaling": [
+    {
+      "regime": "WS_~2MB_L2",
+      "max_contexts": 2048,
+      "actual_mem_mb": 2.26,
+      "median_eval_ms": 15.023,
+      "us_per_byte": 3.005,
+      "throughput_mb_s": 0.333,
+      "bpc": 4.3985,
+      "provenance": "MEASURED"
+    },
+    {
+      "regime": "WS_~16MB_L3",
+      "max_contexts": 16384,
+      "actual_mem_mb": 15.57,
+      "median_eval_ms": 14.98,
+      "us_per_byte": 2.996,
+      "throughput_mb_s": 0.334,
+      "bpc": 4.3637,
+      "provenance": "MEASURED"
+    },
+    {
+      "regime": "WS_~64MB_L3",
+      "max_contexts": 65536,
+      "actual_mem_mb": 50.96,
+      "median_eval_ms": 14.973,
+      "us_per_byte": 2.995,
+      "throughput_mb_s": 0.334,
+      "bpc": 4.3637,
+      "provenance": "MEASURED"
+    },
+    {
+      "regime": "WS_~130MB_DRAM",
+      "max_contexts": 131072,
+      "actual_mem_mb": 98.14,
+      "median_eval_ms": 14.869,
+      "us_per_byte": 2.974,
+      "throughput_mb_s": 0.336,
+      "bpc": 4.3637,
+      "provenance": "MEASURED"
+    }
+  ],
+  "multicore_scaling": [
+    {
+      "batch_streams": 1,
+      "threads": 1,
+      "total_bytes": 1000,
+      "wall_ms": 2.775,
+      "us_per_batch_step": 2.775,
+      "aggregate_tp_mb_s": 0.36,
+      "provenance": "MEASURED"
+    },
+    {
+      "batch_streams": 1,
+      "threads": 2,
+      "total_bytes": 1000,
+      "wall_ms": 2.494,
+      "us_per_batch_step": 2.494,
+      "aggregate_tp_mb_s": 0.401,
+      "provenance": "MEASURED"
+    },
+    {
+      "batch_streams": 16,
+      "threads": 1,
+      "total_bytes": 16000,
+      "wall_ms": 38.191,
+      "us_per_batch_step": 38.191,
+      "aggregate_tp_mb_s": 0.419,
+      "provenance": "MEASURED"
+    },
+    {
+      "batch_streams": 16,
+      "threads": 2,
+      "total_bytes": 16000,
+      "wall_ms": 20.783,
+      "us_per_batch_step": 20.783,
+      "aggregate_tp_mb_s": 0.77,
+      "provenance": "MEASURED"
+    },
+    {
+      "batch_streams": 64,
+      "threads": 1,
+      "total_bytes": 64000,
+      "wall_ms": 153.213,
+      "us_per_batch_step": 153.213,
+      "aggregate_tp_mb_s": 0.418,
+      "provenance": "MEASURED"
+    },
+    {
+      "batch_streams": 64,
+      "threads": 2,
+      "total_bytes": 64000,
+      "wall_ms": 78.376,
+      "us_per_batch_step": 78.376,
+      "aggregate_tp_mb_s": 0.817,
+      "provenance": "MEASURED"
+    },
+    {
+      "batch_streams": 256,
+      "threads": 1,
+      "total_bytes": 256000,
+      "wall_ms": 600.151,
+      "us_per_batch_step": 600.151,
+      "aggregate_tp_mb_s": 0.427,
+      "provenance": "MEASURED"
+    },
+    {
+      "batch_streams": 256,
+      "threads": 2,
+      "total_bytes": 256000,
+      "wall_ms": 305.999,
+      "us_per_batch_step": 305.999,
+      "aggregate_tp_mb_s": 0.837,
+      "provenance": "MEASURED"
+    }
+  ],
+  "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+}

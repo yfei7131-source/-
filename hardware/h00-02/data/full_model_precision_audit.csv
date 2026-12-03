@@ -1,0 +1,4 @@
+domain,fp64_bpc,fp32_bpc,fp32_delta_bpc,bf16_bpc,bf16_delta_bpc,fp32_ms,bf16_ms,bf16_tail_underflows
+Real_English_Prose,2.753174,2.753174,-2e-07,2.753247,7.306e-05,13.62,15.4,0
+Real_Python_Code,4.363707,4.363707,-1.2e-07,4.363049,-0.00065764,14.73,16.18,0
+Real_C_Headers,2.754258,2.754258,3.5e-07,2.753808,-0.0004499,11.54,12.98,0

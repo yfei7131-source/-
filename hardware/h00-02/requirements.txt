@@ -1,0 +1,4 @@
+# PROJECT OMEGA-H / H00-02 Dependencies (CPU-only, no CUDA)
+# Verified on Python 3.11.2 + g++ 12.2.0 (C++17 -O3 -march=native -pthread)
+numpy==2.1.3
+scipy==1.15.2

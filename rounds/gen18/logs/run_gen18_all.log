@@ -1,0 +1,48 @@
+
+=== Part 1 Open Real Language: Real_English_Prose (train=16000B, test=4500B) ===
+  Untrained_Graph_Template       [Budget_ZeroTrain  ] | Frz=5.9227 (3332B) Onl=5.9227 (3332B) | ev= 126.8ms
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.7592 (2115B) Onl=3.7487 (2109B) | ev= 235.2ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=2.5427 (1431B) Onl=2.0343 (1145B) | ev=  72.3ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.3154 (2428B) Onl=3.7929 (2134B) | ev= 206.5ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=4.8381 (2722B) Onl=5.3876 (3031B) | ev=2230.1ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=4.7739 (2686B) Onl=5.2170 (2935B) | ev=2220.9ms
+  OmegaUQM_Gen18_Linear          [Budget_A_Fast     ] | Frz=2.4250 (1365B) Onl=2.0307 (1143B) | ev=1102.0ms
+  OmegaUQM_Gen18_CoherentMix     [Budget_A_Fast     ] | Frz=2.3554 (1325B) Onl=1.9984 (1125B) | ev=1859.7ms
+
+=== Part 1 Open Real Language: Real_Python_Code (train=18000B, test=5000B) ===
+  Untrained_Graph_Template       [Budget_ZeroTrain  ] | Frz=4.9883 (3118B) Onl=4.9883 (3118B) | ev= 136.5ms
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=4.2911 (2682B) Onl=4.1985 (2625B) | ev= 268.1ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=5.0396 (3150B) Onl=2.7281 (1706B) | ev= 174.3ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=6.1527 (3846B) Onl=4.4658 (2792B) | ev= 176.0ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.6766 (3548B) Onl=6.1354 (3835B) | ev=2439.2ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.6831 (3552B) Onl=6.1761 (3861B) | ev=2450.0ms
+  OmegaUQM_Gen18_Linear          [Budget_A_Fast     ] | Frz=4.4139 (2759B) Onl=2.7219 (1702B) | ev=1357.5ms
+  OmegaUQM_Gen18_CoherentMix     [Budget_A_Fast     ] | Frz=4.2502 (2657B) Onl=2.6711 (1670B) | ev=2079.3ms
+
+=== Part 1 Open Real Language: Real_C_Headers (train=14000B, test=4000B) ===
+  Untrained_Graph_Template       [Budget_ZeroTrain  ] | Frz=5.1375 (2569B) Onl=5.1375 (2569B) | ev= 110.3ms
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.5158 (1758B) Onl=3.4785 (1740B) | ev= 313.7ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=3.1473 (1574B) Onl=2.0715 (1036B) | ev=  89.5ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.8030 (2402B) Onl=3.8166 (1909B) | ev= 170.7ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.7722 (2887B) Onl=6.1328 (3067B) | ev=2136.0ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.4529 (2727B) Onl=6.6222 (3312B) | ev=1940.2ms
+  OmegaUQM_Gen18_Linear          [Budget_A_Fast     ] | Frz=2.8736 (1437B) Onl=2.0407 (1021B) | ev=1067.8ms
+  OmegaUQM_Gen18_CoherentMix     [Budget_A_Fast     ] | Frz=2.7549 (1378B) Onl=1.9982 (1000B) | ev=1852.6ms
+
+Long-Range Real Python Identifier Copy Accuracy (50..300B gap in zipfile.py): {"Untrained_Graph_Template": 1.0, "LZ77_Retrieval": 1.0, "FastStrongPPMD": 0.4194, "Modern_Small_TF_BudgetA_120st": 0.0323, "Modern_Small_TF_BudgetB_320st": 0.0645, "OmegaUQM_Gen18_Linear": 0.4516, "OmegaUQM_Gen18_CoherentMix": 0.4839}
+
+=== Part 2 Independent OOD Suite (5 seeds, FULL Multi-Step Exact Match) ===
+  Untrained_Graph_Template  | OOD1=100.0% OOD2(6H)=100.0% OOD3(Copy)=  0.0% OOD5(Rew)=  0.0% OOD7(Abst)=100.0% | Avg= 60.0%
+  LZ77_Retrieval            | OOD1=100.0% OOD2(6H)=  0.0% OOD3(Copy)=  0.0% OOD5(Rew)=  0.0% OOD7(Abst)=  0.0% | Avg= 20.0%
+  FastStrongPPMD            | OOD1=  0.0% OOD2(6H)=  0.0% OOD3(Copy)=  0.0% OOD5(Rew)=  0.0% OOD7(Abst)=  0.0% | Avg=  0.0%
+  Modern_Small_TF_CPU       | OOD1= 31.2% OOD2(6H)=  0.0% OOD3(Copy)=  0.0% OOD5(Rew)=  2.4% OOD7(Abst)=  0.0% | Avg=  6.7%
+  OmegaUQM_Gen18_NoCASM     | OOD1=100.0% OOD2(6H)=100.0% OOD3(Copy)=  0.0% OOD5(Rew)=100.0% OOD7(Abst)=100.0% | Avg= 80.0%
+  OmegaUQM_Gen18_Full       | OOD1=100.0% OOD2(6H)=100.0% OOD3(Copy)=100.0% OOD5(Rew)=100.0% OOD7(Abst)=100.0% | Avg=100.0%
+
+Continual Learning (Task A -> B -> C): {"OmegaUQM_Gen18_Full": {"TaskA_OOD3_before_BC": 1.0, "TaskA_OOD3_after_BC": 1.0, "forgetting_delta": 0.0, "TaskB_OOD5_after": 1.0, "TaskC_OOD1_after": 1.0}, "Modern_Small_TF_CPU": {"TaskA_OOD3_before_BC": 0.0, "TaskA_OOD3_after_BC": 0.0}}
+Inductive Math Law Separation (OOD_6): {"MDLModularInductionChannel_unseen_mod11_acc": 1.0, "MDLModularInductionChannel_mdl_gain_bits": 74.523, "MDLModularInductionChannel_random_map_status": "REFUSED_NO_MDL_LAW", "Pure_Byte_OmegaUQM_Gen18_unseen_mod11_acc": 0.0, "scientific_conclusion": "Pure byte-level quotient/span/graph memory FAILS on latent modular arithmetic (unseen (x,y)), proving inductive algebraic hypothesis search is a distinct mathematical primitive from associative memory."}
+
+=== Part 3 CoherentMix Optimization & Ω-H IR v2 ===
+Uninstrumented Train (18KB): 802.8 ms | CoherentMix Eval (5KB): 815.4 ms (Gen-17 ref 5376.2 ms -> 6.59x speedup!) | FP32 max diff=1.87e-07
+
+=== ALL GEN-18 EXPERIMENTS COMPLETED ===
