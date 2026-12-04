@@ -80,12 +80,14 @@ class _SubprocessMeteredEnvelope:
     adapter_projection_overhead_ns: int
 
 
-def _require_field(rec: Any, name: str, expected_type: type) -> Any:
+def _require_field(rec: Any, name: str, expected_type: type, *, non_negative: bool = False) -> Any:
     if not hasattr(rec, name):
         raise AdapterSemanticGapError(f"Missing required A02 record field: {name!r}")
     val = getattr(rec, name)
     if expected_type is int and (type(val) is not int):
         raise AdapterSemanticGapError(f"Field {name!r} expected exact int, got {type(val).__name__}: {val!r}")
+    if expected_type is int and non_negative and val < 0:
+        raise AdapterSemanticGapError(f"Field {name!r} expected non-negative int, got {val!r}")
     if expected_type is bool and (type(val) is not bool):
         raise AdapterSemanticGapError(f"Field {name!r} expected exact bool, got {type(val).__name__}: {val!r}")
     if expected_type is str and (type(val) is not str):
@@ -101,7 +103,7 @@ def validate_and_project_record(rec: Any) -> Tuple[Dict[str, Any], int]:
     t0_ns = time.perf_counter_ns()
 
     for f in _REQUIRED_RECORD_INT_FIELDS:
-        _require_field(rec, f, int)
+        _require_field(rec, f, int, non_negative=True)
     for f in _REQUIRED_RECORD_BOOL_FIELDS:
         _require_field(rec, f, bool)
     for f in _REQUIRED_RECORD_STR_FIELDS:
@@ -110,32 +112,45 @@ def validate_and_project_record(rec: Any) -> Tuple[Dict[str, Any], int]:
     if rec.cpu_is_estimated is True:
         raise AdapterSemanticGapError(f"A02 record {rec.episode_id!r} reported cpu_is_estimated=True (forbidden)")
 
-    # Exact integer nanosecond conservation assertions (fail-closed)
-    if rec.measured_cpu_ns != rec.direct_child_cpu_ns + rec.descendants_cpu_ns:
-        raise AdapterSemanticGapError(
-            f"Child tree ns conservation violated on {rec.episode_id!r}: "
-            f"measured={rec.measured_cpu_ns} != direct({rec.direct_child_cpu_ns}) + desc({rec.descendants_cpu_ns})"
-        )
+    # Validate execution_mode BEFORE mode-scoped exact integer nanosecond conservation checks (fail-closed)
+    exec_mode = rec.execution_mode
+    if exec_mode not in ("IN_PROCESS", "SUBPROCESS_ISOLATED"):
+        raise AdapterSemanticGapError(f"Unexpected A02 execution_mode: {exec_mode!r}")
+
     if rec.combined_cpu_ns != rec.measured_cpu_ns + rec.parent_monitor_cpu_ns:
         raise AdapterSemanticGapError(
             f"Combined ns conservation violated on {rec.episode_id!r}: "
             f"combined={rec.combined_cpu_ns} != measured({rec.measured_cpu_ns}) + parent_mon({rec.parent_monitor_cpu_ns})"
         )
 
-    exec_mode = rec.execution_mode
-    if exec_mode not in ("IN_PROCESS", "SUBPROCESS_ISOLATED"):
-        raise AdapterSemanticGapError(f"Unexpected A02 execution_mode: {exec_mode!r}")
-
     if exec_mode == "IN_PROCESS":
+        self_clk_ns = _require_field(rec, "child_self_clock_cpu_ns", int, non_negative=True)
+        if rec.direct_child_cpu_ns != 0:
+            raise AdapterSemanticGapError(
+                f"IN_PROCESS record {rec.episode_id!r} has non-zero direct_child_cpu_ns={rec.direct_child_cpu_ns}"
+            )
         if rec.parent_monitor_cpu_ns != 0:
             raise AdapterSemanticGapError(
                 f"IN_PROCESS record {rec.episode_id!r} has non-zero parent_monitor_cpu_ns={rec.parent_monitor_cpu_ns}"
+            )
+        if rec.measured_cpu_ns != self_clk_ns + rec.descendants_cpu_ns:
+            raise AdapterSemanticGapError(
+                f"IN_PROCESS ns conservation violated on {rec.episode_id!r}: "
+                f"measured={rec.measured_cpu_ns} != child_self_clock({self_clk_ns}) + desc({rec.descendants_cpu_ns})"
             )
         ext_cpu_ns = rec.measured_cpu_ns
         strict_cpu_over = rec.strict_cpu_overrun
         tol_cpu_over = rec.tolerance_cpu_overrun
         cpu_over_ns = rec.cpu_overrun_ns
     else:
+        # SUBPROCESS_ISOLATED: wait4 child-tree conservation (child_self_clock_cpu_ns may legitimately be None on kill)
+        if rec.measured_cpu_ns != rec.direct_child_cpu_ns + rec.descendants_cpu_ns:
+            raise AdapterSemanticGapError(
+                f"SUBPROCESS_ISOLATED child-tree ns conservation violated on {rec.episode_id!r}: "
+                f"measured={rec.measured_cpu_ns} != direct({rec.direct_child_cpu_ns}) + desc({rec.descendants_cpu_ns})"
+            )
+        if hasattr(rec, "child_self_clock_cpu_ns") and rec.child_self_clock_cpu_ns is not None:
+            _require_field(rec, "child_self_clock_cpu_ns", int, non_negative=True)
         # IC01 / IC01-B contract: SUBPROCESS_ISOLATED MUST use honest combined CPU (parent_monitor + child_tree)
         ext_cpu_ns = rec.combined_cpu_ns
         strict_cpu_over = rec.combined_strict_cpu_overrun

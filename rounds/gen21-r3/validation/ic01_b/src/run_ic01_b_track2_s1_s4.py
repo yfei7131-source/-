@@ -896,10 +896,22 @@ def main() -> int:
             # For IN_PROCESS, independent self CPU matches measured_cpu_ns (not children delta)
             in_diff_ms = abs(rec_in["measured_cpu_ns"] - obs_in["indep_host_self_cpu_ns"]) / 1_000_000.0
             in_wall_diff_ms = abs(rec_in["measured_wall_ns"] - obs_in["indep_window_wall_ns"]) / 1_000_000.0
+            in_self_clk = rec_in.get("child_self_clock_cpu_ns")
+            in_self_clk_ok = (type(in_self_clk) is int and in_self_clk >= 0)
             chk_in = {
                 "exact_ns_conserved": (
-                    rec_in["combined_cpu_ns"] == rec_in["measured_cpu_ns"] + rec_in["parent_monitor_cpu_ns"]
+                    rec_in.get("execution_mode") == "IN_PROCESS"
+                    and type(rec_in.get("direct_child_cpu_ns")) is int
+                    and rec_in["direct_child_cpu_ns"] == 0
+                    and type(rec_in.get("parent_monitor_cpu_ns")) is int
                     and rec_in["parent_monitor_cpu_ns"] == 0
+                    and type(rec_in.get("descendants_cpu_ns")) is int
+                    and rec_in["descendants_cpu_ns"] >= 0
+                    and in_self_clk_ok
+                    and type(rec_in.get("measured_cpu_ns")) is int
+                    and rec_in["measured_cpu_ns"] == in_self_clk + rec_in["descendants_cpu_ns"]
+                    and type(rec_in.get("combined_cpu_ns")) is int
+                    and rec_in["combined_cpu_ns"] == rec_in["measured_cpu_ns"] + rec_in["parent_monitor_cpu_ns"]
                     and rec_in["cpu_is_estimated"] is False
                 ),
                 "child_diff_ms": round(in_diff_ms, 4),
@@ -988,11 +1000,39 @@ def main() -> int:
     for item in all_raw_records:
         r = item["a02_record"]
         cid = f"{item['section']}:{item['case_id']}#{item['trial']}"
-        if r["combined_cpu_ns"] != r["measured_cpu_ns"] + r["parent_monitor_cpu_ns"]:
-            ns_conservation_failures.append(f"{cid}: combined != measured + pmon")
-        if r["measured_cpu_ns"] != r["direct_child_cpu_ns"] + r["descendants_cpu_ns"]:
-            ns_conservation_failures.append(f"{cid}: measured != direct + desc")
-        if r["cpu_is_estimated"] is not False:
+        mode = r.get("execution_mode")
+        if mode not in ("IN_PROCESS", "SUBPROCESS_ISOLATED"):
+            ns_conservation_failures.append(f"{cid}: unknown execution_mode={mode!r}")
+        if (
+            type(r.get("combined_cpu_ns")) is not int
+            or type(r.get("measured_cpu_ns")) is not int
+            or type(r.get("parent_monitor_cpu_ns")) is not int
+            or type(r.get("direct_child_cpu_ns")) is not int
+            or type(r.get("descendants_cpu_ns")) is not int
+            or r["combined_cpu_ns"] < 0
+            or r["measured_cpu_ns"] < 0
+            or r["parent_monitor_cpu_ns"] < 0
+            or r["direct_child_cpu_ns"] < 0
+            or r["descendants_cpu_ns"] < 0
+        ):
+            ns_conservation_failures.append(f"{cid}: non-int, negative, or missing required cpu ns field")
+        else:
+            if r["combined_cpu_ns"] != r["measured_cpu_ns"] + r["parent_monitor_cpu_ns"]:
+                ns_conservation_failures.append(f"{cid}: combined != measured + pmon")
+            if mode == "IN_PROCESS":
+                self_clk = r.get("child_self_clock_cpu_ns")
+                if r["direct_child_cpu_ns"] != 0:
+                    ns_conservation_failures.append(f"{cid}: IN_PROCESS direct_child_cpu_ns != 0")
+                if r["parent_monitor_cpu_ns"] != 0:
+                    ns_conservation_failures.append(f"{cid}: IN_PROCESS parent_monitor_cpu_ns != 0")
+                if type(self_clk) is not int or self_clk < 0:
+                    ns_conservation_failures.append(f"{cid}: IN_PROCESS invalid child_self_clock_cpu_ns={self_clk!r}")
+                elif r["measured_cpu_ns"] != self_clk + r["descendants_cpu_ns"]:
+                    ns_conservation_failures.append(f"{cid}: IN_PROCESS measured != child_self_clock + desc")
+            elif mode == "SUBPROCESS_ISOLATED":
+                if r["measured_cpu_ns"] != r["direct_child_cpu_ns"] + r["descendants_cpu_ns"]:
+                    ns_conservation_failures.append(f"{cid}: SUBPROCESS_ISOLATED measured != direct + desc")
+        if r.get("cpu_is_estimated") is not False:
             ns_conservation_failures.append(f"{cid}: cpu_is_estimated != False")
         if r["budget_cpu_ms"] is not None:
             b_ns = int(round(r["budget_cpu_ms"] * 1_000_000.0))
