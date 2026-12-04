@@ -1,0 +1,5 @@
+model,n3_5seed_correct_of_60,b7_abstain_pct,total,correct,wrong,abstain,acc_pct,ci95_pct,coverage_pct,mean_ext_cpu_ms,mean_ext_wall_ms,total_ext_cpu_ms,total_ext_wall_ms,learn_calib_cpu_ms,amortized_cpu_ms_per_ep,strict_cpu_overruns,tol_cpu_overruns,max_cpu_overrun_ms,strict_wall_overruns,tol_wall_overruns,max_wall_overrun_ms,output_byte_overruns,vm_rss_mb,vm_hwm_mb
+A_MITM_NoLib,42,100.0,600,472,1,127,78.67,3.84,78.83,3.335,3.335,2000.79,2001.07,0.0,3.335,0,0,0.0,0,0,0.0,0,57.06,57.06
+B_FixedLib_MITM,30,100.0,600,471,1,128,78.5,1.35,78.67,3.727,3.727,2235.92,2236.24,10.34,3.744,2,0,0.0651,0,0,0.0,0,57.34,57.34
+C_Gen21_R1_VOI,16,100.0,600,479,1,120,79.83,2.36,80.0,3.166,3.166,1899.45,1899.66,39.03,3.231,0,0,0.0,0,0,0.0,0,57.44,57.44
+D_Gen21_R2_StratifiedVOI,42,100.0,600,503,1,96,83.83,2.7,84.0,3.155,3.156,1893.25,1893.57,64.8,3.263,0,0,0.0,0,0,0.0,0,57.44,57.44

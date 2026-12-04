@@ -1,0 +1,41 @@
+{
+  "status": "PASS_ALL_5_LOCKED_SOURCES_SHA256_VERIFIED",
+  "common_root": "common",
+  "files_verified": {
+    "rounds/gen18/src/omega_uqm_gen18.py": {
+      "present": true,
+      "sha256": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+      "sha256_ok": true
+    },
+    "rounds/gen18/src/resource_guard_gen18.py": {
+      "present": true,
+      "sha256": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+      "sha256_ok": true
+    },
+    "rounds/gen20/src/omega_lpm_gen20.py": {
+      "present": true,
+      "sha256": "126af8c81ae3f50e27a0c8f3dc1a7f069c4621e950cf0ecb77f5d2e3fea306c5",
+      "sha256_ok": true
+    },
+    "rounds/gen20/src/preregistered_blind_suite_gen20.py": {
+      "present": true,
+      "sha256": "a2c96fd13d185c9113cf26faaf01cf6bcbebf57dabc487a0e0a008ea2f37d419",
+      "sha256_ok": true
+    },
+    "rounds/gen20/src/resource_guard_gen20.py": {
+      "present": true,
+      "sha256": "8547a5250d437fedaa27e51bc313ae7ae08686b888ce18dfa81b219925874cb2",
+      "sha256_ok": true
+    }
+  },
+  "locked_gen20_direct_check": {
+    "wake_admitted_macros": [
+      "LIB_0: mul($0, $0)",
+      "LIB_1: mul($0, 3)"
+    ],
+    "deep_5seeds_total": 125,
+    "gen20_nolib_correct": 3,
+    "gen20_learned_lib_correct": 48,
+    "verify_cpu_ms": 3701.99
+  }
+}

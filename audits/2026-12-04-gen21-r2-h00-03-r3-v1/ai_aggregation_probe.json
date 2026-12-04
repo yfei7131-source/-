@@ -1,0 +1,46 @@
+{
+  "summary": {
+    "total": 0,
+    "correct": 0,
+    "wrong": 0,
+    "abstain": 0,
+    "acc_pct": 0.0,
+    "ci95_pct": 0.0,
+    "coverage_pct": 0.0,
+    "mean_ext_cpu_ms": 0.0,
+    "mean_ext_wall_ms": 0.0,
+    "total_ext_cpu_ms": 0.0,
+    "total_ext_wall_ms": 0.0,
+    "learn_calib_cpu_ms": 0.0,
+    "amortized_cpu_ms_per_ep": 0.0,
+    "strict_cpu_overruns": 0,
+    "tol_cpu_overruns": 0,
+    "max_cpu_overrun_ms": 0.0,
+    "strict_wall_overruns": 0,
+    "tol_wall_overruns": 0,
+    "max_wall_overrun_ms": 0.0,
+    "output_byte_overruns": 0,
+    "vm_rss_mb": 103.24,
+    "vm_hwm_mb": 103.24
+  },
+  "category": [
+    {
+      "category": "B7_Unidentifiable_And_Adversarial",
+      "total": 1,
+      "correct": 1,
+      "wrong": 0,
+      "abstain": 1,
+      "acc_pct": 100.0,
+      "ci95_pct": 0.0,
+      "coverage_pct": 0.0,
+      "mean_ext_cpu_ms": 3.019,
+      "mean_ext_wall_ms": 3.019,
+      "strict_cpu_overruns": 1,
+      "tol_cpu_overruns": 1,
+      "max_cpu_overrun_ms": 2.0192,
+      "strict_wall_overruns": 0,
+      "max_wall_overrun_ms": 0.0,
+      "output_byte_overruns": 0
+    }
+  ]
+}

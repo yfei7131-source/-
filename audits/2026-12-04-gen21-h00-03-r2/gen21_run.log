@@ -1,0 +1,16 @@
+
+=== PART 1: Gen-20 Regression & Full Cost Accounting ===
+  Gen-20 Wake-Sleep: ['mul($0, $0)', 'mul($0, 3)'] | train_cpu=722.25ms, prim_ops=267323
+  Gen-21 Unary-Only: ['mul($0, $0)'] | train_cpu=84.81ms
+  Gen-21 MultiParam: [('LIB_0', 1, 'add($0, $0)'), ('LIB_1', 2, 'add(LIB_0($0), add($0, $1))'), ('LIB_2', 1, 'mul($0, $0)')] | train_cpu=8.26ms
+  Gen20_NoLibrary_1800             | Deep125:   3/125 (  2.4%± 4.4%) wr=2 ab=120 | ev=1800.0 | cpu= 1558.0ms (+0.0ms tr) | prim=3,872,242
+  Gen20_RandomLib_1800             | Deep125:   3/125 (  2.4%± 4.4%) wr=2 ab=120 | ev=1800.0 | cpu= 2224.7ms (+0.0ms tr) | prim=3,896,956
+  Gen20_WakeSleep_1800             | Deep125:  48/125 ( 38.4%± 5.7%) wr=2 ab= 75 | ev=1481.0 | cpu= 2085.6ms (+722.2ms tr) | prim=3,283,264
+  Gen21_NoLib_NoMITM_1800          | Deep125:   3/125 (  2.4%± 4.4%) wr=2 ab=120 | ev=1743.0 | cpu= 1330.4ms (+0.0ms tr) | prim=2,217,348
+  Gen21_RandomLib_1800             | Deep125:   0/125 (  0.0%± 0.0%) wr=0 ab=125 | ev=1800.0 | cpu= 1451.7ms (+0.0ms tr) | prim=2,235,882
+  Gen21_UnaryLib_NoMITM_1800       | Deep125:   8/125 (  6.4%± 5.7%) wr=2 ab=115 | ev=1611.0 | cpu= 1188.4ms (+84.8ms tr) | prim=1,981,818
+  Gen21_MultiParamLib_NoMITM_1800  | Deep125:  53/125 ( 42.4%± 4.4%) wr=2 ab= 70 | ev=1050.6 | cpu= 1142.5ms (+8.3ms tr) | prim=1,628,736
+  Gen21_NoLib_MITM_1800            | Deep125:  54/125 ( 43.2%± 4.2%) wr=4 ab= 67 | ev= 481.2 | cpu=  586.1ms (+0.0ms tr) | prim=1,647,150
+  Gen21_Full_OmegaLPM_1800         | Deep125: 103/125 ( 82.4%± 4.4%) wr=2 ab= 20 | ev= 588.0 | cpu=  943.1ms (+8.3ms tr) | prim=2,124,924
+
+=== PART 2: Preregistered Gen-21 Blind Suite (Regime A: Equal Candidate Budget = 1,800) ===

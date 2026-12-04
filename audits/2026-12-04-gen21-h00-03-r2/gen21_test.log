@@ -1,0 +1,7 @@
+[PASS] test_1_output_byte_budget_0_1_2_empty_utf8 (max=2 -> 'XY' (2B))
+[PASS] test_2_unknown_separators_tilde_hash_multibyte_utf8 (13/13 explicit + 24/24 B8)
+[PASS] test_3_plotkin_anti_unification_and_hierarchical_multiparam_macros (learned=[('LIB_0', 1, 'add($0, $0)'), ('LIB_1', 2, 'add(LIB_0($0), add($0, $1))'), ('LIB_2', 1, 'mul($0, $0)')])
+[PASS] test_4_unseen_arity_gcd_mod_and_distribution_shift (3-arg=OE_GEN21(add(LIB_2(v1), add(LIB_2(v0), v2))), mod23=OE_GEN21(mod(LIB_1(v1, LIB_2(v0)), 23)), neg=OE_GEN21(LIB_1(v1, LIB_2(v0))))
+[PASS] test_5_cycle_guard_refusal_and_unidentifiable_abstention (cycle + 20/20 B7)
+[PASS] test_6_resource_guards_rlimit_and_checkpoint_roundtrip (RLIMIT_AS OK, macros=3, ckpt_diff=0.00e+00)
+=== ALL 6 GEN-21 AUTOMATED TESTS PASSED ===

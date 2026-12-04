@@ -1,0 +1,65 @@
+{
+  "version": "gen21_r2_preregistered_v1",
+  "baseline_github_commit": "965671158ccbd8af0d5b5e1d1c0e7d181b35014b",
+  "audit_report_referenced": "audits/2026-12-04-gen21-r1-h00-03-r3/REVIEW.md",
+  "locked_original_sources_sha256": {
+    "rounds/gen18/src/omega_uqm_gen18.py": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+    "rounds/gen18/src/resource_guard_gen18.py": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+    "rounds/gen20/src/omega_lpm_gen20.py": "126af8c81ae3f50e27a0c8f3dc1a7f069c4621e950cf0ecb77f5d2e3fea306c5",
+    "rounds/gen20/src/preregistered_blind_suite_gen20.py": "a2c96fd13d185c9113cf26faaf01cf6bcbebf57dabc487a0e0a008ea2f37d419",
+    "rounds/gen20/src/resource_guard_gen20.py": "8547a5250d437fedaa27e51bc313ae7ae08686b888ce18dfa81b219925874cb2"
+  },
+  "splits_and_seeds": {
+    "wake_seed": 2026,
+    "val_seed": 9001,
+    "r1_audit_seeds": [
+      42,
+      101,
+      719
+    ],
+    "r1_primary_5seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "r2_new_blind_holdout_seeds": [
+      505,
+      606,
+      707
+    ]
+  },
+  "resource_budgets": {
+    "pareto_cpu_budgets_ms": [
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      20.0
+    ],
+    "primary_cpu_budget_ms": 12.0,
+    "primary_wall_budget_ms": 28.0,
+    "stress_tight_cpu_budget_ms": 4.0,
+    "stress_tight_wall_budget_ms": 8.0,
+    "default_max_output_bytes": 64,
+    "worker_rlimit_as_mb": 384
+  },
+  "preregistered_timing_tolerances": {
+    "overrun_counting_rule": "COUNT_ALL_EPISODES_INCLUDING_ABSTAIN_USING_EXTERNAL_CALLER_CLOCK",
+    "cooperative_strict_nominal_target_overruns": 0,
+    "cooperative_os_clock_jitter_tolerance_cpu_ms": 0.2,
+    "cooperative_os_clock_jitter_tolerance_wall_ms": 0.5,
+    "noncooperative_subprocess_sigkill_wall_latency_bound_ms": 3.5
+  },
+  "max_revision_rounds": 1,
+  "revision_rounds_used": 0,
+  "thresholds": {
+    "T1_cooperative_tol_overruns": 0,
+    "T2_max_no_shared_neg_transfer_pp_vs_A": 2.5,
+    "T3_min_equal_cost_gain_pp_at_12ms_vs_best_ABC": 2.0,
+    "T4_min_corrupted_8macro_gain_pp_vs_B": 4.0,
+    "T5_unidentifiable_abstain_pct": 100.0,
+    "T6_zero_wrong_high_conf_on_unidentifiable": 0
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "traces": [
+    {
+      "mode": "frozen_linear",
+      "steps": 320,
+      "max_prob": 1.1102230246251565e-16,
+      "max_alpha": 4.163336342344337e-17,
+      "mech_slot_matches": 320,
+      "bpc": 1.7582124548140186
+    },
+    {
+      "mode": "frozen_coherent",
+      "steps": 320,
+      "max_prob": 6.217248937900877e-15,
+      "max_alpha": 4.163336342344337e-17,
+      "mech_slot_matches": 320,
+      "bpc": 1.7232130278628859
+    },
+    {
+      "mode": "online_linear",
+      "steps": 320,
+      "max_prob": 3.3306690738754696e-16,
+      "max_alpha": 5.551115123125783e-16,
+      "mech_slot_matches": 320,
+      "bpc": 1.6987255542060695
+    },
+    {
+      "mode": "online_coherent",
+      "steps": 320,
+      "max_prob": 7.327471962526033e-15,
+      "max_alpha": 7.771561172376096e-16,
+      "mech_slot_matches": 320,
+      "bpc": 1.6656940695821139
+    }
+  ],
+  "vectors": [
+    {
+      "prompt": "p1_role_and_ppmd_code",
+      "coherent": false,
+      "l1": 3.2696649139812677e-15,
+      "tail": 3.2285472372473883e-15,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p2_casm_span_copy",
+      "coherent": false,
+      "l1": 6.181822631914913e-15,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p3_atq_graph_hop",
+      "coherent": false,
+      "l1": 6.7612473779454785e-15,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p4_atq_ambiguity_abstain",
+      "coherent": false,
+      "l1": 0.0,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p5_oov_unseen_tail",
+      "coherent": false,
+      "l1": 3.268910207625264e-15,
+      "tail": 3.3061403265438253e-15,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p6_casm_terminator",
+      "coherent": false,
+      "l1": 8.46793067523638e-15,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p7_exact_suffix_anchor",
+      "coherent": false,
+      "l1": 2.15485181781494e-18,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p8_utf8_and_nul_prefix",
+      "coherent": false,
+      "l1": 5.3111811823547406e-15,
+      "tail": 5.26998621372278e-15,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p1_role_and_ppmd_code",
+      "coherent": true,
+      "l1": 3.2696649139812677e-15,
+      "tail": 3.2285472372473883e-15,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p2_casm_span_copy",
+      "coherent": true,
+      "l1": 5.380380386013628e-15,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p3_atq_graph_hop",
+      "coherent": true,
+      "l1": 5.989552929151765e-15,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p4_atq_ambiguity_abstain",
+      "coherent": true,
+      "l1": 0.0,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p5_oov_unseen_tail",
+      "coherent": true,
+      "l1": 3.268910207625264e-15,
+      "tail": 3.3061403265438253e-15,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p6_casm_terminator",
+      "coherent": true,
+      "l1": 6.861752919334885e-15,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p7_exact_suffix_anchor",
+      "coherent": true,
+      "l1": 4.13509287575109e-15,
+      "tail": 0,
+      "alpha": 0.0,
+      "ambig_equal": true
+    },
+    {
+      "prompt": "p8_utf8_and_nul_prefix",
+      "coherent": true,
+      "l1": 5.3111811823547406e-15,
+      "tail": 5.26998621372278e-15,
+      "alpha": 0.0,
+      "ambig_equal": true
+    }
+  ],
+  "discrete": [
+    {
+      "mode": "linear",
+      "suite": "OOD_1_1Hop",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "linear",
+      "suite": "OOD_2_6Hop",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "linear",
+      "suite": "OOD_3_LongCopy_CASM",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "linear",
+      "suite": "OOD_7_Ambiguity_Abstain",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "linear",
+      "suite": "T5_3Hop_MultiStep",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "linear",
+      "suite": "OOD_6_Mod11_Historical20",
+      "total": 20,
+      "correct": 2,
+      "recorded": 20,
+      "matched": 20
+    },
+    {
+      "mode": "linear",
+      "suite": "Blind_40_Independent",
+      "total": 40,
+      "correct": 40,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "coherent",
+      "suite": "OOD_1_1Hop",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "coherent",
+      "suite": "OOD_2_6Hop",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "coherent",
+      "suite": "OOD_3_LongCopy_CASM",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "coherent",
+      "suite": "OOD_7_Ambiguity_Abstain",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "coherent",
+      "suite": "T5_3Hop_MultiStep",
+      "total": 125,
+      "correct": 125,
+      "recorded": 5,
+      "matched": 5
+    },
+    {
+      "mode": "coherent",
+      "suite": "OOD_6_Mod11_Historical20",
+      "total": 20,
+      "correct": 2,
+      "recorded": 20,
+      "matched": 20
+    },
+    {
+      "mode": "coherent",
+      "suite": "Blind_40_Independent",
+      "total": 40,
+      "correct": 40,
+      "recorded": 5,
+      "matched": 5
+    }
+  ]
+}

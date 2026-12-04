@@ -1,0 +1,40 @@
+=== WAKE-SLEEP TRAINING & DISJOINT VALIDATION CALIBRATION ===
+  Wake Train CPU: 19.02ms | Val Calib CPU: 32.94ms (15 disjoint val tasks)
+  LIB_0(arity=1): mul($0, $0) | gain=5.0b | post_util=0.719 (a=5.50, b=2.15)
+  LIB_1(arity=1): add($0, $0) | gain=5.0b | post_util=0.388 (a=2.50, b=3.95)
+  LIB_2(arity=2): add(LIB_1($0), add($0, $1)) | gain=7.5b | post_util=0.619 (a=3.50, b=2.15)
+
+=== EXP 1: Equal Candidate Budget (max_evals=1800, 5 seeds, All 9 Categories) ===
+  A_MITM_NoLib           | Solvable(600): 478/600 ( 79.7%± 3.8%) wr=1 ab=121 | e2e_cpu=2274.7ms (+  0.0ms tr/val) | dec=0.0ms
+  B_FixedLib_MITM        | Solvable(600): 491/600 ( 81.8%± 2.0%) wr=1 ab=108 | e2e_cpu=3114.9ms (+ 19.0ms tr/val) | dec=0.0ms
+  C_VOI_Anytime_Gated    | Solvable(600): 478/600 ( 79.7%± 2.0%) wr=1 ab=121 | e2e_cpu=2796.0ms (+ 52.0ms tr/val) | dec=17.6ms
+
+=== EXP 2: Strict End-to-End CPU Pareto Frontier (Math B1,B2,B5,B6,N1,N2,N3 = 480 eps, 5 seeds) ===
+  cap= 2.0ms | A_MITM_NoLib           | 159/480 ( 33.1%± 1.7%) wr=1 overruns=0 | amort=1.44ms/ep (inf=691.6ms, dec=0.0ms)
+  cap= 2.0ms | B_FixedLib_MITM        | 186/480 ( 38.8%± 1.1%) wr=0 overruns=0 | amort=1.50ms/ep (inf=702.0ms, dec=0.0ms)
+  cap= 2.0ms | C_VOI_Anytime_Gated    | 180/480 ( 37.5%± 2.0%) wr=1 overruns=0 | amort=1.56ms/ep (inf=697.9ms, dec=13.8ms)
+  cap= 4.0ms | A_MITM_NoLib           | 216/480 ( 45.0%± 3.5%) wr=1 overruns=0 | amort=2.51ms/ep (inf=1206.3ms, dec=0.0ms)
+  cap= 4.0ms | B_FixedLib_MITM        | 283/480 ( 59.0%± 1.7%) wr=1 overruns=0 | amort=2.54ms/ep (inf=1202.0ms, dec=0.0ms)
+  cap= 4.0ms | C_VOI_Anytime_Gated    | 297/480 ( 61.9%± 2.7%) wr=1 overruns=0 | amort=2.35ms/ep (inf=1076.3ms, dec=17.1ms)
+  cap= 8.0ms | A_MITM_NoLib           | 305/480 ( 63.5%± 4.2%) wr=1 overruns=0 | amort=3.55ms/ep (inf=1703.9ms, dec=0.0ms)
+  cap= 8.0ms | B_FixedLib_MITM        | 331/480 ( 69.0%± 1.4%) wr=1 overruns=0 | amort=3.78ms/ep (inf=1795.8ms, dec=0.0ms)
+  cap= 8.0ms | C_VOI_Anytime_Gated    | 358/480 ( 74.6%± 2.5%) wr=1 overruns=0 | amort=3.35ms/ep (inf=1558.6ms, dec=17.6ms)
+  cap=12.0ms | A_MITM_NoLib           | 346/480 ( 72.1%± 5.3%) wr=1 overruns=0 | amort=4.18ms/ep (inf=2004.6ms, dec=0.0ms)
+  cap=12.0ms | B_FixedLib_MITM        | 355/480 ( 74.0%± 2.0%) wr=1 overruns=0 | amort=4.83ms/ep (inf=2299.0ms, dec=0.0ms)
+  cap=12.0ms | C_VOI_Anytime_Gated    | 358/480 ( 74.6%± 2.5%) wr=1 overruns=0 | amort=4.02ms/ep (inf=1879.5ms, dec=17.4ms)
+  cap=20.0ms | A_MITM_NoLib           | 357/480 ( 74.4%± 5.2%) wr=1 overruns=0 | amort=4.68ms/ep (inf=2248.4ms, dec=0.0ms)
+  cap=20.0ms | B_FixedLib_MITM        | 371/480 ( 77.3%± 2.5%) wr=1 overruns=0 | amort=6.20ms/ep (inf=2958.1ms, dec=0.0ms)
+  cap=20.0ms | C_VOI_Anytime_Gated    | 358/480 ( 74.6%± 2.5%) wr=1 overruns=0 | amort=5.36ms/ep (inf=2518.9ms, dec=17.4ms)
+
+=== EXP 2B: Extra Held-Out Seeds [719, 887] at Strict 12.0 ms End-to-End CPU ===
+  [719,887] 12.0ms | A_MITM_NoLib           | 139/192 ( 72.4%) wr=1 overruns=0 | amort=4.01ms/ep
+  [719,887] 12.0ms | B_FixedLib_MITM        | 139/192 ( 72.4%) wr=1 overruns=0 | amort=4.78ms/ep
+  [719,887] 12.0ms | C_VOI_Anytime_Gated    | 139/192 ( 72.4%) wr=1 overruns=0 | amort=4.24ms/ep
+
+=== EXP 3: Adversarial Corrupted Knowledge Stress Test (3 Learned + 3 Wrong Macros, 12.0ms E2E CPU) ===
+  Post-Val Corrupted Macro Posteriors: {'LIB_0': 0.786, 'LIB_1': 0.682, 'LIB_2': 0.5, 'BAD_0': 0.431, 'BAD_1': 0.278, 'BAD_2': 0.7}
+  A_MITM_NoLib             | 346/480 ( 72.1%± 4.8%) wr=1 overruns=0 | amort=4.21ms/ep
+  B_FixedLib_Corrupted     | 345/480 ( 71.9%± 1.8%) wr=3 overruns=0 | amort=5.74ms/ep
+  C_VOI_Anytime_Corrupted  | 370/480 ( 77.1%± 3.0%) wr=2 overruns=0 | amort=4.12ms/ep
+
+=== GEN-21-R1 ALL EXPERIMENTS COMPLETE ===

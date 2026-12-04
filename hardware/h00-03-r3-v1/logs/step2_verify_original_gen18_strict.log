@@ -1,0 +1,9 @@
+=== Direct Execution: python3 src/verify_against_original_gen18.py --gen18-root ../../rounds/gen18 --strict ===
+CWD: /home/spark/omega_h00_03_r3_v1_workspace/hardware/h00-03-r3
+EXIT_CODE: 0
+--- STDOUT ---
+=== PROJECT OMEGA-H / H00-03-R3: Strict Original Gen-18 Verification ===
+G1 Gate: PASS (/home/spark/omega_h00_03_r3_v1_workspace/rounds/gen18/src/omega_uqm_gen18.py)
+WP02 / G2 Semantic Equivalence PASS: True
+
+--- STDERR ---

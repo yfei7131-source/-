@@ -1,0 +1,155 @@
+--- PROJECT_OMEGA_H_H00_03_R2/src/omega_engine_v2_r2.cpp	2026-12-04 03:37:43.426597526 +0000
++++ PROJECT_OMEGA_H_H00_03_R3/src/omega_engine_v2_r2.cpp	2026-12-04 04:34:36.367539009 +0000
+@@ -204,12 +204,14 @@
+ };
+ 
+ struct RolePat {
++    static constexpr uint8_t MAX_LEN = 12;
+     uint8_t len = 0;
+-    std::array<int16_t, 12> pat{};
++    std::array<int16_t, MAX_LEN> pat{};
+ 
+     bool operator==(const RolePat &o) const {
+         if (len != o.len) return false;
+-        for (uint8_t i = 0; i < len; ++i) {
++        const uint8_t n = std::min<uint8_t>(len, MAX_LEN);
++        for (uint8_t i = 0; i < n; ++i) {
+             if (pat[i] != o.pat[i]) return false;
+         }
+         return true;
+@@ -218,7 +220,8 @@
+ 
+ struct RolePatHash {
+     size_t operator()(const RolePat &rp) const noexcept {
+-        return static_cast<size_t>(cpython311_tuple_hash(rp.pat.data(), static_cast<int>(rp.len)));
++        const int n = static_cast<int>(std::min<uint8_t>(rp.len, RolePat::MAX_LEN));
++        return static_cast<size_t>(cpython311_tuple_hash(rp.pat.data(), n));
+     }
+ };
+ 
+@@ -443,7 +446,7 @@
+     template <typename T>
+     T pod() {
+         T v{};
+-        if (off + sizeof(T) > n) {
++        if (sizeof(T) > n - off) {
+             ok = false;
+             return v;
+         }
+@@ -451,9 +454,9 @@
+         off += sizeof(T);
+         return v;
+     }
+-    std::string str() {
++    std::string str(size_t max_len = 64) {
+         uint32_t len = pod<uint32_t>();
+-        if (!ok || off + len > n) {
++        if (!ok || static_cast<size_t>(len) > max_len || static_cast<size_t>(len) > n - off) {
+             ok = false;
+             return {};
+         }
+@@ -1485,11 +1488,14 @@
+ OmegaR2Status omega_r2_create(const OmegaR2Config *cfg, OmegaR2Engine **out_eng) {
+     if (!cfg || !out_eng) return OMEGA_R2_ERR_NULL_ARG;
+     if (cfg->max_order <= 0 || cfg->max_order > 16 ||
+-        cfg->max_contexts <= 0 || cfg->window_size <= 0 ||
+-        cfg->atq_max_window <= 0 || cfg->atq_max_edges <= 0 ||
+-        cfg->max_casm_spans <= 0 || cfg->max_casm_bindings <= 0 ||
++        cfg->max_contexts <= 0 || cfg->max_contexts > 1000000 ||
++        cfg->window_size <= 0 || cfg->window_size > 1000000 ||
++        cfg->atq_max_window <= 0 || cfg->atq_max_window > 1000000 ||
++        cfg->atq_max_edges <= 0 || cfg->atq_max_edges > 1000000 ||
++        cfg->max_casm_spans <= 0 || cfg->max_casm_spans > 65536 ||
++        cfg->max_casm_bindings <= 0 || cfg->max_casm_bindings > 1000000 ||
+         cfg->max_memory_bytes <= 0 || cfg->max_ops <= 0 ||
+-        cfg->max_wall_ms <= 0.0) {
++        !std::isfinite(cfg->max_wall_ms) || cfg->max_wall_ms <= 0.0) {
+         return OMEGA_R2_ERR_INVALID_BUDGET;
+     }
+     *out_eng = new OmegaR2Engine(*cfg);
+@@ -1991,59 +1997,73 @@
+         delete eng;
+         return OMEGA_R2_ERR_CORRUPT_CKPT;
+     }
+-    for (uint32_t L = 0; L < n_orders; ++L) {
++    for (uint32_t L = 0; L < n_orders && r.ok; ++L) {
+         uint32_t cnt = r.pod<uint32_t>();
++        if (!r.ok || cnt > static_cast<uint32_t>(cfg.max_contexts)) { r.ok = false; break; }
+         for (uint32_t i = 0; i < cnt && r.ok; ++i) {
+-            std::string k = r.str();
++            std::string k = r.str(static_cast<size_t>(cfg.max_order));
+             uint32_t n_it = r.pod<uint32_t>();
++            if (!r.ok || n_it > 256U) { r.ok = false; break; }
+             auto &d = eng->ppmd_tables[L].touch_or_insert(k, true);
+             for (uint32_t j = 0; j < n_it && r.ok; ++j) {
+                 uint8_t sym = r.pod<uint8_t>();
+                 uint32_t c = r.pod<uint32_t>();
+-                d.add(sym, c);
++                if (r.ok) d.add(sym, c);
+             }
+         }
+     }
+     uint32_t n_sb = r.pod<uint32_t>();
++    if (r.ok && n_sb > static_cast<uint32_t>(cfg.max_casm_bindings)) r.ok = false;
+     for (uint32_t i = 0; i < n_sb && r.ok; ++i) {
+-        std::string k = r.str();
++        std::string k = r.str(32);
+         uint32_t n_it = r.pod<uint32_t>();
++        if (!r.ok || n_it > static_cast<uint32_t>(cfg.max_casm_bindings)) { r.ok = false; break; }
+         auto &d = eng->casm_span_bind.touch_or_insert(k, true);
+         for (uint32_t j = 0; j < n_it && r.ok; ++j) {
+-            std::string sk = r.str();
++            std::string sk = r.str(32);
+             uint32_t c = r.pod<uint32_t>();
+-            d.add(sk, c);
++            if (r.ok) d.add(sk, c);
+         }
+     }
+     uint32_t n_st = r.pod<uint32_t>();
++    if (r.ok && n_st > static_cast<uint32_t>(cfg.max_casm_bindings)) r.ok = false;
+     for (uint32_t i = 0; i < n_st && r.ok; ++i) {
+-        std::string k = r.str();
++        std::string k = r.str(32);
+         uint32_t n_it = r.pod<uint32_t>();
++        if (!r.ok || n_it > 256U) { r.ok = false; break; }
+         auto &d = eng->casm_span_term.touch_or_insert(k, false);
+         for (uint32_t j = 0; j < n_it && r.ok; ++j) {
+             uint8_t tb = r.pod<uint8_t>();
+             uint32_t c = r.pod<uint32_t>();
+-            d.add(tb, c);
++            if (r.ok) d.add(tb, c);
+         }
+     }
+     uint32_t n_rt = r.pod<uint32_t>();
++    if (r.ok && n_rt > 12288U) r.ok = false;
+     for (uint32_t i = 0; i < n_rt && r.ok; ++i) {
+         RolePat rp{};
+         rp.len = r.pod<uint8_t>();
+-        for (int k = 0; k < 12; ++k) rp.pat[k] = r.pod<int16_t>();
++        if (!r.ok || rp.len > RolePat::MAX_LEN) { r.ok = false; break; }
++        for (int k = 0; k < static_cast<int>(RolePat::MAX_LEN); ++k) rp.pat[k] = r.pod<int16_t>();
+         uint32_t n_it = r.pod<uint32_t>();
++        if (!r.ok || n_it > 268U) { r.ok = false; break; }
+         auto &d = eng->role_trans.touch_or_insert(rp, true);
+         for (uint32_t j = 0; j < n_it && r.ok; ++j) {
+             int16_t rk = r.pod<int16_t>();
+             uint32_t c = r.pod<uint32_t>();
+-            d.add(rk, c);
++            if (r.ok) d.add(rk, c);
+         }
+     }
+-    for (int i = 0; i < 7; ++i) eng->mech_log_odds[i] = r.pod<double>();
++    for (int i = 0; i < 7 && r.ok; ++i) {
++        eng->mech_log_odds[i] = r.pod<double>();
++        if (!r.ok || !std::isfinite(eng->mech_log_odds[i])) r.ok = false;
++    }
+     uint32_t n_sl = r.pod<uint32_t>();
++    if (r.ok && n_sl > 8192U) r.ok = false;
+     for (uint32_t i = 0; i < n_sl && r.ok; ++i) {
+-        std::string k = r.str();
++        std::string k = r.str(64);
+         double v = r.pod<double>();
++        if (!r.ok || !std::isfinite(v)) { r.ok = false; break; }
+         eng->slot_log_odds.emplace(std::move(k), v);
+     }
+ 

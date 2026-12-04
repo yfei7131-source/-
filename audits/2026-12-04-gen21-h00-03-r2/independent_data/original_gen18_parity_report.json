@@ -1,0 +1,21 @@
+{
+  "status": "BLOCKED_OFFLINE_MISSING_ORIGINAL_GEN18_FILE",
+  "sha256_lock_report": {
+    "gen18_root": "/mnt/data/omega_audit/locked_gen18",
+    "expected_commit": "58f0dfe49dea5f431e6eb02a8afc6145f29375be",
+    "files": {},
+    "verified": false,
+    "status": "BLOCKED_OFFLINE_MISSING_ORIGINAL_GEN18_FILE",
+    "reason": "Original rounds/gen18 directory not found at /mnt/data/omega_audit/locked_gen18"
+  },
+  "fp64_tolerances": {
+    "step_prob_abs_tol": 1e-11,
+    "bpc_abs_tol": 1e-10,
+    "alpha_abs_tol": 1e-11,
+    "dist_l1_tol": 1e-10,
+    "low_tail_rel_tol": 1e-08
+  },
+  "equivalence_claimed": false,
+  "note": "Original rounds/gen18/src/omega_uqm_gen18.py (SHA256 78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639) is not present/verified in this offline container. Per H00-03-R2 rules, rewritten/transcribed Python oracles are STRICTLY REJECTED. Run inside a full repo checkout via: python3 hardware/h00-03-r2/src/verify_against_original_gen18.py --gen18-root rounds/gen18 --strict",
+  "energy_status": "能耗尚未实测 (No physical RAPL/power meter in sandbox CPU environment)"
+}

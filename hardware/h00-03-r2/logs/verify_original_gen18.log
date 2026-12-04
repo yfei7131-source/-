@@ -1,0 +1,4 @@
+=== PROJECT OMEGA-H / H00-03-R2: Strict Original Gen-18 Verification ===
+Status: BLOCKED_OFFLINE_MISSING_ORIGINAL_GEN18_FILE
+Checked path: /working_dir/c_b1879a482bb82e8c/artifacts/file_generation/ttl=63d/rounds/gen18
+Equivalence Claimed: FALSE (no rewritten oracle permitted)

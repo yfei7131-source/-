@@ -1,0 +1,9 @@
+=== PROJECT OMEGA-H / H00-03-R3: Portable G3 Test Suite ===
+[PASS] test_1_abi_version_and_invalid_budgets
+[PASS] test_2_sha256_lock_rejects_missing_and_tampered_oracle
+[PASS] test_3_thread_safety_batch_mt_and_concurrent_engines
+[PASS] test_4_wide_int_fwht_exact_and_bigint_overflow_fallback
+[PASS] test_5_hard_resource_limits_ops_mem_and_wall_timeout
+[PASS] test_6_checkpoint_roundtrip_and_corrupt_rejection
+[PASS] test_7_generate_eos_and_ambiguity_abstention
+Summary: 7/7 PASS

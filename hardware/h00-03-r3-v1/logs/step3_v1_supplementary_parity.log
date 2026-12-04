@@ -1,0 +1,43 @@
+[PASS] Locked Gen-18 module loaded: /home/spark/omega_h00_03_r3_v1_workspace/rounds/gen18/src/omega_uqm_gen18.py
+[PASS] Locked C++ shared library loaded: /home/spark/omega_h00_03_r3_v1_workspace/hardware/h00-03-r3/src/libomega_engine_v2_r2.so (SHA256=145b4e8c67185316ae0538ad23ac7d73881d7c2a5e6ebe13256786e1ca9b0d3d)
+[PASS] Exported 1,280 step-by-step state trajectories to state_trajectories_r3_320x4.csv
+[PASS] Exported bilingual 21,032-step & LRU/CASM stress summary
+[PASS] Exported 16 full 256-dim probability vector comparisons
+[PASS] Exported 685x2 (1,370) discrete rollout parity records
+[PASS] Exported verified-equivalence E2E benchmark arrays
+Summary: ALL H00-03-R3-V1 SUPPLEMENTARY CHECKS PASSED (0 divergences).
+EXIT_CODE_SUPPLEMENTARY=0
+
+=== Minimal First-Divergence Probe (Standard FP64) ===
+{
+  "fp64_semantic_equivalence": true,
+  "first_divergence": null
+}
+EXIT_CODE_PROBE_FP64=0
+
+=== Minimal First-Divergence Probe (Negative Control: --inject-fp32-control) ===
+{
+  "negative_control_fp32_detected": true,
+  "first_divergence": {
+    "online": false,
+    "coherent_mix": false,
+    "precision_mode": 1,
+    "step": 9,
+    "input_byte": 55,
+    "py_state": {
+      "mech": "role_trans",
+      "slot_key": "rt:1853",
+      "alpha": 0.9992927599082473,
+      "p_out": 0.48465718478022835
+    },
+    "cpp_state": {
+      "mech": "role_trans",
+      "slot_key": "rt:1853",
+      "alpha": 0.9992927599082473,
+      "p_out": 0.4846571852009323
+    },
+    "abs_prob_diff": 4.207039716597194e-10,
+    "abs_alpha_diff": 0.0
+  }
+}
+EXIT_CODE_PROBE_FP32_CONTROL=0

@@ -1,0 +1,38 @@
+{
+  "version": "gen21_r1_preregistered_v1",
+  "baseline_commit": "a6b6a05ce21036cdc5abbfcab28ec6f772b92a5b",
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "extra_heldout_seeds": [
+    719,
+    887
+  ],
+  "wake_seed": 2026,
+  "val_seed": 9001,
+  "equal_candidate_budget": {
+    "max_evals": 1800,
+    "max_e2e_cpu_ms": null
+  },
+  "pareto_e2e_cpu_budgets_ms": [
+    2.0,
+    4.0,
+    8.0,
+    12.0,
+    20.0
+  ],
+  "primary_e2e_cpu_budget_ms": 12.0,
+  "max_revision_rounds": 1,
+  "thresholds": {
+    "T1_max_e2e_budget_overruns": 0,
+    "T2_max_neg_transfer_pp_vs_A": 2.5,
+    "T3_min_net_gain_pp_at_12ms_vs_best_AB": 1.0,
+    "T4_min_corrupted_lib_gain_pp_vs_B": 10.0,
+    "T5_unidentifiable_abstain_pct": 100.0,
+    "T6_wp04_separator_pass_pct": 100.0
+  }
+}

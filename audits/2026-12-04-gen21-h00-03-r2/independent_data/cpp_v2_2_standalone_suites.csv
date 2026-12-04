@@ -1,0 +1,8 @@
+suite,total,correct,accuracy,train_ms,eval_ms
+OOD_1_1Hop,125,125,1.0,3.028,3.045
+OOD_2_6Hop,125,125,1.0,2.082,9.772
+OOD_3_LongCopy_CASM,125,125,1.0,8.171,23.349
+OOD_7_Ambiguity_Abstain,125,125,1.0,2.006,2.053
+T5_3Hop_MultiStep,125,125,1.0,2.015,5.589
+OOD_6_Mod11_Historical20,20,2,0.1,2.203,0.331
+Blind_40_Independent,40,40,1.0,2.563,2.185

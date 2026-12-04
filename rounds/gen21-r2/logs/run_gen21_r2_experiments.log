@@ -1,0 +1,82 @@
+=== G1: LOCKED ORIGINAL SOURCES SHA256 & DIRECT GEN-20 VERIFICATION ===
+  G1 Status: PASS_ALL_5_LOCKED_SOURCES_SHA256_VERIFIED
+  Locked Gen-20 Direct Check (125 deep eps): NoLib=3/125, Lib=48/125 (3701.99ms)
+
+=== WAKE-SLEEP TRAINING & EXCHANGEABLE COUNTERFACTUAL CALIBRATION ===
+  Wake CPU: 10.34ms | C Val CPU: 28.68ms | D Val CPU: 54.45ms
+  D Calibrated Posteriors: {'LIB_0': 0.5723, 'LIB_1': 0.3557, 'LIB_2': 0.6595}
+
+=== WP01: UNMODIFIED GEN-21-R1 AUDIT OVERRUN REPRODUCTION (seeds=[42,101,719], 12.0ms) ===
+  R1_Raw_A_MITM_NoLib      | 212/288 (73.61%) | mean_cpu=4.23ms | strict_overruns=3 max_overrun=6.043ms
+  R1_Raw_B_FixedLib        | 215/288 (74.65%) | mean_cpu=4.84ms | strict_overruns=17 max_overrun=4.137ms
+  R1_Raw_C_VOI_Anytime     | 215/288 (74.65%) | mean_cpu=4.02ms | strict_overruns=1 max_overrun=0.208ms
+
+=== WP01: 4ms INPUT STRESS COUNTEREXAMPLES & ISOLATED SUBPROCESS HARD-KILL ===
+  normal_math_4ms                    | R1=   1.56ms (over=False) | R2_Coop= 1.25ms (over=False) | R2_Subproc= 1.63msw
+  historical_5000char_pad_4ms        | R1=  17.41ms (over=True) | R2_Coop= 1.37ms (over=False) | R2_Subproc= 1.68msw
+  adversarial_18k_noisy_delims_4ms   | R1=1248.44ms (over=True) | R2_Coop= 3.80ms (over=False) | R2_Subproc= 4.33msw
+  extreme_100k_char_prompt_4ms       | R1=  14.92ms (over=True) | R2_Coop= 3.70ms (over=False) | R2_Subproc= 4.04msw
+  unsolvable_cubic_mod_4ms           | R1=   3.79ms (over=False) | R2_Coop= 3.75ms (over=False) | R2_Subproc= 3.87msw
+  malformed_control_bytes_4ms        | R1=   0.07ms (over=False) | R2_Coop= 0.05ms (over=False) | R2_Subproc= 0.17msw
+  noncoop_infinite_cpu               | HardKill=True term_wall=5.46ms (cap=6.0ms) ch=ABSTAIN_HARD_SUBPROCESS_KILLED
+  noncoop_sleep_stall                | HardKill=True term_wall=5.28ms (cap=6.0ms) ch=ABSTAIN_HARD_SUBPROCESS_KILLED
+  noncoop_mem_blowup                 | HardKill=False term_wall=0.38ms (cap=20.0ms) ch=ABSTAIN_WORKER_RLIMIT_AS_MEM_GUARD
+
+=== WP02: CONTROLLED 6-FACTOR N3 ROOT-CAUSE ISOLATION (seeds=[42,101,719]) ===
+  0_Ref_A_MITM_NoLib                   | N3=23/36 ( 63.9%,  2.95ms) | All=216/288 ( 75.0%) over=0
+  1_Base_C_Gen21_R1_12ms               | N3= 9/36 ( 25.0%,  8.21ms) | All=219/288 ( 76.0%) over=0
+  2_Factor_NoHistoricalTransfer        | N3= 9/36 ( 25.0%,  8.25ms) | All=220/288 ( 76.4%) over=0
+  3_Factor_RoutingCostCompensated_13ms | N3= 9/36 ( 25.0%,  8.85ms) | All=219/288 ( 76.0%) over=0
+  4_Factor_UnboundedBudget_150ms       | N3= 9/36 ( 25.0%, 41.36ms) | All=220/288 ( 76.4%) over=0
+  5_Model_D_Stratified_VOI_12ms        | N3=23/36 ( 63.9%,  5.40ms) | All=229/288 ( 79.5%) over=0
+
+=== WP03 EXP 1: UNIFIED 12.0ms EQUAL-BUDGET COMPARISON (A vs B vs C vs D) ===
+  A_MITM_NoLib               | 3-Seed Math: 217/288 (75.35%) N3=23/36 cpu=4.08ms over=0 | 5-Seed(600): 472/600 (78.67%±3.84%) N3=42/60 B7=100% over=0
+  B_FixedLib_MITM            | 3-Seed Math: 210/288 (72.92%) N3=16/36 cpu=4.59ms over=1 | 5-Seed(600): 471/600 (78.50%±1.35%) N3=30/60 B7=100% over=2
+  C_Gen21_R1_VOI             | 3-Seed Math: 219/288 (76.04%) N3=9/36 cpu=3.86ms over=0 | 5-Seed(600): 479/600 (79.83%±2.36%) N3=16/60 B7=100% over=0
+  D_Gen21_R2_StratifiedVOI   | 3-Seed Math: 230/288 (79.86%) N3=23/36 cpu=3.99ms over=0 | 5-Seed(600): 503/600 (83.83%±2.70%) N3=42/60 B7=100% over=0
+
+=== WP03 EXP 2: ACCURACY-COST PARETO FRONTIER ([2, 4, 8, 12, 20] ms CPU, seeds=[42,101,719]) ===
+  cap= 2.0ms | A_MITM_NoLib               |  96/288 (33.33%) wr=0 | cpu=1.45ms amort=1.45ms | strict_over=0 max_over=0.0000ms
+  cap= 2.0ms | B_FixedLib_MITM            |  86/288 (29.86%) wr=0 | cpu=1.47ms amort=1.51ms | strict_over=0 max_over=0.0000ms
+  cap= 2.0ms | C_Gen21_R1_VOI             | 103/288 (35.76%) wr=0 | cpu=1.43ms amort=1.57ms | strict_over=0 max_over=0.0000ms
+  cap= 2.0ms | D_Gen21_R2_StratifiedVOI   |  92/288 (31.94%) wr=0 | cpu=1.47ms amort=1.69ms | strict_over=0 max_over=0.0000ms
+  cap= 4.0ms | A_MITM_NoLib               | 132/288 (45.83%) wr=0 | cpu=2.52ms amort=2.52ms | strict_over=0 max_over=0.0000ms
+  cap= 4.0ms | B_FixedLib_MITM            | 169/288 (58.68%) wr=0 | cpu=2.54ms amort=2.58ms | strict_over=0 max_over=0.0000ms
+  cap= 4.0ms | C_Gen21_R1_VOI             | 183/288 (63.54%) wr=0 | cpu=2.27ms amort=2.40ms | strict_over=0 max_over=0.0000ms
+  cap= 4.0ms | D_Gen21_R2_StratifiedVOI   | 174/288 (60.42%) wr=0 | cpu=2.44ms amort=2.66ms | strict_over=0 max_over=0.0000ms
+  cap= 8.0ms | A_MITM_NoLib               | 185/288 (64.24%) wr=0 | cpu=3.48ms amort=3.48ms | strict_over=0 max_over=0.0000ms
+  cap= 8.0ms | B_FixedLib_MITM            | 206/288 (71.53%) wr=0 | cpu=3.69ms amort=3.73ms | strict_over=0 max_over=0.0000ms
+  cap= 8.0ms | C_Gen21_R1_VOI             | 219/288 (76.04%) wr=0 | cpu=3.23ms amort=3.36ms | strict_over=0 max_over=0.0000ms
+  cap= 8.0ms | D_Gen21_R2_StratifiedVOI   | 228/288 (79.17%) wr=0 | cpu=3.41ms amort=3.64ms | strict_over=0 max_over=0.0000ms
+  cap=12.0ms | A_MITM_NoLib               | 215/288 (74.65%) wr=0 | cpu=4.06ms amort=4.06ms | strict_over=0 max_over=0.0000ms
+  cap=12.0ms | B_FixedLib_MITM            | 210/288 (72.92%) wr=0 | cpu=4.56ms amort=4.60ms | strict_over=0 max_over=0.0000ms
+  cap=12.0ms | C_Gen21_R1_VOI             | 219/288 (76.04%) wr=0 | cpu=3.85ms amort=3.98ms | strict_over=0 max_over=0.0000ms
+  cap=12.0ms | D_Gen21_R2_StratifiedVOI   | 229/288 (79.51%) wr=0 | cpu=4.03ms amort=4.26ms | strict_over=0 max_over=0.0000ms
+  cap=20.0ms | A_MITM_NoLib               | 219/288 (76.04%) wr=0 | cpu=4.53ms amort=4.53ms | strict_over=0 max_over=0.0000ms
+  cap=20.0ms | B_FixedLib_MITM            | 227/288 (78.82%) wr=0 | cpu=6.02ms amort=6.05ms | strict_over=2 max_over=0.1735ms
+  cap=20.0ms | C_Gen21_R1_VOI             | 219/288 (76.04%) wr=0 | cpu=5.17ms amort=5.31ms | strict_over=0 max_over=0.0000ms
+  cap=20.0ms | D_Gen21_R2_StratifiedVOI   | 246/288 (85.42%) wr=0 | cpu=4.51ms amort=4.73ms | strict_over=0 max_over=0.0000ms
+
+=== WP03 EXP 3: BRAND-NEW FROZEN BLIND HOLDOUT (seeds=[505,606,707], H1-H6, 12.0ms & 4.0ms) ===
+  Holdout 12.0ms | A_MITM_NoLib               | Solvable: 102/198 (51.52%±6.52%) wr=2 H1=33/45 H6=100% | cpu=5.21ms over=0
+  Holdout 12.0ms | B_FixedLib_MITM            | Solvable: 115/198 (58.08%±7.84%) wr=2 H1=33/45 H6=100% | cpu=5.54ms over=0
+  Holdout 12.0ms | C_Gen21_R1_VOI             | Solvable: 117/198 (59.09%±9.96%) wr=0 H1=34/45 H6=100% | cpu=4.31ms over=0
+  Holdout 12.0ms | D_Gen21_R2_StratifiedVOI   | Solvable: 127/198 (64.14%±7.84%) wr=2 H1=35/45 H6=100% | cpu=4.77ms over=0
+  Holdout  4.0ms | A_MITM_NoLib               | Solvable:  71/198 (35.86%±8.69%) wr=2 H1=26/45 H6=100% | cpu=2.48ms over=0
+  Holdout  4.0ms | B_FixedLib_MITM            | Solvable:  69/198 (34.85%±3.76%) wr=1 H1=20/45 H6=100% | cpu=3.03ms over=0
+  Holdout  4.0ms | C_Gen21_R1_VOI             | Solvable: 113/198 (57.07%±5.75%) wr=0 H1=34/45 H6=100% | cpu=2.31ms over=0
+  Holdout  4.0ms | D_Gen21_R2_StratifiedVOI   | Solvable: 109/198 (55.05%±4.35%) wr=2 H1=30/45 H6=100% | cpu=2.51ms over=0
+
+=== WP03 EXP 4: ADVERSARIAL 8-MACRO CORRUPTED LIBRARY STRESS TEST (12.0ms) ===
+  D Corrupted-8 Posteriors: {'LIB_0': 0.6595, 'LIB_1': 0.3557, 'LIB_2': 0.736, 'BAD_0': 0.3557, 'BAD_1': 0.3557, 'BAD_2': 0.3557, 'BAD_3': 0.219, 'BAD_4': 0.219}
+  R1_Audit_288         | A_MITM_NoLib             | 218/288 (75.69%) wr=0 | cpu=4.04ms over=0
+  R1_Audit_288         | B_FixedLib_Corrupted8    | 210/288 (72.92%) wr=2 | cpu=6.05ms over=0
+  R1_Audit_288         | C_Gen21_R1_Corrupted8    | 227/288 (78.82%) wr=1 | cpu=4.00ms over=0
+  R1_Audit_288         | D_Gen21_R2_Corrupted8    | 227/288 (78.82%) wr=0 | cpu=4.13ms over=0
+  R2_Blind_Holdout_198 | A_MITM_NoLib             | 102/198 (51.52%) wr=2 | cpu=5.22ms over=0
+  R2_Blind_Holdout_198 | B_FixedLib_Corrupted8    |  97/198 (48.99%) wr=8 | cpu=7.62ms over=0
+  R2_Blind_Holdout_198 | C_Gen21_R1_Corrupted8    | 115/198 (58.08%) wr=0 | cpu=4.50ms over=0
+  R2_Blind_Holdout_198 | D_Gen21_R2_Corrupted8    | 127/198 (64.14%) wr=2 | cpu=4.90ms over=0
+
+=== GEN-21-R2 ALL EXPERIMENTS COMPLETE IN 67.87s ===

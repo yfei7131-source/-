@@ -1,0 +1,22 @@
+stress_case,runner,cpu_budget_ms,wall_budget_ms,ext_cpu_ms,ext_wall_ms,strict_cpu_overrun,cpu_overrun_ms,strict_wall_overrun,wall_overrun_ms,output_preview,channel
+normal_math_4ms,Gen21_R1_Raw,4.0,8.0,1.5598,1.5599,False,0.0,False,0.0,57,"OE_R1(add(mul(v0, v0), v1))"
+normal_math_4ms,Gen21_R2_Cooperative,4.0,8.0,1.2512,1.2512,False,0.0,False,0.0,57,"OE_R2(add(mul(v0, v0), v1))"
+normal_math_4ms,Gen21_R2_IsolatedWorker,4.0,8.0,1.5831,1.6278,False,0.0,False,0.0,57,"OE_R2(add(mul(v0, v0), v1))"
+historical_5000char_pad_4ms,Gen21_R1_Raw,4.0,8.0,17.4092,17.4099,True,13.4092,True,9.4099,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+historical_5000char_pad_4ms,Gen21_R2_Cooperative,4.0,8.0,1.3713,1.3714,False,0.0,False,0.0,ghi,SPAN_PROG(sep=' |NEXT| ')
+historical_5000char_pad_4ms,Gen21_R2_IsolatedWorker,4.0,8.0,1.5901,1.6804,False,0.0,False,0.0,ghi,SPAN_PROG(sep=' |NEXT| ')
+adversarial_18k_noisy_delims_4ms,Gen21_R1_Raw,4.0,8.0,1248.4372,1248.7925,True,1244.4372,True,1240.7925,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+adversarial_18k_noisy_delims_4ms,Gen21_R2_Cooperative,4.0,8.0,3.7983,3.7985,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+adversarial_18k_noisy_delims_4ms,Gen21_R2_IsolatedWorker,4.0,8.0,4.0878,4.3343,True,0.0878,False,0.0,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+extreme_100k_char_prompt_4ms,Gen21_R1_Raw,4.0,8.0,14.9242,14.9254,True,10.9242,True,6.9254,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+extreme_100k_char_prompt_4ms,Gen21_R2_Cooperative,4.0,8.0,3.7019,3.7021,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+extreme_100k_char_prompt_4ms,Gen21_R2_IsolatedWorker,4.0,8.0,3.9516,4.0415,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+unsolvable_cubic_mod_4ms,Gen21_R1_Raw,4.0,8.0,3.7937,3.794,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+unsolvable_cubic_mod_4ms,Gen21_R2_Cooperative,4.0,8.0,3.7479,3.748,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+unsolvable_cubic_mod_4ms,Gen21_R2_IsolatedWorker,4.0,8.0,3.7948,3.8689,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_E2E_CPU_BUDGET_EXCEEDED
+malformed_control_bytes_4ms,Gen21_R1_Raw,4.0,8.0,0.0693,0.0696,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_NO_MDL_WINNER
+malformed_control_bytes_4ms,Gen21_R2_Cooperative,4.0,8.0,0.0511,0.0511,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_NO_MDL_WINNER
+malformed_control_bytes_4ms,Gen21_R2_IsolatedWorker,4.0,8.0,0.1384,0.1746,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_NO_MDL_WINNER
+noncoop_infinite_cpu,Gen21_R2_IsolatedWorker,6.0,6.0,4.0,5.4615,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_HARD_SUBPROCESS_KILLED
+noncoop_sleep_stall,Gen21_R2_IsolatedWorker,6.0,6.0,0.05,5.2816,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_HARD_SUBPROCESS_KILLED
+noncoop_mem_blowup,Gen21_R2_IsolatedWorker,20.0,20.0,0.1,0.375,False,0.0,False,0.0,<ABSTAIN>,ABSTAIN_WORKER_RLIMIT_AS_MEM_GUARD

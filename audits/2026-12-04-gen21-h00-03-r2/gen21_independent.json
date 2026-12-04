@@ -1,0 +1,212 @@
+[
+  {
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "model": "MITM_only",
+    "total": 560,
+    "correct": 446,
+    "wrong": 4,
+    "abstain": 110,
+    "ms_per_episode": 2.9494191607142892,
+    "episodes_over_12ms": 39,
+    "groups": {
+      "B1_Unseen_Arity_1_And_3": [
+        100,
+        100,
+        0,
+        0
+      ],
+      "B2_Unseen_Subroutine_Composition": [
+        100,
+        41,
+        3,
+        56
+      ],
+      "B3_Depth_Extrapolation": [
+        100,
+        80,
+        0,
+        20
+      ],
+      "B4_Symbol_Renaming_And_Formats": [
+        80,
+        60,
+        0,
+        20
+      ],
+      "B5_Distribution_Shift": [
+        80,
+        79,
+        0,
+        1
+      ],
+      "B6_NoSharedStructure_NegControl": [
+        100,
+        86,
+        1,
+        13
+      ]
+    }
+  },
+  {
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "model": "Full",
+    "total": 560,
+    "correct": 450,
+    "wrong": 3,
+    "abstain": 107,
+    "ms_per_episode": 4.558786037500002,
+    "episodes_over_12ms": 108,
+    "groups": {
+      "B1_Unseen_Arity_1_And_3": [
+        100,
+        80,
+        0,
+        20
+      ],
+      "B2_Unseen_Subroutine_Composition": [
+        100,
+        69,
+        1,
+        30
+      ],
+      "B3_Depth_Extrapolation": [
+        100,
+        80,
+        0,
+        20
+      ],
+      "B4_Symbol_Renaming_And_Formats": [
+        80,
+        65,
+        1,
+        14
+      ],
+      "B5_Distribution_Shift": [
+        80,
+        76,
+        0,
+        4
+      ],
+      "B6_NoSharedStructure_NegControl": [
+        100,
+        80,
+        1,
+        19
+      ]
+    }
+  },
+  {
+    "seeds": [
+      719,
+      887
+    ],
+    "model": "MITM_only",
+    "total": 224,
+    "correct": 180,
+    "wrong": 0,
+    "abstain": 44,
+    "ms_per_episode": 3.0810807901785564,
+    "episodes_over_12ms": 15,
+    "groups": {
+      "B1_Unseen_Arity_1_And_3": [
+        40,
+        39,
+        0,
+        1
+      ],
+      "B2_Unseen_Subroutine_Composition": [
+        40,
+        19,
+        0,
+        21
+      ],
+      "B3_Depth_Extrapolation": [
+        40,
+        32,
+        0,
+        8
+      ],
+      "B4_Symbol_Renaming_And_Formats": [
+        32,
+        24,
+        0,
+        8
+      ],
+      "B5_Distribution_Shift": [
+        32,
+        32,
+        0,
+        0
+      ],
+      "B6_NoSharedStructure_NegControl": [
+        40,
+        34,
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "seeds": [
+      719,
+      887
+    ],
+    "model": "Full",
+    "total": 224,
+    "correct": 190,
+    "wrong": 0,
+    "abstain": 34,
+    "ms_per_episode": 4.276728446428579,
+    "episodes_over_12ms": 34,
+    "groups": {
+      "B1_Unseen_Arity_1_And_3": [
+        40,
+        32,
+        0,
+        8
+      ],
+      "B2_Unseen_Subroutine_Composition": [
+        40,
+        31,
+        0,
+        9
+      ],
+      "B3_Depth_Extrapolation": [
+        40,
+        32,
+        0,
+        8
+      ],
+      "B4_Symbol_Renaming_And_Formats": [
+        32,
+        31,
+        0,
+        1
+      ],
+      "B5_Distribution_Shift": [
+        32,
+        32,
+        0,
+        0
+      ],
+      "B6_NoSharedStructure_NegControl": [
+        40,
+        32,
+        0,
+        8
+      ]
+    }
+  }
+]

@@ -1,0 +1,7 @@
+[PASS] test_1_wp01_abstain_overruns_never_masked (overrun_ms=2.507ms flagged on <ABSTAIN>)
+[PASS] test_2_wp01_cpu_wall_output_budget_separation (cpu_4ms=3.90ms, wall_kill=6.50ms)
+[PASS] test_3_wp01_4ms_historical_and_adversarial_stress_counterexamples (6/6 within 4.0ms)
+[PASS] test_4_wp01_isolated_subprocess_noncooperative_kill_and_respawn (kills=1, term=5.66ms)
+[PASS] test_5_wp02_stratified_voi_eliminates_n3_negative_transfer (D=8/12 >= A=8/12, overruns=0)
+[PASS] test_6_separators_unidentifiable_and_checkpoint_roundtrip (N5=24/24, B7=15/15, H6=15/15)
+=== ALL 6 GEN-21-R2 AUTOMATED TESTS PASSED ===

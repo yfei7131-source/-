@@ -1,0 +1,5 @@
+=== PROJECT OMEGA-H / H00-03-R3: Strict Original Gen-18 Verification ===
+G1 Gate: BLOCKED (BLOCKED_OFFLINE_MISSING_ORIGINAL_GEN18_FILE)
+Checked path: /mnt/data/r3_repro/original_gen18
+WP02 Status: STOPPED (no rewritten/simulated oracle permitted)
+

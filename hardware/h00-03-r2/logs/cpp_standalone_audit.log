@@ -1,0 +1,14 @@
+=== PROJECT OMEGA-H / H00-03-R2: Standalone C++17 Engine Audit ===
+Structural 625 Regression: 625/625
+  OOD_1_1Hop                  : 125/125 (100.0%)
+  OOD_2_6Hop                  : 125/125 (100.0%)
+  OOD_3_LongCopy_CASM         : 125/125 (100.0%)
+  OOD_7_Ambiguity_Abstain     : 125/125 (100.0%)
+  T5_3Hop_MultiStep           : 125/125 (100.0%)
+  OOD_6_Mod11_Historical20    :   2/ 20 (10.0%)
+  Blind_40_Independent        :  40/ 40 (100.0%)
+Train p50: 13.165 ms (525.19 KB/s)
+Eval Linear p50: 4.806 ms | Coherent Sparse p50: 8.576 ms | Coherent Dense p50: 10.512 ms
+MT 2-core speedup: 1.478x (max_diff=0.0)
+Checkpoint size: 28292 bytes, reload_diff=0.0
+Energy: 能耗尚未实测 (No physical RAPL/power meter in sandbox CPU environment)

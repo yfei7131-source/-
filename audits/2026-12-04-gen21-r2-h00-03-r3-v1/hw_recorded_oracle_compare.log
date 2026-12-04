@@ -1,0 +1,20 @@
+frozen_linear 320 1.1102230246251565e-16 4.163336342344337e-17 320 1.7582124548140186
+frozen_coherent 320 6.217248937900877e-15 4.163336342344337e-17 320 1.7232130278628859
+online_linear 320 3.3306690738754696e-16 5.551115123125783e-16 320 1.6987255542060695
+online_coherent 320 7.327471962526033e-15 7.771561172376096e-16 320 1.6656940695821139
+vectors 16 max L1 8.46793067523638e-15 max tail 5.26998621372278e-15
+{'mode': 'linear', 'suite': 'OOD_1_1Hop', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'linear', 'suite': 'OOD_2_6Hop', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'linear', 'suite': 'OOD_3_LongCopy_CASM', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'linear', 'suite': 'OOD_7_Ambiguity_Abstain', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'linear', 'suite': 'T5_3Hop_MultiStep', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'linear', 'suite': 'OOD_6_Mod11_Historical20', 'total': 20, 'correct': 2, 'recorded': 20, 'matched': 20}
+{'mode': 'linear', 'suite': 'Blind_40_Independent', 'total': 40, 'correct': 40, 'recorded': 5, 'matched': 5}
+{'mode': 'coherent', 'suite': 'OOD_1_1Hop', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'coherent', 'suite': 'OOD_2_6Hop', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'coherent', 'suite': 'OOD_3_LongCopy_CASM', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'coherent', 'suite': 'OOD_7_Ambiguity_Abstain', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'coherent', 'suite': 'T5_3Hop_MultiStep', 'total': 125, 'correct': 125, 'recorded': 5, 'matched': 5}
+{'mode': 'coherent', 'suite': 'OOD_6_Mod11_Historical20', 'total': 20, 'correct': 2, 'recorded': 20, 'matched': 20}
+{'mode': 'coherent', 'suite': 'Blind_40_Independent', 'total': 40, 'correct': 40, 'recorded': 5, 'matched': 5}
+discrete 1370 recorded 100 matched 100

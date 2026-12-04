@@ -1,0 +1,4 @@
+=== PROJECT OMEGA-H / H00-03-R2: First-Divergence Diagnostic ===
+Linear   R2 BPC=2.416716 vs R1-gate-bug BPC=2.370929 (delta=-0.045787)
+Coherent R2 BPC=2.436431 vs R1-gate-bug BPC=2.370929 (delta=-0.065502)
+First divergence step (linear): {'step_index': 5, 'input_byte': 100, 'input_char': "'d'", 'prefix': 'def a', 'mech_id': 6, 'slot_key': 'rt:d3fa', 'h_lit': 0.2498235449018393, 'h_ptr': 0.4342224609373419, 'lit_cnt': 4, 'lit_order': 5, 'r2_alpha': 0.9770552731850712, 'r1_buggy_alpha': 0.32041202129096064, 'r2_p_out': 0.02019158364226091, 'r1_sim_p_out': 0.594677176902326}

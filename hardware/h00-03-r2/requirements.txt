@@ -1,0 +1,3 @@
+numpy>=1.24.0
+# Compiler requirement: g++ >= 11 (tested with g++ 12.2.0, -std=c++17 -O3 -march=native -pthread)
+# Python requirement: Python >= 3.10 (tested with Python 3.11.2)

@@ -1,0 +1,13 @@
+g++ -O1 -g -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -pthread src/omega_engine_v2_r2.cpp tests/test_ckpt_security_asan.cpp -o tests/test_ckpt_security_asan
+./tests/test_ckpt_security_asan
+[PASS] case1_rolepat_len_255 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case2_rolepat_len_13 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case3_n_rt_dos_overflow -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case4_ppmd_cnt_dos -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case5_ppmd_n_it_gt_256 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case6_string_len_uint32_max -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case7_illegal_version_99 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case8_truncated_valid_checksum -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case9_nan_mech_log_odds -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case10_valid_roundtrip_asan -> exact BPC=3.060401909, abstained=1, 0 ASan/UBSan errors
+ASan/UBSan Security Summary: 10/10 PASS

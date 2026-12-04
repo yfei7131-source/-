@@ -1,0 +1,7 @@
+condition,hypothesis_tested,n3_correct,n3_total,n3_acc_pct,n3_mean_cpu_ms,overall_288_correct,overall_288_acc_pct,overall_mean_cpu_ms,strict_cpu_overruns
+0_Ref_A_MITM_NoLib,Reference without library,23,36,63.89,2.954,216,75.0,4.083,0
+1_Base_C_Gen21_R1_12ms,R1 baseline (N3 collapse),9,36,25.0,8.205,219,76.04,3.873,0
+2_Factor_NoHistoricalTransfer,"Uncalibrated Beta(1.5,1.5) + no online updates",9,36,25.0,8.246,220,76.39,3.817,0
+3_Factor_RoutingCostCompensated_13ms,+1.0ms (>25x VOC decision cost),9,36,25.0,8.849,219,76.04,4.013,0
+4_Factor_UnboundedBudget_150ms,12.5x CPU cap: tests budget vs permanent frontier eviction,9,36,25.0,41.357,220,76.39,12.763,0
+5_Model_D_Stratified_VOI_12ms,Fixes frontier eviction + sub-MDL stop + binary VOC gate,23,36,63.89,5.402,229,79.51,4.018,0

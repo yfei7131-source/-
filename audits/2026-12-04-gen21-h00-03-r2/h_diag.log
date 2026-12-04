@@ -1,0 +1,39 @@
+g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror -Wno-error=maybe-uninitialized -fPIC -shared -pthread src/omega_engine_v2_r2.cpp -o src/libomega_engine_v2_r2.so
+In member function 'bool {anonymous}::RolePat::operator==(const {anonymous}::RolePat&) const',
+    inlined from 'constexpr bool std::equal_to<_Tp>::operator()(const _Tp&, const _Tp&) const [with _Tp = {anonymous}::RolePat]' at /usr/include/c++/14/bits/stl_function.h:375:20,
+    inlined from 'bool std::__detail::_Hashtable_base<_Key, _Value, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _Traits>::_M_key_equals(const _Key&, const std::__detail::_Hash_node_value<_Value, typename _Traits::__hash_cached::value>&) const [with _Key = {anonymous}::RolePat; _Value = std::pair<const {anonymous}::RolePat, std::_List_iterator<{anonymous}::ExactLRU<{anonymous}::RolePat, {anonymous}::OrderedCounts<short int>, {anonymous}::RolePatHash>::Node> >; _ExtractKey = std::__detail::_Select1st; _Equal = std::equal_to<{anonymous}::RolePat>; _Hash = {anonymous}::RolePatHash; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; _Traits = std::__detail::_Hashtable_traits<false, false, true>]' at /usr/include/c++/14/bits/hashtable_policy.h:1745:16,
+    inlined from 'std::pair<typename std::__detail::_Insert<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::iterator, bool> std::_Hashtable<_Key, _Value, _Alloc, _ExtractKey, _Equal, _Hash, _RangeHash, _Unused, _RehashPolicy, _Traits>::_M_emplace(std::true_type, _Args&& ...) [with _Args = {{anonymous}::RolePat&, std::_List_iterator<{anonymous}::ExactLRU<{anonymous}::RolePat, {anonymous}::OrderedCounts<short int>, {anonymous}::RolePatHash>::Node>&}; _Key = {anonymous}::RolePat; _Value = std::pair<const {anonymous}::RolePat, std::_List_iterator<{anonymous}::ExactLRU<{anonymous}::RolePat, {anonymous}::OrderedCounts<short int>, {anonymous}::RolePatHash>::Node> >; _Alloc = std::allocator<std::pair<const {anonymous}::RolePat, std::_List_iterator<{anonymous}::ExactLRU<{anonymous}::RolePat, {anonymous}::OrderedCounts<short int>, {anonymous}::RolePatHash>::Node> > >; _ExtractKey = std::__detail::_Select1st; _Equal = std::equal_to<{anonymous}::RolePat>; _Hash = {anonymous}::RolePatHash; _RangeHash = std::__detail::_Mod_range_hashing; _Unused = std::__detail::_Default_ranged_hash; _RehashPolicy = std::__detail::_Prime_rehash_policy; _Traits = std::__detail::_Hashtable_traits<false, false, true>]' at /usr/include/c++/14/bits/hashtable.h:2153:31:
+src/omega_engine_v2_r2.cpp:213:24: warning: '*(const std::array<short int, 12>*)((char*)<unknown> + 10).std::array<short int, 12>::_M_elems[12]' may be used uninitialized [-Wmaybe-uninitialized]
+  213 |             if (pat[i] != o.pat[i]) return false;
+python3 tests/test_h00_03_r2_suite.py
+=== PROJECT OMEGA-H / H00-03-R2: Portable G3 Test Suite ===
+[PASS] test_1_abi_version_and_invalid_budgets
+[PASS] test_2_sha256_lock_rejects_missing_and_tampered_oracle
+[PASS] test_3_thread_safety_batch_mt_and_concurrent_engines
+[PASS] test_4_wide_int_fwht_exact_and_bigint_overflow_fallback
+[PASS] test_5_hard_resource_limits_ops_mem_and_wall_timeout
+[PASS] test_6_checkpoint_roundtrip_and_corrupt_rejection
+[PASS] test_7_generate_eos_and_ambiguity_abstention
+[PASS] test_8_r1_vs_r2_first_divergence_script
+Summary: 8/8 PASS
+
+=== PROJECT OMEGA-H / H00-03-R2: First-Divergence Diagnostic ===
+Linear   R2 BPC=2.416716 vs R1-gate-bug BPC=2.370929 (delta=-0.045787)
+Coherent R2 BPC=2.436431 vs R1-gate-bug BPC=2.370929 (delta=-0.065502)
+First divergence step (linear): {'step_index': 5, 'input_byte': 100, 'input_char': "'d'", 'prefix': 'def a', 'mech_id': 6, 'slot_key': 'rt:d3fa', 'h_lit': 0.2498235449018393, 'h_ptr': 0.4342224609373419, 'lit_cnt': 4, 'lit_order': 5, 'r2_alpha': 0.9770552731850712, 'r1_buggy_alpha': 0.32041202129096064, 'r2_p_out': 0.02019158364226091, 'r1_sim_p_out': 0.594677176902326}
+
+=== PROJECT OMEGA-H / H00-03-R2: Standalone C++17 Engine Audit ===
+Structural 625 Regression: 625/625
+  OOD_1_1Hop                  : 125/125 (100.0%)
+  OOD_2_6Hop                  : 125/125 (100.0%)
+  OOD_3_LongCopy_CASM         : 125/125 (100.0%)
+  OOD_7_Ambiguity_Abstain     : 125/125 (100.0%)
+  T5_3Hop_MultiStep           : 125/125 (100.0%)
+  OOD_6_Mod11_Historical20    :   2/ 20 (10.0%)
+  Blind_40_Independent        :  40/ 40 (100.0%)
+Train p50: 10.117 ms (683.43 KB/s)
+Eval Linear p50: 3.776 ms | Coherent Sparse p50: 7.129 ms | Coherent Dense p50: 9.61 ms
+MT 2-core speedup: 2.169x (max_diff=0.0)
+Checkpoint size: 28292 bytes, reload_diff=0.0
+Energy: 能耗尚未实测 (No physical RAPL/power meter in sandbox CPU environment)
+

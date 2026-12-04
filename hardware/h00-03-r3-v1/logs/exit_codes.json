@@ -1,0 +1,36 @@
+{
+  "task_id": "H00-03-R3-V1",
+  "workspace_root": "/home/spark/omega_h00_03_r3_v1_workspace",
+  "commands": [
+    {
+      "step": "step1_sha256_and_env",
+      "exit_code": 0
+    },
+    {
+      "step": "step2_make_and_g3_regression",
+      "exit_code": 0
+    },
+    {
+      "step": "step2_verify_against_original_gen18_strict",
+      "command": "python3 src/verify_against_original_gen18.py --gen18-root ../../rounds/gen18 --strict",
+      "exit_code": 0
+    },
+    {
+      "step": "step2_run_all_strict",
+      "command": "python3 src/run_all.py --gen18-root ../../rounds/gen18 --strict",
+      "exit_code": 0
+    },
+    {
+      "step": "step3_v1_supplementary_parity",
+      "exit_code": 0
+    },
+    {
+      "step": "step3_minimal_probe_fp64",
+      "exit_code": 0
+    },
+    {
+      "step": "step3_minimal_probe_fp32_negative_control",
+      "exit_code": 0
+    }
+  ]
+}

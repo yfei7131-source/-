@@ -1,0 +1,17 @@
+{'suite': 'audit', 'mode': 'A_MITM_NoLib', 'solvable': 288, 'correct': 192, 'mean_cpu': 4.915344197916666, 'all_cases': 333, 'over': 1, 'tol_over': 1, 'max_over': 0.5539629999999995}
+neg: [('N3_New_NoSharedStructure_NegControl', 23, 36), ('B7_Unidentifiable_And_Adversarial', 45, 45)]
+{'suite': 'audit', 'mode': 'B_FixedLib_MITM', 'solvable': 288, 'correct': 204, 'mean_cpu': 5.645563815972222, 'all_cases': 333, 'over': 6, 'tol_over': 3, 'max_over': 5.488637000000001}
+neg: [('N3_New_NoSharedStructure_NegControl', 13, 36), ('B7_Unidentifiable_And_Adversarial', 45, 45)]
+{'suite': 'audit', 'mode': 'C_Gen21_R1_VOI', 'solvable': 288, 'correct': 217, 'mean_cpu': 4.529173184027778, 'all_cases': 333, 'over': 1, 'tol_over': 1, 'max_over': 0.4034089999999999}
+neg: [('N3_New_NoSharedStructure_NegControl', 9, 36), ('B7_Unidentifiable_And_Adversarial', 45, 45)]
+{'suite': 'audit', 'mode': 'D_BayesMDL_Stratified_VOI', 'solvable': 288, 'correct': 225, 'mean_cpu': 4.542689833333333, 'all_cases': 333, 'over': 4, 'tol_over': 3, 'max_over': 1.2050070000000002}
+neg: [('N3_New_NoSharedStructure_NegControl', 22, 36), ('B7_Unidentifiable_And_Adversarial', 45, 45)]
+{'suite': 'fresh', 'mode': 'A_MITM_NoLib', 'solvable': 198, 'correct': 83, 'mean_cpu': 5.768774742424243, 'all_cases': 243, 'over': 1, 'tol_over': 1, 'max_over': 2.1407690000000006}
+neg: [('H1_New_NoSharedStructure_Depth2_3', 31, 45), ('H6_Unidentifiable_Abstention', 45, 45)]
+{'suite': 'fresh', 'mode': 'B_FixedLib_MITM', 'solvable': 198, 'correct': 115, 'mean_cpu': 5.799222777777777, 'all_cases': 243, 'over': 1, 'tol_over': 1, 'max_over': 0.5192239999999995}
+neg: [('H1_New_NoSharedStructure_Depth2_3', 32, 45), ('H6_Unidentifiable_Abstention', 45, 45)]
+{'suite': 'fresh', 'mode': 'C_Gen21_R1_VOI', 'solvable': 198, 'correct': 112, 'mean_cpu': 4.30828787878788, 'all_cases': 243, 'over': 1, 'tol_over': 1, 'max_over': 1.9321350000000006}
+neg: [('H1_New_NoSharedStructure_Depth2_3', 34, 45), ('H6_Unidentifiable_Abstention', 45, 45)]
+{'suite': 'fresh', 'mode': 'D_BayesMDL_Stratified_VOI', 'solvable': 198, 'correct': 123, 'mean_cpu': 5.212359181818182, 'all_cases': 243, 'over': 0, 'tol_over': 0, 'max_over': 0.0}
+neg: [('H1_New_NoSharedStructure_Depth2_3', 34, 45), ('H6_Unidentifiable_Abstention', 45, 45)]
+AGGREGATION_PROBE 0 1 2.0192

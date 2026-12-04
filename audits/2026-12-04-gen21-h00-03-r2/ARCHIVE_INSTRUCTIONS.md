@@ -1,0 +1,1 @@
+原始文件按仓库路径排列，保留原内容及各自SHA256SUMS。GitHub现有两份GEMINI_TASK.md保留；此包不包含正式下一轮任务书，不应覆盖PROJECT_STATUS、README或ROADMAP。先确认实际main为58f0dfe49dea5f431e6eb02a8afc6145f29375be，合并目录、核验全量文件后提交。审查脚本运行前将 gen21 原始文件复制到脚本旁的 gen21_run 目录；原始文件不要原地执行覆盖。独立结果与原报告分开。

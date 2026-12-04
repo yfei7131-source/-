@@ -1,0 +1,4 @@
+implementation,total,correct,wrong,abstain,acc_pct,ci95_pct,coverage_pct,mean_ext_cpu_ms,mean_ext_wall_ms,total_ext_cpu_ms,total_ext_wall_ms,learn_calib_cpu_ms,amortized_cpu_ms_per_ep,strict_cpu_overruns,tol_cpu_overruns,max_cpu_overrun_ms,strict_wall_overruns,tol_wall_overruns,max_wall_overrun_ms,output_byte_overruns,vm_rss_mb,vm_hwm_mb
+R1_Raw_A_MITM_NoLib,288,212,0,76,73.61,5.39,73.61,4.23,4.231,1218.15,1218.58,0.0,4.23,3,3,6.0429,0,0,0.0,0,37.36,37.36
+R1_Raw_B_FixedLib,288,215,0,73,74.65,5.39,74.65,4.844,4.846,1394.97,1395.61,0.0,4.844,17,17,4.1368,0,0,0.0,0,37.5,37.5
+R1_Raw_C_VOI_Anytime,288,215,0,73,74.65,3.95,74.65,4.02,4.021,1157.73,1158.19,0.0,4.02,1,1,0.2085,0,0,0.0,0,37.57,37.57

@@ -1,0 +1,527 @@
+{
+  "short_train_len": 348,
+  "short_eval_len": 63,
+  "short_eval_ascii": "def add(x, y):\n    return x + y\nSRC:Beta99; pad=11; DST:Beta99\n",
+  "modes": {
+    "linear": {
+      "r2_exact_bpc": 2.416715623938878,
+      "r2_mean_alpha": 0.5018570198203223,
+      "r1_buggy_gate_only_bpc": 2.3709287578360625,
+      "gate_bpc_delta": -0.04578686610281535,
+      "first_divergence_event": {
+        "step_index": 5,
+        "input_byte": 100,
+        "input_char": "'d'",
+        "prefix": "def a",
+        "mech_id": 6,
+        "slot_key": "rt:d3fa",
+        "h_lit": 0.2498235449018393,
+        "h_ptr": 0.4342224609373419,
+        "lit_cnt": 4,
+        "lit_order": 5,
+        "r2_alpha": 0.9770552731850712,
+        "r1_buggy_alpha": 0.32041202129096064,
+        "r2_p_out": 0.02019158364226091,
+        "r1_sim_p_out": 0.594677176902326
+      },
+      "first_20_steps_trace": [
+        {
+          "step": 0,
+          "byte": 100,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.06752873563218391,
+          "p_ptr": 0.00390625,
+          "p_out": 0.06752873563218391,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 1,
+          "byte": 101,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.21428571428571427,
+          "p_ptr": 0.00390625,
+          "p_out": 0.21428571428571427,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 2,
+          "byte": 102,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.75,
+          "p_ptr": 0.00390625,
+          "p_out": 0.75,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 3,
+          "byte": 32,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.75,
+          "p_ptr": 0.00390625,
+          "p_out": 0.75,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 4,
+          "byte": 97,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.75,
+          "p_ptr": 0.00390625,
+          "p_out": 0.75,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 5,
+          "byte": 100,
+          "mech_id": 6,
+          "alpha": 0.97705527,
+          "p_lit": 0.875,
+          "p_ptr": 0.0001176470588235294,
+          "p_out": 0.02019158364226091,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 6,
+          "byte": 100,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 0.875,
+          "p_ptr": 0.97,
+          "p_out": 0.9684912341767044,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 7,
+          "byte": 40,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 0.875,
+          "p_ptr": 0.97,
+          "p_out": 0.9684912341767044,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 8,
+          "byte": 120,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 2.838167678946472e-05,
+          "p_ptr": 0.0001176470588235294,
+          "p_out": 0.00011622936874335658,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 9,
+          "byte": 44,
+          "mech_id": 6,
+          "alpha": 0.99997005,
+          "p_lit": 0.010057471264367816,
+          "p_ptr": 0.97,
+          "p_out": 0.9699712509695599,
+          "h_lit": 7.8,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 10,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98225539,
+          "p_lit": 0.5,
+          "p_ptr": 0.97,
+          "p_out": 0.9616600354897369,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 11,
+          "byte": 121,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 4.879684497117232e-05,
+          "p_ptr": 0.00390625,
+          "p_out": 4.879684497117232e-05,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 12,
+          "byte": 41,
+          "mech_id": 6,
+          "alpha": 0.99997942,
+          "p_lit": 0.010057471264367816,
+          "p_ptr": 0.97,
+          "p_out": 0.9699802432976142,
+          "h_lit": 7.8,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 13,
+          "byte": 58,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.5,
+          "p_ptr": 0.97,
+          "p_out": 0.9642367347062648,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 14,
+          "byte": 10,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.5,
+          "p_ptr": 0.97,
+          "p_out": 0.9642367347062648,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 15,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.5,
+          "p_ptr": 0.97,
+          "p_out": 0.9642367347062648,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 16,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.5,
+          "p_ptr": 0.97,
+          "p_out": 0.9642367347062648,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 17,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 0.875,
+          "p_ptr": 0.97,
+          "p_out": 0.9684912341767044,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 18,
+          "byte": 32,
+          "mech_id": 5,
+          "alpha": 0.07086608,
+          "p_lit": 0.875,
+          "p_ptr": 0.97,
+          "p_out": 0.8817322774913,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 19,
+          "byte": 114,
+          "mech_id": 4,
+          "alpha": 0.22771062,
+          "p_lit": 0.875,
+          "p_ptr": 0.0001176470588235294,
+          "p_out": 0.6757799964115289,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        }
+      ]
+    },
+    "coherent": {
+      "r2_exact_bpc": 2.436431032106391,
+      "r2_mean_alpha": 0.5018570198203223,
+      "r1_buggy_gate_only_bpc": 2.370928757836062,
+      "gate_bpc_delta": -0.06550227427032906,
+      "first_divergence_event": {
+        "step_index": 5,
+        "input_byte": 100,
+        "input_char": "'d'",
+        "prefix": "def a",
+        "mech_id": 6,
+        "slot_key": "rt:d3fa",
+        "h_lit": 0.2498235449018393,
+        "h_ptr": 0.4342224609373419,
+        "lit_cnt": 4,
+        "lit_order": 5,
+        "r2_alpha": 0.9770552731850712,
+        "r1_buggy_alpha": 0.32041202129096064,
+        "r2_p_out": 0.021468992642867304,
+        "r1_sim_p_out": 0.5946771769023237
+      },
+      "first_20_steps_trace": [
+        {
+          "step": 0,
+          "byte": 100,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.06752873563218391,
+          "p_ptr": 0.00390625,
+          "p_out": 0.06752873563218391,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 1,
+          "byte": 101,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.21428571428571427,
+          "p_ptr": 0.00390625,
+          "p_out": 0.21428571428571427,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 2,
+          "byte": 102,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.75,
+          "p_ptr": 0.00390625,
+          "p_out": 0.75,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 3,
+          "byte": 32,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.75,
+          "p_ptr": 0.00390625,
+          "p_out": 0.75,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 4,
+          "byte": 97,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 0.75,
+          "p_ptr": 0.00390625,
+          "p_out": 0.75,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 5,
+          "byte": 100,
+          "mech_id": 6,
+          "alpha": 0.97705527,
+          "p_lit": 0.8749999999999967,
+          "p_ptr": 0.0001176470588235294,
+          "p_out": 0.021468992642867304,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 6,
+          "byte": 100,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 0.8749999999999938,
+          "p_ptr": 0.97,
+          "p_out": 0.9703606816133439,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 7,
+          "byte": 40,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 0.8749999999999942,
+          "p_ptr": 0.97,
+          "p_out": 0.9692552840920726,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 8,
+          "byte": 120,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 2.838167678946488e-05,
+          "p_ptr": 0.0001176470588235294,
+          "p_out": 0.00010551595835026347,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 9,
+          "byte": 44,
+          "mech_id": 6,
+          "alpha": 0.99997005,
+          "p_lit": 0.010057471264367871,
+          "p_ptr": 0.97,
+          "p_out": 0.9690487439539516,
+          "h_lit": 7.8,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 10,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98225539,
+          "p_lit": 0.5000000000000018,
+          "p_ptr": 0.97,
+          "p_out": 0.9536403078368965,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 11,
+          "byte": 121,
+          "mech_id": 0,
+          "alpha": 0.0,
+          "p_lit": 4.879684497117232e-05,
+          "p_ptr": 0.00390625,
+          "p_out": 4.879684497117232e-05,
+          "h_lit": 7.8,
+          "h_ptr": 8.0
+        },
+        {
+          "step": 12,
+          "byte": 41,
+          "mech_id": 6,
+          "alpha": 0.99997942,
+          "p_lit": 0.010057471264367871,
+          "p_ptr": 0.97,
+          "p_out": 0.9692152117570082,
+          "h_lit": 7.8,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 13,
+          "byte": 58,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.5000000000000016,
+          "p_ptr": 0.97,
+          "p_out": 0.9572986363462064,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 14,
+          "byte": 10,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.49999999999999745,
+          "p_ptr": 0.97,
+          "p_out": 0.9606855424162523,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 15,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.49999999999999467,
+          "p_ptr": 0.97,
+          "p_out": 0.958732887174243,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 16,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98773773,
+          "p_lit": 0.5000000000000006,
+          "p_ptr": 0.97,
+          "p_out": 0.959270164021955,
+          "h_lit": 0.999294,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 17,
+          "byte": 32,
+          "mech_id": 6,
+          "alpha": 0.98411825,
+          "p_lit": 0.8750000000000085,
+          "p_ptr": 0.97,
+          "p_out": 0.970293595451996,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 18,
+          "byte": 32,
+          "mech_id": 5,
+          "alpha": 0.07086608,
+          "p_lit": 0.8750000000000085,
+          "p_ptr": 0.97,
+          "p_out": 0.9130883093458179,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        },
+        {
+          "step": 19,
+          "byte": 114,
+          "mech_id": 4,
+          "alpha": 0.22771062,
+          "p_lit": 0.8750000000000064,
+          "p_ptr": 0.0001176470588235294,
+          "p_out": 0.556256473510879,
+          "h_lit": 0.249824,
+          "h_ptr": 0.434222
+        }
+      ]
+    }
+  },
+  "root_causes_fixed_in_r2": [
+    {
+      "id": "RC-1",
+      "module": "FastStrongPPMD::context_entropy_and_count",
+      "r1_bug": "Used discounted (cnt - 0.5) / tot inside Shannon entropy instead of un-discounted cnt / tot.",
+      "r2_fix": "Restored exact un-discounted p = cnt / tot matching omega_uqm_gen18.py lines 206-210."
+    },
+    {
+      "id": "RC-2",
+      "module": "OmegaUQMGen18::_compute_alpha",
+      "r1_bug": "Used invented formula with log1p(ppm_cnt), clamp [-12,12], missing slot_odds, missing boost=4.5 / oov_boost=4.5, missing max(base_odds, 0.2/-0.5).",
+      "r2_fix": "Implemented exact Gen-18 two-branch MDL-Bayes gate (casm_span/atq_graph vs exact_L/role_trans) with [-4,6] delta_h clamp and [-18,18] logit clamp."
+    },
+    {
+      "id": "RC-3",
+      "module": "OmegaUQMGen18::_pointer_predict",
+      "r1_bug": "Normalized scores via Softmax and truncated active symbols to 16.",
+      "r2_fix": "Restored exact linear normalization ptr_dist[k] = 0.97 * (v / tot_s) over full up to 256 active symbols."
+    },
+    {
+      "id": "RC-4",
+      "module": "FastStrongPPMD::predict_prob vs predict_dist",
+      "r1_bug": "Clamped all 256 entries of predict_dist to 1e-12 and renormalized, distorting tails and linear mixing; never used separate 1e-15 predict_prob path.",
+      "r2_fix": "Separated exact predict_prob (1e-15 cutoff, max(1e-12, rem_mass/rem_syms)) and predict_dist (1e-12 cutoff, no entry floor before sum normalization)."
+    },
+    {
+      "id": "RC-5",
+      "module": "verify_against_original_gen18.py",
+      "r1_bug": "Treated py_m.eval_bpc() return value as float instead of (bpc, mean_alpha) tuple.",
+      "r2_fix": "Fixed tuple unpacking and expanded harness to full step/dist/tail/generate/checkpoint/625+20+40-blind verification."
+    }
+  ]
+}

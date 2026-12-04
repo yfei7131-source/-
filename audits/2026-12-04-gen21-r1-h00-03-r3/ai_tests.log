@@ -1,0 +1,6 @@
+[PASS] test_1_wp04_next_record_multibyte_and_ambiguity (12/12 explicit + UTF-8 + 24/24 N5)
+[PASS] test_2_strict_e2e_cpu_budget_zero_overruns (e2e=3.88ms, ch=ABSTAIN_E2E_CPU_BUDGET_EXCEEDED)
+[PASS] test_3_autonomous_voi_gating_and_closed_loop_feedback (stage1_xor=0.73ms, ch=OE_R1(add(1, xor(v0, v1))))
+[PASS] test_4_output_budget_cycle_guard_and_unidentifiable_regression (UTF-8+cycle+15/15 B7)
+[PASS] test_5_resource_guard_rlimit_and_checkpoint_roundtrip (RLIMIT_AS OK, macros=3)
+=== ALL 5 GEN-21-R1 AUTOMATED TESTS PASSED ===

@@ -1,0 +1,113 @@
+{
+  "version": "omega_lpm_gen21_r2_library_v1",
+  "mode": "D_BayesMDL_Stratified_VOI",
+  "subroutines": [
+    {
+      "name": "LIB_0",
+      "arity": 1,
+      "body": {
+        "op": "add",
+        "val": null,
+        "args": [
+          {
+            "op": "param",
+            "val": 0,
+            "args": []
+          },
+          {
+            "op": "param",
+            "val": 0,
+            "args": []
+          }
+        ]
+      },
+      "body_pretty": "add($0, $0)",
+      "prior_bits": 1.8,
+      "gain": 5.0,
+      "body_prim_ops": 1,
+      "support_count": 5,
+      "beta_alpha": 4.95,
+      "beta_beta": 3.7,
+      "invocations": 7,
+      "wins": 3,
+      "marginal_val_wins": 3
+    },
+    {
+      "name": "LIB_1",
+      "arity": 2,
+      "body": {
+        "op": "add",
+        "val": null,
+        "args": [
+          {
+            "op": "LIB_0",
+            "val": null,
+            "args": [
+              {
+                "op": "param",
+                "val": 0,
+                "args": []
+              }
+            ]
+          },
+          {
+            "op": "add",
+            "val": null,
+            "args": [
+              {
+                "op": "param",
+                "val": 0,
+                "args": []
+              },
+              {
+                "op": "param",
+                "val": 1,
+                "args": []
+              }
+            ]
+          }
+        ]
+      },
+      "body_pretty": "add(LIB_0($0), add($0, $1))",
+      "prior_bits": 2.2,
+      "gain": 7.5,
+      "body_prim_ops": 3,
+      "support_count": 3,
+      "beta_alpha": 2.65,
+      "beta_beta": 4.8,
+      "invocations": 7,
+      "wins": 1,
+      "marginal_val_wins": 1
+    },
+    {
+      "name": "LIB_2",
+      "arity": 1,
+      "body": {
+        "op": "mul",
+        "val": null,
+        "args": [
+          {
+            "op": "param",
+            "val": 0,
+            "args": []
+          },
+          {
+            "op": "param",
+            "val": 0,
+            "args": []
+          }
+        ]
+      },
+      "body_pretty": "mul($0, $0)",
+      "prior_bits": 1.8,
+      "gain": 5.0,
+      "body_prim_ops": 1,
+      "support_count": 5,
+      "beta_alpha": 6.1,
+      "beta_beta": 3.15,
+      "invocations": 7,
+      "wins": 4,
+      "marginal_val_wins": 4
+    }
+  ]
+}

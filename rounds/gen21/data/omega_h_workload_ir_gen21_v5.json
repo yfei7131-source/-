@@ -1,0 +1,99 @@
+{
+  "schema_version": "omega_h_workload_ir_gen21_v5",
+  "baseline_commit": "58f0dfe49dea5f431e6eb02a8afc6145f29375be",
+  "generated_date": "2026-12-03",
+  "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+  "python_version": "3.11.2",
+  "physical_energy_measured": false,
+  "energy_note": "能耗尚未实测 (CPU-only offline sandbox without RAPL sensors)",
+  "architecture_frozen": false,
+  "unification_status": "PARTIAL (Episodic Span/k-ary-AST/ATQ share UnifiedHypothesis MDL scoring; Byte-LM FastStrongPPMD+CoherentMix remains separate suffix-trie state space)",
+  "reference_oracle": {
+    "language_domain": "Real_Python_Stdlib_Isolated",
+    "train_bytes": 18000,
+    "test_bytes": 5000,
+    "train_sha16": "243a2e1f851f700a",
+    "test_sha16": "543fe8f87b46f7ea",
+    "train_ms": 160.88,
+    "frozen_eval_ms": 183.318,
+    "frozen_bpc_fp64_oracle": 3.569366379,
+    "online_bpc_fp64_oracle": 2.885248114,
+    "checkpoint_path": "checkpoints/omega_lpm_gen21_python_code.json",
+    "checkpoint_bytes": 368568,
+    "checkpoint_roundtrip_abs_diff": 0.0
+  },
+  "operators": [
+    {
+      "name": "PLOTKIN_ANTI_UNIFICATION_SLEEP_COMPRESSOR",
+      "precision": "Exact AST structural hash + float64 MDL delta",
+      "working_set_bound": "< 512 KB (<= 4 unary/binary hierarchical subroutines)",
+      "measured_train_cpu_ms": 11.126,
+      "measured_sleep_cpu_ms": 9.115,
+      "learned_subroutines": [
+        {
+          "name": "LIB_0",
+          "arity": 1,
+          "body": "mul($0, $0)",
+          "gain_bits": 5.0,
+          "prim_ops": 1,
+          "support": 5
+        },
+        {
+          "name": "LIB_1",
+          "arity": 1,
+          "body": "add($0, $0)",
+          "gain_bits": 5.0,
+          "prim_ops": 1,
+          "support": 5
+        },
+        {
+          "name": "LIB_2",
+          "arity": 2,
+          "body": "add(LIB_1($0), add($0, $1))",
+          "gain_bits": 7.5,
+          "prim_ops": 3,
+          "support": 3
+        }
+      ]
+    },
+    {
+      "name": "MEMOIZED_KARY_OE_SYNTH_WITH_MITM_AND_GCD",
+      "precision": "Exact int64 signature vectors + hash table lookup + math.gcd",
+      "working_set_bound": "< 2 MB per episode (OE bank + residue bank)",
+      "regime_a_budget": {
+        "max_evals": 1800,
+        "max_cpu_ms": null
+      },
+      "regime_b_budget": {
+        "max_evals": 500000,
+        "max_cpu_ms": 12.0,
+        "rlimit_as_mb": 256
+      },
+      "correctness_notes": "Algebraic symmetry/identity pruning + Euclidean GCD congruence + group-inverse MITM + uniqueness & MDL gate"
+    },
+    {
+      "name": "ZERO_PRESET_MDL_SEPARATOR_INDUCER",
+      "precision": "Exact UTF-8 string tokenization + float64 2-part MDL score",
+      "working_set_bound": "< 64 KB",
+      "correctness_notes": "Zero hardcoded separator list; handles ~, ###, :::, <SEP>, multi-byte UTF-8, and detects separator ambiguity"
+    },
+    {
+      "name": "UNIFIED_OUTPUT_BYTE_GUARD",
+      "precision": "Exact byte counter + UTF-8 validity check",
+      "working_set_bound": "< 4 KB",
+      "correctness_notes": "Mandatory on all exits; guarantees len(out) <= max_output_bytes (incl. 0, 1, 2)"
+    },
+    {
+      "name": "CYCLE_SAFE_BOUNDED_ATQ",
+      "precision": "Exact bytes + visited set + bool",
+      "working_set_bound": "< 64 KB (max_window=512, max_edges=256)",
+      "correctness_notes": "Detects cycles and contradictions -> clean <ABSTAIN>"
+    },
+    {
+      "name": "FAST_PPMD_AND_SPARSE_COHERENT_LM",
+      "precision": "float64 oracle",
+      "working_set_bound": "2-8 MB Python (Order 0..5 LRU <= 16,384 ctx/order)",
+      "correctness_notes": "Separate state space from episodic synthesizer; bit-exact checkpoint roundtrip"
+    }
+  ]
+}

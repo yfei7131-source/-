@@ -1,0 +1,5 @@
+domain,train_sources,test_sources,train_bytes,test_bytes,train_sha16,test_sha16,model,frozen_bpc,online_bpc,train_ms,frozen_eval_ms,online_eval_ms,frozen_throughput_kbps,vm_rss_mb,ckpt_bytes,ckpt_roundtrip_abs_diff,status
+Real_Python_Stdlib_Isolated,/usr/lib/python3.11/json/decoder.py;/usr/lib/python3.11/json/encoder.py;/usr/lib/python3.11/csv.py,/usr/lib/python3.11/difflib.py,18000,5000,243a2e1f851f700a,543fe8f87b46f7ea,OmegaLPM_Gen21_CoherentMix,3.569366,2.885248,160.88,183.32,205.28,26.64,58.79,368568,0.0,MEASURED_OK
+Real_Python_Stdlib_Isolated,/usr/lib/python3.11/json/decoder.py;/usr/lib/python3.11/json/encoder.py;/usr/lib/python3.11/csv.py,/usr/lib/python3.11/difflib.py,18000,5000,243a2e1f851f700a,543fe8f87b46f7ea,LZ77_zlib9_Baseline,3.1168,3.4352,0.0,0.0,0.0,0.0,58.79,0,0.0,MEASURED_OK
+Open_Chinese_NL,NONE,NONE,0,0,,,BLOCKED_OFFLINE_NO_OPEN_ZH_CORPUS,-1.0,-1.0,0.0,0.0,0.0,0.0,0.0,0,0.0,BLOCKED_OFFLINE_NO_OPEN_ZH_CORPUS
+Modern_Small_Transformer_Baseline,NONE,NONE,0,0,,,BLOCKED_OFFLINE_NO_TORCH_FRAMEWORK,-1.0,-1.0,0.0,0.0,0.0,0.0,0.0,0,0.0,BLOCKED_OFFLINE_NO_TORCH_FRAMEWORK

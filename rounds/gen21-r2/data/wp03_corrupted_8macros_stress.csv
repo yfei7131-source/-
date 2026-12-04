@@ -1,0 +1,9 @@
+benchmark,model,total,correct,wrong,abstain,acc_pct,ci95_pct,coverage_pct,mean_ext_cpu_ms,mean_ext_wall_ms,total_ext_cpu_ms,total_ext_wall_ms,learn_calib_cpu_ms,amortized_cpu_ms_per_ep,strict_cpu_overruns,tol_cpu_overruns,max_cpu_overrun_ms,strict_wall_overruns,tol_wall_overruns,max_wall_overrun_ms,output_byte_overruns,vm_rss_mb,vm_hwm_mb
+R1_Audit_288,A_MITM_NoLib,288,218,0,70,75.69,5.98,75.69,4.044,4.047,1164.68,1165.6,0.0,4.044,0,0,0.0,0,0,0.0,0,57.71,57.71
+R1_Audit_288,B_FixedLib_Corrupted8,288,210,2,76,72.92,2.59,73.61,6.053,6.063,1743.33,1746.27,10.34,6.089,0,0,0.0,0,0,0.0,0,57.71,57.71
+R1_Audit_288,C_Gen21_R1_Corrupted8,288,227,1,60,78.82,7.91,79.17,3.999,4.003,1151.7,1152.89,34.57,4.119,0,0,0.0,0,0,0.0,0,57.71,57.71
+R1_Audit_288,D_Gen21_R2_Corrupted8,288,227,0,61,78.82,3.95,78.82,4.129,4.133,1189.23,1190.3,75.54,4.392,0,0,0.0,0,0,0.0,0,57.71,57.71
+R2_Blind_Holdout_198,A_MITM_NoLib,198,102,2,94,51.52,6.52,52.53,5.217,5.221,1032.97,1033.76,0.0,5.217,0,0,0.0,0,0,0.0,0,57.71,57.71
+R2_Blind_Holdout_198,B_FixedLib_Corrupted8,198,97,8,93,48.99,4.35,53.03,7.62,7.627,1508.69,1510.21,10.34,7.672,0,0,0.0,0,0,0.0,0,57.71,57.71
+R2_Blind_Holdout_198,C_Gen21_R1_Corrupted8,198,115,0,83,58.08,4.35,58.08,4.5,4.503,891.0,891.57,34.57,4.675,0,0,0.0,0,0,0.0,0,57.71,57.71
+R2_Blind_Holdout_198,D_Gen21_R2_Corrupted8,198,127,2,69,64.14,7.84,65.15,4.903,4.908,970.81,971.77,75.54,5.285,0,0,0.0,0,0,0.0,0,57.71,57.71

@@ -1,0 +1,722 @@
+[
+  {
+    "suite": "audit",
+    "mode": "A_MITM_NoLib",
+    "solvable": 288,
+    "correct": 192,
+    "mean_cpu": 4.915344197916666,
+    "all_cases": 333,
+    "over": 1,
+    "tol_over": 1,
+    "max_over": 0.5539629999999995,
+    "categories": {
+      "B1_Unseen_Arity_1_And_3": {
+        "total": 45,
+        "correct": 36,
+        "wrong": 0,
+        "abstain": 9,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 216.82234000000003
+      },
+      "B2_Unseen_Subroutine_Composition": {
+        "total": 45,
+        "correct": 16,
+        "wrong": 0,
+        "abstain": 29,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 320.88725500000004
+      },
+      "B5_Distribution_Shift": {
+        "total": 36,
+        "correct": 23,
+        "wrong": 0,
+        "abstain": 13,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 163.041486
+      },
+      "B6_NoSharedStructure_NegControl": {
+        "total": 45,
+        "correct": 39,
+        "wrong": 0,
+        "abstain": 6,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 101.894983
+      },
+      "N1_New_Arity4_And_1": {
+        "total": 36,
+        "correct": 28,
+        "wrong": 0,
+        "abstain": 8,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 182.65795199999997
+      },
+      "N2_New_Compositions_And_Depth": {
+        "total": 45,
+        "correct": 27,
+        "wrong": 0,
+        "abstain": 18,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 289.542933
+      },
+      "N3_New_NoSharedStructure_NegControl": {
+        "total": 36,
+        "correct": 23,
+        "wrong": 0,
+        "abstain": 13,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 140.77218
+      },
+      "B7_Unidentifiable_And_Adversarial": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 0.5539629999999995,
+        "cpu": 115.04003399999999
+      }
+    }
+  },
+  {
+    "suite": "audit",
+    "mode": "B_FixedLib_MITM",
+    "solvable": 288,
+    "correct": 204,
+    "mean_cpu": 5.645563815972222,
+    "all_cases": 333,
+    "over": 6,
+    "tol_over": 3,
+    "max_over": 5.488637000000001,
+    "categories": {
+      "B1_Unseen_Arity_1_And_3": {
+        "total": 45,
+        "correct": 36,
+        "wrong": 0,
+        "abstain": 9,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 219.17040699999995
+      },
+      "B2_Unseen_Subroutine_Composition": {
+        "total": 45,
+        "correct": 29,
+        "wrong": 0,
+        "abstain": 16,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 1.1087520000000008,
+        "cpu": 261.8189699999999
+      },
+      "B5_Distribution_Shift": {
+        "total": 36,
+        "correct": 22,
+        "wrong": 0,
+        "abstain": 14,
+        "over": 2,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.10609000000000002,
+        "cpu": 135.49571899999998
+      },
+      "B6_NoSharedStructure_NegControl": {
+        "total": 45,
+        "correct": 37,
+        "wrong": 0,
+        "abstain": 8,
+        "over": 1,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.09457399999999971,
+        "cpu": 242.91525900000005
+      },
+      "N1_New_Arity4_And_1": {
+        "total": 36,
+        "correct": 33,
+        "wrong": 0,
+        "abstain": 3,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 189.12937799999997
+      },
+      "N2_New_Compositions_And_Depth": {
+        "total": 45,
+        "correct": 34,
+        "wrong": 0,
+        "abstain": 11,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 254.65646099999995
+      },
+      "N3_New_NoSharedStructure_NegControl": {
+        "total": 36,
+        "correct": 13,
+        "wrong": 0,
+        "abstain": 23,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 5.488637000000001,
+        "cpu": 322.7361850000002
+      },
+      "B7_Unidentifiable_And_Adversarial": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 0.7643470000000008,
+        "cpu": 113.329133
+      }
+    }
+  },
+  {
+    "suite": "audit",
+    "mode": "C_Gen21_R1_VOI",
+    "solvable": 288,
+    "correct": 217,
+    "mean_cpu": 4.529173184027778,
+    "all_cases": 333,
+    "over": 1,
+    "tol_over": 1,
+    "max_over": 0.4034089999999999,
+    "categories": {
+      "B1_Unseen_Arity_1_And_3": {
+        "total": 45,
+        "correct": 44,
+        "wrong": 0,
+        "abstain": 1,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 160.494741
+      },
+      "B2_Unseen_Subroutine_Composition": {
+        "total": 45,
+        "correct": 28,
+        "wrong": 0,
+        "abstain": 17,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 195.07228099999998
+      },
+      "B5_Distribution_Shift": {
+        "total": 36,
+        "correct": 30,
+        "wrong": 0,
+        "abstain": 6,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 61.03576999999998
+      },
+      "B6_NoSharedStructure_NegControl": {
+        "total": 45,
+        "correct": 37,
+        "wrong": 0,
+        "abstain": 8,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 142.33520299999998
+      },
+      "N1_New_Arity4_And_1": {
+        "total": 36,
+        "correct": 35,
+        "wrong": 0,
+        "abstain": 1,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 151.302085
+      },
+      "N2_New_Compositions_And_Depth": {
+        "total": 45,
+        "correct": 34,
+        "wrong": 0,
+        "abstain": 11,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 287.814682
+      },
+      "N3_New_NoSharedStructure_NegControl": {
+        "total": 36,
+        "correct": 9,
+        "wrong": 0,
+        "abstain": 27,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 0.4034089999999999,
+        "cpu": 306.3471150000001
+      },
+      "B7_Unidentifiable_And_Adversarial": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 111.77500500000002
+      }
+    }
+  },
+  {
+    "suite": "audit",
+    "mode": "D_BayesMDL_Stratified_VOI",
+    "solvable": 288,
+    "correct": 225,
+    "mean_cpu": 4.542689833333333,
+    "all_cases": 333,
+    "over": 4,
+    "tol_over": 3,
+    "max_over": 1.2050070000000002,
+    "categories": {
+      "B1_Unseen_Arity_1_And_3": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 0,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 147.568329
+      },
+      "B2_Unseen_Subroutine_Composition": {
+        "total": 45,
+        "correct": 32,
+        "wrong": 0,
+        "abstain": 13,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 233.80934
+      },
+      "B5_Distribution_Shift": {
+        "total": 36,
+        "correct": 24,
+        "wrong": 0,
+        "abstain": 12,
+        "over": 2,
+        "tol_over": 2,
+        "wall_over": 0,
+        "max_over": 0.48762800000000084,
+        "cpu": 123.31305300000001
+      },
+      "B6_NoSharedStructure_NegControl": {
+        "total": 45,
+        "correct": 38,
+        "wrong": 0,
+        "abstain": 7,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 1.2050070000000002,
+        "cpu": 125.27355999999999
+      },
+      "N1_New_Arity4_And_1": {
+        "total": 36,
+        "correct": 30,
+        "wrong": 0,
+        "abstain": 6,
+        "over": 1,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.14677200000000035,
+        "cpu": 174.094379
+      },
+      "N2_New_Compositions_And_Depth": {
+        "total": 45,
+        "correct": 34,
+        "wrong": 0,
+        "abstain": 11,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 280.25695800000005
+      },
+      "N3_New_NoSharedStructure_NegControl": {
+        "total": 36,
+        "correct": 22,
+        "wrong": 0,
+        "abstain": 14,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 223.97905299999996
+      },
+      "B7_Unidentifiable_And_Adversarial": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 110.42138999999999
+      }
+    }
+  },
+  {
+    "suite": "fresh",
+    "mode": "A_MITM_NoLib",
+    "solvable": 198,
+    "correct": 83,
+    "mean_cpu": 5.768774742424243,
+    "all_cases": 243,
+    "over": 1,
+    "tol_over": 1,
+    "max_over": 2.1407690000000006,
+    "categories": {
+      "H1_New_NoSharedStructure_Depth2_3": {
+        "total": 45,
+        "correct": 31,
+        "wrong": 2,
+        "abstain": 12,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 133.076445
+      },
+      "H2_New_UnseenArity5_And_3_4_Comp": {
+        "total": 45,
+        "correct": 10,
+        "wrong": 0,
+        "abstain": 35,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 2.1407690000000006,
+        "cpu": 502.1735240000001
+      },
+      "H3_Applicable_Knowledge_Counterexamples": {
+        "total": 36,
+        "correct": 11,
+        "wrong": 0,
+        "abstain": 25,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 137.570553
+      },
+      "H4_Inapplicable_Deceptive_Counterexamples": {
+        "total": 36,
+        "correct": 22,
+        "wrong": 3,
+        "abstain": 11,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 133.885984
+      },
+      "H5_Deep_Composition_Guard_And_Boundary": {
+        "total": 36,
+        "correct": 9,
+        "wrong": 0,
+        "abstain": 27,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 235.51089300000004
+      },
+      "H6_Unidentifiable_Abstention": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 111.62917900000002
+      }
+    }
+  },
+  {
+    "suite": "fresh",
+    "mode": "B_FixedLib_MITM",
+    "solvable": 198,
+    "correct": 115,
+    "mean_cpu": 5.799222777777777,
+    "all_cases": 243,
+    "over": 1,
+    "tol_over": 1,
+    "max_over": 0.5192239999999995,
+    "categories": {
+      "H1_New_NoSharedStructure_Depth2_3": {
+        "total": 45,
+        "correct": 32,
+        "wrong": 2,
+        "abstain": 11,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 0.5192239999999995,
+        "cpu": 263.762165
+      },
+      "H2_New_UnseenArity5_And_3_4_Comp": {
+        "total": 45,
+        "correct": 18,
+        "wrong": 0,
+        "abstain": 27,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 399.684803
+      },
+      "H3_Applicable_Knowledge_Counterexamples": {
+        "total": 36,
+        "correct": 18,
+        "wrong": 0,
+        "abstain": 18,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 95.391702
+      },
+      "H4_Inapplicable_Deceptive_Counterexamples": {
+        "total": 36,
+        "correct": 20,
+        "wrong": 2,
+        "abstain": 14,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 210.11093999999997
+      },
+      "H5_Deep_Composition_Guard_And_Boundary": {
+        "total": 36,
+        "correct": 27,
+        "wrong": 0,
+        "abstain": 9,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 179.29649999999992
+      },
+      "H6_Unidentifiable_Abstention": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 109.996967
+      }
+    }
+  },
+  {
+    "suite": "fresh",
+    "mode": "C_Gen21_R1_VOI",
+    "solvable": 198,
+    "correct": 112,
+    "mean_cpu": 4.30828787878788,
+    "all_cases": 243,
+    "over": 1,
+    "tol_over": 1,
+    "max_over": 1.9321350000000006,
+    "categories": {
+      "H1_New_NoSharedStructure_Depth2_3": {
+        "total": 45,
+        "correct": 34,
+        "wrong": 2,
+        "abstain": 9,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 144.88320899999997
+      },
+      "H2_New_UnseenArity5_And_3_4_Comp": {
+        "total": 45,
+        "correct": 25,
+        "wrong": 0,
+        "abstain": 20,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 281.66234800000007
+      },
+      "H3_Applicable_Knowledge_Counterexamples": {
+        "total": 36,
+        "correct": 16,
+        "wrong": 0,
+        "abstain": 20,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 85.23692599999998
+      },
+      "H4_Inapplicable_Deceptive_Counterexamples": {
+        "total": 36,
+        "correct": 19,
+        "wrong": 2,
+        "abstain": 15,
+        "over": 1,
+        "tol_over": 1,
+        "wall_over": 0,
+        "max_over": 1.9321350000000006,
+        "cpu": 160.07959800000006
+      },
+      "H5_Deep_Composition_Guard_And_Boundary": {
+        "total": 36,
+        "correct": 18,
+        "wrong": 0,
+        "abstain": 18,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 181.17891900000004
+      },
+      "H6_Unidentifiable_Abstention": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 111.579084
+      }
+    }
+  },
+  {
+    "suite": "fresh",
+    "mode": "D_BayesMDL_Stratified_VOI",
+    "solvable": 198,
+    "correct": 123,
+    "mean_cpu": 5.212359181818182,
+    "all_cases": 243,
+    "over": 0,
+    "tol_over": 0,
+    "max_over": 0.0,
+    "categories": {
+      "H1_New_NoSharedStructure_Depth2_3": {
+        "total": 45,
+        "correct": 34,
+        "wrong": 2,
+        "abstain": 9,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 186.51715799999988
+      },
+      "H2_New_UnseenArity5_And_3_4_Comp": {
+        "total": 45,
+        "correct": 17,
+        "wrong": 0,
+        "abstain": 28,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 359.6993069999999
+      },
+      "H3_Applicable_Knowledge_Counterexamples": {
+        "total": 36,
+        "correct": 21,
+        "wrong": 0,
+        "abstain": 15,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 130.068171
+      },
+      "H4_Inapplicable_Deceptive_Counterexamples": {
+        "total": 36,
+        "correct": 24,
+        "wrong": 2,
+        "abstain": 10,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 167.8512
+      },
+      "H5_Deep_Composition_Guard_And_Boundary": {
+        "total": 36,
+        "correct": 27,
+        "wrong": 0,
+        "abstain": 9,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 187.91128200000003
+      },
+      "H6_Unidentifiable_Abstention": {
+        "total": 45,
+        "correct": 45,
+        "wrong": 0,
+        "abstain": 45,
+        "over": 0,
+        "tol_over": 0,
+        "wall_over": 0,
+        "max_over": 0.0,
+        "cpu": 112.06105999999998
+      }
+    }
+  }
+]
