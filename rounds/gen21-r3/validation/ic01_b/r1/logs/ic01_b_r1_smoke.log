@@ -1,0 +1,1 @@
+IC01-B-R1 Smoke Verdict: PASS (exit_code=0) | checks={'inproc_exec_once': True, 'inproc_mode_and_conservation': True, 'subproc_exec_once': True, 'subproc_mode_and_conservation': True, 'subproc_no_double_count_sanity': True, 'output_no_adapter_truncation': True, 'm1_tuple_and_sidecar': True, 'memory_and_utf8_passthrough': True}

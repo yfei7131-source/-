@@ -65,3 +65,23 @@
   - Single Smoke run failed on Check 1 (`SMOKE:INPROC_OK`, `exit 1`) with `AdapterSemanticGapError: Child tree ns conservation violated on 'ic01b_inproc_000001': measured=4389 != direct(0) + desc(0)`.
   - Verified against `eb5bf8b:rounds/gen21-r3/metering/src/resource_meter_r3.py:784-795`: in valid `IN_PROCESS` mode, `direct_child_cpu_ns=0`, `child_self_clock_cpu_ns=self_cpu_ns`, `descendants_cpu_ns=ch_delta_ns`, and `measured_cpu_ns=self_cpu_ns+ch_delta_ns`. This is **100% an A03 adapter bug**, not an A02 production defect.
   - Full forensic report & targeted 1-time erratum proposal archived in `ic01_b/IC01_B_REPORT.md` and `ic01_b/data/ic01_b_final_status.json`. Stopped immediately for **GPT** independent review.
+
+
+---
+
+## 6. Gen-21-R3-IC01-B-R1 Incremental Update (Targeted Erratum & Full Dual-Track Execution — 2026-12-04)
+
+- **Authorization & Quota**: User explicitly lifted `REVIEW ONLY` and approved A03's single targeted erratum quota (`1/1`, now **EXHAUSTED**), including the independent review reinforcement on S4b `IN_PROCESS` conservation. `A02` remains frozen at `eb5bf8b16d286205b0780a2752bdd71b647ca364` (`2/2` repair quota unchanged; `extra_repair_quota_approved = false`). `A06` contracts (`5ee825a8`, `7994c577`) unchanged.
+- **New R1 Two-Commit Pair** (appended strictly after historical `fab9bf61 -> 6e4525f4`, zero rewrite/amend):
+  - **`R1_ERRATUM_COMMIT`**: `7f2d09cc0a1e04ed7599be4f5d080d4d613d514c` (pre-execution erratum + 3 patched scripts; `0` bytes changed in `R1_RESULT_COMMIT`).
+  - **`R1_RESULT_COMMIT`**: Archives R1 Smoke (`PASS`, `exit_code=0`, `8/8` checks), Track 1 (`7/10 PASS`, `M3/M4/M5 FAIL`, `exit_code=1`), Track 2 (`S3 PASS`, `S1/S2/S4 FAIL`, `exit_code=1`), `ic01_b/r1/IC01_B_R1_REPORT.md`, `ic01_b/r1/data/ic01_b_r1_final_status.json`, and updated `SHA256SUMS`.
+- **Execution Discipline**: `1×` R1 Smoke (`PASS`) -> exclusive `flock -n /tmp/omega_v3_shared/heavy_bench.lock` on WSL2 ext4 with 5 single-thread BLAS env vars -> `1×` Track 1 + `1 batch` Track 2 -> lock cleanly released (`HOLDER=IDLE`).
+
+### Mandatory Three-Track Status (Gen-21-R3-IC01-B-R1, Strict Non-Substitution)
+| Status Key | Verdict | Summary |
+| :--- | :---: | :--- |
+| **`ORIGINAL_M1_M10`** | **`FAIL` (`BLOCKED`, `7/10`)** | `M1/M2/M6/M7/M8/M9/M10` PASS; `M3/M4/M5` FAIL (`exit_code=1`). `M3/M4/M5` spin preemption = `VALIDATOR_SEMANTIC_CONFLICT` (`HC1`); `M3 sleep25` `comb=4.373ms > 3.5ms` (`child=1.134ms + pmon=3.239ms`) = `VALIDATOR_SEMANTIC_CONFLICT` + `PRODUCTION_DEFECT` (`HC2`). |
+| **`SUPPLEMENT_S1_S4`** | **`FAIL` (`1/4`)** | `S1=FAIL`, `S2=FAIL`, `S3=PASS` (with live-watchdog blind spots in `S3b`/`S3c_2`), `S4=FAIL` (`exit_code=1`). Exact 0-ns conservation `44/44`, subprocess child OS truth `40/40` (`<=0.001ms`), zero orphans `44/44`. `S1/S2` failed on `pmon_gap`/`wall_diff` (`ADAPTER_DEFECT` fresh-fork observer window `~1.2-1.6ms` + `PRODUCTION_DEFECT` `~0.4-0.5ms/ep` unmetered A02 setup/teardown + `PLATFORM_LIMIT` `8.1ms` WSL2 spike); `S4` failed on `S4c` `PRODUCTION_DEFECT` (`resource_meter_r3.py:1550` omits `1.1993ms/ep` of `parent_monitor_cpu_ns` from `amortized_cpu_ms_per_episode` in `SUBPROCESS_ISOLATED`). |
+| **`RESOURCE_CONTROL`** | **`FAIL` (`NON_BLIND_DIAGNOSTIC_ONLY`)** | `8/20` Track 2 formal `PRODUCTION_BUDGET` trials (`s3b c4_w40`, `s3c1 c4_w20`, `s3c2 c4_w20`, `floor_fast_subproc c2_w8`) + `2/6` `S4c` subprocess `4ms` episodes breached combined tolerance. Formal `A/B/C/D` blind NOT executed. Inherited **`G4 FAIL`**, **`H01 HOLD`**, **`Ω-LPM-R2 NOT FROZEN`** unchanged. |
+
+- **Current Status**: **`STOPPED_FOR_GPT_AUDIT`** (all R1 deliverables archived and pushed; zero blind execution, zero Gen-22/H01/Agent/Ω-Q/manufacturing).

@@ -1,0 +1,27 @@
+{
+  "task": "Gen-21-R3-IC01-B-R1",
+  "r1_erratum_commit": "7f2d09cc0a1e04ed7599be4f5d080d4d613d514c",
+  "a02_commit": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+  "lock_file": "/tmp/omega_v3_shared/heavy_bench.lock",
+  "lock_started_utc": "2026-12-04T12:45:28Z",
+  "track1_started_utc": "2026-12-04T12:45:28Z",
+  "track1_finished_utc": "2026-12-04T12:45:29Z",
+  "track1_exit_code": 1,
+  "track2_started_utc": "2026-12-04T12:45:29Z",
+  "track2_finished_utc": "2026-12-04T12:45:31Z",
+  "track2_exit_code": 1,
+  "smoke_exit_code": 0,
+  "env": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  }
+}

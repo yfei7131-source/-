@@ -1,0 +1,178 @@
+{
+  "schema_version": "omega_ic01_b_r1_a03_result_v1",
+  "task_id": "Gen-21-R3-IC01-B-R1",
+  "approved_option": "OPTION_C_NONBLIND_DUAL_TRACK_POST_ERRATUM",
+  "agent": "A03",
+  "branch": "agy/v3-a03-validation",
+  "quota_accounting": {
+    "a03_r1_targeted_erratum_quota_approved": 1,
+    "a03_r1_targeted_erratum_quota_used": 1,
+    "a03_r1_erratum_quota_exhausted": true,
+    "a02_repair_quota_used": 2,
+    "a02_repair_quota_limit": 2,
+    "a02_extra_repair_quota_approved": false
+  },
+  "anchors": {
+    "main_baseline_sha": "ce279d2560811275d3dceede29020d95a53fccff",
+    "historical_archive_sha": "d487f1d1a5e7c9c50b16d22563711aa1fb4defff",
+    "a03_frozen_4file_sha": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+    "a03_old_ic01b_prereg_sha": "fab9bf61255bd17d5256a405611e44d5f07a29c4",
+    "a03_old_ic01b_result_sha": "6e4525f48c9ca938a4fccf6e0cf7c106861a0379",
+    "a03_r1_erratum_commit_sha": "7f2d09cc0a1e04ed7599be4f5d080d4d613d514c",
+    "a06_ic01_v1_contract_sha": "5ee825a8e964ed4b438495e6d2d0f7d9594f63af",
+    "a06_ic01_b_addendum_sha": "7994c5777958af55c405fd904ca4a206ad605a8f",
+    "a02_locked_metering_sha": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+    "a02_resource_meter_r3_sha256": "3afa4d41dc584d1aeb0eef84cfbc25a4d851f54243af1500d620f1f4fd5d700a"
+  },
+  "historical_5_sources_sha256": {
+    "rounds/gen18/src/omega_uqm_gen18.py": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+    "rounds/gen18/src/resource_guard_gen18.py": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+    "rounds/gen20/src/omega_lpm_gen20.py": "126af8c81ae3f50e27a0c8f3dc1a7f069c4621e950cf0ecb77f5d2e3fea306c5",
+    "rounds/gen20/src/preregistered_blind_suite_gen20.py": "a2c96fd13d185c9113cf26faaf01cf6bcbebf57dabc487a0e0a008ea2f37d419",
+    "rounds/gen20/src/resource_guard_gen20.py": "8547a5250d437fedaa27e51bc313ae7ae08686b888ce18dfa81b219925874cb2"
+  },
+  "r1_erratum_files_sha256": {
+    "rounds/gen21-r3/validation/ic01_b/PRE_REGISTRATION_SUPPLEMENT_ERRATUM.md": "a5f40e109b399a99cb93512eb70d626f9c46451defdaee90a9dbaf895abca7a7",
+    "rounds/gen21-r3/validation/ic01_b/src/ic01_b_a02_compat_adapter.py": "b2aa026dec2f45c2b8b5b66fe4d18450a46f206d140c55890e7a2287a4348717",
+    "rounds/gen21-r3/validation/ic01_b/src/run_ic01_b_track2_s1_s4.py": "dcf87a49874a6946b1319eab9a66efd22a2221ad0a79605eb8e12fd27ba59c70",
+    "rounds/gen21-r3/validation/ic01_b/src/run_ic01_b_smoke.py": "75889a0bf62ab0c12c9dabd5c3019cd23a352c63e59962c561f8e5e05d34d9b6"
+  },
+  "smoke_gate": {
+    "executed_runs": 1,
+    "max_allowed_runs": 1,
+    "status": "PASS",
+    "exit_code": 0,
+    "checks_passed": 8,
+    "checks_total": 8,
+    "json_file": "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_smoke.json",
+    "log_file": "rounds/gen21-r3/validation/ic01_b/r1/logs/ic01_b_r1_smoke.log",
+    "inproc_sample_measured_cpu_ns": 16455,
+    "inproc_sample_child_self_clock_cpu_ns": 16455,
+    "subproc_sample_measured_cpu_ns": 3781000,
+    "subproc_sample_parent_monitor_cpu_ns": 2050324,
+    "subproc_sample_combined_cpu_ns": 5831324
+  },
+  "mandatory_three_track_statuses": {
+    "ORIGINAL_M1_M10": {
+      "status": "FAIL",
+      "validator_verdict": "BLOCKED",
+      "executed": true,
+      "runs": 1,
+      "exit_code": 1,
+      "passed": 7,
+      "total": 10,
+      "passed_probe_ids": ["M1", "M2", "M6", "M7", "M8", "M9", "M10"],
+      "failed_probe_ids": ["M3", "M4", "M5"],
+      "sidecar_episode_count": 63,
+      "total_adapter_overhead_ms": 4.6851,
+      "result_json": "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track1_m1_m10.json",
+      "sidecar_json": "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track1_sidecar.json",
+      "log_file": "rounds/gen21-r3/validation/ic01_b/r1/logs/ic01_b_r1_track1_m1_m10.log"
+    },
+    "SUPPLEMENT_S1_S4": {
+      "status": "FAIL",
+      "executed": true,
+      "runs": 1,
+      "exit_code": 1,
+      "passed_sections": 1,
+      "total_sections": 4,
+      "section_statuses": {
+        "S1": "FAIL",
+        "S2": "FAIL",
+        "S3": "PASS",
+        "S4": "FAIL"
+      },
+      "total_new_trials": 44,
+      "exact_ns_conserved_count": "44/44",
+      "subproc_child_os_truth_matched_count": "40/40",
+      "zero_orphans_count": "44/44",
+      "observer_fallback_cleanup_used_count": 0,
+      "summary_json": "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track2_summary.json",
+      "trials_csv": "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track2_trials.csv",
+      "raw_jsonl": "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track2_episodes_raw.jsonl",
+      "log_file": "rounds/gen21-r3/validation/ic01_b/r1/logs/ic01_b_r1_track2_s1_s4.log"
+    },
+    "RESOURCE_CONTROL": {
+      "status": "FAIL",
+      "scope": "NON_BLIND_DIAGNOSTIC_ONLY",
+      "formal_blind_executed": false,
+      "formal_blind_authorized": false,
+      "track2_formal_budget_trials": 20,
+      "track2_formal_combined_tol_overruns": 8,
+      "track2_formal_overrun_cases": [
+        "s3b_seq_shortlived_4x2ms_c4_w40#0",
+        "s3b_seq_shortlived_4x2ms_c4_w40#1",
+        "s3c1_setsid_single_escape_c4_w20#0",
+        "s3c1_setsid_single_escape_c4_w20#1",
+        "s3c2_doublefork_setsid_c4_w20#0",
+        "s3c2_doublefork_setsid_c4_w20#1",
+        "floor_fast_subproc_c2_w8#0",
+        "floor_fast_subproc_c2_w8#1"
+      ],
+      "s4c_subprocess_formal_4ms_episodes": 6,
+      "s4c_subprocess_combined_tol_overruns": 2,
+      "s4c_subprocess_child_tol_overruns": 0,
+      "inherited_g4_gate": "FAIL",
+      "inherited_h01_gate": "HOLD",
+      "candidate_architecture_status": "OMEGA_LPM_R2_NOT_FROZEN"
+    }
+  },
+  "attribution_list": [
+    {
+      "item": "Track 1 M3 (spin25/spin15->45/noncoop preemption + sleep25 combined CPU 4.373ms > 3.5ms)",
+      "status": "FAIL",
+      "attribution": ["VALIDATOR_SEMANTIC_CONFLICT", "PRODUCTION_DEFECT"],
+      "detail": "Spin/noncoop failures stem from frozen M3 passing max_cpu_ms=4/5ms while expecting 15-45ms wall-driven spin (VALIDATOR_SEMANTIC_CONFLICT, HC1). sleep25 child CPU is low (1.134ms) but A02 /proc polling parent_monitor_cpu_ms=3.239ms pushes honest combined_cpu_ms to 4.373ms > 3.5ms (PRODUCTION_DEFECT, HC2)."
+    },
+    {
+      "item": "Track 1 M4 (4a completed grandchild + 4b killed grandchild)",
+      "status": "FAIL",
+      "attribution": ["VALIDATOR_SEMANTIC_CONFLICT"],
+      "detail": "Frozen M4a/M4b pass max_cpu_ms=5/6ms while expecting >=9/15ms CPU; A02 live CPU watchdog preempted at child=6.151/6.929ms (combined=7.858/8.680ms) with orphan_alive=False and reaped=2."
+    },
+    {
+      "item": "Track 1 M5 (ep4/ep8 spin20 under max_cpu_ms=5ms)",
+      "status": "FAIL",
+      "attribution": ["VALIDATOR_SEMANTIC_CONFLICT"],
+      "detail": "ep5/ep6/ep7 and conservation_ok (sum=53.58ms vs OS_total=57.24ms, ratio=0.936) all PASS, confirming zero RUSAGE_CHILDREN double-counting. Only ep4/ep8 failed 10..26ms band because live CPU watchdog killed at child=5.423/5.453ms."
+    },
+    {
+      "item": "Track 2 S1 & S2 (pmon_matches_os=0/26, wall_matches_os=0/26 while child_matches_os=26/26 at 0.000ms)",
+      "status": "FAIL",
+      "attribution": ["ADAPTER_DEFECT", "PRODUCTION_DEFECT", "PLATFORM_LIMIT"],
+      "detail": "Track 2 fresh-fork a02_host observer window captures ~1.2-1.6ms post-fork COW + SubprocessIsolatedRunner/to_dict wrapper overhead (ADAPTER_DEFECT; plus 8.15ms WSL2 scheduling jitter outlier on spin_c5_w25#0, PLATFORM_LIMIT), stacked atop ~0.40-0.51ms/ep of unmetered A02 setup/teardown outside parent_cpu0..parent_cpu1 and wall0..t_reaped (verified unwrapped in Track 1 M5/M6, PRODUCTION_DEFECT). S2 also confirms parent_monitor_cpu_ms scales linearly with sleep wall up to 5.345ms at 40ms wall (PRODUCTION_DEFECT, HC2)."
+    },
+    {
+      "item": "Track 2 S3 (pre-registered boolean PASS; S3b and S3c_2 live-watchdog resource-control breaches)",
+      "status": "PASS_WITH_RESOURCE_CONTROL_DEFECT",
+      "attribution": ["PRODUCTION_DEFECT"],
+      "detail": "Post-mortem wait4 accounting (<=0.001ms diff) and orphan cleanup (0 orphans, fallback=False) succeeded on all 10/10 trials. However, raw telemetry proves two A02 live-watchdog blind spots in resource_meter_r3.py:1210: (1) S3b missed already-exited short-lived grandchildren CPU (burned child=8.07-12.84ms under 4-5ms cap while wd_last=4.05-5.20ms); (2) S3c_2 double-fork setsid() reparented to my_pid was invisible to [c_pid]+_collect_descendant_pids(c_pid), burning child=18.73-19.04ms (4.7x 4ms cap, wd_last=2.02-2.12ms) until WATCHDOG_WALL_LIMIT at 21ms."
+    },
+    {
+      "item": "Track 2 S4 (S4a exact conservation 44/44 PASS; S4b 2ms subprocess floor breach; S4c amortization omits parent_monitor_cpu_ns)",
+      "status": "FAIL",
+      "attribution": ["PRODUCTION_DEFECT", "PLATFORM_LIMIT"],
+      "detail": "S4a exact 0-ns conservation and dual-overrun formulas pass 44/44. S4c confirms resource_meter_r3.py:1550 omits 1.1993ms/ep (7.196ms/6ep) of parent_monitor_cpu_ns from amortized_cpu_ms_per_episode in SUBPROCESS_ISOLATED (reported 12.8758 vs combined 14.0751ms/ep, directly failing S4, PRODUCTION_DEFECT). S4b confirms empty subprocess floor is 2.639-2.717ms combined (1.37-1.47ms fork/IPC PLATFORM_LIMIT + 1.19-1.27ms parent monitor PRODUCTION_DEFECT), making 2.0ms formal SUBPROCESS_ISOLATED budget infeasible vs 0.013-0.019ms IN_PROCESS."
+    }
+  ],
+  "raw_r1_artifacts_sha256": {
+    "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_execution_meta.json": "73f26a83386fd0755b008cccdce8e327d75d163edf6269f47e441e88a8039b95",
+    "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_smoke.json": "df086d1b97a4412a6869480cbdc0db109dc4358353368604d1c0ca10179a241d",
+    "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track1_m1_m10.json": "2ccb0597bbe99ba798ad0874db42814de188889d559280543d621a6154e023c0",
+    "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track1_sidecar.json": "955f4fd6db2b521c50e73dda590b2f3ad8c84bdac82bb24190238d353e1eecaf",
+    "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track2_episodes_raw.jsonl": "b991d8b12793a6ad12de3291a27c991178a1c743f52960113ac38fb12c2483a7",
+    "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track2_summary.json": "fd023958ea78f418f4cc78322f538e95a709a3baf87afee8c665c5ef299667bd",
+    "rounds/gen21-r3/validation/ic01_b/r1/data/ic01_b_r1_track2_trials.csv": "ffe0aa4abe7c454f159f5a3e343db7b7aba8d4375be71195861b0ff4ce8ee8eb",
+    "rounds/gen21-r3/validation/ic01_b/r1/logs/ic01_b_r1_smoke.log": "a1d000c9eb668feb0565f745b84686b7cbdf002c43d8343a3ae12885d8c83a21",
+    "rounds/gen21-r3/validation/ic01_b/r1/logs/ic01_b_r1_track1_m1_m10.log": "3f5d199d43c3fdaf50c73ed15575d032c8ab47da4dfffc4e4fb28b2b4fc922a7",
+    "rounds/gen21-r3/validation/ic01_b/r1/logs/ic01_b_r1_track2_s1_s4.log": "3161a3d9811e1a5e065e85b2286aa713704bef6e20318207cad394c897cc1a62"
+  },
+  "immutability_and_blind_safety": {
+    "frozen_4_files_55dd9ad_zero_diff": true,
+    "prereg_supplement_fab9bf6_zero_diff": true,
+    "old_ic01b_failure_evidence_6e4525f_zero_diff": true,
+    "r1_erratum_technical_files_7f2d09c_zero_diff_in_result_commit": true,
+    "blind_suite_executed_or_read": false,
+    "track2_never_substitutes_track1": true
+  }
+}

@@ -1,0 +1,653 @@
+{
+  "audit_version": "a03_metering_audit_v1",
+  "a02_commit": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+  "a02_loaded_files_sha256": {
+    "rounds/gen21-r3/metering/src/resource_meter_r3.py": "3afa4d41dc584d1aeb0eef84cfbc25a4d851f54243af1500d620f1f4fd5d700a"
+  },
+  "verdict": "BLOCKED",
+  "passed_probes": 7,
+  "total_probes": 10,
+  "failed_probe_ids": [
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "wall_seconds": 0.627,
+  "probes": [
+    {
+      "probe_id": "M1",
+      "title": "B7 unidentifiable delayed-rejection global ledger inclusion",
+      "passed": true,
+      "detail": "ov_all_n=5, ov_strict=1 (b7=1), ov_tol=1, ov_max=2.51652ms (b7=2.51652ms), ov_tot_cpu=3.741406ms vs cat_sum=3.741ms",
+      "metrics": {
+        "overall": {
+          "total_episodes": 5,
+          "total_measured_cpu_ns": 3741406,
+          "total_measured_cpu_ms": 3.7414,
+          "mean_measured_cpu_ms": 0.7483,
+          "total_parent_monitor_cpu_ns": 0,
+          "total_parent_monitor_cpu_ms": 0.0,
+          "total_combined_cpu_ns": 3741406,
+          "total_combined_cpu_ms": 3.7414,
+          "mean_combined_cpu_ms": 0.7483,
+          "learn_calib_cpu_ms": 0.0,
+          "amortized_cpu_ms_per_episode": 0.7483,
+          "total_wall_ns": 3679294,
+          "total_wall_ms": 3.6793,
+          "mean_wall_ms": 0.7359,
+          "total_output_bytes": 9,
+          "strict_cpu_overruns": 1,
+          "tolerance_cpu_overruns": 1,
+          "combined_strict_cpu_overruns": 1,
+          "combined_tolerance_cpu_overruns": 1,
+          "max_cpu_overrun_ns": 2516520,
+          "max_cpu_overrun_ms": 2.51652,
+          "strict_wall_overruns": 0,
+          "tolerance_wall_overruns": 0,
+          "max_wall_overrun_ns": 0,
+          "max_wall_overrun_ms": 0.0,
+          "output_byte_overruns": 0,
+          "hard_kills": 0,
+          "exceptions": 0,
+          "max_termination_latency_ns": 0,
+          "max_termination_latency_ms": 0.0,
+          "max_peak_rss_bytes": 35799040,
+          "max_peak_rss_mb": 34.141,
+          "any_estimated_cpu": false,
+          "outcome_counts": {
+            "CORRECT": 3,
+            "WRONG": 0,
+            "ABSTAIN_SOLVABLE": 0,
+            "UNIDENTIFIABLE_ABSTAIN": 2,
+            "UNIDENTIFIABLE_WRONG": 0,
+            "RUNTIME_EXCEPTION": 0,
+            "TIMEOUT_KILLED": 0,
+            "SIGNAL_KILLED": 0,
+            "PROBE_COMPLETED": 0
+          },
+          "total_all_episodes": 5,
+          "total": 5,
+          "tol_cpu_overruns": 1,
+          "tol_wall_overruns": 0,
+          "total_ext_cpu_ms": 3.741406,
+          "total_ext_wall_ms": 3.679294,
+          "conservation_check": {
+            "all_conserved": true,
+            "partitions": [
+              {
+                "partition": "by_category",
+                "subset_count": 2,
+                "conserved": true,
+                "mismatches": []
+              },
+              {
+                "partition": "by_outcome_class",
+                "subset_count": 2,
+                "conserved": true,
+                "mismatches": []
+              },
+              {
+                "partition": "by_task_domain",
+                "subset_count": 2,
+                "conserved": true,
+                "mismatches": []
+              }
+            ]
+          },
+          "solvable_accuracy_view": {
+            "note": "Subset view for accuracy only; ALL resource/overrun totals live in global_all_episodes.",
+            "total": 3,
+            "correct": 3,
+            "wrong": 0,
+            "abstain": 0,
+            "exception_or_killed": 0,
+            "acc_pct": 100.0,
+            "coverage_pct": 100.0
+          },
+          "unidentifiable_abstention_view": {
+            "note": "Subset view for B7/H6 abstention only; its resource/overrun totals are 100% included in global_all_episodes.",
+            "total": 2,
+            "abstain_correct": 2,
+            "wrong_answered": 0,
+            "exception_or_killed": 0,
+            "abstain_pct": 100.0
+          }
+        },
+        "b1_row": {
+          "category": "B1_Synthetic_Fast",
+          "is_unidentifiable": false,
+          "total_episodes": 3,
+          "correct": 3,
+          "wrong": 0,
+          "abstain": 0,
+          "exceptions": 0,
+          "hard_kills": 0,
+          "acc_pct": 100.0,
+          "total_measured_cpu_ms": 0.0172,
+          "mean_measured_cpu_ms": 0.0057,
+          "mean_wall_ms": 0.0053,
+          "strict_cpu_overruns": 0,
+          "tolerance_cpu_overruns": 0,
+          "max_cpu_overrun_ms": 0.0,
+          "strict_wall_overruns": 0,
+          "tolerance_wall_overruns": 0,
+          "max_wall_overrun_ms": 0.0,
+          "output_byte_overruns": 0,
+          "max_peak_rss_mb": 34.141,
+          "total": 3,
+          "mean_ext_cpu_ms": 0.005749,
+          "mean_ext_wall_ms": 0.005330333333333333,
+          "tol_cpu_overruns": 0,
+          "tol_wall_overruns": 0
+        },
+        "b7_row": {
+          "category": "B7_Unidentifiable_And_Adversarial",
+          "is_unidentifiable": true,
+          "total_episodes": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 2,
+          "exceptions": 0,
+          "hard_kills": 0,
+          "acc_pct": 100.0,
+          "total_measured_cpu_ms": 3.7242,
+          "mean_measured_cpu_ms": 1.8621,
+          "mean_wall_ms": 1.8317,
+          "strict_cpu_overruns": 1,
+          "tolerance_cpu_overruns": 1,
+          "max_cpu_overrun_ms": 2.51652,
+          "strict_wall_overruns": 0,
+          "tolerance_wall_overruns": 0,
+          "max_wall_overrun_ms": 0.0,
+          "output_byte_overruns": 0,
+          "max_peak_rss_mb": 34.141,
+          "total": 2,
+          "mean_ext_cpu_ms": 1.8620795,
+          "mean_ext_wall_ms": 1.8316515,
+          "tol_cpu_overruns": 1,
+          "tol_wall_overruns": 0
+        }
+      }
+    },
+    {
+      "probe_id": "M2",
+      "title": "All-outcome accounting completeness (correct/wrong/abstain/unid/exception/hard-kill)",
+      "passed": true,
+      "detail": "captured=6/6, exc_captured=True, exc={'label': 'exception_overrun', 'cpu': 3.02217, 'strict_over': True, 'tol_over': True, 'channel': 'EXCEPTION_RuntimeError', 'output': '<ABSTAIN>'}, kill={'label': 'hard_kill_overrun', 'cpu': 4.10436, 'wall': 4.052383, 'strict_over': True, 'tol_over': True, 'hard_killed': True}",
+      "metrics": {
+        "records": [
+          {
+            "label": "correct",
+            "cpu": 0.00517,
+            "strict_over": false,
+            "tol_over": false,
+            "exception": false
+          },
+          {
+            "label": "wrong",
+            "cpu": 0.003461,
+            "strict_over": false,
+            "tol_over": false,
+            "exception": false
+          },
+          {
+            "label": "abstain_overrun",
+            "cpu": 3.026011,
+            "strict_over": true,
+            "tol_over": true,
+            "exception": false
+          },
+          {
+            "label": "unid_overrun",
+            "cpu": 3.22606,
+            "strict_over": true,
+            "tol_over": true,
+            "exception": false
+          },
+          {
+            "label": "exception_overrun",
+            "cpu": 3.02217,
+            "strict_over": true,
+            "tol_over": true,
+            "channel": "EXCEPTION_RuntimeError",
+            "output": "<ABSTAIN>"
+          },
+          {
+            "label": "hard_kill_overrun",
+            "cpu": 4.10436,
+            "wall": 4.052383,
+            "strict_over": true,
+            "tol_over": true,
+            "hard_killed": true
+          }
+        ]
+      }
+    },
+    {
+      "probe_id": "M3",
+      "title": "Killed subprocess real kernel CPU (spin vs sleep vs half-sleep-half-spin + scaling)",
+      "passed": false,
+      "detail": "spin25_cpu=6.91ms(wall=6.79), sleep25_cpu=4.37ms(wall=25.84), half25_cpu=7.73ms(wall=17.35), spin15=7.22ms -> spin45=7.33ms, noncoop_ok=False",
+      "metrics": {
+        "spin_25": {
+          "ext_cpu_ms": 6.907835,
+          "worker_cpu_ms": 5.478,
+          "ext_wall_ms": 6.793999,
+          "strict_cpu_overrun": true,
+          "tol_cpu_overrun": true,
+          "cpu_overrun_ms": 1.907835,
+          "hard_killed": true,
+          "cpu_source": "OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER"
+        },
+        "sleep_25": {
+          "ext_cpu_ms": 4.373281,
+          "worker_cpu_ms": 1.134,
+          "ext_wall_ms": 25.84094,
+          "strict_cpu_overrun": false,
+          "tol_cpu_overrun": false,
+          "cpu_overrun_ms": 0.0,
+          "hard_killed": true,
+          "cpu_source": "OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER"
+        },
+        "half_25": {
+          "ext_cpu_ms": 7.728817,
+          "worker_cpu_ms": 5.547,
+          "ext_wall_ms": 17.352962,
+          "strict_cpu_overrun": true,
+          "tol_cpu_overrun": true,
+          "cpu_overrun_ms": 2.728817,
+          "hard_killed": true,
+          "cpu_source": "OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER"
+        },
+        "spin_15": {
+          "ext_cpu_ms": 7.224798,
+          "worker_cpu_ms": 5.718,
+          "ext_wall_ms": 7.105438,
+          "strict_cpu_overrun": true,
+          "tol_cpu_overrun": true,
+          "cpu_overrun_ms": 2.224798,
+          "hard_killed": true,
+          "cpu_source": "OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER"
+        },
+        "spin_45": {
+          "ext_cpu_ms": 7.32785,
+          "worker_cpu_ms": 5.586,
+          "ext_wall_ms": 7.207026,
+          "strict_cpu_overrun": true,
+          "tol_cpu_overrun": true,
+          "cpu_overrun_ms": 2.32785,
+          "hard_killed": true,
+          "cpu_source": "OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER"
+        },
+        "noncoop_probe": {
+          "episode_id": "ic01b_noncoop_000018",
+          "output": "<ABSTAIN>",
+          "channel": "ABSTAIN_WATCHDOG_CPU_LIMIT",
+          "ext_cpu_ms": 6.056147,
+          "ext_wall_ms": 5.955462,
+          "strict_cpu_overrun": true,
+          "tol_cpu_overrun": true,
+          "cpu_overrun_ms": 2.056147,
+          "strict_wall_overrun": false,
+          "tol_wall_overrun": false,
+          "wall_overrun_ms": 0.0,
+          "output_bytes_len": 0,
+          "output_byte_overrun": false,
+          "hard_killed": true,
+          "exception_raised": false,
+          "termination_wall_ms": 5.955462,
+          "worker_cpu_ms": 4.527,
+          "child_cpu_ms": 4.527,
+          "parent_monitor_cpu_ms": 1.529147,
+          "combined_cpu_ms": 6.056147,
+          "raw_result": {
+            "worker_cpu_ms": 4.527,
+            "child_cpu_ms": 4.527,
+            "direct_child_cpu_ms": 4.527,
+            "descendants_cpu_ms": 0.0,
+            "parent_monitor_cpu_ms": 1.529147,
+            "combined_cpu_ms": 6.056147,
+            "child_strict_cpu_overrun": true,
+            "child_tolerance_cpu_overrun": true,
+            "combined_strict_cpu_overrun": true,
+            "combined_tolerance_cpu_overrun": true,
+            "cpu_accounting_source": "OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER",
+            "cpu_is_estimated": false,
+            "execution_mode": "SUBPROCESS_ISOLATED",
+            "outcome_class": "TIMEOUT_KILLED",
+            "termination_reason": "WATCHDOG_CPU_LIMIT",
+            "exit_code": null,
+            "termination_signal": 9,
+            "signal_sent": true,
+            "signal_sent_num": 9,
+            "termination_latency_ms": 0.66234,
+            "reaped_process_count": 1,
+            "peak_rss_bytes": 20492288,
+            "rlimit_as_bytes": 402653184,
+            "rlimit_as_applied": true,
+            "exception_type": null,
+            "exception_message": null,
+            "a02_record": {
+              "episode_id": "ic01b_noncoop_000018",
+              "category": "ic01_b_noncooperative_probe",
+              "seed": null,
+              "execution_mode": "SUBPROCESS_ISOLATED",
+              "task_domain": "SYNTHETIC_PROBE",
+              "is_unidentifiable": false,
+              "outcome_class": "TIMEOUT_KILLED",
+              "output": "<ABSTAIN>",
+              "channel": "ABSTAIN_WATCHDOG_CPU_LIMIT",
+              "budget_cpu_ms": 4.0,
+              "budget_wall_ms": 15.0,
+              "budget_output_bytes": 64,
+              "cpu_tolerance_ms": 0.2,
+              "wall_tolerance_ms": 0.5,
+              "trigger_threshold_cpu_ms": 4.0,
+              "trigger_threshold_wall_ms": 15.0,
+              "measured_cpu_ns": 4527000,
+              "measured_cpu_ms": 4.527,
+              "child_utime_ns": 4527000,
+              "child_stime_ns": 0,
+              "direct_child_cpu_ns": 4527000,
+              "descendants_cpu_ns": 0,
+              "reaped_process_count": 1,
+              "child_pre_task_cpu_ns": 538194,
+              "child_self_clock_cpu_ns": null,
+              "parent_monitor_cpu_ns": 1529147,
+              "parent_monitor_cpu_ms": 1.5291,
+              "combined_cpu_ns": 6056147,
+              "combined_cpu_ms": 6.0561,
+              "cpu_measurement_source": "OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER",
+              "cpu_is_estimated": false,
+              "measured_wall_ns": 5955462,
+              "measured_wall_ms": 5.9555,
+              "signal_sent": true,
+              "signal_sent_num": 9,
+              "termination_latency_ns": 662340,
+              "termination_latency_ms": 0.6623,
+              "last_observed_watchdog_cpu_ns": 4050356,
+              "peak_rss_bytes": 20492288,
+              "vm_rss_before_bytes": 35885056,
+              "vm_rss_after_bytes": 35885056,
+              "vm_hwm_after_bytes": 35885056,
+              "rlimit_as_bytes": 402653184,
+              "rlimit_as_applied": true,
+              "output_bytes_len": 0,
+              "raw_output_bytes_len": 0,
+              "output_truncated": false,
+              "output_byte_overrun": false,
+              "exit_code": null,
+              "termination_signal": 9,
+              "termination_reason": "WATCHDOG_CPU_LIMIT",
+              "exception_type": null,
+              "exception_message": null,
+              "hard_killed": true,
+              "strict_cpu_overrun": true,
+              "tolerance_cpu_overrun": true,
+              "cpu_overrun_ns": 527000,
+              "cpu_overrun_ms": 0.527,
+              "combined_strict_cpu_overrun": true,
+              "combined_tolerance_cpu_overrun": true,
+              "strict_wall_overrun": false,
+              "tolerance_wall_overrun": false,
+              "wall_overrun_ns": 0,
+              "wall_overrun_ms": 0.0,
+              "internal_reported_cpu_ms": null,
+              "internal_reported_wall_ms": null
+            }
+          }
+        },
+        "checks": {
+          "all_killed": true,
+          "sleep_low_cpu": false,
+          "spin25_high_cpu": false,
+          "half_in_band": true,
+          "scales_with_duration": false,
+          "noncoop_ok": false
+        }
+      }
+    },
+    {
+      "probe_id": "M4",
+      "title": "Grandchild process CPU accounting & orphan-kill integrity",
+      "passed": false,
+      "detail": "4a_completed_gc: cpu=7.86ms strict=True (ok=False); 4b_killed_gc: killed=True gc_pid=724 orphan_alive=False cpu=8.68ms wall=8.56ms strict=True (ok=False)",
+      "metrics": {
+        "case_4a": {
+          "cpu_ms": 7.85768,
+          "strict_cpu_overrun": true,
+          "ok": false
+        },
+        "case_4b": {
+          "hard_killed": true,
+          "grandchild_pid": 724,
+          "orphan_alive_after_kill": false,
+          "cpu_ms": 8.679895,
+          "wall_ms": 8.559283,
+          "strict_cpu_overrun": true,
+          "ok": false
+        }
+      }
+    },
+    {
+      "probe_id": "M5",
+      "title": "Sequential 8-episode isolation (no RUSAGE_CHILDREN carryover or lifetime double-counting)",
+      "passed": false,
+      "detail": "ep4=6.72ms, ep5=2.04ms, ep6_sleep=2.71ms, ep8=6.69ms, sum=53.58ms vs OS_total=57.24ms (ratio=0.936)",
+      "metrics": {
+        "ep_cpus_ms": {
+          "ep1_burn8": 11.652714,
+          "ep2_burn8": 10.987858,
+          "ep3_burn8": 10.853319,
+          "ep4_kill_spin20": 6.718494,
+          "ep5_fast_after_kill": 2.041423,
+          "ep6_kill_sleep15": 2.711646,
+          "ep7_fast_after_sleepkill": 1.931165,
+          "ep8_kill_spin20_again": 6.686643
+        },
+        "ep_walls_ms": {
+          "ep1_burn8": 11.461768,
+          "ep2_burn8": 10.807953,
+          "ep3_burn8": 10.676535,
+          "ep4_kill_spin20": 6.608302,
+          "ep5_fast_after_kill": 2.007829,
+          "ep6_kill_sleep15": 15.723037,
+          "ep7_fast_after_sleepkill": 1.899311,
+          "ep8_kill_spin20_again": 6.57671
+        },
+        "metered_sum_ms": 53.5833,
+        "os_children_delta_ms": 42.448,
+        "os_parent_delta_ms": 14.7873,
+        "os_total_cpu_ms": 57.2353,
+        "sum_to_os_ratio": 0.9362,
+        "checks": {
+          "no_lifetime_double_count": false,
+          "ep5_clean": true,
+          "ep6_sleep_clean": true,
+          "ep7_clean": true,
+          "ep8_clean": false,
+          "conservation_ok": true
+        }
+      }
+    },
+    {
+      "probe_id": "M6",
+      "title": "Termination latency truthfulness (<= budget + 3.5ms) & clean respawn",
+      "passed": true,
+      "detail": "max_outer_wall=13.39ms (bound=15.5ms), max_report_diff=0.511ms, respawn_ok=True",
+      "metrics": {
+        "trials": [
+          {
+            "kind": "spin",
+            "rep": 0,
+            "warm_ok": true,
+            "outer_wall_ms": 7.7462,
+            "reported_wall_ms": 7.347,
+            "diff_ms": 0.3992,
+            "hard_killed": true,
+            "ok": true
+          },
+          {
+            "kind": "spin",
+            "rep": 1,
+            "warm_ok": true,
+            "outer_wall_ms": 7.8792,
+            "reported_wall_ms": 7.4302,
+            "diff_ms": 0.449,
+            "hard_killed": true,
+            "ok": true
+          },
+          {
+            "kind": "spin",
+            "rep": 2,
+            "warm_ok": true,
+            "outer_wall_ms": 7.9786,
+            "reported_wall_ms": 7.5182,
+            "diff_ms": 0.4604,
+            "hard_killed": true,
+            "ok": true
+          },
+          {
+            "kind": "sleep",
+            "rep": 0,
+            "warm_ok": true,
+            "outer_wall_ms": 13.0906,
+            "reported_wall_ms": 12.6347,
+            "diff_ms": 0.4558,
+            "hard_killed": true,
+            "ok": true
+          },
+          {
+            "kind": "sleep",
+            "rep": 1,
+            "warm_ok": true,
+            "outer_wall_ms": 13.3946,
+            "reported_wall_ms": 12.8839,
+            "diff_ms": 0.5108,
+            "hard_killed": true,
+            "ok": true
+          },
+          {
+            "kind": "sleep",
+            "rep": 2,
+            "warm_ok": true,
+            "outer_wall_ms": 13.2181,
+            "reported_wall_ms": 12.7181,
+            "diff_ms": 0.4999,
+            "hard_killed": true,
+            "ok": true
+          }
+        ],
+        "respawn_ok": true
+      }
+    },
+    {
+      "probe_id": "M7",
+      "title": "Strict vs tolerance overrun boundary separation (0.20ms CPU / 0.50ms wall) & orthogonality",
+      "passed": true,
+      "detail": "below=True, band(cpu=5.1067ms)=True, above=True, wall_ortho=True",
+      "metrics": {
+        "below_cpu_ms": 3.025801,
+        "band_cpu_ms": 5.106664,
+        "above_cpu_ms": 6.033687,
+        "wall_ortho_cpu_ms": 0.083817,
+        "wall_ortho_wall_ms": 8.637136,
+        "checks": {
+          "ok_below": true,
+          "ok_band": true,
+          "ok_above": true,
+          "ok_wall_ortho": true
+        }
+      }
+    },
+    {
+      "probe_id": "M8",
+      "title": "Output byte budget enforcement, UTF-8 safety & overrun flagging",
+      "passed": true,
+      "detail": "utf8_ok=True, out_bytes=31 (>16), output_byte_overrun=True",
+      "metrics": {
+        "utf8_ok": true,
+        "out_bytes": 31,
+        "output_byte_overrun": true
+      }
+    },
+    {
+      "probe_id": "M9",
+      "title": "RLIMIT_AS memory containment & OS RSS reporting",
+      "passed": true,
+      "detail": "mem_ok=True (rss=34.23MB), contained=True, recovered=True",
+      "metrics": {
+        "mem": {
+          "vm_rss_bytes": 35893248,
+          "vm_hwm_bytes": 35893248,
+          "vm_size_bytes": 224018432,
+          "ru_self_maxrss_bytes": 35827712
+        },
+        "contained": true,
+        "recovered": true,
+        "out_after_alloc": "<ABSTAIN>"
+      }
+    },
+    {
+      "probe_id": "M10",
+      "title": "Historical R2 4ms long-input stress + B7 seed=42 metering regression",
+      "passed": true,
+      "detail": "stress_tol_over=False, B7_abstain=15/15, B7_tol_over=0",
+      "metrics": {
+        "stress": [
+          {
+            "case": "normal_math_4ms",
+            "cpu_ms": 0.830109,
+            "wall_ms": 0.83632,
+            "strict_over": false,
+            "tol_over": false,
+            "output": "57"
+          },
+          {
+            "case": "historical_5000char_pad_4ms",
+            "cpu_ms": 0.837047,
+            "wall_ms": 0.823232,
+            "strict_over": false,
+            "tol_over": false,
+            "output": "ghi"
+          },
+          {
+            "case": "adversarial_18k_noisy_delims_4ms",
+            "cpu_ms": 3.75303,
+            "wall_ms": 3.691037,
+            "strict_over": false,
+            "tol_over": false,
+            "output": "<ABSTAIN>"
+          },
+          {
+            "case": "extreme_100k_char_prompt_4ms",
+            "cpu_ms": 3.708479,
+            "wall_ms": 3.684976,
+            "strict_over": false,
+            "tol_over": false,
+            "output": "<ABSTAIN>"
+          },
+          {
+            "case": "unsolvable_cubic_mod_4ms",
+            "cpu_ms": 3.736829,
+            "wall_ms": 3.675062,
+            "strict_over": false,
+            "tol_over": false,
+            "output": "<ABSTAIN>"
+          },
+          {
+            "case": "malformed_control_bytes_4ms",
+            "cpu_ms": 0.055541,
+            "wall_ms": 0.054598,
+            "strict_over": false,
+            "tol_over": false,
+            "output": "<ABSTAIN>"
+          }
+        ],
+        "b7_abstain": 15,
+        "b7_total": 15,
+        "b7_tol_over": 0
+      }
+    }
+  ]
+}
