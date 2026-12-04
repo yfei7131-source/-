@@ -1,0 +1,4309 @@
+{
+  "schema_version": "omega_h_pre02_compute_requirements_v1",
+  "stage": "H00-LPM-R2-PRE02",
+  "owner_window": "A05",
+  "branch": "agy/v3-a05-workload",
+  "fixed_input_baselines": {
+    "main": "ce279d2560811275d3dceede29020d95a53fccff",
+    "A05_workload_baseline": "e986c67268ee62e1ea1143fc205fdc3fee3c7051",
+    "A04_gen18_oracle_baseline": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+    "A02_metering_baseline": "3af4d9027465843081bcf205e14ac95c87e32b86"
+  },
+  "inherited_a05_artifacts_sha256": {
+    "data/omega_h_workload_ir_lpm_r2_v6.json": "e4047946dce4245aefdd928c516555451f9023fb0d5a068b5cf181d83bcf5619",
+    "data/channel_a_deterministic_counts.csv": "f8c4d07dbb2ef94105d8a7a7f5b54c9e40b28ff01c2870bf1b390446f854caff",
+    "data/channel_b_memory_footprint.csv": "2de5d977bab82f5d70f660ceef4aafa2431041801bdf0af24d0d62e9ac01fd7e",
+    "data/channel_c_timing_summary.csv": "1469afe1e9d8433bbd6563d70eaf57c42bedb634f3d543fcf7d89c0af85450f4",
+    "data/channel_c_python_vs_intrinsic.csv": "faefe411240886e577af34c9cb27cf5966a1db3b8cc7735b4591a09316de2023"
+  },
+  "governance_and_scope_locks": {
+    "target_product_vision": "Autonomous AI Compute Server (NOT generic server assembly and NOT a single preset ASIC)",
+    "g5_gate": "HOLD",
+    "h01_gate": "HOLD",
+    "a03_perf_exclusivity_respected": true,
+    "new_perf_benchmarks_executed": false,
+    "gen18_results_applied_to_lpm_r2": false,
+    "logical_bytes_equated_to_dram_bandwidth": false,
+    "microkernel_gap_claimed_as_e2e_speedup": false,
+    "provenance_tiers_definition": {
+      "MEASURED": "Directly measured in locked A05 (e986c67) or A02 (3af4d90) / A04 (e38dfcb) empirical runs.",
+      "SOURCE_DERIVED": "Exact mathematical/algebraic count or logical byte payload derived deterministically from source code and measured Channel A/B counters.",
+      "MODEL_ESTIMATED": "Estimated from isolated micro-kernel floors, analytical scaling formulas, or working-set cache capacity comparisons (NOT direct E2E measurement).",
+      "UNKNOWN_UNMEASURED": "Physically unmeasured in current WSL2/PRE02 scope (DRAM bandwidth, hardware LLC/branch PMU counters, physical energy/power, multi-tenant server contention, real E2E compiled C++ speedup)."
+    }
+  },
+  "t01_ir_v6_cost_factor_audit": {
+    "inherited_ir_schema": "omega_h_workload_ir_lpm_r2_v6",
+    "re_profiling_performed": false,
+    "six_cost_factor_definitions": [
+      "1_math_algorithm_intrinsic",
+      "2_python_interpreter_and_object_mgmt",
+      "3_string_construction_and_ast",
+      "4_hash_access_and_random_memory",
+      "5_candidate_search_and_dedup",
+      "6_learning_library_maint_and_invocation"
+    ],
+    "microkernel_floor_assumption_audit": {
+      "audited_source": "hardware/h00-lpm-r2-workload/src/channel_c_timing.py (C_INTRINSIC_KERNEL_SRC + build_python_vs_intrinsic_table)",
+      "observed_diagnostic_range_x": {
+        "numeric_inference_and_learning": "97.6x..830.4x",
+        "span_15kb_regex": "10.4x",
+        "provenance": "MODEL_ESTIMATED"
+      },
+      "hard_prohibition": "The 97.6x-830.4x Python-to-C-O3 micro-kernel gap MUST NOT be cited as real end-to-end compiled engine speedup. It proves only that CPython interpreter/object/string overhead dominates current latency; actual end-to-end compiled speedup remains UNMEASURED until a bit-exact compiled CPU engine passes A04 semantics and A03 exclusive timing.",
+      "seven_idealized_assumptions_causing_optimistic_lower_bound": [
+        {
+          "id": "MK_A1",
+          "assumption_in_channel_c": "Compile-time fixed 6-lane Sig6 struct (`int64_t v[6]`) with unrolled loops.",
+          "real_e2e_delta": "Real engine handles dynamic m (e.g., 4..64+) and arbitrary input arity k (1..12+), adding loop bounds, dynamic buffer sizing, or template dispatch overhead."
+        },
+        {
+          "id": "MK_A2",
+          "assumption_in_channel_c": "parse_fewshot_mdl_r2, SpanProgramR2, and CycleSafeBoundedATQR2 were approximated by a synthetic 3 ns/byte scalar scan formula, not real UTF-8 Unicode tokenization and 2-part MDL delimiter mining.",
+          "real_e2e_delta": "Full Unicode-aware tokenization, delimiter candidate scoring (up to 24 candidates), ambiguity margin checks, and SpanProgram induction add real branching & string-slice costs—especially dominant on short episodes (P1 72.3% parse, P5a 40.1% parse) and 15KB prompts (P5c 84.0%)."
+        },
+        {
+          "id": "MK_A3",
+          "assumption_in_channel_c": "Omitted real AST arena construction, Plotkin anti-unification (`plotkin_anti_unify` + backtracking `match_template` in L1 Sleep), macro expansion/inlining, and top-16 `eval_knode_single` uniqueness verification.",
+          "real_e2e_delta": "L1 Wake-Sleep spends 77.2% of Python CPU in Sleep tree matching/rewriting (2,292 `match_template` calls), which is NOT represented in `ns_binary_op`/`ns_mitm_bundle` (explaining L1's artificially extreme 830.4x floor ratio)."
+        },
+        {
+          "id": "MK_A4",
+          "assumption_in_channel_c": "Pre-populated warm 800/2048 open-addressing hash table in L1/L2 with uniform synthetic keys, zero table growth/rehash, zero `mod_banks[p]` multi-prime updates, and zero early-stop branch misprediction.",
+          "real_e2e_delta": "Real search dynamically inserts into `bank`, `elem_bank`, and up to 3 `mod_banks[p]` tables with skewed numeric distributions and unpredictable `solved_ok()` / overflow / GCD exits."
+        },
+        {
+          "id": "MK_A5",
+          "assumption_in_channel_c": "Zero FFI/IPC boundary and zero real OS resource-metering overhead.",
+          "real_e2e_delta": "A02 (`3af4d90`, IC01-C) empirically measured a 1.80-2.88 ms zero-work combined CPU floor for per-episode `SUBPROCESS_ISOLATED` fork+cgroup+wait4 on WSL2 6.18—exceeding the entire 50 us C micro-kernel floor by 35x-55x if per-episode fork is used; even in-process C-to-Python boundary or cooperative clock polling adds fixed per-episode latency."
+        },
+        {
+          "id": "MK_A6",
+          "assumption_in_channel_c": "Linear scaling `scale = median_evals_C / evals_A` used for time-clipped prototypes (`P5a`, `P5b`, `P7`) and single-core dedicated loop without OS preemption or multi-tenant L2/L3 cache contention.",
+          "real_e2e_delta": "Depth-1 vs Depth-2/3 ops have non-uniform per-eval cost (e.g., frontier sorts & VOC happen at stage boundaries), and concurrent server execution introduces L2/L3 interference and memory-allocator contention."
+        },
+        {
+          "id": "MK_A7",
+          "assumption_in_channel_c": "Single-kernel arithmetic/hash throughput without full program control flow.",
+          "real_e2e_delta": "Empirical reality check from A04 (`e38dfcb`, Gen-18 C++17 V2.2 — strictly Gen-18 only, NOT transferred to LPM-R2): even a mature full C++ engine achieved 18.08x on small structured corpus but dropped to 6.04x on real bilingual corpus and 3.99x on 32B generation. Full-system E2E speedups are systematically much lower than isolated kernel ratios."
+        }
+      ]
+    },
+    "per_prototype_cost_decomposition": [
+      {
+        "proto_id": "P1_SIMPLE_KNOWN",
+        "phase": "inference",
+        "evals_channel_a": 7,
+        "evals_channel_c_median": 7,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 540.22,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 175,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 2,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 0.005,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 0.747,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 1618,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 1185,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 35.84,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 619,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 105.0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 36.41,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 1.97,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 95.62,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 39.22,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 11,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 15,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 66,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 15,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 60,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 390.58,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 24.42,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 5.11,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 29,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 7,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 7,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 1160,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 1008,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 11.82,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 0.235,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 7,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 5,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 95,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 2.42,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 723.0,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P2_MULTIARG_H2_ARITY5",
+        "phase": "inference",
+        "evals_channel_a": 978,
+        "evals_channel_c_median": 978,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 8121.16,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 25230,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 862,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 195,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 2.488,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 50.358,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 69413,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 53776,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 479.72,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 7385,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 71.3,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 8.04,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 847.51,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 2655.09,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 120.28,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 3557,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 2915,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 9613,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 1952,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 87,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 886.02,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 47.91,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 1651.8,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 2424,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 621,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 143,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 116352,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 61120,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 987.82,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 21.507,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 978,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 336,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.3436,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 48,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 683,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 2,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 5111,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 330.73,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 140,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 1,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 472.65,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 227.48,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 366.52,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 161.3,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P3_LIB_HIT_MOD_COMP",
+        "phase": "inference",
+        "evals_channel_a": 109,
+        "evals_channel_c_median": 109,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 1904.48,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 4986,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 35,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 53,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 0.361,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 9.713,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 13961,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 11882,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 156.32,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 2163,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 90.0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 5.54,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 34.41,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 667.53,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 51.04,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 118,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 79,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 218,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 346,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 71,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 565.25,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 31.8,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 54.8,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 602,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 84,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 35,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 242,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 28896,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 28880,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 245.32,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 4.711,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 109,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 21,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.1927,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 8,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 114,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 95,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 55.2,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 75,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 1,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 169.31,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 121.86,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 99.62,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 196.1,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P4_N3_NEG_TRANSFER",
+        "phase": "inference",
+        "evals_channel_a": 312,
+        "evals_channel_c_median": 312,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 3411.69,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 11046,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 303,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 67,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 0.75,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 16.281,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 29827,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 24781,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 344.54,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 4502,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 86.3,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 5.54,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 297.91,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 1166.72,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 111.56,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 1276,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 1067,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 3286,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 295,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 69,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 538.71,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 31.73,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 592.55,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 1324,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 189,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 49,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 558,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 63552,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 63680,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 539.55,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 10.701,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 312,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 115,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.3686,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 28,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 103,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 2,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 4097,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 49.88,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 16,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 1,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 164.78,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 26.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 125.93,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 209.6,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P5a_TIGHT_2MS_MATH",
+        "phase": "inference",
+        "evals_channel_a": 120,
+        "evals_channel_c_median": 175,
+        "evals_scale_c_over_a": 1.458,
+        "measured_python_e2e_cpu_us": {
+          "value": 1714.07,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 3570,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 113,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 0.376,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 6.462,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 8964,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 10723,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 106.04,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 1542,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 89.3,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 6.79,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 162.23,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 333.11,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 32.57,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 339,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 172,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 306,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 8,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 87,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 687.68,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 37.37,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 229.4,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 385,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 100,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 100,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 18480,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 16000,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 228.62,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 4.741,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 121,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 20,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.1653,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 16,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 8,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 236,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 5.81,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 265.3,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P5b_TIGHT_4MS_MATH",
+        "phase": "inference",
+        "evals_channel_a": 360,
+        "evals_channel_c_median": 401,
+        "evals_scale_c_over_a": 1.114,
+        "measured_python_e2e_cpu_us": {
+          "value": 3753.77,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 10188,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 229,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 195,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 1.165,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 38.474,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 33042,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 29125,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 249.86,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 3605,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 80.4,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 8.67,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 250.71,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 879.72,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 71.1,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 721,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 388,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 806,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 1934,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 87,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 681.31,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 38.66,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 372.9,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 946,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 226,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 143,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 45408,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 29520,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 429.52,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 9.242,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 361,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 114,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.3158,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 36,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 683,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 2,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 5111,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 368.5,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 140,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 1,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 426.05,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 253.48,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 407.87,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 97.6,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P5c_TIGHT_4MS_SPAN_5K",
+        "phase": "inference",
+        "evals_channel_a": 0,
+        "evals_channel_c_median": 0,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 942.76,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 90.414,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 773,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 432,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 183.51,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 0.0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 6.6,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 20.83,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 168,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 791.54,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 130.38,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 10.4,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P6a_ACTIVE_REFUSAL_LOW_MDL",
+        "phase": "inference",
+        "evals_channel_a": 487,
+        "evals_channel_c_median": 487,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 6439.04,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 22830,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 65,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 67,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 1.737,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 54.131,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 68086,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 51269,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 515.83,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 7122,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 78.1,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 5.18,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 63.91,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 3204.17,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 267.42,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 231,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 124,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 425,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 3548,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 66,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 524.14,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 30.91,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 107.27,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 2338,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 324,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 49,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 902,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 112224,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 102000,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 952.77,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 18.596,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 487,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 150,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.308,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 38,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 978,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 4,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 5111,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 473.58,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 424,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 1,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 165.48,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 688.94,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 125.93,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 119.0,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P6b_ACTIVE_REFUSAL_ATQ_CYCLE",
+        "phase": "inference",
+        "evals_channel_a": 0,
+        "evals_channel_c_median": 0,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 114.11,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 0.504,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 248,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 104,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 11.96,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 0.0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 23.63,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 11.02,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 15,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 88.01,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 0,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 226.4,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "P7_B7_UNIDENTIFIABLE_NOISE",
+        "phase": "inference",
+        "evals_channel_a": 1800,
+        "evals_channel_c_median": 1446,
+        "evals_scale_c_over_a": 0.803,
+        "measured_python_e2e_cpu_us": {
+          "value": 11385.42,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 45654,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 1763,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 71,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 3.599,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 47.369,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 123210,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 74004,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 793.03,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 12952,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 65.3,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 8.25,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 1392.2,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 3867.14,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 149.04,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 9582,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 9410,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 33583,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 1021,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 71,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 530.56,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 30.74,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 3574.8,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 4400,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 1178,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 53,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 211200,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 98480,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 1440.57,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 31.462,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 1801,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 607,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.337,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 88,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 336,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 2,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 5111,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 130.74,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 124,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 1,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 170.78,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 162.49,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 107.14,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 240.4,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "L1_LEARN_WAKE_SLEEP",
+        "phase": "learning",
+        "evals_channel_a": 165,
+        "evals_channel_c_median": 165,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 8064.4,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 5838,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 115,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 0.262,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 9.711,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 41681,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 21070,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 253.66,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 7.57,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 113.07,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 6869.53,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 26.95,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 1524,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 1027,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 2946,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 3066,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 707.72,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 733,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 29,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 29,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 119,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 35184,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 34320,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 298.71,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 5.888,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 165,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 10,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.0606,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 26,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 100,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 95,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 48.42,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 374,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 2292,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 6224.1,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 0.0,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 830.4,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      },
+      {
+        "proto_id": "L2_LEARN_VAL_CALIB",
+        "phase": "learning",
+        "evals_channel_a": 2688,
+        "evals_channel_c_median": 0,
+        "evals_scale_c_over_a": 1.0,
+        "measured_python_e2e_cpu_us": {
+          "value": 40734.9,
+          "provenance": "MEASURED",
+          "source": "channel_c_timing_summary.csv",
+          "unit": "us"
+        },
+        "six_cost_factors": {
+          "1_math_algorithm_intrinsic": {
+            "scalar_prim_ops_ch_a": {
+              "value": 94686,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ops"
+            },
+            "binary_sig_evals_ch_a": {
+              "value": 1684,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_r2_det_calls_ch_a": {
+              "value": 408,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "c_o3_kernel_floor_arith_macro_us": {
+              "value": 7.237,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Derived from isolated C-O3 int64[6] kernel floor; NOT full E2E compiled engine timing."
+            },
+            "c_o3_kernel_floor_total_us": {
+              "value": 177.051,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us",
+              "note": "Lower-bound micro-kernel sum only; explicitly NOT E2E compiled speedup."
+            }
+          },
+          "2_python_interpreter_and_object_mgmt": {
+            "py_total_frame_calls_ch_a": {
+              "value": 283448,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "frames"
+            },
+            "py_genexpr_calls_scaled_c": {
+              "value": 221566,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "frames"
+            },
+            "tracemalloc_peak_kb": {
+              "value": 679.34,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "KB"
+            },
+            "inflight_small_blocks": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "blocks"
+            },
+            "inflight_avg_block_bytes": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "B"
+            },
+            "heap_to_logical_bank_bloat_x": {
+              "value": 1.76,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_b_memory_footprint.csv",
+              "unit": "ratio"
+            },
+            "py_reconstructed_sig_eval_us": {
+              "value": 1655.69,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_residual_dispatch_alloc_us": {
+              "value": 27698.61,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "derived: E2E - named components",
+              "unit": "us"
+            },
+            "py_budget_ok_and_guard_disp_us": {
+              "value": 822.53,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_timing_summary+pvi",
+              "unit": "us"
+            }
+          },
+          "3_string_construction_and_ast": {
+            "canonicalize_comm_calls_ch_a": {
+              "value": 6540,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "knode_pretty_calls_ch_a": {
+              "value": 5073,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "pretty_chars_generated_ch_a": {
+              "value": 15430,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chars"
+            },
+            "knode_size_calls_ch_a": {
+              "value": 8375,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "tokenize_chunks_ch_a": {
+              "value": 2062,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "chunks"
+            },
+            "py_coarse_parse_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_coarse_span_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_canon_pretty_us": {
+              "value": 3037.05,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "4_hash_access_and_random_memory": {
+            "mitm_lookups_ch_a": {
+              "value": 10078,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "lookups"
+            },
+            "bank_size_max": {
+              "value": 377,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "elem_bank_size_max": {
+              "value": 51,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "mod_banks_entries": {
+              "value": 2190,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "entries"
+            },
+            "logical_mitm_key_bytes_ch_a": {
+              "value": 483744,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "logical_bank_payload_bytes_ch_a": {
+              "value": 394240,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "B"
+            },
+            "py_reconstructed_mitm_us": {
+              "value": 4106.95,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "c_o3_kernel_floor_hash_mitm_us": {
+              "value": 82.931,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "hw_llc_miss_and_dram_bw": {
+              "value": null,
+              "provenance": "UNKNOWN_UNMEASURED",
+              "source": "no perf / perf_event_paranoid=2",
+              "unit": "N/A",
+              "note": "Logical data movement MUST NOT be treated as measured DRAM bandwidth."
+            }
+          },
+          "5_candidate_search_and_dedup": {
+            "register_sig_calls_ch_a": {
+              "value": 2688,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "bank_dedup_pruned_ch_a": {
+              "value": 691,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "sig_dedup_collision_rate": {
+              "value": 0.2571,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "ratio"
+            },
+            "algebraic_pruned_ch_a": {
+              "value": 336,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "prunes"
+            },
+            "frontier_items_sorted_ch_a": {
+              "value": 2420,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "items"
+            },
+            "dual_bank_switches_ch_a": {
+              "value": 12,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "switches"
+            },
+            "max_wave_cand_parallelism": {
+              "value": 5111,
+              "provenance": "SOURCE_DERIVED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "candidates"
+            },
+            "py_reconstructed_frontier_sort_us": {
+              "value": 1171.84,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          },
+          "6_learning_library_maint_and_invocation": {
+            "macro_vm_calls_ch_a": {
+              "value": 908,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "voc_calls_ch_a": {
+              "value": 7,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "plotkin_anti_unify_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "match_template_calls_ch_a": {
+              "value": 0,
+              "provenance": "MEASURED",
+              "source": "channel_a_deterministic_counts.csv",
+              "unit": "calls"
+            },
+            "py_coarse_voc_or_sleep_us": {
+              "value": 0.0,
+              "provenance": "MEASURED",
+              "source": "channel_c_timing_summary.csv (Pass C2)",
+              "unit": "us"
+            },
+            "py_reconstructed_macro_vm_us": {
+              "value": 1475.37,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            },
+            "py_reconstructed_voc_r2_us": {
+              "value": 766.86,
+              "provenance": "MODEL_ESTIMATED",
+              "source": "channel_c_python_vs_intrinsic.csv",
+              "unit": "us"
+            }
+          }
+        },
+        "c_floor_diagnostic_ratio_not_e2e_speedup": {
+          "value": 230.1,
+          "provenance": "MODEL_ESTIMATED",
+          "source": "channel_c_python_vs_intrinsic.csv",
+          "unit": "ratio",
+          "note": "STRICTLY a Python-vs-isolated-C-microkernel diagnostic floor; CANNOT be claimed as real end-to-end compiled engine speedup."
+        }
+      }
+    ]
+  },
+  "t02_compute_requirements_model": {
+    "workload_scale_parameters": {
+      "m": {
+        "meaning": "Demonstration sample count / signature vector lane width",
+        "locked_r2_observed": "5..6",
+        "provenance": "MEASURED"
+      },
+      "k": {
+        "meaning": "Input variable arity per episode",
+        "locked_r2_observed": "1..5 (H2=5)",
+        "provenance": "MEASURED"
+      },
+      "L": {
+        "meaning": "Subroutine library cardinality (`L = L_u + L_b`)",
+        "locked_r2_observed": "3 clean; 8 corrupted stress; 0..32 memory curve",
+        "provenance": "MEASURED"
+      },
+      "W_elem": {
+        "meaning": "Stratified pure-elementary frontier width",
+        "locked_r2_observed": "18 (D1), 32 (D2), 16 (D3)",
+        "provenance": "SOURCE_DERIVED"
+      },
+      "W_lib": {
+        "meaning": "Stratified library supplement frontier width",
+        "locked_r2_observed": "2 or 6 (D2), 16 (D3)",
+        "provenance": "SOURCE_DERIVED"
+      },
+      "W_bin": {
+        "meaning": "Budget-adaptive binary macro operand cap",
+        "locked_r2_observed": "{0, 8, 12, 16}",
+        "provenance": "SOURCE_DERIVED"
+      },
+      "N_bank": {
+        "meaning": "Unique OE signature entries in `bank` per episode",
+        "locked_r2_observed": "7..1,178 (capped by B_eval/B_cpu)",
+        "provenance": "MEASURED"
+      },
+      "N_elem": {
+        "meaning": "Pure-elementary entries in `elem_bank` (`O(k^2)` at D1)",
+        "locked_r2_observed": "7..155 (2-arg ~49, 5-arg ~143-155)",
+        "provenance": "MEASURED"
+      },
+      "P_mod": {
+        "meaning": "Active prime moduli count in `mod_banks`",
+        "locked_r2_observed": "0..3 (primes in [3..31])",
+        "provenance": "MEASURED"
+      },
+      "S_prompt": {
+        "meaning": "Input prompt UTF-8 byte length",
+        "locked_r2_observed": "14 B..15,069 B (100 KB stress)",
+        "provenance": "MEASURED"
+      },
+      "U_sleep": {
+        "meaning": "Unique AST subtrees in Wake-Sleep corpus (capped at 64 in R2)",
+        "locked_r2_observed": "<= 64 (10 wake tasks -> 374 Plotkin pairs)",
+        "provenance": "MEASURED"
+      },
+      "C_conc": {
+        "meaning": "Concurrent episodes executing on a multi-tenant compute server",
+        "locked_r2_observed": "1 (single-thread A05 baseline); multi-tenant UNMEASURED",
+        "provenance": "UNKNOWN_UNMEASURED"
+      }
+    },
+    "parametric_scaling_scenarios": [
+      {
+        "scenario_id": "S0_LOCKED_R2_MEASURED_ENVELOPE",
+        "provenance": "MEASURED_AND_SOURCE_DERIVED",
+        "params": {
+          "m": 6,
+          "k": 5,
+          "L": 3,
+          "W_strat_d2": 38,
+          "N_bank": 1178,
+          "N_elem": 154,
+          "P_mod": 3,
+          "S_prompt_bytes": 15069,
+          "C_conc": 1
+        },
+        "compute_ops_per_ep_int64": "175..45,654 scalar int64 ops (MEASURED)",
+        "mitm_hash_lookups_per_ep": "29..4,400 lookups (MEASURED)",
+        "logical_resident_working_set_kb": "0.1..99.6 KB compact payload (SOURCE_DERIVED); 12.0..793.0 KB Python tracemalloc (MEASURED)",
+        "logical_data_moved_per_ep_kb": "0.1..416.8 KB (SOURCE_DERIVED; NOT DRAM bandwidth)",
+        "dram_bandwidth_measured": "UNKNOWN_UNMEASURED",
+        "energy_mj_per_ep": "UNKNOWN_UNMEASURED"
+      },
+      {
+        "scenario_id": "S1_NEAR_TERM_SCALED_HYPOTHESIS",
+        "provenance": "MODEL_ESTIMATED",
+        "params": {
+          "m": 16,
+          "k": 8,
+          "L": 32,
+          "W_strat_d2": 64,
+          "N_bank": 10000,
+          "N_elem": 500,
+          "P_mod": 4,
+          "S_prompt_bytes": 32768,
+          "C_conc": 16
+        },
+        "compute_ops_per_ep_int64": "~2.0e6 scalar int64 ops (MODEL_ESTIMATED: ~10k evals x (1 + 5 + 4) x 16 lanes + macro/VOC)",
+        "mitm_hash_lookups_per_ep": "~6.0e4..9.0e4 lookups/ep (MODEL_ESTIMATED: N_bank x (5 + P_mod))",
+        "logical_resident_working_set_kb": "~2.6 MB compact per episode (MODEL_ESTIMATED: 10k x (128B sig + 8B cost + 48B AST + 40% open-addr slack) + mod_banks); ~42 MB across 16 concurrent episodes",
+        "logical_data_moved_per_ep_kb": "~14..22 MB logical/ep (MODEL_ESTIMATED; spills single-core L1d/L2 into shared L3)",
+        "dram_bandwidth_measured": "UNKNOWN_UNMEASURED (requires bare-metal PMU once compiled engine exists)",
+        "energy_mj_per_ep": "UNKNOWN_UNMEASURED"
+      },
+      {
+        "scenario_id": "S2_SERVER_SCALE_STRESS_HYPOTHESIS",
+        "provenance": "MODEL_ESTIMATED",
+        "params": {
+          "m": 64,
+          "k": 12,
+          "L": 256,
+          "W_strat_d2": 128,
+          "N_bank": 100000,
+          "N_elem": 1500,
+          "P_mod": 6,
+          "S_prompt_bytes": 131072,
+          "C_conc": 64
+        },
+        "compute_ops_per_ep_int64": "~8.0e7 scalar int64 ops/ep (MODEL_ESTIMATED: deep multi-arg search + 256-macro VOC)",
+        "mitm_hash_lookups_per_ep": "~1.1e6 random hash lookups/ep (MODEL_ESTIMATED)",
+        "logical_resident_working_set_kb": "~80..120 MB compact per episode (MODEL_ESTIMATED: 100k x 512B sig + AST/mod_banks); ~5.1..7.7 GB aggregate across 64 concurrent episodes (exceeds CPU L3 -> DRAM latency bound!)",
+        "logical_data_moved_per_ep_kb": "~600..900 MB logical/ep (MODEL_ESTIMATED; real DRAM traffic depends on LLC hit rate, UNKNOWN_UNMEASURED)",
+        "dram_bandwidth_measured": "UNKNOWN_UNMEASURED",
+        "energy_mj_per_ep": "UNKNOWN_UNMEASURED"
+      }
+    ],
+    "eight_requirement_dimensions": [
+      {
+        "dim_id": "D1_SCALAR_INT_AND_LOGIC",
+        "name": "Scalar Integer & Bitwise/Logic Operations",
+        "operations": [
+          "int64 add/sub/mul/max/xor",
+          "exact overflow check |v| <= 1e8",
+          "non-negative guard for xor",
+          "Euclidean math.gcd",
+          "integer div/mod for MITM & prime residue",
+          "fp64 R^2 & MDL log2"
+        ],
+        "complexity": {
+          "compute": "O(N_eval * m * (1 + c_macro)) + O(N_ins * m * (5 + P_mod)) + O((N_elem + L*(k+6)) * m) fp64",
+          "memory": "O(m) registers (48 B at m=6; 512 B at m=64)",
+          "logical_data_movement": "O(N_eval * m * 8 B) signature writes + O(N_ins * (5 + P_mod) * m * 8 B) inverse key generation"
+        },
+        "current_r2_evidence": {
+          "measured_ops_per_ep": {
+            "value": "175..45,654 int64 ops (inference); 94,686 (L2 30-ep)",
+            "provenance": "MEASURED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "c_floor_arith_share_of_p7": {
+            "value": "7.6% (3.60 us / 47.37 us)",
+            "provenance": "MODEL_ESTIMATED",
+            "source": "channel_c_python_vs_intrinsic.csv"
+          },
+          "simd_width_fit": {
+            "value": "m=5..6 fits 2x AVX2 256-bit int64 lanes; low arithmetic intensity",
+            "provenance": "SOURCE_DERIVED",
+            "source": "omega_lpm_r2.py:L759-L783"
+          }
+        },
+        "server_implication": "Not an ALU/FLOP bottleneck at locked R2 scale; exact 64-bit integer + bit-exact overflow semantics preclude lossy FP16/INT8 matrix-engine acceleration."
+      },
+      {
+        "dim_id": "D2_AST_AND_CANDIDATE_REPRESENTATION",
+        "name": "AST & Candidate Program Representation",
+        "operations": [
+          "KNode immutable tree construction",
+          "commutative canonicalization",
+          "subtree size calculation",
+          "collect_ops/vars/params",
+          "top-16 query AST evaluation"
+        ],
+        "complexity": {
+          "compute": "O(N_eval) with O(1) cached size & uint64 structural hash (currently O(N_eval * |AST|) in Python due to recursive canonicalize_comm/.pretty() & .size())",
+          "memory": "O(N_bank * |AST|_avg) -> ~16 B/node arena pool (vs 910 B Python 7-node KNode = 8.12x bloat)",
+          "logical_data_movement": "O(N_ins * 24 B) compact AST descriptor writes if deferred until post-dedup bank insertion"
+        },
+        "current_r2_evidence": {
+          "python_canon_pretty_calls_p7": {
+            "value": "9,582 canonicalize_comm + 9,410 .pretty() (33,583 chars)",
+            "provenance": "MEASURED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "python_inflight_heap_share_canon_p7": {
+            "value": "34.6% (293.1 KB of 846.3 KB)",
+            "provenance": "MEASURED",
+            "source": "channel_b_memory_footprint.json"
+          },
+          "knode_7node_bloat": {
+            "value": "8.12x (910 B Python vs 112 B C struct)",
+            "provenance": "MEASURED",
+            "source": "channel_b_memory_footprint.json"
+          }
+        },
+        "server_implication": "Pure software representation bottleneck: compact node arenas + deferred post-dedup materialization + integer canonical tags eliminate >30% of current memory and CPU cost with zero hardware change."
+      },
+      {
+        "dim_id": "D3_HASH_LOOKUP_AND_DEDUP",
+        "name": "Hash Table Lookup, OE Deduplication & MITM Retrieval",
+        "operations": [
+          "bank.get(sig) OE dedup",
+          "elem_bank.get(sig)",
+          "5-way group-inverse MITM probes (add/sub1/sub2/mul/xor)",
+          "P_mod prime-residue mod_banks[p] probes & inserts"
+        ],
+        "complexity": {
+          "compute": "O(N_eval * m) hash compute + O(N_ins * (5 + P_mod)) random hash table probes",
+          "memory": "O((N_bank + N_elem + P_mod * N_bank) * (8*m + 32 B) / alpha_load)",
+          "logical_data_movement": "O((N_eval + N_mitm) * 8 * m B) logical key reads/compares (NOT DRAM BW unless table spills LLC)"
+        },
+        "current_r2_evidence": {
+          "mitm_lookups_r2": {
+            "value": "29..4,400 lookups/ep (inference); 10,078 (L2)",
+            "provenance": "MEASURED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "dedup_collision_rate": {
+            "value": "16.5%..36.9% of register_sig calls",
+            "provenance": "SOURCE_DERIVED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "c_floor_hash_mitm_share_p7": {
+            "value": "66.4% (31.46 us / 47.37 us) — #1 intrinsic hotspot once Python overhead removed",
+            "provenance": "MODEL_ESTIMATED",
+            "source": "channel_c_python_vs_intrinsic.csv"
+          },
+          "hw_cache_miss_rate": {
+            "value": null,
+            "provenance": "UNKNOWN_UNMEASURED",
+            "source": "perf unavailable in WSL2"
+          }
+        },
+        "server_implication": "Primary true post-Python algorithmic hotspot. Stays L1/L2-resident at R2 scale (<100 KB), but becomes LLC/DRAM pointer-chasing & random-access latency bound if future scaled horizons reach N_bank >= 10^5 across C_conc >= 32 concurrent server tenants."
+      },
+      {
+        "dim_id": "D4_BRANCHING_AND_IRREGULAR_DATAFLOW",
+        "name": "Control-Flow Branching & Irregular Dataflow",
+        "operations": [
+          "VOC incremental R^2 gate & mod_regime switch",
+          "budget-adaptive W_bin in {0,8,12,16}",
+          "MDL-admissible early stop solved_ok()",
+          "overflow/divisibility/xor-nonneg guards",
+          "ATQ cycle/contradiction checks",
+          "delimiter candidate scoring"
+        ],
+        "complexity": {
+          "compute": "4..11 sequential global barrier stages per inference episode; high branch divergence across candidates",
+          "memory": "Irregular indirect indexing across frontiers, banks, and variable-length ASTs/strings",
+          "logical_data_movement": "Non-contiguous frontier gather (`_stratified_frontier`) + variable-length string slices"
+        },
+        "current_r2_evidence": {
+          "serial_dag_depth": {
+            "value": "4..11 stages (inference); 32 (L1); 201 (L2)",
+            "provenance": "MEASURED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "wave_candidate_parallelism": {
+            "value": "95 (D1) up to 5,111 (D2 stratified 38-frontier)",
+            "provenance": "SOURCE_DERIVED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "voc_branch_behavior": {
+            "value": "P3 ADMIT (+0.05 mod), P4 INTERCEPT (-0.546, b_cap=0), P7 unary-quirk ADMIT despite dr2_bin=-0.170",
+            "provenance": "MEASURED",
+            "source": "channel_a_deterministic_counts.json"
+          },
+          "branch_misprediction_rate": {
+            "value": null,
+            "provenance": "UNKNOWN_UNMEASURED",
+            "source": "perf unavailable in WSL2"
+          }
+        },
+        "server_implication": "High branch density, early-stop semantics, and short serial-barrier waves strongly favor out-of-order CPU cores with deep branch predictors over rigid SIMT lockstep GPU warps unless batched across thousands of concurrent episodes or candidates."
+      },
+      {
+        "dim_id": "D5_CACHE_AND_WORKING_SET_CAPACITY",
+        "name": "Cache Hierarchy & Working-Set Capacity",
+        "operations": [
+          "Per-episode OE bank + elem_bank + mod_banks",
+          "frontier sort buffers",
+          "compiled macro bytecode",
+          "tokenizer & SpanProgram buffers",
+          "process runtime baseline"
+        ],
+        "complexity": {
+          "compute": "N/A (capacity constraint driving hit latency)",
+          "memory": "Per-episode compact working set: O((N_bank*(1+P_mod) + N_elem)*(8m+32B) + S_prompt); Multi-tenant server aggregate: O(C_conc * WS_ep + L * WS_macro)",
+          "logical_data_movement": "Spills L1d (48 KiB/core) -> L2 (1.25 MiB/core) -> L3 (12 MiB shared) -> DRAM as (N_bank * m * C_conc) scales"
+        },
+        "current_r2_evidence": {
+          "logical_bank_payload_r2": {
+            "value": "0.1..99.6 KB/ep",
+            "provenance": "SOURCE_DERIVED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "python_tracemalloc_peak_r2": {
+            "value": "12.0..793.0 KB/ep (inf); 679.3 KB (L2)",
+            "provenance": "MEASURED",
+            "source": "channel_b_memory_footprint.csv"
+          },
+          "process_vm_hwm_r2": {
+            "value": "38.48..44.73 MB (~38 MB CPython+NumPy runtime)",
+            "provenance": "MEASURED",
+            "source": "channel_b_memory_footprint.csv"
+          },
+          "library_resident_slope": {
+            "value": "~1.11 KB/macro in Python (L=3: 6.23 KB; L=32: 38.36 KB)",
+            "provenance": "MEASURED",
+            "source": "channel_b_memory_footprint.json"
+          },
+          "l1_l2_l3_residency_status": {
+            "value": "Single-episode logical payload (<100 KB) fits L2; actual hardware hit/miss rates UNKNOWN_UNMEASURED",
+            "provenance": "MODEL_ESTIMATED",
+            "source": "lscpu + Channel A/B"
+          }
+        },
+        "server_implication": "At locked R2 scale, per-episode working set is trivially L2-resident; on future multi-tenant servers (e.g. C_conc=64 with scaled banks), aggregate LLC capacity per core and low-latency random-access DRAM become key sizing parameters to measure."
+      },
+      {
+        "dim_id": "D6_MEMORY_ACCESS_AND_LOGICAL_DATA_MOVEMENT",
+        "name": "Memory Access Pattern & Logical Data Movement (Distinct from DRAM Bandwidth)",
+        "operations": [
+          "Sequential prompt/token scan",
+          "frontier materialization & sort",
+          "random hash table read/write",
+          "small-object allocation churn"
+        ],
+        "complexity": {
+          "compute": "Coupled with hash & sort phases",
+          "memory": "High allocation churn in Python (12,952 blocks, avg 65.3 B in P7); zero-malloc arena reuse possible in C++",
+          "logical_data_movement": "O(S_prompt * N_delim_cands + (N_eval + N_mitm + N_sort) * 8 * m B)"
+        },
+        "current_r2_evidence": {
+          "logical_algo_bytes_moved_r2": {
+            "value": "0.1..416.8 KB/ep (inf); 1,149.3 KB (L2 30-ep)",
+            "provenance": "SOURCE_DERIVED",
+            "source": "channel_a_deterministic_counts.csv",
+            "unit": "KB",
+            "note": "Strictly logical algorithmic bytes; MUST NOT be equated to measured DRAM bandwidth."
+          },
+          "measured_dram_bandwidth_gb_s": {
+            "value": null,
+            "provenance": "UNKNOWN_UNMEASURED",
+            "source": "no hardware PMU/IMC counters in WSL2",
+            "unit": "GB/s",
+            "note": "Explicitly unknown; likely near-zero DRAM traffic at R2 scale due to L2/L3 residency, but unverified."
+          },
+          "allocator_churn_p7": {
+            "value": "12,952 live blocks at synth exit, avg 65.3 B/block",
+            "provenance": "MEASURED",
+            "source": "channel_b_memory_footprint.csv"
+          }
+        },
+        "server_implication": "Eliminating heap churn via pre-allocated per-worker arenas is mandatory before attributing any memory bottleneck to hardware. Real DRAM bandwidth & LLC miss rate MUST be measured via bare-metal PMU after compiled CPU engine completion."
+      },
+      {
+        "dim_id": "D7_LEARNING_AND_LIBRARY_UPDATE",
+        "name": "Learning Phase (Wake-Sleep Compression & Counterfactual Calibration)",
+        "operations": [
+          "Wake pure-elementary synthesis (10 tasks)",
+          "Sleep Plotkin anti-unification O(U^2)",
+          "greedy MDL macro selection & AST rewriting",
+          "macro flat-bytecode compilation",
+          "Counterfactual validation calibration (2 x M_val episodes + Beta-Bernoulli update)",
+          "online per-episode Beta-Bernoulli posterior update"
+        ],
+        "complexity": {
+          "compute": "Wake: O(T_wake * C_synth); Sleep: O(M_max * (U_sleep^2 * |AST| + |C_tmpl| * T_wake * |AST| * 2^{comm})); Calib: O(2 * M_val * C_synth)",
+          "memory": "O(L * |body| + T_wake * |AST|) — tiny (<260 KB Python in L1, <680 KB in L2)",
+          "logical_data_movement": "79.5 KB (L1), 1,149.3 KB (L2); checkpoint JSON 2,287 B for L=3"
+        },
+        "current_r2_evidence": {
+          "l1_wake_sleep_cpu_ms": {
+            "value": 8.0644,
+            "provenance": "MEASURED",
+            "source": "channel_c_timing_summary.csv",
+            "unit": "ms",
+            "note": "77.18% Sleep Plotkin/rewrite vs 22.82% Wake synth"
+          },
+          "l1_plotkin_and_match_calls": {
+            "value": "374 plotkin_anti_unify, 2,292 match_template",
+            "provenance": "MEASURED",
+            "source": "channel_a_deterministic_counts.csv"
+          },
+          "l2_val_calib_cpu_ms": {
+            "value": 40.7349,
+            "provenance": "MEASURED",
+            "source": "channel_c_timing_summary.csv",
+            "unit": "ms",
+            "note": "30 full episodes (15 Model-A + 15 Model-D)"
+          },
+          "50ep_online_feedback_leak_check": {
+            "value": "VmRSS +76 KB over 50 eps (44.59->44.66 MB), zero leak",
+            "provenance": "MEASURED",
+            "source": "channel_b_memory_footprint.json"
+          }
+        },
+        "server_implication": "Learning is structurally different from inference (tree anti-unification & commutative backtracking match dominate L1 Sleep). As Wake corpus grows (U_sleep >> 64), O(U^2) Plotkin pairing and library-update synchronization across concurrent inference workers require versioned immutable library snapshots (RCU/copy-on-write) on a server."
+      },
+      {
+        "dim_id": "D8_CONCURRENCY_ISOLATION_AND_METERING",
+        "name": "Concurrent Multi-Tenant Tasks, State Isolation & Strict Resource Metering",
+        "operations": [
+          "Per-episode cooperative CPU/wall clock checks",
+          "UTF-8 output-byte truncation guard",
+          "Non-cooperative hard kill & memory limit (RLIMIT_AS/cgroup)",
+          "Full-population zero-masking ledger conservation (A02 omega_metering_r3_v1.0)",
+          "Per-episode state reset / arena isolation"
+        ],
+        "complexity": {
+          "compute": "In-process cooperative guard: O(N_ok / 16) clock reads (~72.6 ns/call Python); Subprocess per-episode fork+cgroup: O(1) OS syscall overhead per episode (~1.80-2.88 ms on WSL2 6.18!)",
+          "memory": "Per-worker isolated arena O(WS_ep) + immutable shared library snapshot O(L)",
+          "logical_data_movement": "IPC request/response serialization O(S_prompt + max_output_bytes) per episode"
+        },
+        "current_r2_evidence": {
+          "pre_a02_coop_ok_ns": {
+            "value": 72.63,
+            "provenance": "MEASURED",
+            "source": "channel_c_timing_full.json ([PRE-A02-GUARD])",
+            "unit": "ns/call"
+          },
+          "pre_a02_persistent_pipe_ipc_ms": {
+            "value": 0.694,
+            "provenance": "MEASURED",
+            "source": "channel_c_timing_full.json (P1 IPC wall vs 0.540 ms in-proc)",
+            "unit": "ms"
+          },
+          "a02_ic01c_subproc_fork_floor_ms": {
+            "value": "1.8021..2.8776 ms zero-work combined CPU floor",
+            "provenance": "MEASURED",
+            "source": "A02 commit 3af4d90 IC01_C_REPORT.md (pending A03 acceptance)",
+            "unit": "ms"
+          },
+          "a02_conservation_invariant": {
+            "value": "global_all_episodes == sum(by_category) == sum(by_outcome_class) == sum(by_task_domain), zero B7/H6 omission",
+            "provenance": "SOURCE_DERIVED",
+            "source": "A02 commit 3af4d90 METERING_INTERFACE.md"
+          },
+          "multi_tenant_server_interference": {
+            "value": null,
+            "provenance": "UNKNOWN_UNMEASURED",
+            "source": "Not run; A03 holds exclusive perf lock; multi-thread stress prohibited in PRE02"
+          }
+        },
+        "server_implication": "CRITICAL SERVER ARCHITECTURE INSIGHT: Once compiled C++ brings episode execution down toward sub-millisecond regimes, per-episode POSIX `fork()` + cgroup creation (`1.80-2.88 ms` measured by A02) would dominate total cost by >10x. A future autonomous compute server requires persistent pre-spawned isolated worker pools with deterministic arena reset, lightweight per-thread/eBPF/hardware CPU accounting, and strict A02/A03-verified full-population metering."
+      }
+    ],
+    "explicit_unknowns_requiring_future_measurement": [
+      "Hardware L1d/L2/L3 cache miss rates and branch misprediction rates (requires bare-metal Linux perf PMU).",
+      "Actual DRAM read/write bandwidth and memory latency under compiled single- and multi-tenant execution (requires IMC PMU counters).",
+      "Physical energy (mJ/episode) and socket/system power (W) under real load (requires RAPL or external power meter).",
+      "Real end-to-end compiled C++/SIMD speedup vs Python OmegaLPMR2 after A04 semantic equivalence verification.",
+      "Unified Byte-LM + LPM workload interaction (FastStrongPPMD/CoherentMix currently decoupled from omega_lpm_r2.py).",
+      "Gen-21-R3+ algorithmic workload deltas once A01/A03 lock and audit complete."
+    ]
+  }
+}
