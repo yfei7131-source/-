@@ -1,0 +1,78 @@
+{
+  "schema_version": "omega_ic01_d_local_dependency_lock_v1",
+  "task_id": "Gen-21-R3-IC01-D",
+  "owner_window": "A03",
+  "branch": "agy/v3-a03-validation",
+  "governance_note": "Local A03 read-only dependency lock authorized directly by User for IC01-D independent verification. Historical A06 locks (5ee825a8..., 7994c577...) are preserved unmodified and NOT rewritten or forged to point to A02 3af4d902.... No mainline integration is claimed.",
+  "locked_commit_anchors": {
+    "a03_start_head_sha": "e7c5d849f6d77ed5b4d90d97c5b0bce599556757",
+    "a02_target_under_test_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+    "a02_historical_comparison_sha": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+    "a03_r1_erratum_lock_sha": "7f2d09cc0a1e04ed7599be4f5d080d4d613d514c",
+    "a03_old_ic01b_prereg_sha": "fab9bf61255bd17d5256a405611e44d5f07a29c4",
+    "a03_old_ic01b_result_sha": "6e4525f48c9ca938a4fccf6e0cf7c106861a0379",
+    "a03_stage1_frozen_4file_sha": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+    "a06_ic01_v1_contract_sha": "5ee825a8e964ed4b438495e6d2d0f7d9594f63af",
+    "a06_ic01_b_addendum_sha": "7994c5777958af55c405fd904ca4a206ad605a8f",
+    "main_baseline_sha": "ce279d2560811275d3dceede29020d95a53fccff",
+    "a01_paused_sha": "a0622302327d5a0b1a807554ff4d9e032c838bdd",
+    "a04_paused_sha": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+    "a05_paused_sha": "e986c67268ee62e1ea1143fc205fdc3fee3c7051"
+  },
+  "stage1_frozen_4_blobs_55dd9ad": {
+    "rounds/gen21-r3/validation/PRE_REGISTRATION.md": {
+      "git_blob": "9a118d18c1beb60ded293e1ed62ea169bee83284",
+      "sha256": "a75d98abdb4fa3aba3b4c8a6e8b8d28fb05fbf22bcbe8d6158593176b65cb2fa"
+    },
+    "rounds/gen21-r3/validation/src/audit_a02_metering.py": {
+      "git_blob": "23d88a7105e8879b328e24b1eb27e5e7f800c8b5",
+      "sha256": "d39625a7e684623fcf95a5cb19357aadeea3aee876f026d9d007e7a0e8f14460"
+    },
+    "rounds/gen21-r3/validation/src/blind_suite_r3.py": {
+      "git_blob": "e423787d23d37685110cfd5003c2a25e3cad6609",
+      "sha256": "16ed4e4481a0054aeb40d9a1205098a7b77a65bd6adce777d000dd00fe963104",
+      "access_policy": "HASH_ONLY_NEVER_READ_OR_EXECUTED"
+    },
+    "rounds/gen21-r3/validation/src/analyze_r3_results.py": {
+      "git_blob": "4cb23cb9370c681f8d8301a389fc927de4c12bc6",
+      "sha256": "32f03c1d11f446defeccf69a06e8f2249a104921820e3d0f0a8ea907cdad7d9e",
+      "access_policy": "HASH_ONLY_NEVER_READ_OR_EXECUTED"
+    }
+  },
+  "a02_target_3af4d902_key_sha256": {
+    "rounds/gen21-r3/metering/src/resource_meter_r3.py": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+    "rounds/gen21-r3/metering/src/__init__.py": "242c109ab76b04d5407ce8ca473607109bc1df51cbe2f83c145f31010674bf3b",
+    "rounds/gen21-r3/metering/METERING_INTERFACE.md": "a6fb3034850773c5890b3571f4f6330453d33e5b006a3be6775d50db70a531ec",
+    "rounds/gen21-r3/metering/tests/test_metering_r3_unit.py": "41c66187b7c50b61972112fc1e14f338332613130e7a127ad201999072d69b12",
+    "rounds/gen21-r3/metering/tests/run_metering_r3_verification.py": "d7cb0fdf772401f7677489c5e08585233bed141722c76244065c69b083f30396",
+    "rounds/gen21-r3/metering/ic01_c/IC01_C_REPORT.md": "21a063c6a6260ec362443f3292d50f1839210696989b8322d8aaaa87b67af005",
+    "rounds/gen21-r3/metering/ic01_c/data/ic01_c_directed_episodes_raw.jsonl": "cb4eabb32c94ec6753055ba5da032cc1c4e4b6b41cbcd85013a65741b794d658",
+    "rounds/gen21-r3/metering/ic01_c/data/ic01_c_directed_trials.csv": "6dd0c911ec776334510039a1723a700b926a38966cf1f04ac1f5ebdb49b6fdca",
+    "rounds/gen21-r3/metering/ic01_c/data/ic01_c_directed_summary.json": "8d5026460e3e1d953535a13cc8c2e89088f7690ecf3dfa2a5b4720d05b6d2283",
+    "rounds/gen21-r3/metering/data/regression_r3_episodes.csv": "9ecc8e6aee40ac2ef52c7178d1d604a9fa7f9498093d05ee5603fa9d222bce03",
+    "rounds/gen21-r3/metering/data/regression_r3_summary.json": "2e9319b05870e1bedce2ede18864f2479bca4ea2adf8580d7dfd84b29190f8d2",
+    "rounds/gen21-r3/metering/ic01_c/original_r3_regression/regression_r3_episodes.csv": "d504703400c80e553b9e4f721ad66667d696aade54c00fe78152c6e5160cc6eb",
+    "rounds/gen21-r3/metering/ic01_c/original_r3_regression/regression_r3_summary.json": "a3397f8807cfd64e6f49a48fa8335f93e59f1a1021802fcdac7c106bbf8f0c85"
+  },
+  "ic01_d_pre_execution_scripts_sha256": {
+    "rounds/gen21-r3/validation/ic01_d/src/__init__.py": "b756a40ede9f339ed18295704e69c6799a2dbf58fac8967a662bcf3e5bd50427",
+    "rounds/gen21-r3/validation/ic01_d/src/ic01_d_a02_compat_adapter.py": "e4d0b717946134f5bd1834eff02061506b59c492041af4b9848244b22e3b81de",
+    "rounds/gen21-r3/validation/ic01_d/src/ic01_d_os_observer.py": "3965a99f8bb1b62238e58371c0ed0a30e612767c500ed39eee9d1995dac0726d",
+    "rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_smoke.py": "cd9c81e1019c8a10480440c6ca3e58369b4723b03a58cfbd0af817c2434b2e70",
+    "rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_track1_m1_m10.py": "8577152faa4092fec81a7ae2bcd914363041363120282334586b81e8bdeba842",
+    "rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_suite.py": "a6d3fbdeafe15aff35cd372a7d227979a259ec21b8c11298a16d8e497d1a6981"
+  },
+  "environment_lock": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "cpu": "Intel(R) Core(TM) 5 210H (12 logical CPUs)",
+    "conda_env": "omega-rd",
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "cgroup_v2_unified": true,
+    "systemd_user_dbus_active": true,
+    "user_service_subtree_controllers": ["cpu", "memory", "pids"],
+    "lock_file": "/tmp/omega_v3_shared/heavy_bench.lock",
+    "ext4_scratch": "/tmp/omega_v3_scratch/A03/ic01_d/"
+  }
+}
