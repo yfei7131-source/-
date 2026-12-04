@@ -1,0 +1,58 @@
+# PROJECT Ω / Gen-21-R3 (A03) — Reproducibility Guide (`REPRODUCE.md`)
+
+## 1. Locked Environment & Baseline
+- **Branch**: `agy/v3-a03-validation`
+- **Locked Execution Baseline (`main`)**: `ce279d2560811275d3dceede29020d95a53fccff`
+- **Historical Research Baseline**: `d487f1d1a5e7c9c50b16d22563711aa1fb4defff`
+- **Immutable Stage-1 Pre-Registration Anchor Commit**: `55dd9adbd71fe36fa02d444ad22b7577d60adb0c`
+- **OS / Kernel**: WSL2 Ubuntu 24.04 (`Linux 6.18.58.1-microsoft-standard-WSL2 x86_64`)
+- **CPU**: `Intel(R) Core(TM) 5 210H` (`6` cores / `12` threads)
+- **Runtime**: Conda env `omega-rd` (`Python 3.11.2`, `NumPy 2.1.3`)
+
+## 2. Stage-1 Integrity & Pre-Registration Verification (Zero Lock Required)
+
+```bash
+source /home/zyd/miniforge3/etc/profile.d/conda.sh
+conda activate omega-rd
+cd /mnt/d/ai新架构及算力硬件开发/OMEGA_A03
+
+# 1. Verify branch ownership (100% of changes under rounds/gen21-r3/validation/)
+git diff --name-only ce279d2560811275d3dceede29020d95a53fccff
+
+# 2. Verify SHA256 integrity of all A03 validation deliverables
+(cd rounds/gen21-r3/validation && sha256sum -c SHA256SUMS)
+
+# 3. Verify 5/5 locked original Gen-18 / Gen-20 sources
+sha256sum \
+  rounds/gen18/src/omega_uqm_gen18.py \
+  rounds/gen18/src/resource_guard_gen18.py \
+  rounds/gen20/src/omega_lpm_gen20.py \
+  rounds/gen20/src/preregistered_blind_suite_gen20.py \
+  rounds/gen20/src/resource_guard_gen20.py
+
+# 4. Verify deterministic R3 blind suite counts & cryptographic digest (prints NO prompts/labels)
+python rounds/gen21-r3/validation/src/blind_suite_r3.py
+```
+
+## 3. Stage-2 Command Template (Execute ONLY After A02 Locks Its Metering Commit)
+
+> All timed Stage-2 and Stage-3 runs MUST execute on WSL2 ext4 (`/tmp/omega_v3_scratch/A03/`) while holding `/tmp/omega_v3_shared/heavy_bench.lock` with single-threaded BLAS (`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1`).
+
+```bash
+A02_SHA="<locked_a02_commit_sha>"
+mkdir -p /tmp/omega_v3_shared/coord "/tmp/omega_v3_scratch/A03/deps/${A02_SHA}"
+git -C /mnt/d/ai新架构及算力硬件开发/OMEGA_A03 archive "${A02_SHA}" \
+  | tar -x -C "/tmp/omega_v3_scratch/A03/deps/${A02_SHA}"
+
+# Acquire exclusive flock per integration/v3-first/LOCK_PROTOCOL.md, then run:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  /home/zyd/miniforge3/envs/omega-rd/bin/python3 \
+  /mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/src/audit_a02_metering.py \
+  --a02-dir "/tmp/omega_v3_scratch/A03/deps/${A02_SHA}" \
+  --a02-commit "${A02_SHA}" \
+  --repo-root /mnt/d/ai新架构及算力硬件开发/OMEGA_A03 \
+  --out-json /mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/data/a02_metering_audit.json
+```
+
+## 4. Stage-3 Status
+- **Status**: `WAIT_FOR_A02` (Stage 2 not started because `agy/v3-a02-metering` remains at baseline `ce279d2560811275d3dceede29020d95a53fccff`). Stage-3 runner commands and raw data paths will be appended upon Stage-2 `METERING_AUDIT_PASS` and `A01` final freeze.
