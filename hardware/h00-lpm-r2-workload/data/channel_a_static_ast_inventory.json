@@ -1,0 +1,550 @@
+{
+  "schema_version": "omega_a05_channel_a_static_ast_v1",
+  "target_software": "OmegaLPMR2 (rounds/gen21-r2)",
+  "gen18_cpp_engine_overlap_note": "omega_lpm_r2.py does NOT import or execute FastStrongPPMD, CASM, or CoherentPhaseMix (the Gen-18 byte-LM kernels ported in hardware/h00-03-r3). Only CycleSafeBoundedATQR2 conceptually overlaps with Gen-18 ATQ on non-numeric graph prompts.",
+  "hot_path_numpy_usage": {
+    "omega_lpm_r2_uses_numpy": false,
+    "resource_guard_r2_uses_numpy": true,
+    "note": "Entire OmegaLPMR2 hot inference path runs 100% in pure CPython stdlib scalars, tuples, dicts, regex, and dataclasses."
+  },
+  "files": {
+    "omega_lpm_r2.py": {
+      "file": "omega_lpm_r2.py",
+      "sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+      "total_lines": 1898,
+      "imports": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "gc",
+        "json",
+        "math",
+        "pathlib",
+        "re",
+        "resource_guard_r2",
+        "time",
+        "typing"
+      ],
+      "uses_numpy": false,
+      "function_count": 64
+    },
+    "resource_guard_r2.py": {
+      "file": "resource_guard_r2.py",
+      "sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304",
+      "total_lines": 638,
+      "imports": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "json",
+        "multiprocessing",
+        "numpy",
+        "os",
+        "resource",
+        "signal",
+        "subprocess",
+        "sys",
+        "time",
+        "typing"
+      ],
+      "uses_numpy": true,
+      "function_count": 31
+    }
+  },
+  "seven_core_links": {
+    "LINK_1_STRATIFIED_DUAL_BANK_FRONTIER": {
+      "pre_a02_guard": false,
+      "functions": [
+        {
+          "symbol": "_sorted_frontier",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1102-L1108",
+          "loc": 7,
+          "max_loop_depth": 1,
+          "branches": 1,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "_stratified_frontier",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1110-L1117",
+          "loc": 8,
+          "max_loop_depth": 1,
+          "branches": 1,
+          "comprehensions": 2
+        },
+        {
+          "symbol": "KNode.size",
+          "file": "omega_lpm_r2.py",
+          "lines": "L302-L303",
+          "loc": 2,
+          "max_loop_depth": 1,
+          "branches": 0,
+          "comprehensions": 1
+        }
+      ]
+    },
+    "LINK_2_INCREMENTAL_R2_VOC_GATE": {
+      "pre_a02_guard": false,
+      "functions": [
+        {
+          "symbol": "_r2_determination",
+          "file": "omega_lpm_r2.py",
+          "lines": "L724-L736",
+          "loc": 13,
+          "max_loop_depth": 1,
+          "branches": 2,
+          "comprehensions": 3
+        },
+        {
+          "symbol": "_compute_r2_incremental_voc",
+          "file": "omega_lpm_r2.py",
+          "lines": "L834-L912",
+          "loc": 79,
+          "max_loop_depth": 4,
+          "branches": 14,
+          "comprehensions": 2
+        },
+        {
+          "symbol": "_compute_r1_voc",
+          "file": "omega_lpm_r2.py",
+          "lines": "L785-L832",
+          "loc": 48,
+          "max_loop_depth": 3,
+          "branches": 11,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "LearnedSubroutine.posterior_utility",
+          "file": "omega_lpm_r2.py",
+          "lines": "L358-L359",
+          "loc": 2,
+          "max_loop_depth": 0,
+          "branches": 0,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "calibrate_on_validation_counterfactual",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1621-L1694",
+          "loc": 74,
+          "max_loop_depth": 2,
+          "branches": 5,
+          "comprehensions": 2
+        }
+      ]
+    },
+    "LINK_3_OBS_SIGNATURE_EVAL_AND_DEDUP": {
+      "pre_a02_guard": false,
+      "functions": [
+        {
+          "symbol": "_eval_binary_on_sigs",
+          "file": "omega_lpm_r2.py",
+          "lines": "L759-L783",
+          "loc": 25,
+          "max_loop_depth": 1,
+          "branches": 8,
+          "comprehensions": 7
+        },
+        {
+          "symbol": "compile_macro_sig_fn",
+          "file": "omega_lpm_r2.py",
+          "lines": "L541-L592",
+          "loc": 52,
+          "max_loop_depth": 2,
+          "branches": 14,
+          "comprehensions": 7
+        },
+        {
+          "symbol": "_run",
+          "file": "omega_lpm_r2.py",
+          "lines": "L564-L590",
+          "loc": 27,
+          "max_loop_depth": 2,
+          "branches": 12,
+          "comprehensions": 7
+        },
+        {
+          "symbol": "register_sig",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1068-L1090",
+          "loc": 23,
+          "max_loop_depth": 0,
+          "branches": 5,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "canonicalize_comm",
+          "file": "omega_lpm_r2.py",
+          "lines": "L362-L369",
+          "loc": 8,
+          "max_loop_depth": 1,
+          "branches": 3,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "KNode.pretty",
+          "file": "omega_lpm_r2.py",
+          "lines": "L310-L317",
+          "loc": 8,
+          "max_loop_depth": 1,
+          "branches": 3,
+          "comprehensions": 1
+        }
+      ]
+    },
+    "LINK_4_LIBRARY_LOOKUP_AND_MITM_RETRIEVAL": {
+      "pre_a02_guard": false,
+      "functions": [
+        {
+          "symbol": "check_solution_and_mitm",
+          "file": "omega_lpm_r2.py",
+          "lines": "L990-L1066",
+          "loc": 77,
+          "max_loop_depth": 2,
+          "branches": 18,
+          "comprehensions": 10
+        },
+        {
+          "symbol": "_is_prime",
+          "file": "omega_lpm_r2.py",
+          "lines": "L942-L948",
+          "loc": 7,
+          "max_loop_depth": 1,
+          "branches": 2,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "record_solution",
+          "file": "omega_lpm_r2.py",
+          "lines": "L982-L988",
+          "loc": 7,
+          "max_loop_depth": 0,
+          "branches": 2,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "plotkin_anti_unify",
+          "file": "omega_lpm_r2.py",
+          "lines": "L388-L408",
+          "loc": 21,
+          "max_loop_depth": 1,
+          "branches": 5,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "match_template",
+          "file": "omega_lpm_r2.py",
+          "lines": "L411-L434",
+          "loc": 24,
+          "max_loop_depth": 1,
+          "branches": 7,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "rewrite_ast_with_macro",
+          "file": "omega_lpm_r2.py",
+          "lines": "L437-L449",
+          "loc": 13,
+          "max_loop_depth": 1,
+          "branches": 1,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "sleep_compress",
+          "file": "omega_lpm_r2.py",
+          "lines": "L647-L701",
+          "loc": 55,
+          "max_loop_depth": 3,
+          "branches": 8,
+          "comprehensions": 4
+        },
+        {
+          "symbol": "_generate_candidate_templates",
+          "file": "omega_lpm_r2.py",
+          "lines": "L611-L645",
+          "loc": 35,
+          "max_loop_depth": 2,
+          "branches": 7,
+          "comprehensions": 2
+        },
+        {
+          "symbol": "alpha_canonicalize_params",
+          "file": "omega_lpm_r2.py",
+          "lines": "L372-L385",
+          "loc": 14,
+          "max_loop_depth": 1,
+          "branches": 3,
+          "comprehensions": 1
+        }
+      ]
+    },
+    "LINK_5_COMPOSITIONAL_PROGRAM_SEARCH": {
+      "pre_a02_guard": false,
+      "functions": [
+        {
+          "symbol": "synthesize",
+          "file": "omega_lpm_r2.py",
+          "lines": "L914-L1344",
+          "loc": 431,
+          "max_loop_depth": 3,
+          "branches": 103,
+          "comprehensions": 29
+        },
+        {
+          "symbol": "_expand_elementary_binary",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1119-L1149",
+          "loc": 31,
+          "max_loop_depth": 3,
+          "branches": 9,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "_expand_macros",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1151-L1185",
+          "loc": 35,
+          "max_loop_depth": 3,
+          "branches": 10,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "eval_knode_single",
+          "file": "omega_lpm_r2.py",
+          "lines": "L452-L512",
+          "loc": 61,
+          "max_loop_depth": 1,
+          "branches": 23,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "SpanProgramInducerR2.induce",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1384-L1438",
+          "loc": 55,
+          "max_loop_depth": 3,
+          "branches": 11,
+          "comprehensions": 7
+        },
+        {
+          "symbol": "SpanProgramR2.execute",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1357-L1379",
+          "loc": 23,
+          "max_loop_depth": 1,
+          "branches": 5,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "CycleSafeBoundedATQR2.step",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1465-L1491",
+          "loc": 27,
+          "max_loop_depth": 0,
+          "branches": 6,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "CycleSafeBoundedATQR2.rollout_with_cycle_guard",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1493-L1525",
+          "loc": 33,
+          "max_loop_depth": 1,
+          "branches": 7,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "wake_sleep_train_library",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1576-L1619",
+          "loc": 44,
+          "max_loop_depth": 1,
+          "branches": 2,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "solve_episode",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1716-L1858",
+          "loc": 143,
+          "max_loop_depth": 2,
+          "branches": 24,
+          "comprehensions": 4
+        }
+      ]
+    },
+    "LINK_6_PARSE_STATE_BUILD_AND_DATA_MOVEMENT": {
+      "pre_a02_guard": false,
+      "functions": [
+        {
+          "symbol": "tokenize_spans_unicode_interruptible",
+          "file": "omega_lpm_r2.py",
+          "lines": "L56-L80",
+          "loc": 25,
+          "max_loop_depth": 2,
+          "branches": 3,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "_extract_structural_delimiter_candidates_r2",
+          "file": "omega_lpm_r2.py",
+          "lines": "L83-L132",
+          "loc": 50,
+          "max_loop_depth": 1,
+          "branches": 14,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "_skeleton_sig_from_toks",
+          "file": "omega_lpm_r2.py",
+          "lines": "L135-L138",
+          "loc": 4,
+          "max_loop_depth": 1,
+          "branches": 0,
+          "comprehensions": 2
+        },
+        {
+          "symbol": "parse_fewshot_mdl_r2",
+          "file": "omega_lpm_r2.py",
+          "lines": "L141-L285",
+          "loc": 145,
+          "max_loop_depth": 3,
+          "branches": 36,
+          "comprehensions": 14
+        },
+        {
+          "symbol": "save_library_checkpoint",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1860-L1880",
+          "loc": 21,
+          "max_loop_depth": 1,
+          "branches": 0,
+          "comprehensions": 2
+        },
+        {
+          "symbol": "load_library_checkpoint",
+          "file": "omega_lpm_r2.py",
+          "lines": "L1883-L1898",
+          "loc": 16,
+          "max_loop_depth": 1,
+          "branches": 0,
+          "comprehensions": 1
+        },
+        {
+          "symbol": "KNode.collect_ops",
+          "file": "omega_lpm_r2.py",
+          "lines": "L335-L339",
+          "loc": 5,
+          "max_loop_depth": 1,
+          "branches": 0,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "KNode.collect_params",
+          "file": "omega_lpm_r2.py",
+          "lines": "L319-L325",
+          "loc": 7,
+          "max_loop_depth": 1,
+          "branches": 1,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "KNode.collect_vars",
+          "file": "omega_lpm_r2.py",
+          "lines": "L327-L333",
+          "loc": 7,
+          "max_loop_depth": 1,
+          "branches": 1,
+          "comprehensions": 0
+        }
+      ]
+    },
+    "LINK_7_RESOURCE_GUARD_AND_ABORT_PRE_A02": {
+      "pre_a02_guard": true,
+      "functions": [
+        {
+          "symbol": "EndToEndBudgetController.__init__",
+          "file": "resource_guard_r2.py",
+          "lines": "L243-L273",
+          "loc": 31,
+          "max_loop_depth": 0,
+          "branches": 4,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "EndToEndBudgetController.ok",
+          "file": "resource_guard_r2.py",
+          "lines": "L294-L310",
+          "loc": 17,
+          "max_loop_depth": 0,
+          "branches": 5,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "EndToEndBudgetController.hard_exceeded",
+          "file": "resource_guard_r2.py",
+          "lines": "L312-L319",
+          "loc": 8,
+          "max_loop_depth": 0,
+          "branches": 2,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "EndToEndBudgetController.remaining_effective_ms",
+          "file": "resource_guard_r2.py",
+          "lines": "L291-L292",
+          "loc": 2,
+          "max_loop_depth": 0,
+          "branches": 0,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "enforce_output_byte_budget",
+          "file": "resource_guard_r2.py",
+          "lines": "L66-L97",
+          "loc": 32,
+          "max_loop_depth": 1,
+          "branches": 6,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "ExternalEpisodeMeter.run_measured",
+          "file": "resource_guard_r2.py",
+          "lines": "L351-L395",
+          "loc": 45,
+          "max_loop_depth": 0,
+          "branches": 3,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "IsolatedSubprocessExecutor.execute_episode",
+          "file": "resource_guard_r2.py",
+          "lines": "L516-L549",
+          "loc": 34,
+          "max_loop_depth": 0,
+          "branches": 4,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "IsolatedSubprocessExecutor._kill_only",
+          "file": "resource_guard_r2.py",
+          "lines": "L496-L514",
+          "loc": 19,
+          "max_loop_depth": 0,
+          "branches": 2,
+          "comprehensions": 0
+        },
+        {
+          "symbol": "HardRuntimeGuard.charge",
+          "file": "resource_guard_r2.py",
+          "lines": "L199-L223",
+          "loc": 25,
+          "max_loop_depth": 0,
+          "branches": 7,
+          "comprehensions": 0
+        }
+      ]
+    }
+  }
+}

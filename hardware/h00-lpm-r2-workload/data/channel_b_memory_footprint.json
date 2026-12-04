@@ -1,0 +1,2051 @@
+{
+  "schema_version": "omega_a05_channel_b_memory_v1",
+  "channel": "B_ISOLATED_MEMORY_FOOTPRINT_ONLY",
+  "timing_prohibited": true,
+  "isolation_method": "fresh_child_subprocess_per_prototype + tracemalloc + /proc/self/status + ru_maxrss",
+  "gen21_r2_sha256_verified_files": 27,
+  "data_structure_object_bloat": {
+    "sig6_tuple": {
+      "python_heap_bytes": 256,
+      "logical_payload_bytes": 48,
+      "bloat_ratio_x": 5.33,
+      "detail": "PyTupleObject(88B) + 6 x boxed PyLongObject(28B each) vs raw int64[6](48B)"
+    },
+    "knode_7node_ast": {
+      "python_heap_bytes": 910,
+      "logical_payload_bytes": 112,
+      "bloat_ratio_x": 8.12,
+      "detail": "Slotted frozen KNode objects + args tuples + string/int refs vs 7 x 16B compact C AST nodes"
+    },
+    "oe_bank_1000_entries": {
+      "python_heap_bytes": 625306,
+      "logical_payload_bytes": 104000,
+      "bloat_ratio_x": 6.01,
+      "bytes_per_entry_python": 625.3,
+      "bytes_per_entry_logical": 104.0
+    },
+    "calibrated_3macro_library": {
+      "macros_dict_python_bytes": 4200,
+      "compiled_closures_python_bytes": 994,
+      "checkpoint_json_disk_bytes": 2287
+    }
+  },
+  "library_resident_memory_scaling": {
+    "library_growth_curve": [
+      {
+        "library_size_L": 0,
+        "source_tag": "locked_clean_r2",
+        "tracemalloc_current_bytes": 2864,
+        "tracemalloc_peak_bytes": 2888,
+        "tracemalloc_net_delta_bytes": 2928,
+        "macros_struct_deep_bytes": 64,
+        "bytes_per_macro_incremental": 0.0
+      },
+      {
+        "library_size_L": 1,
+        "source_tag": "locked_clean_r2",
+        "tracemalloc_current_bytes": 3992,
+        "tracemalloc_peak_bytes": 4016,
+        "tracemalloc_net_delta_bytes": 4056,
+        "macros_struct_deep_bytes": 1940,
+        "bytes_per_macro_incremental": 3992.0
+      },
+      {
+        "library_size_L": 2,
+        "source_tag": "locked_clean_r2",
+        "tracemalloc_current_bytes": 5528,
+        "tracemalloc_peak_bytes": 5760,
+        "tracemalloc_net_delta_bytes": 5536,
+        "macros_struct_deep_bytes": 3166,
+        "bytes_per_macro_incremental": 2764.0
+      },
+      {
+        "library_size_L": 3,
+        "source_tag": "locked_clean_r2",
+        "tracemalloc_current_bytes": 6384,
+        "tracemalloc_peak_bytes": 6408,
+        "tracemalloc_net_delta_bytes": 6392,
+        "macros_struct_deep_bytes": 3960,
+        "bytes_per_macro_incremental": 2128.0
+      },
+      {
+        "library_size_L": 8,
+        "source_tag": "locked_corrupted_8macros_r2",
+        "tracemalloc_current_bytes": 11824,
+        "tracemalloc_peak_bytes": 11960,
+        "tracemalloc_net_delta_bytes": 11832,
+        "macros_struct_deep_bytes": 7410,
+        "bytes_per_macro_incremental": 1478.0
+      },
+      {
+        "library_size_L": 16,
+        "source_tag": "synthetic_scaling_extrapolation",
+        "tracemalloc_current_bytes": 20944,
+        "tracemalloc_peak_bytes": 21176,
+        "tracemalloc_net_delta_bytes": 20952,
+        "macros_struct_deep_bytes": 13228,
+        "bytes_per_macro_incremental": 1309.0
+      },
+      {
+        "library_size_L": 32,
+        "source_tag": "synthetic_scaling_extrapolation",
+        "tracemalloc_current_bytes": 39280,
+        "tracemalloc_peak_bytes": 39528,
+        "tracemalloc_net_delta_bytes": 39288,
+        "macros_struct_deep_bytes": 24520,
+        "bytes_per_macro_incremental": 1227.5
+      }
+    ],
+    "multi_episode_50ep_stability": [
+      {
+        "episode_idx": 1,
+        "tracemalloc_current_bytes": 3822,
+        "tracemalloc_peak_bytes": 57544,
+        "vm_rss_bytes": 46755840,
+        "vm_hwm_bytes": 46755840
+      },
+      {
+        "episode_idx": 10,
+        "tracemalloc_current_bytes": 18582,
+        "tracemalloc_peak_bytes": 486060,
+        "vm_rss_bytes": 46768128,
+        "vm_hwm_bytes": 46768128
+      },
+      {
+        "episode_idx": 25,
+        "tracemalloc_current_bytes": 28272,
+        "tracemalloc_peak_bytes": 1020727,
+        "vm_rss_bytes": 46825472,
+        "vm_hwm_bytes": 46825472
+      },
+      {
+        "episode_idx": 40,
+        "tracemalloc_current_bytes": 30145,
+        "tracemalloc_peak_bytes": 1020727,
+        "vm_rss_bytes": 46825472,
+        "vm_hwm_bytes": 46825472
+      },
+      {
+        "episode_idx": 50,
+        "tracemalloc_current_bytes": 31325,
+        "tracemalloc_peak_bytes": 1020727,
+        "vm_rss_bytes": 46833664,
+        "vm_hwm_bytes": 46833664
+      }
+    ]
+  },
+  "prototype_records": [
+    {
+      "proto_id": "P1_SIMPLE_KNOWN",
+      "phase": "inference",
+      "eval_cap_used": 500000,
+      "evals_executed": 7,
+      "bank_size_max": 7,
+      "elem_bank_size_max": 7,
+      "output_preview": "57\\n",
+      "tracemalloc_peak_bytes": 36698,
+      "tracemalloc_post_return_bytes": 27805,
+      "tracemalloc_post_live_blocks": 451,
+      "inflight_synth_exit_bytes": 65016,
+      "inflight_synth_exit_blocks": 619,
+      "inflight_avg_block_bytes": 105.0,
+      "vm_peak_bytes": 1804029952,
+      "vm_hwm_bytes": 46899200,
+      "vm_rss_before_bytes": 46899200,
+      "vm_rss_after_bytes": 46899200,
+      "vm_rss_delta_bytes": 0,
+      "ru_maxrss_bytes": 46505984,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 78,
+          "size_bytes": 7784,
+          "count_blocks": 139,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 914,
+          "size_bytes": 6722,
+          "count_blocks": 2,
+          "avg_block_bytes": 3361.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1716,
+          "size_bytes": 5050,
+          "count_blocks": 2,
+          "avg_block_bytes": 2525.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 141,
+          "size_bytes": 3570,
+          "count_blocks": 1,
+          "avg_block_bytes": 3570.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 990,
+          "size_bytes": 3230,
+          "count_blocks": 3,
+          "avg_block_bytes": 1076.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 3190,
+          "count_blocks": 58,
+          "avg_block_bytes": 55.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 137,
+          "size_bytes": 2680,
+          "count_blocks": 22,
+          "avg_block_bytes": 121.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 83,
+          "size_bytes": 1740,
+          "count_blocks": 1,
+          "avg_block_bytes": 1740.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 203,
+          "size_bytes": 1714,
+          "count_blocks": 30,
+          "avg_block_bytes": 57.1
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1799,
+          "size_bytes": 1600,
+          "count_blocks": 37,
+          "avg_block_bytes": 43.2
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 78,
+          "size_bytes": 7728,
+          "count_blocks": 138,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 3080,
+          "count_blocks": 56,
+          "avg_block_bytes": 55.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 137,
+          "size_bytes": 2608,
+          "count_blocks": 21,
+          "avg_block_bytes": 124.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 203,
+          "size_bytes": 1576,
+          "count_blocks": 29,
+          "avg_block_bytes": 54.3
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 198,
+          "size_bytes": 1008,
+          "count_blocks": 18,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 272,
+          "size_bytes": 936,
+          "count_blocks": 13,
+          "avg_block_bytes": 72.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 186,
+          "size_bytes": 672,
+          "count_blocks": 12,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 560,
+          "count_blocks": 7,
+          "avg_block_bytes": 80.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 560,
+          "count_blocks": 7,
+          "avg_block_bytes": 80.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 560,
+          "count_blocks": 7,
+          "avg_block_bytes": 80.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 131,
+          "size_bytes": 432,
+          "count_blocks": 6,
+          "avg_block_bytes": 72.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1842,
+          "size_bytes": 400,
+          "count_blocks": 1,
+          "avg_block_bytes": 400.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 1008,
+      "channel_a_logical_total_algo_bytes": 3875,
+      "peak_heap_to_logical_bank_ratio": 36.41,
+      "inflight_heap_to_logical_bank_ratio": 64.5
+    },
+    {
+      "proto_id": "P2_MULTIARG_H2_ARITY5",
+      "phase": "inference",
+      "eval_cap_used": 500000,
+      "evals_executed": 978,
+      "bank_size_max": 621,
+      "elem_bank_size_max": 143,
+      "output_preview": "28\\n",
+      "tracemalloc_peak_bytes": 491234,
+      "tracemalloc_post_return_bytes": 322991,
+      "tracemalloc_post_live_blocks": 4617,
+      "inflight_synth_exit_bytes": 526745,
+      "inflight_synth_exit_blocks": 7385,
+      "inflight_avg_block_bytes": 71.3,
+      "vm_peak_bytes": 1799929856,
+      "vm_hwm_bytes": 42287104,
+      "vm_rss_before_bytes": 40488960,
+      "vm_rss_after_bytes": 42287104,
+      "vm_rss_delta_bytes": 1798144,
+      "ru_maxrss_bytes": 41771008,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 53224,
+          "count_blocks": 622,
+          "avg_block_bytes": 85.6
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 369,
+          "size_bytes": 52984,
+          "count_blocks": 946,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 36558,
+          "count_blocks": 416,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 36470,
+          "count_blocks": 415,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 36470,
+          "count_blocks": 415,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 35964,
+          "count_blocks": 655,
+          "avg_block_bytes": 54.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 28718,
+          "count_blocks": 328,
+          "avg_block_bytes": 87.6
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 770,
+          "size_bytes": 24414,
+          "count_blocks": 460,
+          "avg_block_bytes": 53.1
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 21598,
+          "count_blocks": 246,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 18340,
+          "count_blocks": 287,
+          "avg_block_bytes": 63.9
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 36432,
+          "count_blocks": 414,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 36432,
+          "count_blocks": 414,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 36432,
+          "count_blocks": 414,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 35816,
+          "count_blocks": 652,
+          "avg_block_bytes": 54.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 34720,
+          "count_blocks": 620,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 28680,
+          "count_blocks": 327,
+          "avg_block_bytes": 87.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 18240,
+          "count_blocks": 285,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 368,
+          "size_bytes": 16464,
+          "count_blocks": 294,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 16192,
+          "count_blocks": 184,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1107,
+          "size_bytes": 11816,
+          "count_blocks": 211,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1089,
+          "size_bytes": 8008,
+          "count_blocks": 143,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 774,
+          "size_bytes": 5544,
+          "count_blocks": 63,
+          "avg_block_bytes": 88.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 61120,
+      "channel_a_logical_total_algo_bytes": 281477,
+      "peak_heap_to_logical_bank_ratio": 8.04,
+      "inflight_heap_to_logical_bank_ratio": 8.62
+    },
+    {
+      "proto_id": "P3_LIB_HIT_MOD_COMP",
+      "phase": "inference",
+      "eval_cap_used": 500000,
+      "evals_executed": 109,
+      "bank_size_max": 84,
+      "elem_bank_size_max": 35,
+      "output_preview": "1\\n",
+      "tracemalloc_peak_bytes": 160071,
+      "tracemalloc_post_return_bytes": 137214,
+      "tracemalloc_post_live_blocks": 1861,
+      "inflight_synth_exit_bytes": 194723,
+      "inflight_synth_exit_blocks": 2163,
+      "inflight_avg_block_bytes": 90.0,
+      "vm_peak_bytes": 1798385664,
+      "vm_hwm_bytes": 41185280,
+      "vm_rss_before_bytes": 40583168,
+      "vm_rss_after_bytes": 41185280,
+      "vm_rss_delta_bytes": 602112,
+      "ru_maxrss_bytes": 40689664,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1052,
+          "size_bytes": 22474,
+          "count_blocks": 256,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1053,
+          "size_bytes": 22398,
+          "count_blocks": 255,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1066,
+          "size_bytes": 20152,
+          "count_blocks": 245,
+          "avg_block_bytes": 82.3
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 7782,
+          "count_blocks": 89,
+          "avg_block_bytes": 87.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 7782,
+          "count_blocks": 89,
+          "avg_block_bytes": 87.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 7782,
+          "count_blocks": 89,
+          "avg_block_bytes": 87.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 7206,
+          "count_blocks": 85,
+          "avg_block_bytes": 84.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 6990,
+          "count_blocks": 80,
+          "avg_block_bytes": 87.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 6904,
+          "count_blocks": 85,
+          "avg_block_bytes": 81.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 914,
+          "size_bytes": 6722,
+          "count_blocks": 2,
+          "avg_block_bytes": 3361.0
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1052,
+          "size_bytes": 22440,
+          "count_blocks": 255,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1053,
+          "size_bytes": 22352,
+          "count_blocks": 254,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1066,
+          "size_bytes": 13496,
+          "count_blocks": 241,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 7744,
+          "count_blocks": 88,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 7744,
+          "count_blocks": 88,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 7744,
+          "count_blocks": 88,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 7040,
+          "count_blocks": 80,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 6952,
+          "count_blocks": 79,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 6144,
+          "count_blocks": 96,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 4704,
+          "count_blocks": 84,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 3850,
+          "count_blocks": 70,
+          "avg_block_bytes": 55.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 137,
+          "size_bytes": 2800,
+          "count_blocks": 19,
+          "avg_block_bytes": 147.4
+        }
+      ],
+      "channel_a_logical_bank_bytes": 28880,
+      "channel_a_logical_total_algo_bytes": 74530,
+      "peak_heap_to_logical_bank_ratio": 5.54,
+      "inflight_heap_to_logical_bank_ratio": 6.74
+    },
+    {
+      "proto_id": "P4_N3_NEG_TRANSFER",
+      "phase": "inference",
+      "eval_cap_used": 500000,
+      "evals_executed": 312,
+      "bank_size_max": 189,
+      "elem_bank_size_max": 49,
+      "output_preview": "5\\n",
+      "tracemalloc_peak_bytes": 352811,
+      "tracemalloc_post_return_bytes": 260976,
+      "tracemalloc_post_live_blocks": 3516,
+      "inflight_synth_exit_bytes": 388602,
+      "inflight_synth_exit_blocks": 4502,
+      "inflight_avg_block_bytes": 86.3,
+      "vm_peak_bytes": 1798557696,
+      "vm_hwm_bytes": 41619456,
+      "vm_rss_before_bytes": 40316928,
+      "vm_rss_after_bytes": 41619456,
+      "vm_rss_delta_bytes": 1302528,
+      "ru_maxrss_bytes": 40775680,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1066,
+          "size_bytes": 58968,
+          "count_blocks": 561,
+          "avg_block_bytes": 105.1
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1053,
+          "size_bytes": 51286,
+          "count_blocks": 584,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1052,
+          "size_bytes": 51250,
+          "count_blocks": 583,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 19824,
+          "count_blocks": 190,
+          "avg_block_bytes": 104.3
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 369,
+          "size_bytes": 18312,
+          "count_blocks": 327,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 17374,
+          "count_blocks": 198,
+          "avg_block_bytes": 87.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 17374,
+          "count_blocks": 198,
+          "avg_block_bytes": 87.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 17374,
+          "count_blocks": 198,
+          "avg_block_bytes": 87.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 12798,
+          "count_blocks": 146,
+          "avg_block_bytes": 87.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 12236,
+          "count_blocks": 220,
+          "avg_block_bytes": 55.6
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1053,
+          "size_bytes": 51240,
+          "count_blocks": 583,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1052,
+          "size_bytes": 46816,
+          "count_blocks": 532,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1066,
+          "size_bytes": 31192,
+          "count_blocks": 557,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 17336,
+          "count_blocks": 197,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 17336,
+          "count_blocks": 197,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 17336,
+          "count_blocks": 197,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 12760,
+          "count_blocks": 145,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 12136,
+          "count_blocks": 218,
+          "avg_block_bytes": 55.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 10584,
+          "count_blocks": 189,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 368,
+          "size_bytes": 6048,
+          "count_blocks": 108,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 5312,
+          "count_blocks": 83,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 3630,
+          "count_blocks": 66,
+          "avg_block_bytes": 55.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 63680,
+      "channel_a_logical_total_algo_bytes": 153986,
+      "peak_heap_to_logical_bank_ratio": 5.54,
+      "inflight_heap_to_logical_bank_ratio": 6.1
+    },
+    {
+      "proto_id": "P5a_TIGHT_2MS_MATH",
+      "phase": "inference",
+      "eval_cap_used": 120,
+      "evals_executed": 120,
+      "bank_size_max": 100,
+      "elem_bank_size_max": 100,
+      "output_preview": "<ABSTAIN>",
+      "tracemalloc_peak_bytes": 108582,
+      "tracemalloc_post_return_bytes": 87762,
+      "tracemalloc_post_live_blocks": 1284,
+      "inflight_synth_exit_bytes": 137709,
+      "inflight_synth_exit_blocks": 1542,
+      "inflight_avg_block_bytes": 89.3,
+      "vm_peak_bytes": 1798115328,
+      "vm_hwm_bytes": 40771584,
+      "vm_rss_before_bytes": 40411136,
+      "vm_rss_after_bytes": 40771584,
+      "vm_rss_delta_bytes": 360448,
+      "ru_maxrss_bytes": 40226816,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1089,
+          "size_bytes": 10224,
+          "count_blocks": 101,
+          "avg_block_bytes": 101.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 10224,
+          "count_blocks": 101,
+          "avg_block_bytes": 101.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 78,
+          "size_bytes": 9184,
+          "count_blocks": 164,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 8838,
+          "count_blocks": 101,
+          "avg_block_bytes": 87.5
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 8838,
+          "count_blocks": 101,
+          "avg_block_bytes": 87.5
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 8838,
+          "count_blocks": 101,
+          "avg_block_bytes": 87.5
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 6990,
+          "count_blocks": 80,
+          "avg_block_bytes": 87.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 914,
+          "size_bytes": 6722,
+          "count_blocks": 2,
+          "avg_block_bytes": 3361.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 369,
+          "size_bytes": 5216,
+          "count_blocks": 93,
+          "avg_block_bytes": 56.1
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1716,
+          "size_bytes": 5050,
+          "count_blocks": 2,
+          "avg_block_bytes": 2525.0
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 78,
+          "size_bytes": 9128,
+          "count_blocks": 163,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 8800,
+          "count_blocks": 100,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 8800,
+          "count_blocks": 100,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 8800,
+          "count_blocks": 100,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 6952,
+          "count_blocks": 79,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1089,
+          "size_bytes": 5600,
+          "count_blocks": 100,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 5600,
+          "count_blocks": 100,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 4290,
+          "count_blocks": 78,
+          "avg_block_bytes": 55.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 3920,
+          "count_blocks": 70,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 137,
+          "size_bytes": 2768,
+          "count_blocks": 24,
+          "avg_block_bytes": 115.3
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 770,
+          "size_bytes": 2376,
+          "count_blocks": 27,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 768,
+          "size_bytes": 2200,
+          "count_blocks": 25,
+          "avg_block_bytes": 88.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 16000,
+      "channel_a_logical_total_algo_bytes": 43250,
+      "peak_heap_to_logical_bank_ratio": 6.79,
+      "inflight_heap_to_logical_bank_ratio": 8.61
+    },
+    {
+      "proto_id": "P5b_TIGHT_4MS_MATH",
+      "phase": "inference",
+      "eval_cap_used": 360,
+      "evals_executed": 360,
+      "bank_size_max": 226,
+      "elem_bank_size_max": 143,
+      "output_preview": "<ABSTAIN>",
+      "tracemalloc_peak_bytes": 255858,
+      "tracemalloc_post_return_bytes": 215534,
+      "tracemalloc_post_live_blocks": 2966,
+      "inflight_synth_exit_bytes": 290021,
+      "inflight_synth_exit_blocks": 3605,
+      "inflight_avg_block_bytes": 80.4,
+      "vm_peak_bytes": 1798414336,
+      "vm_hwm_bytes": 41418752,
+      "vm_rss_before_bytes": 40411136,
+      "vm_rss_after_bytes": 41418752,
+      "vm_rss_delta_bytes": 1007616,
+      "ru_maxrss_bytes": 40857600,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 21896,
+          "count_blocks": 227,
+          "avg_block_bytes": 96.5
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 21686,
+          "count_blocks": 247,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 21686,
+          "count_blocks": 247,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 21686,
+          "count_blocks": 247,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 21598,
+          "count_blocks": 246,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 18340,
+          "count_blocks": 287,
+          "avg_block_bytes": 63.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 17814,
+          "count_blocks": 203,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1089,
+          "size_bytes": 12632,
+          "count_blocks": 144,
+          "avg_block_bytes": 87.7
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1107,
+          "size_bytes": 11998,
+          "count_blocks": 214,
+          "avg_block_bytes": 56.1
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 369,
+          "size_bytes": 8520,
+          "count_blocks": 152,
+          "avg_block_bytes": 56.1
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 21648,
+          "count_blocks": 246,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 21648,
+          "count_blocks": 246,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 21648,
+          "count_blocks": 246,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 21560,
+          "count_blocks": 245,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 18240,
+          "count_blocks": 285,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 17776,
+          "count_blocks": 202,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 12600,
+          "count_blocks": 225,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1107,
+          "size_bytes": 11928,
+          "count_blocks": 213,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1089,
+          "size_bytes": 8008,
+          "count_blocks": 143,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 6160,
+          "count_blocks": 110,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 770,
+          "size_bytes": 5808,
+          "count_blocks": 66,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 768,
+          "size_bytes": 4224,
+          "count_blocks": 48,
+          "avg_block_bytes": 88.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 29520,
+      "channel_a_logical_total_algo_bytes": 148546,
+      "peak_heap_to_logical_bank_ratio": 8.67,
+      "inflight_heap_to_logical_bank_ratio": 9.82
+    },
+    {
+      "proto_id": "P5c_TIGHT_4MS_SPAN_5K",
+      "phase": "inference",
+      "eval_cap_used": 500000,
+      "evals_executed": 0,
+      "bank_size_max": 0,
+      "elem_bank_size_max": 0,
+      "output_preview": "ghi\\n",
+      "tracemalloc_peak_bytes": 187910,
+      "tracemalloc_post_return_bytes": 20119,
+      "tracemalloc_post_live_blocks": 343,
+      "inflight_synth_exit_bytes": 0,
+      "inflight_synth_exit_blocks": 0,
+      "inflight_avg_block_bytes": 0.0,
+      "vm_peak_bytes": 1797980160,
+      "vm_hwm_bytes": 40525824,
+      "vm_rss_before_bytes": 40374272,
+      "vm_rss_after_bytes": 40525824,
+      "vm_rss_delta_bytes": 151552,
+      "ru_maxrss_bytes": 40230912,
+      "inflight_top_hotspots": [],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 6490,
+          "count_blocks": 118,
+          "avg_block_bytes": 55.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 78,
+          "size_bytes": 5040,
+          "count_blocks": 90,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 137,
+          "size_bytes": 1424,
+          "count_blocks": 18,
+          "avg_block_bytes": 79.1
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 198,
+          "size_bytes": 840,
+          "count_blocks": 15,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 131,
+          "size_bytes": 576,
+          "count_blocks": 8,
+          "avg_block_bytes": 72.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 203,
+          "size_bytes": 560,
+          "count_blocks": 10,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 272,
+          "size_bytes": 504,
+          "count_blocks": 7,
+          "avg_block_bytes": 72.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 76,
+          "size_bytes": 448,
+          "count_blocks": 8,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 64,
+          "size_bytes": 448,
+          "count_blocks": 8,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1842,
+          "size_bytes": 400,
+          "count_blocks": 1,
+          "avg_block_bytes": 400.0
+        },
+        {
+          "file": "tracemalloc.py",
+          "lineno": 560,
+          "size_bytes": 320,
+          "count_blocks": 2,
+          "avg_block_bytes": 160.0
+        },
+        {
+          "file": "tracemalloc.py",
+          "lineno": 423,
+          "size_bytes": 320,
+          "count_blocks": 2,
+          "avg_block_bytes": 160.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 0,
+      "channel_a_logical_total_algo_bytes": 256177,
+      "peak_heap_to_logical_bank_ratio": 0.0,
+      "inflight_heap_to_logical_bank_ratio": 0.0
+    },
+    {
+      "proto_id": "P6a_ACTIVE_REFUSAL_LOW_MDL",
+      "phase": "inference",
+      "eval_cap_used": 500000,
+      "evals_executed": 487,
+      "bank_size_max": 324,
+      "elem_bank_size_max": 49,
+      "output_preview": "<ABSTAIN>",
+      "tracemalloc_peak_bytes": 528213,
+      "tracemalloc_post_return_bytes": 327256,
+      "tracemalloc_post_live_blocks": 4662,
+      "inflight_synth_exit_bytes": 556364,
+      "inflight_synth_exit_blocks": 7122,
+      "inflight_avg_block_bytes": 78.1,
+      "vm_peak_bytes": 1799933952,
+      "vm_hwm_bytes": 42164224,
+      "vm_rss_before_bytes": 40370176,
+      "vm_rss_after_bytes": 42164224,
+      "vm_rss_delta_bytes": 1794048,
+      "ru_maxrss_bytes": 41668608,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1052,
+          "size_bytes": 84602,
+          "count_blocks": 962,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1066,
+          "size_bytes": 78232,
+          "count_blocks": 905,
+          "avg_block_bytes": 86.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 74118,
+          "count_blocks": 1084,
+          "avg_block_bytes": 68.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1053,
+          "size_bytes": 53990,
+          "count_blocks": 614,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1184,
+          "size_bytes": 31008,
+          "count_blocks": 684,
+          "avg_block_bytes": 45.3
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 27384,
+          "count_blocks": 325,
+          "avg_block_bytes": 84.3
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 26980,
+          "count_blocks": 422,
+          "avg_block_bytes": 63.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 18342,
+          "count_blocks": 209,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 18254,
+          "count_blocks": 208,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 18254,
+          "count_blocks": 208,
+          "avg_block_bytes": 87.8
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1053,
+          "size_bytes": 53944,
+          "count_blocks": 613,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1066,
+          "size_bytes": 50456,
+          "count_blocks": 901,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 39952,
+          "count_blocks": 454,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 26880,
+          "count_blocks": 420,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 18304,
+          "count_blocks": 208,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 18216,
+          "count_blocks": 207,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 18216,
+          "count_blocks": 207,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 18144,
+          "count_blocks": 324,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1107,
+          "size_bytes": 17920,
+          "count_blocks": 320,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 16720,
+          "count_blocks": 190,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1184,
+          "size_bytes": 12984,
+          "count_blocks": 237,
+          "avg_block_bytes": 54.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1052,
+          "size_bytes": 5192,
+          "count_blocks": 59,
+          "avg_block_bytes": 88.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 102000,
+      "channel_a_logical_total_algo_bytes": 305064,
+      "peak_heap_to_logical_bank_ratio": 5.18,
+      "inflight_heap_to_logical_bank_ratio": 5.45
+    },
+    {
+      "proto_id": "P6b_ACTIVE_REFUSAL_ATQ_CYCLE",
+      "phase": "inference",
+      "eval_cap_used": 500000,
+      "evals_executed": 0,
+      "bank_size_max": 0,
+      "elem_bank_size_max": 0,
+      "output_preview": "<ABSTAIN>",
+      "tracemalloc_peak_bytes": 12246,
+      "tracemalloc_post_return_bytes": 8200,
+      "tracemalloc_post_live_blocks": 143,
+      "inflight_synth_exit_bytes": 0,
+      "inflight_synth_exit_blocks": 0,
+      "inflight_avg_block_bytes": 0.0,
+      "vm_peak_bytes": 1797849088,
+      "vm_hwm_bytes": 40349696,
+      "vm_rss_before_bytes": 40333312,
+      "vm_rss_after_bytes": 40349696,
+      "vm_rss_delta_bytes": 16384,
+      "ru_maxrss_bytes": 40058880,
+      "inflight_top_hotspots": [],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 78,
+          "size_bytes": 1680,
+          "count_blocks": 30,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 825,
+          "count_blocks": 15,
+          "avg_block_bytes": 55.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1485,
+          "size_bytes": 640,
+          "count_blocks": 11,
+          "avg_block_bytes": 58.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 203,
+          "size_bytes": 528,
+          "count_blocks": 10,
+          "avg_block_bytes": 52.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 272,
+          "size_bytes": 360,
+          "count_blocks": 5,
+          "avg_block_bytes": 72.0
+        },
+        {
+          "file": "tracemalloc.py",
+          "lineno": 560,
+          "size_bytes": 320,
+          "count_blocks": 2,
+          "avg_block_bytes": 160.0
+        },
+        {
+          "file": "tracemalloc.py",
+          "lineno": 423,
+          "size_bytes": 320,
+          "count_blocks": 2,
+          "avg_block_bytes": 160.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1730,
+          "size_bytes": 312,
+          "count_blocks": 2,
+          "avg_block_bytes": 156.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1480,
+          "size_bytes": 280,
+          "count_blocks": 5,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 198,
+          "size_bytes": 224,
+          "count_blocks": 4,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 186,
+          "size_bytes": 224,
+          "count_blocks": 4,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1808,
+          "size_bytes": 208,
+          "count_blocks": 1,
+          "avg_block_bytes": 208.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 0,
+      "channel_a_logical_total_algo_bytes": 140,
+      "peak_heap_to_logical_bank_ratio": 0.0,
+      "inflight_heap_to_logical_bank_ratio": 0.0
+    },
+    {
+      "proto_id": "P7_B7_UNIDENTIFIABLE_NOISE",
+      "phase": "inference",
+      "eval_cap_used": 1800,
+      "evals_executed": 1800,
+      "bank_size_max": 1178,
+      "elem_bank_size_max": 53,
+      "output_preview": "<ABSTAIN>",
+      "tracemalloc_peak_bytes": 812061,
+      "tracemalloc_post_return_bytes": 337042,
+      "tracemalloc_post_live_blocks": 4922,
+      "inflight_synth_exit_bytes": 846313,
+      "inflight_synth_exit_blocks": 12952,
+      "inflight_avg_block_bytes": 65.3,
+      "vm_peak_bytes": 1800298496,
+      "vm_hwm_bytes": 42516480,
+      "vm_rss_before_bytes": 40398848,
+      "vm_rss_after_bytes": 42516480,
+      "vm_rss_delta_bytes": 2117632,
+      "ru_maxrss_bytes": 42397696,
+      "inflight_top_hotspots": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 369,
+          "size_bytes": 156752,
+          "count_blocks": 2799,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 136348,
+          "count_blocks": 2487,
+          "avg_block_bytes": 54.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 102856,
+          "count_blocks": 1179,
+          "avg_block_bytes": 87.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 770,
+          "size_bytes": 40566,
+          "count_blocks": 704,
+          "avg_block_bytes": 57.6
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 38054,
+          "count_blocks": 433,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 38054,
+          "count_blocks": 433,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 38054,
+          "count_blocks": 433,
+          "avg_block_bytes": 87.9
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 28198,
+          "count_blocks": 321,
+          "avg_block_bytes": 87.8
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 772,
+          "size_bytes": 27198,
+          "count_blocks": 400,
+          "avg_block_bytes": 68.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1148,
+          "size_bytes": 26088,
+          "count_blocks": 1087,
+          "avg_block_bytes": 24.0
+        }
+      ],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 365,
+          "size_bytes": 64928,
+          "count_blocks": 1221,
+          "avg_block_bytes": 53.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 38016,
+          "count_blocks": 432,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 38016,
+          "count_blocks": 432,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 38016,
+          "count_blocks": 432,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1082,
+          "size_bytes": 34496,
+          "count_blocks": 616,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 28160,
+          "count_blocks": 320,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 574,
+          "size_bytes": 13816,
+          "count_blocks": 157,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 12992,
+          "count_blocks": 203,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "<string>",
+          "lineno": 5,
+          "size_bytes": 10200,
+          "count_blocks": 182,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 368,
+          "size_bytes": 8736,
+          "count_blocks": 156,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1107,
+          "size_bytes": 6776,
+          "count_blocks": 121,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 774,
+          "size_bytes": 5280,
+          "count_blocks": 60,
+          "avg_block_bytes": 88.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 98480,
+      "channel_a_logical_total_algo_bytes": 426818,
+      "peak_heap_to_logical_bank_ratio": 8.25,
+      "inflight_heap_to_logical_bank_ratio": 8.59
+    },
+    {
+      "proto_id": "L1_LEARN_WAKE_SLEEP",
+      "phase": "learning",
+      "eval_cap_used": 1800,
+      "evals_executed": 165,
+      "bank_size_max": 0,
+      "elem_bank_size_max": 0,
+      "output_preview": "3_macros",
+      "tracemalloc_peak_bytes": 259752,
+      "tracemalloc_post_return_bytes": 191651,
+      "tracemalloc_post_live_blocks": 2810,
+      "inflight_synth_exit_bytes": 0,
+      "inflight_synth_exit_blocks": 0,
+      "inflight_avg_block_bytes": 0.0,
+      "vm_peak_bytes": 1798410240,
+      "vm_hwm_bytes": 41357312,
+      "vm_rss_before_bytes": 40386560,
+      "vm_rss_after_bytes": 41357312,
+      "vm_rss_delta_bytes": 970752,
+      "ru_maxrss_bytes": 41033728,
+      "inflight_top_hotspots": [],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 414,
+          "size_bytes": 31744,
+          "count_blocks": 524,
+          "avg_block_bytes": 60.6
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 13640,
+          "count_blocks": 155,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 13640,
+          "count_blocks": 155,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 13640,
+          "count_blocks": 155,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 401,
+          "size_bytes": 13440,
+          "count_blocks": 240,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1052,
+          "size_bytes": 10472,
+          "count_blocks": 119,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 375,
+          "size_bytes": 10416,
+          "count_blocks": 186,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1053,
+          "size_bytes": 10120,
+          "count_blocks": 115,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 9176,
+          "count_blocks": 105,
+          "avg_block_bytes": 87.4
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 391,
+          "size_bytes": 8984,
+          "count_blocks": 157,
+          "avg_block_bytes": 57.2
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 412,
+          "size_bytes": 5184,
+          "count_blocks": 81,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 379,
+          "size_bytes": 3464,
+          "count_blocks": 71,
+          "avg_block_bytes": 48.8
+        }
+      ],
+      "channel_a_logical_bank_bytes": 34320,
+      "channel_a_logical_total_algo_bytes": 81424,
+      "peak_heap_to_logical_bank_ratio": 7.57,
+      "inflight_heap_to_logical_bank_ratio": 0.0
+    },
+    {
+      "proto_id": "L2_LEARN_VAL_CALIB",
+      "phase": "learning",
+      "eval_cap_used": 1800,
+      "evals_executed": 0,
+      "bank_size_max": 0,
+      "elem_bank_size_max": 0,
+      "output_preview": "val_ok=13",
+      "tracemalloc_peak_bytes": 695640,
+      "tracemalloc_post_return_bytes": 449414,
+      "tracemalloc_post_live_blocks": 6154,
+      "inflight_synth_exit_bytes": 0,
+      "inflight_synth_exit_blocks": 0,
+      "inflight_avg_block_bytes": 0.0,
+      "vm_peak_bytes": 1800359936,
+      "vm_hwm_bytes": 42409984,
+      "vm_rss_before_bytes": 40497152,
+      "vm_rss_after_bytes": 42409984,
+      "vm_rss_delta_bytes": 1912832,
+      "ru_maxrss_bytes": 42172416,
+      "inflight_top_hotspots": [],
+      "post_return_top_sites": [
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 137,
+          "size_bytes": 63536,
+          "count_blocks": 460,
+          "avg_block_bytes": 138.1
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1066,
+          "size_bytes": 59304,
+          "count_blocks": 1059,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1106,
+          "size_bytes": 31104,
+          "count_blocks": 486,
+          "avg_block_bytes": 64.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1023,
+          "size_bytes": 30888,
+          "count_blocks": 351,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1022,
+          "size_bytes": 30888,
+          "count_blocks": 351,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1015,
+          "size_bytes": 30888,
+          "count_blocks": 351,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 71,
+          "size_bytes": 24860,
+          "count_blocks": 452,
+          "avg_block_bytes": 55.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1042,
+          "size_bytes": 22528,
+          "count_blocks": 256,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 1107,
+          "size_bytes": 20720,
+          "count_blocks": 370,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 78,
+          "size_bytes": 11144,
+          "count_blocks": 199,
+          "avg_block_bytes": 56.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 770,
+          "size_bytes": 9504,
+          "count_blocks": 108,
+          "avg_block_bytes": 88.0
+        },
+        {
+          "file": "omega_lpm_r2.py",
+          "lineno": 768,
+          "size_bytes": 9240,
+          "count_blocks": 105,
+          "avg_block_bytes": 88.0
+        }
+      ],
+      "channel_a_logical_bank_bytes": 394240,
+      "channel_a_logical_total_algo_bytes": 1176864,
+      "peak_heap_to_logical_bank_ratio": 1.76,
+      "inflight_heap_to_logical_bank_ratio": 0.0
+    }
+  ]
+}

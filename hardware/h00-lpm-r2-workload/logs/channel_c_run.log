@@ -1,0 +1,54 @@
+=== CHANNEL C (PASS C1): ZERO-INSTRUMENTATION E2E TIMING (5 REPEATS, LOCKED) ===
+  P1_SIMPLE_KNOWN              | cpu_med= 0.5402ms [0.4788..0.7097] | wall_med= 0.5386ms | evals=   7 | over=0
+  P2_MULTIARG_H2_ARITY5        | cpu_med= 8.1212ms [7.4073..9.2244] | wall_med= 8.0895ms | evals= 978 | over=0
+  P3_LIB_HIT_MOD_COMP          | cpu_med= 1.9045ms [1.6248..2.9744] | wall_med= 1.8974ms | evals= 109 | over=0
+  P4_N3_NEG_TRANSFER           | cpu_med= 3.4117ms [3.1673..4.5103] | wall_med= 3.4049ms | evals= 312 | over=0
+  P5a_TIGHT_2MS_MATH           | cpu_med= 1.7141ms [1.6691..1.7224] | wall_med= 1.7077ms | evals= 175 | over=0
+  P5b_TIGHT_4MS_MATH           | cpu_med= 3.7538ms [3.6935..3.8011] | wall_med= 3.7393ms | evals= 401 | over=0
+  P5c_TIGHT_4MS_SPAN_5K        | cpu_med= 0.9428ms [0.7641..1.3023] | wall_med= 0.9445ms | evals=   0 | over=0
+  P6a_ACTIVE_REFUSAL_LOW_MDL   | cpu_med= 6.4390ms [5.9686..6.8469] | wall_med= 6.4139ms | evals= 487 | over=0
+  P6b_ACTIVE_REFUSAL_ATQ_CYCLE | cpu_med= 0.1141ms [0.0990..0.2306] | wall_med= 0.1140ms | evals=   0 | over=0
+  P7_B7_UNIDENTIFIABLE_NOISE   | cpu_med=11.3854ms [11.3303..11.4389] | wall_med=11.3472ms | evals=1446 | over=0
+  L1_LEARN_WAKE_SLEEP          | cpu_med= 8.0644ms [7.7977..9.1322] | wall_med= 8.0388ms | evals= 165 | over=0
+  L2_LEARN_VAL_CALIB           | cpu_med=40.7349ms [38.7807..41.9887] | wall_med=40.5945ms | evals=   0 | over=0
+
+=== CHANNEL C (PASS C2): COARSE PHASE-BOUNDARY TIMING (VALIDATED AGAINST PASS C1) ===
+  P1_SIMPLE_KNOWN              | parse= 72.3% span=  4.5% voc=  0.0% synth= 15.9% atq=  0.0% guard/disp=  7.3% | C2_vs_C1=+13.49%
+  P2_MULTIARG_H2_ARITY5        | parse= 10.9% span=  0.6% voc=  5.8% synth= 81.3% atq=  0.0% guard/disp=  1.4% | C2_vs_C1=-4.87%
+  P3_LIB_HIT_MOD_COMP          | parse= 29.7% span=  1.7% voc=  8.9% synth= 57.1% atq=  0.0% guard/disp=  2.7% | C2_vs_C1=-7.21%
+  P4_N3_NEG_TRANSFER           | parse= 15.8% span=  0.9% voc=  4.8% synth= 75.2% atq=  0.0% guard/disp=  3.3% | C2_vs_C1=-0.22%
+  P5a_TIGHT_2MS_MATH           | parse= 40.1% span=  2.2% voc=  0.0% synth= 55.8% atq=  0.0% guard/disp=  1.9% | C2_vs_C1=-0.65%
+  P5b_TIGHT_4MS_MATH           | parse= 18.1% span=  1.0% voc= 11.3% synth= 68.3% atq=  0.0% guard/disp=  1.1% | C2_vs_C1=-0.63%
+  P5c_TIGHT_4MS_SPAN_5K        | parse= 84.0% span= 13.8% voc=  0.0% synth=  0.0% atq=  0.0% guard/disp=  2.2% | C2_vs_C1=-15.94%
+  P6a_ACTIVE_REFUSAL_LOW_MDL   | parse=  8.1% span=  0.5% voc=  2.6% synth= 88.2% atq=  0.0% guard/disp=  0.7% | C2_vs_C1=+0.47%
+  P6b_ACTIVE_REFUSAL_ATQ_CYCLE | parse= 77.1% span=  0.0% voc=  0.0% synth=  0.0% atq= 13.2% guard/disp=  9.7% | C2_vs_C1=+1.00%
+  P7_B7_UNIDENTIFIABLE_NOISE   | parse=  4.7% span=  0.3% voc=  1.5% synth= 93.1% atq=  0.0% guard/disp=  0.5% | C2_vs_C1=+0.78%
+  L1_LEARN_WAKE_SLEEP          | learning split: {'parse_pct': 0.0, 'span_pct': 0.0, 'voc_gate_pct': 77.18, 'synth_search_mitm_pct': 22.82, 'atq_pct': 0.0, 'dispatch_extract_guard_pct': 0.0}
+  L2_LEARN_VAL_CALIB           | learning split: {'parse_pct': 0.0, 'span_pct': 0.0, 'voc_gate_pct': 0.0, 'synth_search_mitm_pct': 100.0, 'atq_pct': 0.0, 'dispatch_extract_guard_pct': 0.0}
+
+=== CHANNEL C (PASS C3): [PRE-A02-GUARD] COOPERATIVE & SUBPROCESS GUARD OVERHEAD ===
+  P1_SIMPLE_KNOWN         : with=0.4851ms without=0.4198ms delta=+65.36us (+15.57%)
+  P2_MULTIARG_H2_ARITY5   : with=7.1557ms without=7.4471ms delta=-291.41us (-3.91%)
+  P3_LIB_HIT_MOD_COMP     : with=1.7071ms without=1.5928ms delta=+114.34us (+7.18%)
+  P4_N3_NEG_TRANSFER      : with=3.3436ms without=3.3968ms delta=-53.11us (-1.56%)
+  Subprocess fork spawn=11.0754ms | P1 IPC wall=0.694ms | SIGKILL(INFINITE_CPU)=5.2097ms | SIGKILL(SLEEP)=5.2495ms
+
+=== CHANNEL C (PASS C4): PYTHON INTERPRETER OVERHEAD VS NATIVE C-O3 INTRINSIC FLOOR ===
+  Python micro-ops (median ns/call): {'py_canonicalize_comm_depth1': 980.6, 'py_canonicalize_comm_depth2': 3250.68, 'py_knode_pretty_depth1': 368.25, 'py_eval_binary_on_sigs': 983.19, 'py_dict_get_sig6': 60.64, 'py_mitm_5probes_py': 2037.58, 'py_macro_vm_unary': 935.27, 'py_macro_vm_binary': 2314.45, 'py_r2_determination': 1879.57, 'py_frontier_sort_per_item': 484.23, 'py_budget_ok_strided_pre_a02': 72.63, 'py_canonicalize_comm_per_recursive_call_derived': 464.38}
+  Native C-O3 micro-kernels (median ns/op): {'ns_binary_op': 2.2773, 'ns_hash_lookup': 4.7059, 'ns_mitm_bundle': 34.8687, 'ns_macro_3op': 3.7471, 'ns_r2_det': 6.434, 'ns_frontier_sort_per_item': 33.6022, 'ns_canon_id_tag': 1.746}
+
+  PROTO                         PY_CPU_us  PY_CANON   PY_MITM  C_FLOOR_us   AMP_X  PY_OH_%
+  P1_SIMPLE_KNOWN                   540.2       5.1      11.8        0.75  723.0x   99.86%
+  P2_MULTIARG_H2_ARITY5            8121.2    1651.8     987.8       50.36  161.3x   99.38%
+  P3_LIB_HIT_MOD_COMP              1904.5      54.8     245.3        9.71  196.1x   99.49%
+  P4_N3_NEG_TRANSFER               3411.7     592.5     539.5       16.28  209.6x   99.52%
+  P5a_TIGHT_2MS_MATH               1714.1     229.4     228.6        6.46  265.3x   99.62%
+  P5b_TIGHT_4MS_MATH               3753.8     372.9     429.5       38.47   97.6x   98.98%
+  P5c_TIGHT_4MS_SPAN_5K             942.8       0.0       0.0       90.41   10.4x   90.41%
+  P6a_ACTIVE_REFUSAL_LOW_MDL       6439.0     107.3     952.8       54.13  119.0x   99.16%
+  P6b_ACTIVE_REFUSAL_ATQ_CYCLE      114.1       0.0       0.0        0.50  226.4x   99.56%
+  P7_B7_UNIDENTIFIABLE_NOISE      11385.4    3574.8    1440.6       47.37  240.4x   99.58%
+  L1_LEARN_WAKE_SLEEP              8064.4     707.7     298.7        9.71  830.4x   99.88%
+  L2_LEARN_VAL_CALIB              40734.9    3037.1    4106.9      177.05  230.1x   99.57%
+
+=== CHANNEL C ALL OUTPUTS WRITTEN SUCCESSFULLY ===

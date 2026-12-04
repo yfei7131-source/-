@@ -1,0 +1,14 @@
+=== CHANNEL A COMPLETE (12 prototypes, 100% bit-exact parity, ZERO timing) ===
+PROTO                         EVALS    PRIM   MITM      BANK  DEDUP  CANON_C   PRETTY   K_SIZE  ALGO_KB
+P1_SIMPLE_KNOWN                   7     175     29       7/7  0.000       11       15       15      3.8
+P2_MULTIARG_H2_ARITY5           978   25230   2424   621/143  0.344     3557     2915     1952    274.9
+P3_LIB_HIT_MOD_COMP             109    4986    602     84/35  0.193      118       79      346     72.8
+P4_N3_NEG_TRANSFER              312   11046   1324    189/49  0.369     1276     1067      295    150.4
+P5a_TIGHT_2MS_MATH              120    3570    385   100/100  0.165      339      172        8     42.2
+P5b_TIGHT_4MS_MATH              360   10188    946   226/143  0.316      721      388     1934    145.1
+P5c_TIGHT_4MS_SPAN_5K             0       0      0       0/0  0.000        0        0        0    250.2
+P6a_ACTIVE_REFUSAL_LOW_MDL      487   22830   2338    324/49  0.308      231      124     3548    297.9
+P6b_ACTIVE_REFUSAL_ATQ_CYCLE      0       0      0       0/0  0.000        0        0        0      0.1
+P7_B7_UNIDENTIFIABLE_NOISE     1800   45654   4400   1178/53  0.337     9582     9410     1021    416.8
+L1_LEARN_WAKE_SLEEP             165    5838    733     29/29  0.061     1524     1027     3066     79.5
+L2_LEARN_VAL_CALIB             2688   94686  10078    377/51  0.257     6540     5073     8375   1149.3

@@ -1,0 +1,28 @@
+=== CHANNEL B COMPLETE (12 isolated subprocesses, ZERO timing) ===
+PROTO                          PEAK_KB   INFL_KB    BLKS  AVG_B  LOG_KB  BLOAT  VmHWM_MB  ruRSS_MB
+P1_SIMPLE_KNOWN                   35.8      63.5     619  105.0     1.0 36.41x     44.73     44.35
+P2_MULTIARG_H2_ARITY5            479.7     514.4    7385   71.3    59.7  8.04x     40.33     39.84
+P3_LIB_HIT_MOD_COMP              156.3     190.2    2163   90.0    28.2  5.54x     39.28     38.80
+P4_N3_NEG_TRANSFER               344.5     379.5    4502   86.3    62.2  5.54x     39.69     38.89
+P5a_TIGHT_2MS_MATH               106.0     134.5    1542   89.3    15.6  6.79x     38.88     38.36
+P5b_TIGHT_4MS_MATH               249.9     283.2    3605   80.4    28.8  8.67x     39.50     38.96
+P5c_TIGHT_4MS_SPAN_5K            183.5       0.0       0    0.0     0.0  0.00x     38.65     38.37
+P6a_ACTIVE_REFUSAL_LOW_MDL       515.8     543.3    7122   78.1    99.6  5.18x     40.21     39.74
+P6b_ACTIVE_REFUSAL_ATQ_CYCLE      12.0       0.0       0    0.0     0.0  0.00x     38.48     38.20
+P7_B7_UNIDENTIFIABLE_NOISE       793.0     826.5   12952   65.3    96.2  8.25x     40.55     40.43
+L1_LEARN_WAKE_SLEEP              253.7       0.0       0    0.0    33.5  7.57x     39.44     39.13
+L2_LEARN_VAL_CALIB               679.3       0.0       0    0.0   385.0  1.76x     40.45     40.22
+
+=== OBJECT HEADER BLOAT VS LOGICAL PAYLOAD ===
+  sig6_tuple              : Py=256B vs Logical=48B => 5.33x
+  knode_7node_ast         : Py=910B vs Logical=112B => 8.12x
+  oe_bank_1000_entries    : Py=625306B vs Logical=104000B => 6.01x
+
+=== LIBRARY MEMORY GROWTH CURVE (L = 0..32) ===
+  L= 0 (locked_clean_r2                ): cur=  2.80KB peak=  2.82KB macros_deep= 0.06KB
+  L= 1 (locked_clean_r2                ): cur=  3.90KB peak=  3.92KB macros_deep= 1.89KB
+  L= 2 (locked_clean_r2                ): cur=  5.40KB peak=  5.62KB macros_deep= 3.09KB
+  L= 3 (locked_clean_r2                ): cur=  6.23KB peak=  6.26KB macros_deep= 3.87KB
+  L= 8 (locked_corrupted_8macros_r2    ): cur= 11.55KB peak= 11.68KB macros_deep= 7.24KB
+  L=16 (synthetic_scaling_extrapolation): cur= 20.45KB peak= 20.68KB macros_deep=12.92KB
+  L=32 (synthetic_scaling_extrapolation): cur= 38.36KB peak= 38.60KB macros_deep=23.95KB

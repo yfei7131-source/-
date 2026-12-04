@@ -1,0 +1,4406 @@
+{
+  "schema_version": "omega_a05_channel_a_counts_v1",
+  "channel": "A_STATIC_AND_DETERMINISTIC_COUNTS_ONLY",
+  "timing_prohibited": true,
+  "gen21_r2_sha256_verified_files": 27,
+  "prototypes_profiled": 12,
+  "records": [
+    {
+      "proto_id": "P1_SIMPLE_KNOWN",
+      "title": "Simple Known 2-Arg Arithmetic (Stage-1 Fast-Path)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P1_SIMPLE_KNOWN",
+        "phase": "inference",
+        "channel_a_eval_cap": 500000,
+        "bit_exact_parity": true,
+        "output_preview": "57\\n",
+        "channel_tag": "OE_R2(add(mul(v0, v0), v1))",
+        "prompt_bytes": 56,
+        "n_samples_m": 5,
+        "input_arity_k": 2,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 7,
+        "prim_ops": 175,
+        "binary_sig_evals": 2,
+        "macro_vm_calls": 0,
+        "macros_invoked_stat": 0,
+        "register_sig_calls": 7,
+        "bank_size_max": 7,
+        "elem_bank_size_max": 7,
+        "mod_banks_entries": 0,
+        "mitm_lookups": 29,
+        "mitm_hits": 1,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.034483,
+        "bank_dedup_pruned": 0,
+        "algebraic_pruned": 0,
+        "sig_dedup_collision_rate": 0.0,
+        "sig_overflow_invalid_rate": 0.0,
+        "voc_calls": 0,
+        "voc_r2_det_calls": 0,
+        "voc_lib_admit_rate": "",
+        "delta_r2_bin": 0.0,
+        "frontier_bank_sorts": 1,
+        "frontier_elem_sorts": 0,
+        "stratified_merges": 0,
+        "dual_bank_switches": 0,
+        "frontier_items_sorted": 5,
+        "canonicalize_comm_calls": 11,
+        "knode_pretty_calls": 15,
+        "knode_size_calls": 15,
+        "py_genexpr_calls": 1185,
+        "py_total_frame_calls": 1618,
+        "pretty_chars_generated": 66,
+        "budget_ok_calls_pre_a02": 114,
+        "tokenize_chunks": 60,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 6,
+        "data_lane_parallelism": 5,
+        "max_wave_cand_parallelism": 95,
+        "mean_wave_cand_parallelism": 95.0,
+        "logical_sig_gen_bytes": 80,
+        "logical_mitm_key_bytes": 1160,
+        "logical_bank_payload_bytes": 1008,
+        "logical_frontier_read_bytes": 280,
+        "logical_total_algo_bytes": 3875
+      },
+      "binary_op_breakdown": {
+        "add": 1,
+        "mul": 1
+      },
+      "macro_vm_by_arity": {},
+      "voc_trace": {
+        "r2_elem1": [],
+        "delta_r2_maps": [],
+        "mod_regimes": [],
+        "lib_applicable": []
+      },
+      "mitm_moduli_observed": [
+        []
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          5,
+          18
+        ]
+      ],
+      "stratified_merges_trace": [],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        }
+      ],
+      "macro_expand_waves": [],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 1185,
+        "ok": 114,
+        "<listcomp>": 70,
+        "tokenize_spans_unicode_interruptible": 60,
+        "<lambda>": 44,
+        "_skeleton_sig_from_toks": 38,
+        "size": 15,
+        "pretty": 15,
+        "budget_ok": 11,
+        "canonicalize_comm": 11,
+        "collect_ops": 10,
+        "register_sig": 7,
+        "check_solution_and_mitm": 7,
+        "solved_ok": 5,
+        "eval_knode_single": 5,
+        "hard_exceeded": 4,
+        "__init__": 2,
+        "_eval_binary_on_sigs": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_sorted_frontier": 1,
+        "_expand_elementary_binary": 1,
+        "record_solution": 1,
+        "_mdl_to_confidence": 1,
+        "enforce_output_byte_budget": 1,
+        "elapsed_cpu_ms": 1,
+        "elapsed_wall_ms": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "P2_MULTIARG_H2_ARITY5",
+      "title": "5-Parameter Complex Compositional Task (H2 Arity-5)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P2_MULTIARG_H2_ARITY5",
+        "phase": "inference",
+        "channel_a_eval_cap": 500000,
+        "bit_exact_parity": true,
+        "output_preview": "28\\n",
+        "channel_tag": "OE_R2(add(LIB_1(v0, v4), add(add(v1, v2), v3",
+        "prompt_bytes": 109,
+        "n_samples_m": 6,
+        "input_arity_k": 5,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 978,
+        "prim_ops": 25230,
+        "binary_sig_evals": 862,
+        "macro_vm_calls": 140,
+        "macros_invoked_stat": 124,
+        "register_sig_calls": 978,
+        "bank_size_max": 621,
+        "elem_bank_size_max": 143,
+        "mod_banks_entries": 0,
+        "mitm_lookups": 2424,
+        "mitm_hits": 1,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.000413,
+        "bank_dedup_pruned": 336,
+        "algebraic_pruned": 48,
+        "sig_dedup_collision_rate": 0.3436,
+        "sig_overflow_invalid_rate": 0.016,
+        "voc_calls": 1,
+        "voc_r2_det_calls": 195,
+        "voc_lib_admit_rate": 1.0,
+        "delta_r2_bin": 0.112,
+        "frontier_bank_sorts": 4,
+        "frontier_elem_sorts": 1,
+        "stratified_merges": 1,
+        "dual_bank_switches": 2,
+        "frontier_items_sorted": 683,
+        "canonicalize_comm_calls": 3557,
+        "knode_pretty_calls": 2915,
+        "knode_size_calls": 1952,
+        "py_genexpr_calls": 53776,
+        "py_total_frame_calls": 69413,
+        "pretty_chars_generated": 9613,
+        "budget_ok_calls_pre_a02": 1656,
+        "tokenize_chunks": 87,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 10,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 5111,
+        "mean_wave_cand_parallelism": 1094.2,
+        "logical_sig_gen_bytes": 57456,
+        "logical_mitm_key_bytes": 116352,
+        "logical_bank_payload_bytes": 61120,
+        "logical_frontier_read_bytes": 43712,
+        "logical_total_algo_bytes": 281477
+      },
+      "binary_op_breakdown": {
+        "add": 176,
+        "mul": 163,
+        "sub": 197,
+        "max": 163,
+        "xor": 163
+      },
+      "macro_vm_by_arity": {
+        "1": 70,
+        "2": 70
+      },
+      "voc_trace": {
+        "r2_elem1": [
+          0.883737
+        ],
+        "delta_r2_maps": [
+          {
+            "LIB_0": -0.024423,
+            "LIB_1": 0.112042,
+            "LIB_2": 0.014065
+          }
+        ],
+        "mod_regimes": [
+          false
+        ],
+        "lib_applicable": [
+          true
+        ]
+      },
+      "mitm_moduli_observed": [
+        []
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          8,
+          18
+        ],
+        [
+          "bank",
+          143,
+          22
+        ],
+        [
+          "bank",
+          171,
+          8
+        ],
+        [
+          "elem_bank",
+          143,
+          32
+        ],
+        [
+          "bank",
+          218,
+          52
+        ]
+      ],
+      "stratified_merges_trace": [
+        {
+          "elem_cap": 32,
+          "lib_cap": 6,
+          "elem_selected": 32,
+          "lib_selected": 6,
+          "total_selected": 38
+        }
+      ],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 8,
+          "theoretical_wave_candidates": 236,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 38,
+          "theoretical_wave_candidates": 5111,
+          "mark_elem_core": false
+        }
+      ],
+      "macro_expand_waves": [
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 8,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 16
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 8,
+          "bin_cap": 8,
+          "theoretical_wave_candidates": 64
+        }
+      ],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 53776,
+        "canonicalize_comm": 3557,
+        "pretty": 2915,
+        "size": 1952,
+        "ok": 1656,
+        "budget_ok": 1344,
+        "register_sig": 978,
+        "_eval_binary_on_sigs": 862,
+        "<lambda>": 732,
+        "check_solution_and_mitm": 642,
+        "solved_ok": 366,
+        "_r2_determination": 195,
+        "_run": 140,
+        "tokenize_spans_unicode_interruptible": 87,
+        "<listcomp>": 84,
+        "_skeleton_sig_from_toks": 48,
+        "collect_ops": 18,
+        "eval_knode_single": 18,
+        "<setcomp>": 7,
+        "posterior_utility": 7,
+        "_sorted_frontier": 5,
+        "hard_exceeded": 4,
+        "_expand_macros": 3,
+        "__init__": 2,
+        "_expand_elementary_binary": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_compute_r2_incremental_voc": 1,
+        "_stratified_frontier": 1,
+        "record_solution": 1,
+        "_mdl_to_confidence": 1
+      },
+      "used_macros": [
+        "LIB_1"
+      ]
+    },
+    {
+      "proto_id": "P3_LIB_HIT_MOD_COMP",
+      "title": "Knowledge Library Hit + Modular MITM Composition (B2)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P3_LIB_HIT_MOD_COMP",
+        "phase": "inference",
+        "channel_a_eval_cap": 500000,
+        "bit_exact_parity": true,
+        "output_preview": "1\\n",
+        "channel_tag": "OE_R2(mod(LIB_1(v1, LIB_2(v0)), 19))",
+        "prompt_bytes": 68,
+        "n_samples_m": 6,
+        "input_arity_k": 2,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 109,
+        "prim_ops": 4986,
+        "binary_sig_evals": 35,
+        "macro_vm_calls": 75,
+        "macros_invoked_stat": 69,
+        "register_sig_calls": 109,
+        "bank_size_max": 84,
+        "elem_bank_size_max": 35,
+        "mod_banks_entries": 242,
+        "mitm_lookups": 602,
+        "mitm_hits": 2,
+        "gcd_hits": 1,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.003322,
+        "bank_dedup_pruned": 21,
+        "algebraic_pruned": 8,
+        "sig_dedup_collision_rate": 0.1927,
+        "sig_overflow_invalid_rate": 0.0,
+        "voc_calls": 1,
+        "voc_r2_det_calls": 53,
+        "voc_lib_admit_rate": 1.0,
+        "delta_r2_bin": 0.05,
+        "frontier_bank_sorts": 3,
+        "frontier_elem_sorts": 0,
+        "stratified_merges": 0,
+        "dual_bank_switches": 0,
+        "frontier_items_sorted": 114,
+        "canonicalize_comm_calls": 118,
+        "knode_pretty_calls": 79,
+        "knode_size_calls": 346,
+        "py_genexpr_calls": 11882,
+        "py_total_frame_calls": 13961,
+        "pretty_chars_generated": 218,
+        "budget_ok_calls_pre_a02": 395,
+        "tokenize_chunks": 71,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 8,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 95,
+        "mean_wave_cand_parallelism": 53.25,
+        "logical_sig_gen_bytes": 7824,
+        "logical_mitm_key_bytes": 28896,
+        "logical_bank_payload_bytes": 28880,
+        "logical_frontier_read_bytes": 7296,
+        "logical_total_algo_bytes": 74530
+      },
+      "binary_op_breakdown": {
+        "add": 9,
+        "mul": 7,
+        "sub": 7,
+        "max": 6,
+        "xor": 6
+      },
+      "macro_vm_by_arity": {
+        "1": 58,
+        "2": 17
+      },
+      "voc_trace": {
+        "r2_elem1": [
+          0.364662
+        ],
+        "delta_r2_maps": [
+          {
+            "LIB_0": 0.05,
+            "LIB_1": 0.05,
+            "LIB_2": 0.05
+          }
+        ],
+        "mod_regimes": [
+          true
+        ],
+        "lib_applicable": [
+          true
+        ]
+      },
+      "mitm_moduli_observed": [
+        [
+          13,
+          17,
+          19
+        ]
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          38,
+          22
+        ],
+        [
+          "bank",
+          71,
+          8
+        ]
+      ],
+      "stratified_merges_trace": [],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        }
+      ],
+      "macro_expand_waves": [
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 8,
+          "bin_cap": 8,
+          "theoretical_wave_candidates": 64
+        }
+      ],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 11882,
+        "ok": 395,
+        "size": 346,
+        "budget_ok": 221,
+        "<lambda>": 159,
+        "canonicalize_comm": 118,
+        "solved_ok": 113,
+        "register_sig": 109,
+        "check_solution_and_mitm": 88,
+        "<listcomp>": 81,
+        "pretty": 79,
+        "_run": 75,
+        "tokenize_spans_unicode_interruptible": 71,
+        "_r2_determination": 53,
+        "_skeleton_sig_from_toks": 43,
+        "_eval_binary_on_sigs": 35,
+        "collect_ops": 29,
+        "eval_knode_single": 18,
+        "_is_prime": 10,
+        "posterior_utility": 7,
+        "hard_exceeded": 4,
+        "_sorted_frontier": 3,
+        "record_solution": 3,
+        "_expand_macros": 3,
+        "__init__": 2,
+        "<setcomp>": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_expand_elementary_binary": 1,
+        "_compute_r2_incremental_voc": 1,
+        "_mdl_to_confidence": 1
+      },
+      "used_macros": [
+        "LIB_1",
+        "LIB_2"
+      ]
+    },
+    {
+      "proto_id": "P4_N3_NEG_TRANSFER",
+      "title": "N3 Negative-Transfer Sensitive Task (VOC Gate Intercept)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P4_N3_NEG_TRANSFER",
+        "phase": "inference",
+        "channel_a_eval_cap": 500000,
+        "bit_exact_parity": true,
+        "output_preview": "5\\n",
+        "channel_tag": "OE_R2(add(2, xor(add(1, v0), v1)))",
+        "prompt_bytes": 68,
+        "n_samples_m": 6,
+        "input_arity_k": 2,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 312,
+        "prim_ops": 11046,
+        "binary_sig_evals": 303,
+        "macro_vm_calls": 16,
+        "macros_invoked_stat": 10,
+        "register_sig_calls": 312,
+        "bank_size_max": 189,
+        "elem_bank_size_max": 49,
+        "mod_banks_entries": 558,
+        "mitm_lookups": 1324,
+        "mitm_hits": 2,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.001511,
+        "bank_dedup_pruned": 115,
+        "algebraic_pruned": 28,
+        "sig_dedup_collision_rate": 0.3686,
+        "sig_overflow_invalid_rate": 0.0188,
+        "voc_calls": 1,
+        "voc_r2_det_calls": 67,
+        "voc_lib_admit_rate": 0.0,
+        "delta_r2_bin": -0.546,
+        "frontier_bank_sorts": 2,
+        "frontier_elem_sorts": 1,
+        "stratified_merges": 1,
+        "dual_bank_switches": 2,
+        "frontier_items_sorted": 103,
+        "canonicalize_comm_calls": 1276,
+        "knode_pretty_calls": 1067,
+        "knode_size_calls": 295,
+        "py_genexpr_calls": 24781,
+        "py_total_frame_calls": 29827,
+        "pretty_chars_generated": 3286,
+        "budget_ok_calls_pre_a02": 588,
+        "tokenize_chunks": 69,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 10,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 4097,
+        "mean_wave_cand_parallelism": 1400.67,
+        "logical_sig_gen_bytes": 18528,
+        "logical_mitm_key_bytes": 63552,
+        "logical_bank_payload_bytes": 63680,
+        "logical_frontier_read_bytes": 6592,
+        "logical_total_algo_bytes": 153986
+      },
+      "binary_op_breakdown": {
+        "add": 64,
+        "mul": 57,
+        "sub": 68,
+        "max": 57,
+        "xor": 57
+      },
+      "macro_vm_by_arity": {
+        "1": 14,
+        "2": 2
+      },
+      "voc_trace": {
+        "r2_elem1": [
+          0.734945
+        ],
+        "delta_r2_maps": [
+          {
+            "LIB_0": -0.442479,
+            "LIB_1": -0.546022,
+            "LIB_2": -0.43522
+          }
+        ],
+        "mod_regimes": [
+          false
+        ],
+        "lib_applicable": [
+          false
+        ]
+      },
+      "mitm_moduli_observed": [
+        [
+          17,
+          19,
+          23
+        ]
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "elem_bank",
+          49,
+          32
+        ],
+        [
+          "bank",
+          49,
+          48
+        ]
+      ],
+      "stratified_merges_trace": [
+        {
+          "elem_cap": 32,
+          "lib_cap": 2,
+          "elem_selected": 32,
+          "lib_selected": 2,
+          "total_selected": 34
+        }
+      ],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 34,
+          "theoretical_wave_candidates": 4097,
+          "mark_elem_core": false
+        }
+      ],
+      "macro_expand_waves": [
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        }
+      ],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 24781,
+        "canonicalize_comm": 1276,
+        "pretty": 1067,
+        "ok": 588,
+        "budget_ok": 413,
+        "register_sig": 312,
+        "_eval_binary_on_sigs": 303,
+        "size": 295,
+        "check_solution_and_mitm": 197,
+        "<lambda>": 146,
+        "solved_ok": 101,
+        "<listcomp>": 80,
+        "tokenize_spans_unicode_interruptible": 69,
+        "_r2_determination": 67,
+        "_skeleton_sig_from_toks": 41,
+        "collect_ops": 23,
+        "_run": 16,
+        "_is_prime": 9,
+        "posterior_utility": 7,
+        "eval_knode_single": 7,
+        "hard_exceeded": 4,
+        "<setcomp>": 3,
+        "_sorted_frontier": 3,
+        "__init__": 2,
+        "_expand_elementary_binary": 2,
+        "record_solution": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_compute_r2_incremental_voc": 1,
+        "_expand_macros": 1,
+        "_stratified_frontier": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "P5a_TIGHT_2MS_MATH",
+      "title": "Tight 2.0ms CPU Budget Cooperative Cutoff (H2 Arity-5)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P5a_TIGHT_2MS_MATH",
+        "phase": "inference",
+        "channel_a_eval_cap": 120,
+        "bit_exact_parity": true,
+        "output_preview": "<ABSTAIN>",
+        "channel_tag": "ABSTAIN_NO_MDL_WINNER",
+        "prompt_bytes": 109,
+        "n_samples_m": 6,
+        "input_arity_k": 5,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 120,
+        "prim_ops": 3570,
+        "binary_sig_evals": 113,
+        "macro_vm_calls": 0,
+        "macros_invoked_stat": 0,
+        "register_sig_calls": 121,
+        "bank_size_max": 100,
+        "elem_bank_size_max": 100,
+        "mod_banks_entries": 0,
+        "mitm_lookups": 385,
+        "mitm_hits": 0,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.0,
+        "bank_dedup_pruned": 20,
+        "algebraic_pruned": 16,
+        "sig_dedup_collision_rate": 0.1653,
+        "sig_overflow_invalid_rate": 0.0,
+        "voc_calls": 0,
+        "voc_r2_det_calls": 0,
+        "voc_lib_admit_rate": "",
+        "delta_r2_bin": 0.0,
+        "frontier_bank_sorts": 1,
+        "frontier_elem_sorts": 0,
+        "stratified_merges": 0,
+        "dual_bank_switches": 0,
+        "frontier_items_sorted": 8,
+        "canonicalize_comm_calls": 339,
+        "knode_pretty_calls": 172,
+        "knode_size_calls": 8,
+        "py_genexpr_calls": 7353,
+        "py_total_frame_calls": 8964,
+        "pretty_chars_generated": 306,
+        "budget_ok_calls_pre_a02": 282,
+        "tokenize_chunks": 87,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 4,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 236,
+        "mean_wave_cand_parallelism": 236.0,
+        "logical_sig_gen_bytes": 5424,
+        "logical_mitm_key_bytes": 18480,
+        "logical_bank_payload_bytes": 16000,
+        "logical_frontier_read_bytes": 512,
+        "logical_total_algo_bytes": 43250
+      },
+      "binary_op_breakdown": {
+        "add": 25,
+        "mul": 21,
+        "sub": 27,
+        "max": 20,
+        "xor": 20
+      },
+      "macro_vm_by_arity": {},
+      "voc_trace": {
+        "r2_elem1": [],
+        "delta_r2_maps": [],
+        "mod_regimes": [],
+        "lib_applicable": []
+      },
+      "mitm_moduli_observed": [
+        []
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          8,
+          18
+        ]
+      ],
+      "stratified_merges_trace": [],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 8,
+          "theoretical_wave_candidates": 236,
+          "mark_elem_core": true
+        }
+      ],
+      "macro_expand_waves": [],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 7353,
+        "canonicalize_comm": 339,
+        "ok": 282,
+        "pretty": 172,
+        "budget_ok": 159,
+        "register_sig": 121,
+        "_eval_binary_on_sigs": 113,
+        "check_solution_and_mitm": 100,
+        "tokenize_spans_unicode_interruptible": 87,
+        "<listcomp>": 74,
+        "<lambda>": 52,
+        "_skeleton_sig_from_toks": 48,
+        "solved_ok": 36,
+        "size": 8,
+        "<setcomp>": 6,
+        "__init__": 2,
+        "hard_exceeded": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_sorted_frontier": 1,
+        "_expand_elementary_binary": 1,
+        "elapsed_cpu_ms": 1,
+        "elapsed_wall_ms": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "P5b_TIGHT_4MS_MATH",
+      "title": "Tight 4.0ms CPU Budget Cooperative Cutoff (H2 Arity-5)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P5b_TIGHT_4MS_MATH",
+        "phase": "inference",
+        "channel_a_eval_cap": 360,
+        "bit_exact_parity": true,
+        "output_preview": "<ABSTAIN>",
+        "channel_tag": "ABSTAIN_NO_MDL_WINNER",
+        "prompt_bytes": 109,
+        "n_samples_m": 6,
+        "input_arity_k": 5,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 360,
+        "prim_ops": 10188,
+        "binary_sig_evals": 229,
+        "macro_vm_calls": 140,
+        "macros_invoked_stat": 124,
+        "register_sig_calls": 361,
+        "bank_size_max": 226,
+        "elem_bank_size_max": 143,
+        "mod_banks_entries": 0,
+        "mitm_lookups": 946,
+        "mitm_hits": 0,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.0,
+        "bank_dedup_pruned": 114,
+        "algebraic_pruned": 36,
+        "sig_dedup_collision_rate": 0.3158,
+        "sig_overflow_invalid_rate": 0.0,
+        "voc_calls": 1,
+        "voc_r2_det_calls": 195,
+        "voc_lib_admit_rate": 1.0,
+        "delta_r2_bin": 0.112,
+        "frontier_bank_sorts": 4,
+        "frontier_elem_sorts": 1,
+        "stratified_merges": 1,
+        "dual_bank_switches": 2,
+        "frontier_items_sorted": 683,
+        "canonicalize_comm_calls": 721,
+        "knode_pretty_calls": 388,
+        "knode_size_calls": 1934,
+        "py_genexpr_calls": 26147,
+        "py_total_frame_calls": 33042,
+        "pretty_chars_generated": 806,
+        "budget_ok_calls_pre_a02": 879,
+        "tokenize_chunks": 87,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 8,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 5111,
+        "mean_wave_cand_parallelism": 1094.2,
+        "logical_sig_gen_bytes": 27072,
+        "logical_mitm_key_bytes": 45408,
+        "logical_bank_payload_bytes": 29520,
+        "logical_frontier_read_bytes": 43712,
+        "logical_total_algo_bytes": 148546
+      },
+      "binary_op_breakdown": {
+        "add": 48,
+        "mul": 39,
+        "sub": 66,
+        "max": 38,
+        "xor": 38
+      },
+      "macro_vm_by_arity": {
+        "1": 70,
+        "2": 70
+      },
+      "voc_trace": {
+        "r2_elem1": [
+          0.883737
+        ],
+        "delta_r2_maps": [
+          {
+            "LIB_0": -0.024423,
+            "LIB_1": 0.112042,
+            "LIB_2": 0.014065
+          }
+        ],
+        "mod_regimes": [
+          false
+        ],
+        "lib_applicable": [
+          true
+        ]
+      },
+      "mitm_moduli_observed": [
+        []
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          8,
+          18
+        ],
+        [
+          "bank",
+          143,
+          22
+        ],
+        [
+          "bank",
+          171,
+          8
+        ],
+        [
+          "elem_bank",
+          143,
+          32
+        ],
+        [
+          "bank",
+          218,
+          52
+        ]
+      ],
+      "stratified_merges_trace": [
+        {
+          "elem_cap": 32,
+          "lib_cap": 6,
+          "elem_selected": 32,
+          "lib_selected": 6,
+          "total_selected": 38
+        }
+      ],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 8,
+          "theoretical_wave_candidates": 236,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 38,
+          "theoretical_wave_candidates": 5111,
+          "mark_elem_core": false
+        }
+      ],
+      "macro_expand_waves": [
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 8,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 16
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 8,
+          "bin_cap": 8,
+          "theoretical_wave_candidates": 64
+        }
+      ],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 26147,
+        "size": 1934,
+        "ok": 879,
+        "<lambda>": 730,
+        "canonicalize_comm": 721,
+        "budget_ok": 590,
+        "pretty": 388,
+        "register_sig": 361,
+        "check_solution_and_mitm": 246,
+        "_eval_binary_on_sigs": 229,
+        "solved_ok": 226,
+        "_r2_determination": 195,
+        "_run": 140,
+        "tokenize_spans_unicode_interruptible": 87,
+        "<listcomp>": 83,
+        "_skeleton_sig_from_toks": 48,
+        "<setcomp>": 7,
+        "posterior_utility": 7,
+        "_sorted_frontier": 5,
+        "_expand_macros": 3,
+        "__init__": 2,
+        "_expand_elementary_binary": 2,
+        "hard_exceeded": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_compute_r2_incremental_voc": 1,
+        "_stratified_frontier": 1,
+        "elapsed_cpu_ms": 1,
+        "elapsed_wall_ms": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "P5c_TIGHT_4MS_SPAN_5K",
+      "title": "Tight 4.0ms Budget 15KB Delimiter/SpanProgram Stress",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P5c_TIGHT_4MS_SPAN_5K",
+        "phase": "inference",
+        "channel_a_eval_cap": 500000,
+        "bit_exact_parity": true,
+        "output_preview": "ghi\\n",
+        "channel_tag": "SPAN_PROG(sep=' |NEXT| ')",
+        "prompt_bytes": 15069,
+        "n_samples_m": 0,
+        "input_arity_k": 0,
+        "sig_dtype": "utf8_bytes",
+        "evals": 0,
+        "prim_ops": 0,
+        "binary_sig_evals": 0,
+        "macro_vm_calls": 0,
+        "macros_invoked_stat": 0,
+        "register_sig_calls": 0,
+        "bank_size_max": 0,
+        "elem_bank_size_max": 0,
+        "mod_banks_entries": 0,
+        "mitm_lookups": 0,
+        "mitm_hits": 0,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.0,
+        "bank_dedup_pruned": 0,
+        "algebraic_pruned": 0,
+        "sig_dedup_collision_rate": 0.0,
+        "sig_overflow_invalid_rate": 0.0,
+        "voc_calls": 0,
+        "voc_r2_det_calls": 0,
+        "voc_lib_admit_rate": "",
+        "delta_r2_bin": 0.0,
+        "frontier_bank_sorts": 0,
+        "frontier_elem_sorts": 0,
+        "stratified_merges": 0,
+        "dual_bank_switches": 0,
+        "frontier_items_sorted": 0,
+        "canonicalize_comm_calls": 0,
+        "knode_pretty_calls": 0,
+        "knode_size_calls": 0,
+        "py_genexpr_calls": 432,
+        "py_total_frame_calls": 773,
+        "pretty_chars_generated": 0,
+        "budget_ok_calls_pre_a02": 196,
+        "tokenize_chunks": 168,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 4,
+        "data_lane_parallelism": 1,
+        "max_wave_cand_parallelism": 0,
+        "mean_wave_cand_parallelism": 0.0,
+        "logical_sig_gen_bytes": 0,
+        "logical_mitm_key_bytes": 0,
+        "logical_bank_payload_bytes": 0,
+        "logical_frontier_read_bytes": 0,
+        "logical_total_algo_bytes": 256177
+      },
+      "binary_op_breakdown": {},
+      "macro_vm_by_arity": {},
+      "voc_trace": {
+        "r2_elem1": [],
+        "delta_r2_maps": [],
+        "mod_regimes": [],
+        "lib_applicable": []
+      },
+      "mitm_moduli_observed": [],
+      "frontier_caps_trace": [],
+      "stratified_merges_trace": [],
+      "elem_expand_waves": [],
+      "macro_expand_waves": [],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SPAN_EXEC",
+          "OUTPUT_GUARD"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SPAN_EXEC"
+          ],
+          [
+            "SPAN_EXEC",
+            "OUTPUT_GUARD"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 432,
+        "ok": 196,
+        "tokenize_spans_unicode_interruptible": 48,
+        "<listcomp>": 35,
+        "_skeleton_sig_from_toks": 24,
+        "<lambda>": 23,
+        "execute": 3,
+        "<setcomp>": 2,
+        "solve_episode": 1,
+        "__init__": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "_mdl_to_confidence": 1,
+        "hard_exceeded": 1,
+        "enforce_output_byte_budget": 1,
+        "elapsed_cpu_ms": 1,
+        "elapsed_wall_ms": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "P6a_ACTIVE_REFUSAL_LOW_MDL",
+      "title": "Active Refusal via Low-MDL Gain Gate (Non-Timeout)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P6a_ACTIVE_REFUSAL_LOW_MDL",
+        "phase": "inference",
+        "channel_a_eval_cap": 500000,
+        "bit_exact_parity": true,
+        "output_preview": "<ABSTAIN>",
+        "channel_tag": "ABSTAIN_NO_MDL_WINNER",
+        "prompt_bytes": 65,
+        "n_samples_m": 6,
+        "input_arity_k": 2,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 487,
+        "prim_ops": 22830,
+        "binary_sig_evals": 65,
+        "macro_vm_calls": 424,
+        "macros_invoked_stat": 418,
+        "register_sig_calls": 487,
+        "bank_size_max": 324,
+        "elem_bank_size_max": 49,
+        "mod_banks_entries": 902,
+        "mitm_lookups": 2338,
+        "mitm_hits": 4,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.001711,
+        "bank_dedup_pruned": 150,
+        "algebraic_pruned": 38,
+        "sig_dedup_collision_rate": 0.308,
+        "sig_overflow_invalid_rate": 0.002,
+        "voc_calls": 1,
+        "voc_r2_det_calls": 67,
+        "voc_lib_admit_rate": 1.0,
+        "delta_r2_bin": 0.05,
+        "frontier_bank_sorts": 7,
+        "frontier_elem_sorts": 2,
+        "stratified_merges": 2,
+        "dual_bank_switches": 4,
+        "frontier_items_sorted": 978,
+        "canonicalize_comm_calls": 231,
+        "knode_pretty_calls": 124,
+        "knode_size_calls": 3548,
+        "py_genexpr_calls": 51269,
+        "py_total_frame_calls": 68086,
+        "pretty_chars_generated": 425,
+        "budget_ok_calls_pre_a02": 3682,
+        "tokenize_chunks": 66,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 11,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 5111,
+        "mean_wave_cand_parallelism": 1157.0,
+        "logical_sig_gen_bytes": 26688,
+        "logical_mitm_key_bytes": 112224,
+        "logical_bank_payload_bytes": 102000,
+        "logical_frontier_read_bytes": 62592,
+        "logical_total_algo_bytes": 305064
+      },
+      "binary_op_breakdown": {
+        "add": 15,
+        "mul": 10,
+        "sub": 20,
+        "max": 10,
+        "xor": 10
+      },
+      "macro_vm_by_arity": {
+        "1": 102,
+        "2": 322
+      },
+      "voc_trace": {
+        "r2_elem1": [
+          0.464104
+        ],
+        "delta_r2_maps": [
+          {
+            "LIB_0": 0.05,
+            "LIB_1": 0.05,
+            "LIB_2": 0.05
+          }
+        ],
+        "mod_regimes": [
+          true
+        ],
+        "lib_applicable": [
+          true
+        ]
+      },
+      "mitm_moduli_observed": [
+        [
+          13,
+          17,
+          19
+        ]
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          49,
+          22
+        ],
+        [
+          "bank",
+          82,
+          8
+        ],
+        [
+          "elem_bank",
+          49,
+          32
+        ],
+        [
+          "bank",
+          135,
+          52
+        ],
+        [
+          "bank",
+          135,
+          22
+        ],
+        [
+          "bank",
+          150,
+          16
+        ],
+        [
+          "elem_bank",
+          49,
+          16
+        ],
+        [
+          "bank",
+          324,
+          46
+        ]
+      ],
+      "stratified_merges_trace": [
+        {
+          "elem_cap": 32,
+          "lib_cap": 6,
+          "elem_selected": 32,
+          "lib_selected": 6,
+          "total_selected": 38
+        },
+        {
+          "elem_cap": 16,
+          "lib_cap": 16,
+          "elem_selected": 16,
+          "lib_selected": 16,
+          "total_selected": 32
+        }
+      ],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 38,
+          "theoretical_wave_candidates": 5111,
+          "mark_elem_core": false
+        },
+        {
+          "depth": 3,
+          "frontier_len": 32,
+          "theoretical_wave_candidates": 3632,
+          "mark_elem_core": false
+        }
+      ],
+      "macro_expand_waves": [
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 8,
+          "bin_cap": 8,
+          "theoretical_wave_candidates": 64
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 16,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 256
+        }
+      ],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D3"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D3"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 51269,
+        "ok": 3682,
+        "size": 3548,
+        "budget_ok": 3512,
+        "solved_ok": 3025,
+        "<lambda>": 1022,
+        "register_sig": 487,
+        "_run": 424,
+        "check_solution_and_mitm": 337,
+        "canonicalize_comm": 231,
+        "pretty": 124,
+        "<listcomp>": 86,
+        "_r2_determination": 67,
+        "tokenize_spans_unicode_interruptible": 66,
+        "_eval_binary_on_sigs": 65,
+        "collect_ops": 44,
+        "_skeleton_sig_from_toks": 40,
+        "_is_prime": 9,
+        "_sorted_frontier": 9,
+        "posterior_utility": 7,
+        "_expand_macros": 5,
+        "record_solution": 4,
+        "_expand_elementary_binary": 3,
+        "__init__": 2,
+        "_stratified_frontier": 2,
+        "<setcomp>": 2,
+        "hard_exceeded": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_compute_r2_incremental_voc": 1,
+        "remaining_effective_ms": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "P6b_ACTIVE_REFUSAL_ATQ_CYCLE",
+      "title": "Active Refusal via CycleSafeBoundedATQ Graph Cycle",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P6b_ACTIVE_REFUSAL_ATQ_CYCLE",
+        "phase": "inference",
+        "channel_a_eval_cap": 500000,
+        "bit_exact_parity": true,
+        "output_preview": "<ABSTAIN>",
+        "channel_tag": "ATQ_CYCLE_DETECTED_ABSTAIN",
+        "prompt_bytes": 14,
+        "n_samples_m": 0,
+        "input_arity_k": 0,
+        "sig_dtype": "utf8_bytes",
+        "evals": 0,
+        "prim_ops": 0,
+        "binary_sig_evals": 0,
+        "macro_vm_calls": 0,
+        "macros_invoked_stat": 0,
+        "register_sig_calls": 0,
+        "bank_size_max": 0,
+        "elem_bank_size_max": 0,
+        "mod_banks_entries": 0,
+        "mitm_lookups": 0,
+        "mitm_hits": 0,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.0,
+        "bank_dedup_pruned": 0,
+        "algebraic_pruned": 0,
+        "sig_dedup_collision_rate": 0.0,
+        "sig_overflow_invalid_rate": 0.0,
+        "voc_calls": 0,
+        "voc_r2_det_calls": 0,
+        "voc_lib_admit_rate": "",
+        "delta_r2_bin": 0.0,
+        "frontier_bank_sorts": 0,
+        "frontier_elem_sorts": 0,
+        "stratified_merges": 0,
+        "dual_bank_switches": 0,
+        "frontier_items_sorted": 0,
+        "canonicalize_comm_calls": 0,
+        "knode_pretty_calls": 0,
+        "knode_size_calls": 0,
+        "py_genexpr_calls": 104,
+        "py_total_frame_calls": 248,
+        "pretty_chars_generated": 0,
+        "budget_ok_calls_pre_a02": 34,
+        "tokenize_chunks": 15,
+        "atq_steps": 14,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 2,
+        "data_lane_parallelism": 1,
+        "max_wave_cand_parallelism": 0,
+        "mean_wave_cand_parallelism": 0.0,
+        "logical_sig_gen_bytes": 0,
+        "logical_mitm_key_bytes": 0,
+        "logical_bank_payload_bytes": 0,
+        "logical_frontier_read_bytes": 0,
+        "logical_total_algo_bytes": 140
+      },
+      "binary_op_breakdown": {},
+      "macro_vm_by_arity": {},
+      "voc_trace": {
+        "r2_elem1": [],
+        "delta_r2_maps": [],
+        "mod_regimes": [],
+        "lib_applicable": []
+      },
+      "mitm_moduli_observed": [],
+      "frontier_caps_trace": [],
+      "stratified_merges_trace": [],
+      "elem_expand_waves": [],
+      "macro_expand_waves": [],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "ATQ_ROLLOUT"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "ATQ_ROLLOUT"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 104,
+        "ok": 34,
+        "<listcomp>": 20,
+        "tokenize_spans_unicode_interruptible": 15,
+        "step": 14,
+        "_is_ascii_var_byte": 14,
+        "_evict": 14,
+        "<lambda>": 13,
+        "_skeleton_sig_from_toks": 11,
+        "solve_episode": 1,
+        "__init__": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "rollout_with_cycle_guard": 1,
+        "reset": 1,
+        "elapsed_cpu_ms": 1,
+        "elapsed_wall_ms": 1,
+        "hard_exceeded": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "P7_B7_UNIDENTIFIABLE_NOISE",
+      "title": "B7 Unidentifiable Random Noise (Worst-Case Full Horizon)",
+      "phase": "inference",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "P7_B7_UNIDENTIFIABLE_NOISE",
+        "phase": "inference",
+        "channel_a_eval_cap": 1800,
+        "bit_exact_parity": true,
+        "output_preview": "<ABSTAIN>",
+        "channel_tag": "ABSTAIN_NO_MDL_WINNER",
+        "prompt_bytes": 66,
+        "n_samples_m": 6,
+        "input_arity_k": 2,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 1800,
+        "prim_ops": 45654,
+        "binary_sig_evals": 1763,
+        "macro_vm_calls": 124,
+        "macros_invoked_stat": 118,
+        "register_sig_calls": 1801,
+        "bank_size_max": 1178,
+        "elem_bank_size_max": 53,
+        "mod_banks_entries": 0,
+        "mitm_lookups": 4400,
+        "mitm_hits": 0,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.0,
+        "bank_dedup_pruned": 607,
+        "algebraic_pruned": 88,
+        "sig_dedup_collision_rate": 0.337,
+        "sig_overflow_invalid_rate": 0.045,
+        "voc_calls": 1,
+        "voc_r2_det_calls": 71,
+        "voc_lib_admit_rate": 1.0,
+        "delta_r2_bin": -0.1699,
+        "frontier_bank_sorts": 4,
+        "frontier_elem_sorts": 1,
+        "stratified_merges": 1,
+        "dual_bank_switches": 2,
+        "frontier_items_sorted": 336,
+        "canonicalize_comm_calls": 9582,
+        "knode_pretty_calls": 9410,
+        "knode_size_calls": 1021,
+        "py_genexpr_calls": 92121,
+        "py_total_frame_calls": 123210,
+        "pretty_chars_generated": 33583,
+        "budget_ok_calls_pre_a02": 2554,
+        "tokenize_chunks": 71,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 8,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 5111,
+        "mean_wave_cand_parallelism": 1064.8,
+        "logical_sig_gen_bytes": 93984,
+        "logical_mitm_key_bytes": 211200,
+        "logical_bank_payload_bytes": 98480,
+        "logical_frontier_read_bytes": 21504,
+        "logical_total_algo_bytes": 426818
+      },
+      "binary_op_breakdown": {
+        "add": 356,
+        "mul": 316,
+        "sub": 405,
+        "max": 343,
+        "xor": 343
+      },
+      "macro_vm_by_arity": {
+        "1": 58,
+        "2": 66
+      },
+      "voc_trace": {
+        "r2_elem1": [
+          0.61788
+        ],
+        "delta_r2_maps": [
+          {
+            "LIB_0": -0.086182,
+            "LIB_1": -0.169888,
+            "LIB_2": -0.262555
+          }
+        ],
+        "mod_regimes": [
+          false
+        ],
+        "lib_applicable": [
+          true
+        ]
+      },
+      "mitm_moduli_observed": [
+        []
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          53,
+          22
+        ],
+        [
+          "bank",
+          86,
+          8
+        ],
+        [
+          "elem_bank",
+          53,
+          32
+        ],
+        [
+          "bank",
+          139,
+          52
+        ]
+      ],
+      "stratified_merges_trace": [
+        {
+          "elem_cap": 32,
+          "lib_cap": 6,
+          "elem_selected": 32,
+          "lib_selected": 6,
+          "total_selected": 38
+        }
+      ],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 38,
+          "theoretical_wave_candidates": 5111,
+          "mark_elem_core": false
+        }
+      ],
+      "macro_expand_waves": [
+        {
+          "macro_names": [
+            "LIB_0",
+            "LIB_2"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_0",
+            "LIB_2"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 8,
+          "bin_cap": 8,
+          "theoretical_wave_candidates": 64
+        }
+      ],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 92121,
+        "canonicalize_comm": 9582,
+        "pretty": 9410,
+        "ok": 2554,
+        "budget_ok": 2382,
+        "register_sig": 1801,
+        "_eval_binary_on_sigs": 1763,
+        "check_solution_and_mitm": 1193,
+        "size": 1021,
+        "solved_ok": 578,
+        "<lambda>": 378,
+        "_run": 124,
+        "<listcomp>": 84,
+        "tokenize_spans_unicode_interruptible": 71,
+        "_r2_determination": 71,
+        "_skeleton_sig_from_toks": 43,
+        "posterior_utility": 7,
+        "_sorted_frontier": 5,
+        "<setcomp>": 3,
+        "_expand_macros": 3,
+        "__init__": 2,
+        "_expand_elementary_binary": 2,
+        "hard_exceeded": 2,
+        "solve_episode": 1,
+        "parse_fewshot_mdl_r2": 1,
+        "_extract_structural_delimiter_candidates_r2": 1,
+        "induce": 1,
+        "synthesize": 1,
+        "<dictcomp>": 1,
+        "_compute_r2_incremental_voc": 1,
+        "_stratified_frontier": 1,
+        "elapsed_cpu_ms": 1,
+        "elapsed_wall_ms": 1
+      },
+      "used_macros": []
+    },
+    {
+      "proto_id": "L1_LEARN_WAKE_SLEEP",
+      "title": "Wake-Sleep Library Training (10 Tasks + Plotkin Anti-Unify)",
+      "phase": "learning",
+      "pre_a02_guard_tagged": false,
+      "summary_metrics": {
+        "proto_id": "L1_LEARN_WAKE_SLEEP",
+        "phase": "learning",
+        "channel_a_eval_cap": 1800,
+        "bit_exact_parity": true,
+        "output_preview": "3_macros:LIB_0,LIB_1,LIB_2",
+        "channel_tag": "WAKE_SLEEP_TRAIN",
+        "prompt_bytes": 0,
+        "n_samples_m": 6,
+        "input_arity_k": 2,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 165,
+        "prim_ops": 5838,
+        "binary_sig_evals": 115,
+        "macro_vm_calls": 0,
+        "macros_invoked_stat": 0,
+        "register_sig_calls": 165,
+        "bank_size_max": 29,
+        "elem_bank_size_max": 29,
+        "mod_banks_entries": 119,
+        "mitm_lookups": 733,
+        "mitm_hits": 18,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.024557,
+        "bank_dedup_pruned": 10,
+        "algebraic_pruned": 26,
+        "sig_dedup_collision_rate": 0.0606,
+        "sig_overflow_invalid_rate": 0.0,
+        "voc_calls": 0,
+        "voc_r2_det_calls": 0,
+        "voc_lib_admit_rate": "",
+        "delta_r2_bin": 0.0,
+        "frontier_bank_sorts": 20,
+        "frontier_elem_sorts": 0,
+        "stratified_merges": 0,
+        "dual_bank_switches": 0,
+        "frontier_items_sorted": 100,
+        "canonicalize_comm_calls": 1524,
+        "knode_pretty_calls": 1027,
+        "knode_size_calls": 3066,
+        "py_genexpr_calls": 21070,
+        "py_total_frame_calls": 41681,
+        "pretty_chars_generated": 2946,
+        "budget_ok_calls_pre_a02": 371,
+        "tokenize_chunks": 0,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 374,
+        "match_template_calls": 2292,
+        "serial_dag_depth": 32,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 95,
+        "mean_wave_cand_parallelism": 95.0,
+        "logical_sig_gen_bytes": 5520,
+        "logical_mitm_key_bytes": 35184,
+        "logical_bank_payload_bytes": 34320,
+        "logical_frontier_read_bytes": 6400,
+        "logical_total_algo_bytes": 81424
+      },
+      "binary_op_breakdown": {
+        "add": 34,
+        "mul": 25,
+        "sub": 22,
+        "max": 17,
+        "xor": 17
+      },
+      "macro_vm_by_arity": {},
+      "voc_trace": {
+        "r2_elem1": [],
+        "delta_r2_maps": [],
+        "mod_regimes": [],
+        "lib_applicable": []
+      },
+      "mitm_moduli_observed": [
+        [],
+        [],
+        [],
+        [],
+        [
+          29,
+          31
+        ],
+        [
+          29,
+          31
+        ],
+        [],
+        [
+          29,
+          31
+        ],
+        [
+          23
+        ],
+        []
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ]
+      ],
+      "stratified_merges_trace": [],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        }
+      ],
+      "macro_expand_waves": [],
+      "operator_dag": {
+        "stage_sequence": [
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "SLEEP_COMPRESS",
+          "PLOTKIN_ANTI_UNIFY"
+        ],
+        "edges": [
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "SLEEP_COMPRESS"
+          ],
+          [
+            "SLEEP_COMPRESS",
+            "PLOTKIN_ANTI_UNIFY"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 21070,
+        "_match": 3445,
+        "size": 3066,
+        "rewrite_ast_with_macro": 2292,
+        "match_template": 2292,
+        "canonicalize_comm": 1524,
+        "pretty": 1027,
+        "_walk": 1016,
+        "collect_vars": 818,
+        "op_count": 818,
+        "_lgg": 764,
+        "collect_params": 670,
+        "alpha_canonicalize_params": 430,
+        "plotkin_anti_unify": 374,
+        "ok": 371,
+        "budget_ok": 267,
+        "_abs": 242,
+        "_collect_subtrees": 194,
+        "register_sig": 165,
+        "check_solution_and_mitm": 155,
+        "<lambda>": 118,
+        "_eval_binary_on_sigs": 115,
+        "solved_ok": 112,
+        "<dictcomp>": 67,
+        "eval_knode_single": 63,
+        "<listcomp>": 51,
+        "_is_prime": 22,
+        "_sorted_frontier": 20,
+        "hard_exceeded": 20,
+        "record_solution": 18,
+        "_expand_macro_to_primitives": 15,
+        "_emit": 13,
+        "count_total_prim_ops_in_ast": 12,
+        "synthesize": 10,
+        "_expand_elementary_binary": 10
+      },
+      "used_macros": [
+        "LIB_0=add($0, $0)",
+        "LIB_1=add(LIB_0($0), add($0, $1))",
+        "LIB_2=mul($0, $0)"
+      ]
+    },
+    {
+      "proto_id": "L2_LEARN_VAL_CALIB",
+      "title": "Counterfactual Validation Calibration (15 Val Eps x2)",
+      "phase": "learning",
+      "pre_a02_guard_tagged": true,
+      "summary_metrics": {
+        "proto_id": "L2_LEARN_VAL_CALIB",
+        "phase": "learning",
+        "channel_a_eval_cap": 1800,
+        "bit_exact_parity": true,
+        "output_preview": "calibrated_posteriors_3_macros",
+        "channel_tag": "VAL_CALIB_COUNTERFACTUAL",
+        "prompt_bytes": 0,
+        "n_samples_m": 6,
+        "input_arity_k": 2,
+        "sig_dtype": "int64_bounded_1e8",
+        "evals": 2688,
+        "prim_ops": 94686,
+        "binary_sig_evals": 1684,
+        "macro_vm_calls": 908,
+        "macros_invoked_stat": 866,
+        "register_sig_calls": 2688,
+        "bank_size_max": 377,
+        "elem_bank_size_max": 51,
+        "mod_banks_entries": 2190,
+        "mitm_lookups": 10078,
+        "mitm_hits": 42,
+        "gcd_hits": 0,
+        "exact_hits": 0,
+        "mitm_hit_rate": 0.004167,
+        "bank_dedup_pruned": 691,
+        "algebraic_pruned": 336,
+        "sig_dedup_collision_rate": 0.2571,
+        "sig_overflow_invalid_rate": 0.0054,
+        "voc_calls": 7,
+        "voc_r2_det_calls": 408,
+        "voc_lib_admit_rate": 0.5714,
+        "delta_r2_bin": 0.0,
+        "frontier_bank_sorts": 68,
+        "frontier_elem_sorts": 7,
+        "stratified_merges": 5,
+        "dual_bank_switches": 12,
+        "frontier_items_sorted": 2420,
+        "canonicalize_comm_calls": 6540,
+        "knode_pretty_calls": 5073,
+        "knode_size_calls": 8375,
+        "py_genexpr_calls": 221566,
+        "py_total_frame_calls": 283448,
+        "pretty_chars_generated": 15430,
+        "budget_ok_calls_pre_a02": 11325,
+        "tokenize_chunks": 2062,
+        "atq_steps": 0,
+        "plotkin_anti_unify_calls": 0,
+        "match_template_calls": 0,
+        "serial_dag_depth": 201,
+        "data_lane_parallelism": 6,
+        "max_wave_cand_parallelism": 5111,
+        "mean_wave_cand_parallelism": 668.82,
+        "logical_sig_gen_bytes": 144000,
+        "logical_mitm_key_bytes": 483744,
+        "logical_bank_payload_bytes": 394240,
+        "logical_frontier_read_bytes": 154880,
+        "logical_total_algo_bytes": 1176864
+      },
+      "binary_op_breakdown": {
+        "add": 391,
+        "mul": 310,
+        "sub": 401,
+        "max": 294,
+        "xor": 288
+      },
+      "macro_vm_by_arity": {
+        "1": 306,
+        "2": 602
+      },
+      "voc_trace": {
+        "r2_elem1": [
+          0.955724,
+          0.997395,
+          0.569401,
+          0.934186,
+          0.998643,
+          1.0,
+          0.925926
+        ],
+        "delta_r2_maps": [
+          {
+            "LIB_0": -0.007825,
+            "LIB_1": 0.029573,
+            "LIB_2": 0.024025
+          },
+          {
+            "LIB_0": -0.057528,
+            "LIB_1": -0.004589,
+            "LIB_2": 2.2e-05
+          },
+          {
+            "LIB_0": -0.13291,
+            "LIB_1": -0.15753,
+            "LIB_2": -0.238942
+          },
+          {
+            "LIB_0": 0.002691,
+            "LIB_1": 0.052873,
+            "LIB_2": 0.039218
+          },
+          {
+            "LIB_0": -0.040407,
+            "LIB_1": 0.000564,
+            "LIB_2": 0.0
+          },
+          {
+            "LIB_0": -0.354282,
+            "LIB_1": -0.323846,
+            "LIB_2": -0.410099
+          },
+          {
+            "LIB_0": -0.38915,
+            "LIB_1": -0.352005,
+            "LIB_2": -0.534546
+          }
+        ],
+        "mod_regimes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "lib_applicable": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "mitm_moduli_observed": [
+        [],
+        [],
+        [
+          11,
+          13,
+          17,
+          19
+        ],
+        [],
+        [],
+        [
+          17,
+          19,
+          23
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          23
+        ],
+        [
+          13,
+          17,
+          19
+        ],
+        [
+          17,
+          19,
+          23
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          23
+        ],
+        [],
+        [],
+        [
+          11,
+          13,
+          17,
+          19
+        ],
+        [],
+        [],
+        [
+          17,
+          19,
+          23
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          23
+        ],
+        [
+          13,
+          17,
+          19
+        ],
+        [
+          17,
+          19,
+          23
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          23
+        ]
+      ],
+      "frontier_caps_trace": [
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          48,
+          32
+        ],
+        [
+          "bank",
+          48,
+          32
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          50,
+          32
+        ],
+        [
+          "bank",
+          50,
+          32
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          49,
+          32
+        ],
+        [
+          "bank",
+          49,
+          32
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          51,
+          32
+        ],
+        [
+          "bank",
+          51,
+          32
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          48,
+          32
+        ],
+        [
+          "bank",
+          48,
+          32
+        ],
+        [
+          "bank",
+          5,
+          18
+        ],
+        [
+          "bank",
+          5,
+          18
+        ]
+      ],
+      "stratified_merges_trace": [
+        {
+          "elem_cap": 32,
+          "lib_cap": 6,
+          "elem_selected": 32,
+          "lib_selected": 6,
+          "total_selected": 38
+        },
+        {
+          "elem_cap": 32,
+          "lib_cap": 2,
+          "elem_selected": 11,
+          "lib_selected": 2,
+          "total_selected": 13
+        },
+        {
+          "elem_cap": 16,
+          "lib_cap": 16,
+          "elem_selected": 11,
+          "lib_selected": 16,
+          "total_selected": 27
+        },
+        {
+          "elem_cap": 32,
+          "lib_cap": 2,
+          "elem_selected": 32,
+          "lib_selected": 2,
+          "total_selected": 34
+        },
+        {
+          "elem_cap": 16,
+          "lib_cap": 16,
+          "elem_selected": 16,
+          "lib_selected": 16,
+          "total_selected": 32
+        }
+      ],
+      "elem_expand_waves": [
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 32,
+          "theoretical_wave_candidates": 3632,
+          "mark_elem_core": false
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 32,
+          "theoretical_wave_candidates": 3632,
+          "mark_elem_core": false
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 32,
+          "theoretical_wave_candidates": 3632,
+          "mark_elem_core": false
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 32,
+          "theoretical_wave_candidates": 3632,
+          "mark_elem_core": false
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 2,
+          "frontier_len": 32,
+          "theoretical_wave_candidates": 3632,
+          "mark_elem_core": false
+        },
+        {
+          "depth": 1,
+          "frontier_len": 5,
+          "theoretical_wave_candidates": 95,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 4,
+          "theoretical_wave_candidates": 62,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 4,
+          "theoretical_wave_candidates": 62,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 6,
+          "theoretical_wave_candidates": 135,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 6,
+          "theoretical_wave_candidates": 135,
+          "mark_elem_core": true
+        },
+        {
+          "depth": 1,
+          "frontier_len": 6,
+          "theoretical_wave_candidates": 135,
+          "mark_elem_core": true
+        }
+      ],
+      "macro_expand_waves": [
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 8,
+          "bin_cap": 8,
+          "theoretical_wave_candidates": 64
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_0",
+            "LIB_2"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 8,
+          "bin_cap": 8,
+          "theoretical_wave_candidates": 64
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_2",
+            "LIB_0"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_0",
+            "LIB_2"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_0",
+            "LIB_2"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 16,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 32
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 16,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 256
+        },
+        {
+          "macro_names": [
+            "LIB_0",
+            "LIB_2"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 5,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 10
+        },
+        {
+          "macro_names": [
+            "LIB_0",
+            "LIB_2"
+          ],
+          "n_unary": 2,
+          "n_binary": 0,
+          "frontier_len": 22,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 44
+        },
+        {
+          "macro_names": [
+            "LIB_1"
+          ],
+          "n_unary": 0,
+          "n_binary": 1,
+          "frontier_len": 16,
+          "bin_cap": 16,
+          "theoretical_wave_candidates": 256
+        }
+      ],
+      "operator_dag": {
+        "stage_sequence": [
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "ELEM_EXPAND_D2",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "ELEM_EXPAND_D2",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "ELEM_EXPAND_D2",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "ELEM_EXPAND_D2",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "ELEM_EXPAND_D2",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D3",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VOC_GATE",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D2",
+          "MACRO_EXPAND",
+          "STRATIFIED_FRONTIER",
+          "ELEM_EXPAND_D3",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD",
+          "PARSE_MDL",
+          "SPAN_INDUCE",
+          "SYNTH_INIT",
+          "ELEM_EXPAND_D1",
+          "VERIFY_TOP",
+          "OUTPUT_GUARD"
+        ],
+        "edges": [
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D3"
+          ],
+          [
+            "ELEM_EXPAND_D3",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VOC_GATE"
+          ],
+          [
+            "VOC_GATE",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D2"
+          ],
+          [
+            "ELEM_EXPAND_D2",
+            "MACRO_EXPAND"
+          ],
+          [
+            "MACRO_EXPAND",
+            "STRATIFIED_FRONTIER"
+          ],
+          [
+            "STRATIFIED_FRONTIER",
+            "ELEM_EXPAND_D3"
+          ],
+          [
+            "ELEM_EXPAND_D3",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ],
+          [
+            "OUTPUT_GUARD",
+            "PARSE_MDL"
+          ],
+          [
+            "PARSE_MDL",
+            "SPAN_INDUCE"
+          ],
+          [
+            "SPAN_INDUCE",
+            "SYNTH_INIT"
+          ],
+          [
+            "SYNTH_INIT",
+            "ELEM_EXPAND_D1"
+          ],
+          [
+            "ELEM_EXPAND_D1",
+            "VERIFY_TOP"
+          ],
+          [
+            "VERIFY_TOP",
+            "OUTPUT_GUARD"
+          ]
+        ]
+      },
+      "top_function_call_counts": {
+        "<genexpr>": 221566,
+        "ok": 11325,
+        "size": 8375,
+        "budget_ok": 7552,
+        "canonicalize_comm": 6540,
+        "pretty": 5073,
+        "solved_ok": 4897,
+        "<lambda>": 3538,
+        "register_sig": 2688,
+        "<listcomp>": 2157,
+        "tokenize_spans_unicode_interruptible": 2062,
+        "check_solution_and_mitm": 1997,
+        "_eval_binary_on_sigs": 1684,
+        "_skeleton_sig_from_toks": 1166,
+        "_run": 908,
+        "_r2_determination": 408,
+        "collect_ops": 390,
+        "eval_knode_single": 196,
+        "_is_prime": 126,
+        "hard_exceeded": 110,
+        "<setcomp>": 87,
+        "_sorted_frontier": 75,
+        "__init__": 63,
+        "posterior_utility": 52,
+        "record_solution": 42,
+        "_expand_elementary_binary": 40,
+        "<dictcomp>": 33,
+        "solve_episode": 30,
+        "parse_fewshot_mdl_r2": 30,
+        "_extract_structural_delimiter_candidates_r2": 30,
+        "induce": 30,
+        "synthesize": 30,
+        "elapsed_cpu_ms": 30,
+        "elapsed_wall_ms": 30,
+        "_mdl_to_confidence": 25
+      },
+      "used_macros": [
+        "LIB_0:0.5723",
+        "LIB_1:0.3557",
+        "LIB_2:0.6595"
+      ]
+    }
+  ]
+}

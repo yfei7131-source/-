@@ -1,0 +1,7 @@
+[PASS] test_1_channel_a_and_b_strict_no_timing
+[PASS] test_2_channel_a_bit_exact_parity_and_coverage
+[PASS] test_3_channel_b_memory_bloat_and_scaling
+[PASS] test_4_channel_c_raw_repeats_and_stage_sums
+[PASS] test_5_workload_ir_v6_schema_and_governance
+[PASS] test_6_locked_gen21_r2_sources_unmodified
+=== ALL 6/6 A05 WORKLOAD INTEGRITY TESTS PASSED ===
