@@ -21,3 +21,17 @@ A01 candidate E withdrawn following falsification; preserve negative results. A0
 
 ## Sync boundary
 This receipt is a management-only record on an independent audit branch, not an archive of the six original ZIPs or all raw outputs. Remote A03/A06 verified 19/19 files. The remaining 83 files across four deliveries require authenticated push of the existing original local branches. The connector cannot ingest ZIP bytes directly from local runtime; local git has no network resolution/authentication. Preserve original commits using existing Windows Git/GCM shared object store. Do not recreate branches at the baseline, force-push, rewrite history, or merge main. After push, compare remote branch commit and each original ZIP file's Git blob fingerprint. Main remains ce279d2. No technical gate approved by synchronization.
+
+## Full remote sync verification — 2026-12-04
+The previous partial-sync section is a historical snapshot, superseded by this verification. All six original branches are now remotely accessible; main still ce279d2560811275d3dceede29020d95a53fccff.
+
+| Agent | Remote commit | Original files | Local manifest SHA256 |
+|---|---|---:|---:|
+| A01 | a0622302327d5a0b1a807554ff4d9e032c838bdd | 13/13 | 12/12 |
+| A02 | eb5bf8b16d286205b0780a2752bdd71b647ca364 | 16/16 | 15/15 |
+| A03 | b42cc3cb2c4e97e266965e1ae7229c3710daf7f6 | 7/7 | 6/6 |
+| A04 | e38dfcbe48e7edb36e8de497900fd8751f248ca9 | 26/26 | 25/25 |
+| A05 | e986c67268ee62e1ea1143fc205fdc3fee3c7051 | 28/28 | 27/27 |
+| A06 | ced982d99aa706cdbc30cd511463a32e2c222bfe | 12/12 | 11/11 |
+
+All six local ZIP CRC checks and 96/96 SHA256 manifest entries passed again. For each delivery scope, remote non-truncated Git tree path/blob-SHA lists were compared with locally computed Git blob hashes via sorted path/hash collection fingerprints (FNV-1a 64-bit): all six matched, 102 files in total. No main change, candidate merge, scientific rerun or technical gate change performed by this verification. User reports original branch pushes without force or history rewriting; current remote heads verified, but push history itself was not independently audited. Next: A03 minimal compatibility adapter and M1–M10 independent metering verification; A02 targeted fixes conditional on actual failures; A06 coordinate. Future execution prompts require Gemini independent review before dispatch. Research gate status remains unchanged.
