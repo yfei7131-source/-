@@ -5,8 +5,8 @@
 ## 当前科研阶段（2026-12-04）
 [统一状态](PROJECT_STATUS.md) · [研发路线 V2.0](ROADMAP.md)
 
-- 主线一 PROJECT Ω：Gen-20 原始成果已归档，部分通过；[Gen-21 任务](rounds/gen21/GEMINI_TASK.md)就绪；Agent 在新架构成熟后开发。
-- 主线二 [PROJECT Ω-H](hardware/README.md)：新型经典 AI 算力硬件，H00-03-R1 部分通过；[H00-03-R2](hardware/h00-03-r2/GEMINI_TASK.md)概率等价性纠正任务就绪；H01 HOLD。
+- 主线一 PROJECT Ω：S01–S03；[Gen-21-R2](rounds/gen21-r2/) 已归档，Ω-LPM-R2 未冻结，G1–G3 PARTIAL、G4 FAIL；Gen-21-R3 为候选，尚未正式下发。
+- 主线二 [PROJECT Ω-H](hardware/README.md)：H00；[H00-03-R3-V1](hardware/h00-03-r3-v1/) 已归档，原始模型及性能待 GPT 独立复验；G1/G2/G4 PARTIAL，G3 受测范围 PASS，G5 HOLD；H01 HOLD。
 - [Ω-Q](quantum/README.md)：P00-05-R2 完整归档，阶段性暂缓；未关闭问题保留。
 - CPU-first 仅用于当前科研，正式训练/推理硬件待定；无通用智能、全面超越 Transformer 或实测能耗优势证明。
 
@@ -24,5 +24,5 @@ Gen1–13 由 Gemini 执行，ChatGPT 进行阶段性独立审查（实际复现
 
 [Gen15 执行指令](rounds/gen14/GEN15_GEMINI.md) · [原始包指纹与归档边界](rounds/gen14/PROVENANCE.md) · [早期路线图](ROADMAP.md)
 
-GitHub 保存审查证据与选定核心源码，不等于历轮完整 ZIP 镜像。保留失败，独立验证，不按轮数虚构进度。
+本次[完整科研归档 ZIP](research-archives/PROJECT_OMEGA_FULL_ARCHIVE_GEN21_R2_H00_03_R3_V1.zip)及172个原始文件路径已完成同步，逐文件 Git Blob 指纹172/172一致；[最新独立审核](audits/2026-12-04-gen21-r2-h00-03-r3-v1/REVIEW.md)。更早历史轮次的归档边界见各自记录。保留失败，独立验证，不按轮数虚构进度。
 

@@ -1,7 +1,17 @@
 # PROJECT Ω / Ω-H / Ω-Q | 统一研发状态（2026-12-04）
 路线 V2.0 不变：Ω 自主 AI 架构成熟后开发 Agent；Ω-H 研究适配 Ω 的经典算力产品；Ω-Q 暂缓。正式训练及推理硬件待定；CPU-first 是当前研究策略。Gemini 执行，GPT 独立复现、反证和管理。
-本次继承 main `a1ce15fc4d1007e5d9e6850bbdef364fb88b5819`，两份原始交付均以此为基线。
-## 当前门禁
+## 最新状态（全量归档完成）
+| 主线 | 最新成果 | 当前门禁 | 下一步 |
+|---|---|---|---|
+| Ω S01–S03 | [Gen-21-R2](rounds/gen21-r2/) | G1–G3 PARTIAL、G4 FAIL；Ω-LPM-R2未冻结 | Gen-21-R3候选；未正式下发 |
+| Ω-H H00 | [H00-03-R3-V1](hardware/h00-03-r3-v1/) | G1/G2/G4 PARTIAL；G3受测范围PASS；G5/H01 HOLD | 原始Gen-18独立复验；暂不启动R4 |
+| Ω-Q | P00-05-R2 | 暂停 | 不启动 |
+| Agent / 正式训练 | 无 | 未启动 | 等待门禁 |
+[最新独立审核](audits/2026-12-04-gen21-r2-h00-03-r3-v1/REVIEW.md) · [完整归档 ZIP](research-archives/PROJECT_OMEGA_FULL_ARCHIVE_GEN21_R2_H00_03_R3_V1.zip) · [逐路径指纹](research-archives/GEN21_R2_H00_03_R3_V1_GIT_BLOB_SHA1SUMS)。172/172 原始路径一致，171/171归档清单SHA256通过；全量同步已完成。此前“待上传”为历史记录。
+
+## 历史快照（Gen-20 / H00-03-R1）
+历史交付继承 main `a1ce15fc4d1007e5d9e6850bbdef364fb88b5819`。
+## 当时门禁
 | 主线 | 最新交付与审查裁决 | 下一步 |
 |---|---|---|
 | Ω S01–S03 | [Gen-20](rounds/gen20/STATE.md)，21 文件，20 SHA256 通过；部分通过，Ω-LPM 未冻结 | [Gen-21](rounds/gen21/GEMINI_TASK.md)，待执行 |
