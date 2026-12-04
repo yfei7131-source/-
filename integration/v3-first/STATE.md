@@ -1,15 +1,16 @@
 # PROJECT Ω / Ω-H V3.0 — A06 中央工程集成与调度状态 (`STATE.md`)
 
 - **窗口编号与角色**：`A06` — 多工作区环境准入、排他锁调度、跨窗口接口契约、依赖锁定与工程集成负责人
-- **技术路线 / 协同工作流**：路线 `V2.0` | 多 Agent 执行工作流 `V3.0` | 当前管理任务 **`Gen-21-R3-IC01`**（接口对齐与依赖锁，非新科研轮次）
+- **技术路线 / 协同工作流**：路线 `V2.0` | 多 Agent 执行工作流 `V3.0` | 当前管理任务 **`Gen-21-R3-IC01-B`**（用户已批准**方案 C** 非盲双轨计量验证补充契约与双步依赖锁；非 `Gen-22`、非 `G4` 放行、非 `A02 +1` 修复授权）
 - **专属协调分支**：`agy/v3-a06-integration`（严格仅修改 `integration/v3-first/`）
-- **候选合入烟测分支**：`agy/v3-rc1-integration`（未派生；IC01 阶段严禁创建或合入候选）
+- **候选合入烟测分支**：`agy/v3-rc1-integration`（未派生；IC01 / IC01-B 阶段严禁创建或合入候选）
 - **锁定执行基线 (`main`)**：`ce279d2560811275d3dceede29020d95a53fccff`
 - **历史科研归档基线**：`d487f1d1a5e7c9c50b16d22563711aa1fb4defff`
 - **首轮 Stage 1 锁定提交**：`ced982d99aa706cdbc30cd511463a32e2c222bfe`（全量保留原始日志与交付轨迹）
+- **`IC01` v1.0 锁定提交**：`5ee825a8e964ed4b438495e6d2d0f7d9594f63af`（`IC01_INTERFACE_CONTRACT.md` 保持 0 字节不变，原 `BLOCKED` 事实永久保留）
 - **同步审核参照提交**：`6c2614574acbd237eb550d40efaec8f1b86a8c1f`（`audits/2026-12-04-v3-first/DELIVERY_SYNC.md`）
-- **当前运行阶段**：**`Gen-21-R3-IC01` Step A 完成并一次性发布 → 契约兼容状态 `BLOCKED`（`HC1` + `HC2` 硬性语义冲突，提交 GPT 独立审核与用户裁决，已立即停止无轮询）**
-- **更新时间（UTC）**：`2026-12-04T11:20:00Z`
+- **当前运行阶段**：**`Gen-21-R3-IC01-B` 方案 C 补充契约与两步依赖锁已一次性发布 → 已立即停止（无后台轮询；下一顺位交由 `A03` 执行两步提交双轨非盲验证，`A02` 维持 `WAIT_FOR_A03`）**
+- **更新时间（UTC）**：`2026-12-04T11:44:00Z`
 
 ---
 
@@ -150,3 +151,30 @@
 - 增量更新：[`DEPENDENCY_STATE.json`](DEPENDENCY_STATE.json)、[`STATE.md`](STATE.md)、[`REPRODUCE.md`](REPRODUCE.md)、[`SHA256SUMS`](SHA256SUMS)
 - 严格保留零改动：`START.md`、`LOCK_PROTOCOL.md`、`ENV_ADMISSION_AND_WORKTREE_AUDIT.md`、`scripts/audit_v3_branches.py` 及全部 4 份首轮原始日志。
 - **全局技术门禁维持不变**：`Ω-LPM-R2` 保持 **`NOT FROZEN`**，`G4` 保持 **`FAIL`**，`H01` 保持 **`HOLD`**，未启动 Gen-22、H01、产品 Agent、Ω-Q 或采购。
+
+---
+
+## 7. `Gen-21-R3-IC01-B` 方案 C 补充契约与双轨依赖锁增补（2026-12-04）
+
+> [!NOTE]
+> 第 1–6 节与 `5ee825a8e964ed4b438495e6d2d0f7d9594f63af` 中的 [`IC01_INTERFACE_CONTRACT.md`](IC01_INTERFACE_CONTRACT.md) 保持严格 **0 字节不变**，原 `IC01` v1.0 `BLOCKED` 事实与 `HC1`/`HC2` 冲突记录永久保留，绝不宣称原语义冲突已自动消失。
+
+### 7.1 Step 1 故障关闭预检结论
+原始日志见 [`logs/ic01_b_precheck_audit.log`](logs/ic01_b_precheck_audit.log)：
+- `git fetch origin --prune` 退出码 `0`；`agy/v3-a06-integration` 起始 `HEAD == 5ee825a8e964ed4b438495e6d2d0f7d9594f63af`，工作区 `CLEAN`。
+- 8 项锁定提交（`main` `ce279d2`、`A06` `5ee825a`、`A02` `eb5bf8b`、`A03` `b42cc3c` / 冻结锚点 `55dd9ad`、`A01` `a062230`、`A04` `e38dfcb`、`A05` `e986c67`）`8/8` 存在性校验通过。
+- 通过 `git ls-tree -r 55dd9adbd71fe36fa02d444ad22b7577d60adb0c rounds/gen21-r3/validation/` 仅核对 `A03` 四项冻结文件 blob 指纹 `4/4` 匹配（零盲测正文读取）。
+- 观测到 `/tmp/omega_v3_shared/heavy_bench.lock` 因环境状态已不在 `/tmp`，已按 `5ee825a8...` 版 `LOCK_PROTOCOL.md` 幂等恢复空锁文件与隔离运行区目录（不删除已有锁文件）。
+
+### 7.2 方案 C 双轨契约与动态两步提交锁要点
+完整条款见 [`IC01_B_CONTRACT_ADDENDUM.md`](IC01_B_CONTRACT_ADDENDUM.md)，机器可读依赖锁见 [`DEPENDENCY_STATE.json`](DEPENDENCY_STATE.json)（`ic01_b` 块）：
+1. **轨一（`ORIGINAL_M1_M10`）**：授权 `A03` 在无损 API 映射（遵循 `IC01` v1.0 单位/元组/防双计规范，`headroom=0`）下将原冻结 `55dd9ad:audit_a02_metering.py` 完整运行 **1 次**，如实记录 `PASS / FAIL / BLOCKED`；严禁关闭 CPU 守卫、严禁隐匿 `parent_monitor_cpu_ns`、严禁代杀（M4）/代截断（M8）/手算重聚（M1）/填默认值/跳过或模拟。
+2. **轨二（`SUPPLEMENT_S1_S4`）**：授权 `A03` 在 `rounds/gen21-r3/validation/ic01_b/` 制定独立非盲预注册验证（`HC1/HC2` 为 `IC01` v1.0 已确认规范冲突；`HC3/HC4` 仅登记为待实证检验风险假设，不预设结论），严格分离 **计量真实性**（允许外层 `PR_SET_CHILD_SUBREAPER` 观察进程无损采真值）、**诊断对照设置**（严禁用于 `T1`/Pareto 或关闭 CPU 守卫）、**生产资源控制合格性**（原预算与容差不变），完整保留子进程树/父监控/合计整数 `ns`、OS 来源与 `aggregate_records` 摊销项。
+3. **三组独立状态 + 五类归因枚举 + 原 `G4` 防替代红线**：强制并列输出 `ORIGINAL_M1_M10`、`SUPPLEMENT_S1_S4`、`RESOURCE_CONTROL` 及五类标签（`VALIDATOR_SEMANTIC_CONFLICT`、`ADAPTER_DEFECT`、`PRODUCTION_DEFECT`、`PLATFORM_LIMIT`、`UNRESOLVED`）；**轨二 `PASS` 绝不替代轨一 `FAIL`，绝不解锁 `A/B/C/D` 正式盲测，绝不构成 `A02 +1` 修复授权**（`extra_repair_quota_approved: false`）。
+4. **`A03` 动态两步提交锁（免中途重跑 `A06`）**：`A03` 须先提交预注册锁 `A03_IC01B_PREREG_SHA`（运行任何新增实验前），再提交实测结果 `A03_IC01B_RESULT_SHA`（预注册文件与 4 项冻结文件 0 字节改动），完工后立即停止交 **GPT** 审计该因果提交链。
+
+### 7.3 IC01-B 新增/更新文件与门禁红线
+- **新增**：[`IC01_B_CONTRACT_ADDENDUM.md`](IC01_B_CONTRACT_ADDENDUM.md)、[`logs/ic01_b_precheck_audit.log`](logs/ic01_b_precheck_audit.log)
+- **增量更新**：[`DEPENDENCY_STATE.json`](DEPENDENCY_STATE.json)、[`STATE.md`](STATE.md)、[`REPRODUCE.md`](REPRODUCE.md)、[`SHA256SUMS`](SHA256SUMS)
+- **严格零改动验证**：`IC01_INTERFACE_CONTRACT.md`、`START.md`、`LOCK_PROTOCOL.md`、`ENV_ADMISSION_AND_WORKTREE_AUDIT.md`、`scripts/audit_v3_branches.py` 及全部 5 份历史日志均 0 字节改动。
+- **全局技术门禁维持不变**：`Ω-LPM-R2` 保持 **`NOT FROZEN`**，`G4` 保持 **`FAIL`**，`H01` 保持 **`HOLD`**。

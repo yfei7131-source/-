@@ -1,0 +1,35 @@
+# Gen-21-R3-IC01-B Step 1 Fail-Closed Precheck Audit Log (UTC: 2026-12-04T11:42:09Z)
+
+=== 1. git fetch origin --prune (read-only) ===
+exit_code=0
+(stdout empty)
+(stderr empty)
+
+=== 2. A06 Fail-Closed Preconditions ===
+branch=agy/v3-a06-integration (expected=agy/v3-a06-integration, match=True)
+HEAD=5ee825a8e964ed4b438495e6d2d0f7d9594f63af (expected=5ee825a8e964ed4b438495e6d2d0f7d9594f63af, match=True)
+git_status_porcelain=CLEAN
+
+=== 3. Locked Commits Existence Check (git cat-file -e <sha>^{commit}) ===
+  main_baseline            | ce279d2560811275d3dceede29020d95a53fccff | exists=True | state=LOCKED_MAIN                 | 2026-12-04T15:38:02+08:00 | Establish Antigravity multi-agent execution workflow V3.0 and six scoped research tasks
+  A06_ic01_v1_start_head   | 5ee825a8e964ed4b438495e6d2d0f7d9594f63af | exists=True | state=ACTIVE_IC01_B_STEP_A        | 2026-12-04T19:22:56+08:00 | Gen-21-R3-IC01 (A06): publish A02/A03 interface contract (BLOCKED on HC1/HC2) and dependency lock
+  A02_production_metering  | eb5bf8b16d286205b0780a2752bdd71b647ca364 | exists=True | state=WAIT_FOR_A03                | 2026-12-04T17:26:21+08:00 | Gen-21-R3 A02: implement full-population metering, OS wait4 process-group guard, WSL2 calibration, and locked regressions
+  A03_start_head           | b42cc3cb2c4e97e266965e1ae7229c3710daf7f6 | exists=True | state=NEXT_IC01_B_DUAL_TRACK      | 2026-12-04T17:14:19+08:00 | A03 Stage 1 checkpoint: publish REPRODUCE.md, SHA256SUMS, and WAIT_FOR_A02 status
+  A03_frozen_anchor        | 55dd9adbd71fe36fa02d444ad22b7577d60adb0c | exists=True | state=FROZEN_PROTOCOL_ANCHOR      | 2026-12-04T17:10:18+08:00 | A03 Stage 1: freeze blind Gen-21-R3 pre-registration protocol and adversarial metering audit probes
+  A01_paused_readonly      | a0622302327d5a0b1a807554ff4d9e032c838bdd | exists=True | state=PAUSED_READONLY_E_WITHDRAWN | 2026-12-04T17:49:53+08:00 | Gen-21-R3 (A01): mathematical mechanism proof, R2 defect/tie-breaking counterexamples, and Candidate E dev falsification stop
+  A04_paused_readonly      | e38dfcbe48e7edb36e8de497900fd8751f248ca9 | exists=True | state=PAUSED_READONLY             | 2026-12-04T17:14:03+08:00 | H00-03-R3-V2 (A04): Record PUSH_PENDING_AUTH in STATE.md and refresh SHA256SUMS
+  A05_paused_readonly      | e986c67268ee62e1ea1143fc205fdc3fee3c7051 | exists=True | state=PAUSED_READONLY             | 2026-12-04T17:29:22+08:00 | A05(H00): Mark PUSH_PENDING_AUTH in STATE.md and refresh SHA256SUMS
+
+=== 4. Blind-Safe Frozen 4-File Blob Check (55dd9adbd71fe36fa02d444ad22b7577d60adb0c) ===
+blindness_policy=ONLY git ls-tree blob OIDs inspected (ZERO file content reads)
+  rounds/gen21-r3/validation/PRE_REGISTRATION.md | blob_sha1=9a118d18c1beb60ded293e1ed62ea169bee83284 | expected=9a118d18c1beb60ded293e1ed62ea169bee83284 | match=True
+  rounds/gen21-r3/validation/src/analyze_r3_results.py | blob_sha1=4cb23cb9370c681f8d8301a389fc927de4c12bc6 | expected=4cb23cb9370c681f8d8301a389fc927de4c12bc6 | match=True
+  rounds/gen21-r3/validation/src/audit_a02_metering.py | blob_sha1=23d88a7105e8879b328e24b1eb27e5e7f800c8b5 | expected=23d88a7105e8879b328e24b1eb27e5e7f800c8b5 | match=True
+  rounds/gen21-r3/validation/src/blind_suite_r3.py | blob_sha1=e423787d23d37685110cfd5003c2a25e3cad6609 | expected=e423787d23d37685110cfd5003c2a25e3cad6609 | match=True
+
+=== 5. Shared Coord & Lock Pre-Sync Snapshot (Read-Only) ===
+/tmp/omega_v3_shared exists=True
+/tmp/omega_v3_shared/heavy_bench.lock exists=False
+/tmp/omega_v3_shared/heavy_bench.holder exists=False
+/mnt/d/ai新架构及算力硬件开发/_omega_v3_coord exists=True
+verdict=IC01_B_STEP1_PASS_ALL_PRECONDITIONS_VERIFIED

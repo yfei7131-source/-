@@ -195,3 +195,29 @@ for f in IC01_INTERFACE_CONTRACT.md DEPENDENCY_STATE.json STATE.md REPRODUCE.md 
   cp "/mnt/d/ai新架构及算力硬件开发/OMEGA_A06/integration/v3-first/$f" /mnt/d/ai新架构及算力硬件开发/_omega_v3_coord/
 done
 ```
+
+---
+
+## 9. `Gen-21-R3-IC01-B`（方案 C）补充契约与不可篡改边界复核
+
+```bash
+cd /mnt/d/ai新架构及算力硬件开发/OMEGA_A06
+
+# 9.1 验证原 IC01_INTERFACE_CONTRACT.md 相对 5ee825a8 为严格 0 字节改动
+git diff 5ee825a8e964ed4b438495e6d2d0f7d9594f63af..HEAD -- integration/v3-first/IC01_INTERFACE_CONTRACT.md
+
+# 9.2 核验 IC01-B 相对 5ee825a8 与主基线 ce279d2 的 100% 单目录所有权边界
+git diff --name-only 5ee825a8e964ed4b438495e6d2d0f7d9594f63af..HEAD
+git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..HEAD
+
+# 9.3 校验最新 SHA256SUMS（含 IC01_B_CONTRACT_ADDENDUM.md 及全部零改动历史文件）
+(cd integration/v3-first && sha256sum -c SHA256SUMS)
+
+# 9.4 幂等恢复 ext4 排他锁（绝不删除已有锁文件）并同步协调看板（严禁含盲测信息）
+mkdir -p /tmp/omega_v3_shared/coord /tmp/omega_v3_scratch/{A01,A02,A03,A04,A05,A06} /mnt/d/ai新架构及算力硬件开发/_omega_v3_coord
+[ -e /tmp/omega_v3_shared/heavy_bench.lock ] || : >> /tmp/omega_v3_shared/heavy_bench.lock
+for f in IC01_B_CONTRACT_ADDENDUM.md IC01_INTERFACE_CONTRACT.md DEPENDENCY_STATE.json STATE.md REPRODUCE.md SHA256SUMS LOCK_PROTOCOL.md ENV_ADMISSION_AND_WORKTREE_AUDIT.md; do
+  cp "/mnt/d/ai新架构及算力硬件开发/OMEGA_A06/integration/v3-first/$f" /tmp/omega_v3_shared/coord/
+  cp "/mnt/d/ai新架构及算力硬件开发/OMEGA_A06/integration/v3-first/$f" /mnt/d/ai新架构及算力硬件开发/_omega_v3_coord/
+done
+```
