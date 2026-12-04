@@ -52,4 +52,4 @@
 
 ## 4. Stopping Boundary & Sync Status
 - **Stopped cleanly** upon completing the frozen 12-prototype three-channel profiling matrix, `omega_h_workload_ir_lpm_r2_v6`, and `OPT_CPU_BASELINE_PLAN.md`. No unbounded experimental expansion, no `H01` hardware design, no `Gen-21-R3` speculative chasing.
-- **Git Sync Status**: Committed on `agy/v3-a05-workload` (`main` untouched at `ce279d2560811275d3dceede29020d95a53fccff`); 100% of changes under `hardware/h00-lpm-r2-workload/`.
+- **Git Sync Status**: **`PUSH_PENDING_AUTH`** — locally committed cleanly on `agy/v3-a05-workload` (`main` untouched at `ce279d2560811275d3dceede29020d95a53fccff`, 100% of changes under `hardware/h00-lpm-r2-workload/`). Non-interactive WSL2 push to `origin/agy/v3-a05-workload` failed with `fatal: could not read Username for 'https://github.com': terminal prompts disabled`; ready for authenticated push by user/GPT/A06 without amending history.
