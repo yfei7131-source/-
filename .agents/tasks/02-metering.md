@@ -1,0 +1,2 @@
+# A02｜Gen-21-R3 计量与预算
+仅写 rounds/gen21-r3/metering/。读取 R2 src/resource_guard_r2.py、run_gen21_r2_experiments.py、测试及最新审核；用最小反例先复现 B7 汇总漏计、终止子进程 CPU 估算、非协作探针固定false。修复全部样本统计与 CPU/wall/output 分离、父/子实际消耗及终止回收计量，Linux 可用 wait4/rusage/进程CPU计时等，按真实平台能力验证；不可测标 BLOCKED。不得重写 A/B/C/D 算法。保留严格超限、容差超限和最大超限，独立计时验证；重跑历史4ms长输入、B7、忙循环、sleep stall、异常及拒绝；最小正常回归。预注册终止延迟、测试上限与误差，不降低原门槛。Windows若缺POSIX环境优先已有WSL2；无则报告阻塞，不自行安装。交付最小修复补丁/可调用计量模块、全样本聚合测试、真实数据日志、接口说明与版本commit；先让A03独立验证计量，再允许最终比较。
