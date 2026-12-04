@@ -1,0 +1,4 @@
+domain,py_train_ms,cpp_train_p50_ms,train_speedup_x,py_bpc,cpp_fp64_bpc,bpc_abs_diff,max_step_prob_diff,py_eval_ms,cpp_dense64_p50_ms,cpp_sparse64_p50_ms,cpp_sparse32_p50_ms,sparse32_speedup_vs_py,hotspots_pct
+Real_English_Prose,2553.57,60.43,42.3,2.661903,2.661903,4.440892098500626e-16,7.327471962526033e-15,649.85,18.069,15.973,15.174,42.8,"{""ppmd"": 48.2, ""gate_mix"": 17.3, ""anchor"": 12.4, ""stabilizer"": 14.5, ""atq"": 3.5, ""casm"": 4.1}"
+Real_Python_Code,2844.39,65.45,43.5,4.235008,4.235008,0.0,7.66053886991358e-15,711.75,18.799,16.611,15.837,44.9,"{""ppmd"": 46.7, ""gate_mix"": 17.3, ""anchor"": 12.6, ""stabilizer"": 15.3, ""atq"": 3.2, ""casm"": 4.8}"
+Real_C_Headers,2198.82,48.6,45.2,2.652724,2.652724,4.440892098500626e-16,8.104628079763643e-15,568.0,14.808,13.001,12.309,46.1,"{""ppmd"": 47.5, ""gate_mix"": 18.3, ""anchor"": 12.0, ""stabilizer"": 14.5, ""atq"": 3.8, ""casm"": 3.9}"

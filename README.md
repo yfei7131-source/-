@@ -2,15 +2,15 @@
 
 目标：AI 主导，从第一性原理发现新智能计算规律；CPU 优先、硬件无关、非 CUDA 依赖，待数学机制及模型验证成熟后才研发专用硬件。不预设任何猜想或候选机制成立。
 
-## 当前科研阶段（2026-12-02）
+## 当前科研阶段（2026-12-04）
 [统一状态](PROJECT_STATUS.md) · [研发路线 V2.0](ROADMAP.md)
 
-- 主线一 PROJECT Ω：Gen-18 原始成果已归档，部分通过；[Gen-19 任务](rounds/gen19/GEMINI_TASK.md)就绪；Agent 在新架构成熟后开发。
-- 主线二 [PROJECT Ω-H](hardware/README.md)：新型经典 AI 算力硬件，H00-02 部分通过；[H00-03](hardware/h00-03/GEMINI_TASK.md)等价计算引擎任务就绪；H01 HOLD。
+- 主线一 PROJECT Ω：Gen-19 原始成果已归档，部分通过；[Gen-20 任务](rounds/gen20/GEMINI_TASK.md)就绪；Agent 在新架构成熟后开发。
+- 主线二 [PROJECT Ω-H](hardware/README.md)：新型经典 AI 算力硬件，H00-03 部分通过；[H00-03-R1](hardware/h00-03-r1/GEMINI_TASK.md)原版 oracle 等价性修复任务就绪；H01 HOLD。
 - [Ω-Q](quantum/README.md)：P00-05-R2 完整归档，阶段性暂缓；未关闭问题保留。
 - CPU-first 仅用于当前科研，正式训练/推理硬件待定；无通用智能、全面超越 Transformer 或实测能耗优势证明。
 
-[Gen-18 原始成果](rounds/gen18/) · [H00-02 成果](hardware/h00-02/)（[检查点恢复说明](hardware/h00-02/ARCHIVE_NOTE.md)） · [Gen-17 原始成果](rounds/gen17/) · [H00-01 原始成果](hardware/h00-01/) · [Gen-16 原始成果](rounds/gen16/) · [Gen-15 Ω-UQM](rounds/gen15/) · [旧版 Gen-15 审查](audits/gen15/2026-11-24-omega-lm02/)（不同版本）。
+[Gen-19 原始成果](rounds/gen19/) · [H00-03 原始成果](hardware/h00-03/) · [Gen-18 原始成果](rounds/gen18/) · [H00-02 成果](hardware/h00-02/)（[检查点恢复说明](hardware/h00-02/ARCHIVE_NOTE.md)） · [Gen-17 原始成果](rounds/gen17/) · [H00-01 原始成果](hardware/h00-01/) · [Gen-16 原始成果](rounds/gen16/) · [Gen-15 Ω-UQM](rounds/gen15/) · [旧版 Gen-15 审查](audits/gen15/2026-11-24-omega-lm02/)（不同版本）。
 
 ## Gen-14 历史基线
 Gen1–13 由 Gemini 执行，ChatGPT 进行阶段性独立审查（实际复现范围见各轮）；Gen14 由 GPT-6.2 执行与自审，待 Gemini 独立复现。

@@ -1,0 +1,51 @@
+
+=== Part 1 Preregistered Blind-Test Suite (5 seeds, NO Task ID, NO Length Hint, Exact EOS) ===
+  Untrained_Graph_Retrieval  | B1(Tag)=  0.0% B2(Arith)= 10.4% B3(Rew)=  0.0% B4(5Hop)=  0.0% B5(Ref)= 32.0% | B1-5=  8.5% | B6_OutOfDSL(Abst=  0.0%, Wrong= 87.0%)
+  FastStrongPPMD_FewShot     | B1(Tag)=  0.0% B2(Arith)= 15.2% B3(Rew)=  0.0% B4(5Hop)=  0.0% B5(Ref)=  0.0% | B1-5=  3.0% | B6_OutOfDSL(Abst=  0.0%, Wrong= 79.0%)
+  Modern_Small_TF_FewShot    | B1(Tag)=  0.0% B2(Arith)=  4.8% B3(Rew)= 24.8% B4(5Hop)=  0.0% B5(Ref)=  0.0% | B1-5=  5.9% | B6_OutOfDSL(Abst=  0.0%, Wrong= 95.0%)
+  OmegaPQM_Gen19_NoDSL       | B1(Tag)=100.0% B2(Arith)=  0.0% B3(Rew)=100.0% B4(5Hop)=100.0% B5(Ref)=100.0% | B1-5= 80.0% | B6_OutOfDSL(Abst=100.0%, Wrong=  0.0%)
+  OmegaPQM_Gen19_Full        | B1(Tag)=100.0% B2(Arith)= 86.4% B3(Rew)=100.0% B4(5Hop)=100.0% B5(Ref)=100.0% | B1-5= 97.3% | B6_OutOfDSL(Abst=100.0%, Wrong=  0.0%)
+
+=== Part 2 Continual Rule Switching & Zero Stale-Rule Retention (5 seeds) ===
+{
+  "seeds": [
+    42,
+    137,
+    256,
+    512,
+    1024
+  ],
+  "epoch1_R1_acc_mean": 1.0,
+  "epoch2_R2_switch_acc_mean": 1.0,
+  "epoch3_noise_abstain_mean": 1.0,
+  "epoch3_stale_old_rule_leak_rate": 0.0,
+  "epoch4_R3_recovery_acc_mean": 1.0
+}
+
+=== Part 3 Open Real Language: Real_English_Prose (train=16000B, test=4500B) ===
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.7592 Onl=3.7487 | tr=   75.1ms ev= 240.8ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=2.5427 Onl=2.0343 | tr=  189.0ms ev=  72.2ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.3154 Onl=3.7929 | tr=  928.0ms ev= 200.0ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=4.8381 Onl=5.3876 | tr= 3357.2ms ev=2271.8ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=4.7739 Onl=5.2170 | tr= 7999.2ms ev=2249.0ms
+  OmegaPQM_Gen19_LM_Coherent     [Budget_A_Fast     ] | Frz=2.4080 Onl=1.9949 | tr=  965.1ms ev= 958.1ms
+
+=== Part 3 Open Real Language: Real_Python_Code (train=18000B, test=5000B) ===
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=4.2911 Onl=4.1985 | tr=   84.7ms ev= 266.9ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=5.0396 Onl=2.7281 | tr=  203.9ms ev= 170.8ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=6.1527 Onl=4.4658 | tr= 1050.0ms ev= 167.6ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.6766 Onl=6.1354 | tr= 3326.4ms ev=2492.5ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.6831 Onl=6.1761 | tr= 8184.1ms ev=2511.3ms
+  OmegaPQM_Gen19_LM_Coherent     [Budget_A_Fast     ] | Frz=4.5107 Onl=2.6807 | tr= 1114.7ms ev=1041.9ms
+
+=== Part 3 Open Real Language: Real_C_Headers (train=14000B, test=4000B) ===
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.5158 Onl=3.4785 | tr=   64.9ms ev= 312.9ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=3.1473 Onl=2.0715 | tr=  156.4ms ev=  87.5ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.8030 Onl=3.8166 | tr=  810.0ms ev= 162.7ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.7722 Onl=6.1328 | tr= 3107.2ms ev=2008.9ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.4529 Onl=6.6222 | tr= 8229.6ms ev=1980.1ms
+  OmegaPQM_Gen19_LM_Coherent     [Budget_A_Fast     ] | Frz=2.8527 Onl=2.0019 | tr=  998.3ms ev= 958.6ms
+
+Oracle (uninstrumented): train_18kb=173.2ms, eval_5kb=162.9ms, bpc=4.510665
+Checkpoint: {"file": "checkpoints/omega_pqm_gen19_python_code.json", "size_bytes": 483968, "bpc_before": 4.510665069919092, "bpc_after_reload": 4.510665069919092, "abs_diff": 0.0, "bit_exact": true}
+=== ALL GEN-19 EXPERIMENTS COMPLETED ===

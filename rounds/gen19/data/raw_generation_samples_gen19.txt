@@ -1,0 +1,7 @@
+[OmegaPQM_Gen19_LM]
+PROMPT: 'class ZipFile:\n    def '
+OUTPUT: 'handle(self, considering a divide-integer or divide-integer or d'
+
+[OmegaPQM_Gen19_LM]
+PROMPT: 'if mode not in ('
+OUTPUT: "ROUND_HALF_DOWN'\nROUND_HALF_DOWN'\nROUND_HALF_DOWN'\nROUND_HALF_DO"

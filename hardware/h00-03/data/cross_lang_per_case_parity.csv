@@ -1,0 +1,7 @@
+task,cases,py_accuracy_pct,cpp_accuracy_pct,per_case_exact_parity_pct
+T5_3Hop_MultiStep,125,72.0,72.0,100.0
+OOD_1_UnseenDelim_MultiCharKV,125,100.0,100.0,100.0
+OOD_2_LengthExtrap_6Hop_Shuffled,125,100.0,100.0,100.0
+OOD_3_VarLen_Copy_LongDistractor,125,100.0,100.0,100.0
+OOD_7_Ambiguity_Refusal,125,100.0,100.0,100.0
+OOD_6_Mod11_PureByte_KnownFail,20,0.0,0.0,100.0

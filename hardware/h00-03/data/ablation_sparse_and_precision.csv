@@ -1,0 +1,13 @@
+domain,variant,bpc,bpc_delta_vs_py,p50_ms,p95_ms,throughput_mb_s,speedup_vs_py,tail_underflows
+Real_English_Prose,C++17_DenseMix_FP64,2.661903,0.0,18.069,18.154,0.249,36.0,0
+Real_English_Prose,C++17_SparseMix_FP64,2.661903,-0.0,15.973,16.062,0.282,40.7,0
+Real_English_Prose,C++17_SparseMix_FP32,2.661903,-1e-08,15.174,15.201,0.297,42.8,0
+Real_English_Prose,C++17_SparseMix_BF16,2.661691,-0.0002125,15.644,15.724,0.288,41.5,0
+Real_Python_Code,C++17_DenseMix_FP64,4.235008,0.0,18.799,19.024,0.266,37.9,0
+Real_Python_Code,C++17_SparseMix_FP64,4.235008,0.0,16.611,16.712,0.301,42.8,0
+Real_Python_Code,C++17_SparseMix_FP32,4.235008,-1e-08,15.837,15.881,0.316,44.9,0
+Real_Python_Code,C++17_SparseMix_BF16,4.23463,-0.00037851,16.287,16.299,0.307,43.7,0
+Real_C_Headers,C++17_DenseMix_FP64,2.652724,-0.0,14.808,15.039,0.27,38.4,0
+Real_C_Headers,C++17_SparseMix_FP64,2.652724,0.0,13.001,13.105,0.308,43.7,0
+Real_C_Headers,C++17_SparseMix_FP32,2.652724,-1e-08,12.309,12.344,0.325,46.1,0
+Real_C_Headers,C++17_SparseMix_BF16,2.652669,-5.444e-05,12.744,12.809,0.314,44.6,0

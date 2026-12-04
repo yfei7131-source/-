@@ -1,0 +1,6 @@
+[PASS] test_1_numpy_setflags_and_object_array_bypass_blocked
+[PASS] test_2_gen18_resource_regressions_and_os_rlimit (max_atq=6<=16, 0 post-timeout ops, RLIMIT_AS OK)
+[PASS] test_3_unseen_copy_tags_and_autonomous_eos (B1=25/25, B2=21/25, B4=25/25, B5_refusal=25/25)
+[PASS] test_4_continual_rule_switch_zero_stale_leak (R1=100%, R2=100%, Noise_Abstain=100%, StaleLeaks=0, R3_Recov=100%)
+[PASS] test_5_checkpoint_bit_exact_roundtrip (diff=0.00e+00)
+=== ALL 5 GEN-19 AUTOMATED TESTS PASSED ===

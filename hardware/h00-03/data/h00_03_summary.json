@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "67519935275943cb5d545302cdbb9c1102ef1044",
+  "oracle_sha256": "0540269bfdc5c5d0eef368e3197463fdadd21835b18604d53aa0c42f73686259",
+  "total_reasoning_cases": 645,
+  "total_per_case_exact_parity": 645,
+  "checkpoint_v2_bit_exact": true,
+  "step_by_step_prob_audit": {
+    "Real_English_Prose": {
+      "steps_checked": 4500,
+      "py_bpc": 2.66190318,
+      "cpp_bpc": 2.66190318,
+      "bpc_abs_diff": 4.440892098500626e-16,
+      "max_step_prob_diff": 7.327471962526033e-15,
+      "mean_step_prob_diff": 1.2474021592614628e-15
+    },
+    "Real_Python_Code": {
+      "steps_checked": 5000,
+      "py_bpc": 4.23500832,
+      "cpp_bpc": 4.23500832,
+      "bpc_abs_diff": 0.0,
+      "max_step_prob_diff": 7.66053886991358e-15,
+      "mean_step_prob_diff": 6.628351015544008e-16
+    },
+    "Real_C_Headers": {
+      "steps_checked": 4000,
+      "py_bpc": 2.6527236,
+      "cpp_bpc": 2.6527236,
+      "bpc_abs_diff": 4.440892098500626e-16,
+      "max_step_prob_diff": 8.104628079763643e-15,
+      "mean_step_prob_diff": 1.2752573763801711e-15
+    }
+  },
+  "energy_status": "能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)"
+}

@@ -1,0 +1,27 @@
+=== PROJECT OMEGA-H / H00-03: Gen-18 Per-Case/Per-Step Parity & End-to-End Performance ===
+Baseline Commit: 67519935275943cb5d545302cdbb9c1102ef1044 | ABI: v2.0
+Python Oracle: gen18_python_oracle.py (SHA256=0540269bfdc5c5d0...)
+Energy Status: 能耗尚未实测 (No physical RAPL/power sensor in sandbox CPU environment)
+
+[Part 1: Per-Case Cross-Language Rollout Equivalence (Python Gen-18 vs C++17 v2.0)]
+  T5_3Hop_MultiStep                 : Py= 72.0% | C++17= 72.0% | Per-Case Exact Parity=125/125 (100.0%)
+  OOD_1_UnseenDelim_MultiCharKV     : Py=100.0% | C++17=100.0% | Per-Case Exact Parity=125/125 (100.0%)
+  OOD_2_LengthExtrap_6Hop_Shuffled  : Py=100.0% | C++17=100.0% | Per-Case Exact Parity=125/125 (100.0%)
+  OOD_3_VarLen_Copy_LongDistractor  : Py=100.0% | C++17=100.0% | Per-Case Exact Parity=125/125 (100.0%)
+  OOD_7_Ambiguity_Refusal           : Py=100.0% | C++17=100.0% | Per-Case Exact Parity=125/125 (100.0%)
+  OOD_6_Mod11_PureByte_KnownFail    : Py=  0.0% | C++17=  0.0% | Per-Case Exact Parity=20/20 (100.0%)
+
+[Part 2: Step-by-Step Probability Parity & End-to-End Benchmarks (5 repeats, p50/p95)]
+  Real_English_Prose: BPC Py=2.661903 vs C++=2.661903 (diff=4.44e-16, max_step_p_diff=7.33e-15) | Train 2554ms->60.4ms (42.3x) | Eval Py=650ms -> Dense64=18.07ms -> Sparse64=15.97ms -> Sparse32=15.17ms (42.8x)
+    Remaining C++ v2 Hotspots (%): {'ppmd': 48.2, 'gate_mix': 17.3, 'anchor': 12.4, 'stabilizer': 14.5, 'atq': 3.5, 'casm': 4.1}
+  [Checkpoint v2 Round-Trip] omega_engine_v2_gen18_python_code.bin (0.65 MB): orig=4.235008323056, reload=4.235008323056, bit_exact=True
+  Real_Python_Code  : BPC Py=4.235008 vs C++=4.235008 (diff=0.00e+00, max_step_p_diff=7.66e-15) | Train 2844ms->65.4ms (43.5x) | Eval Py=712ms -> Dense64=18.80ms -> Sparse64=16.61ms -> Sparse32=15.84ms (44.9x)
+    Remaining C++ v2 Hotspots (%): {'ppmd': 46.7, 'gate_mix': 17.3, 'anchor': 12.6, 'stabilizer': 15.3, 'atq': 3.2, 'casm': 4.8}
+
+[Part 3: Real Multi-Core Parallel Batch Scaling (C++17 v2 SparseMix FP32, 1000 B/stream)]
+  B=  1: 1T=  2.58ms ( 0.39MB/s) | 2T=  2.41ms ( 0.41MB/s) | scaling=1.07x
+  B= 16: 1T= 37.94ms ( 0.42MB/s) | 2T= 22.40ms ( 0.71MB/s) | scaling=1.69x
+  B= 64: 1T=150.82ms ( 0.42MB/s) | 2T= 77.41ms ( 0.83MB/s) | scaling=1.95x
+  B=256: 1T=602.56ms ( 0.42MB/s) | 2T=307.47ms ( 0.83MB/s) | scaling=1.96x
+  Real_C_Headers    : BPC Py=2.652724 vs C++=2.652724 (diff=4.44e-16, max_step_p_diff=8.10e-15) | Train 2199ms->48.6ms (45.2x) | Eval Py=568ms -> Dense64=14.81ms -> Sparse64=13.00ms -> Sparse32=12.31ms (46.1x)
+    Remaining C++ v2 Hotspots (%): {'ppmd': 47.5, 'gate_mix': 18.3, 'anchor': 12.0, 'stabilizer': 14.5, 'atq': 3.8, 'casm': 3.9}

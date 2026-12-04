@@ -1,0 +1,93 @@
+{
+  "schema_version": "omega_h_workload_ir_gen19_v3",
+  "compatible_with": [
+    "omega_h_ir_v1.0",
+    "omega_h_workload_ir_gen18_v2"
+  ],
+  "baseline_commit": "67519935275943cb5d545302cdbb9c1102ef1044",
+  "h00_03_decoupling_note": "H00-03 independently targets Gen-18; Gen-19 delivers Python oracle & IR v3 for future incremental alignment without duplicating C++ porting.",
+  "energy_status": "UNMEASURED (\u80fd\u8017\u5c1a\u672a\u5b9e\u6d4b)",
+  "uninstrumented_python_oracle_real_python_code": {
+    "train_18kb_ms": 173.18,
+    "eval_coherent_5kb_ms": 162.87,
+    "bpc_fp64_oracle": 4.510665
+  },
+  "operators_v3": [
+    {
+      "op": "SPAN_PROGRAM_INDUCER",
+      "precision": "exact string/span tokens",
+      "working_set_kb": "< 64 KB",
+      "role": "Few-shot unseen-tag copy & rewrite + autonomous EOS"
+    },
+    {
+      "op": "COMPOSITIONAL_ARITH_DSL",
+      "precision": "exact int64 + mod p",
+      "working_set_kb": "< 128 KB",
+      "role": "MDL-gated multi-op arithmetic induction + uniqueness abstention"
+    },
+    {
+      "op": "VERSIONED_CONTINUAL_BELIEF",
+      "precision": "exact state machine + version_id",
+      "working_set_kb": "< 32 KB",
+      "role": "Changepoint revocation & zero stale-rule leak"
+    },
+    {
+      "op": "BOUNDED_ATQ_AUTONOMOUS_EOS",
+      "precision": "exact bytes + bool ambig",
+      "working_set_kb": "< 64 KB",
+      "role": "Unseen-delim k-hop rollout + sink-node EOS"
+    },
+    {
+      "op": "FAST_PPMD_AND_SPARSE_COHERENT",
+      "precision": "FP64 oracle (FP32 < 2e-7)",
+      "working_set_kb": "2-8 MB Py",
+      "role": "Open real-text compression"
+    }
+  ],
+  "checkpoint_verify": {
+    "file": "checkpoints/omega_pqm_gen19_python_code.json",
+    "size_bytes": 483968,
+    "bpc_before": 4.510665069919092,
+    "bpc_after_reload": 4.510665069919092,
+    "abs_diff": 0.0,
+    "bit_exact": true
+  },
+  "corpora_provenance": {
+    "Real_English_Prose": {
+      "train_sha256": "622205f6312ed32d849117bcbb8c959fdfdb1f5336a93e32d24ba7f4c6f8fb22",
+      "test_sha256": "664768b6aeacb6c1846922191b2ba9b0fd28058838d16bdee61562afdf047861",
+      "train_bytes": 16000,
+      "test_bytes": 4500
+    },
+    "Real_Python_Code": {
+      "train_sha256": "4a05c43db38f69ed431c1947d539f57165fb43bdd5559602c8128aa716a8b191",
+      "test_sha256": "49cd9d279f75149fb552e4ef935b1747ba440c3c5cb4fab454e2b1ea4774f6a8",
+      "train_bytes": 18000,
+      "test_bytes": 5000
+    },
+    "Real_C_Headers": {
+      "train_sha256": "b2a8a408cade51a41580a55e4fcf974e56c0e1ee1bb283921d71c22340c88023",
+      "test_sha256": "f3043fee155d4c00018b909f1a6eecb51ca1d3844f7c3bbbb799914b4571c2ef",
+      "train_bytes": 14000,
+      "test_bytes": 4000
+    },
+    "Open_Chinese_NL": {
+      "status": "BLOCKED_OFFLINE_NO_OPEN_ZH_CORPUS",
+      "reason": "No non-template open Chinese corpus in offline sandbox."
+    }
+  },
+  "continual_rule_switch_summary": {
+    "seeds": [
+      42,
+      137,
+      256,
+      512,
+      1024
+    ],
+    "epoch1_R1_acc_mean": 1.0,
+    "epoch2_R2_switch_acc_mean": 1.0,
+    "epoch3_noise_abstain_mean": 1.0,
+    "epoch3_stale_old_rule_leak_rate": 0.0,
+    "epoch4_R3_recovery_acc_mean": 1.0
+  }
+}
