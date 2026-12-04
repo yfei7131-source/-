@@ -200,3 +200,33 @@ returning at minimum `"output": str` (using `"<ABSTAIN>"` for refusal) and optio
 - Re-exports `enforce_output_byte_budget` and `EndToEndBudgetController` without altering R2 semantics.
 - Does **not** relax any budget threshold (`2 / 4 / 8 / 12 / 20 ms`) or tolerance (`0.20 ms` CPU / `0.50 ms` wall).
 - Independent verification by `A03` is mandatory; this contract does **not** self-certify `G4 PASS`.
+
+---
+
+## 6. Interface Version `omega_metering_r3_v1.1` Incremental Addendum (`Gen-21-R3-IC01-C`)
+
+All `omega_metering_r3_v1.0` public APIs, dataclass fields, units, budget thresholds, and two-tier overrun formulas are strictly preserved. Version `omega_metering_r3_v1.1` adds the following auditable extensions:
+
+### 6.1 Per-Episode Delegated Cgroup v2 Isolation & Fail-Closed Error (C01 / C02)
+- `SubprocessIsolatedRunner` acquires a non-root delegated cgroup v2 scope via zero-fork `AF_UNIX` D-Bus (`org.freedesktop.systemd1.Manager.StartTransientUnit`, `Delegate=true`, `RUSAGE_CHILDREN` delta `= 0 ns`) or reuses an already-delegated writable parent scope (`EXISTING_DELEGATED_PARENT_CGROUP`).
+- Each episode joins its dedicated sub-cgroup `ep_<pid>_<seq>_<nonce>` **before** `os.setsid()` or `task_fn()` runs; live cumulative child-tree CPU is `child_pre_cgroup_cpu_ns + cgroup_cpu_stat_usage_ns` (`os.pread(cpu.stat)`, capturing running, exited, reparented, and `setsid()`-escaped descendants). Watchdog kills atomically via `cgroup.kill = 1` and reaps every descendant via `PR_SET_CHILD_SUBREAPER` + per-PID `os.wait4(pid, 0)` until `cgroup.events` reports `populated 0`.
+- **Fail-Closed Policy**: If delegated cgroup v2 (`cpu.stat`, `cgroup.kill`, `cgroup.events`, `cgroup.procs`) is unavailable, `SubprocessIsolatedRunner` raises `PlatformMeteringBlockedError` (`RuntimeError` subclass) with **zero silent fallback** to `/proc`-only polling.
+- Final `measured_cpu_ns = direct_child_cpu_ns + descendants_cpu_ns` continues to come strictly from per-PID `os.wait4` (`cpu_measurement_source = "OS_WAIT4_RUSAGE_CGROUP_V2_SUBREAPER"`).
+- `parent_monitor_cpu_ns` and `measured_wall_ns` now bracket **100%** of per-episode setup, monitoring, reaping, and teardown inside `_run_forked_task()`. `resource_meter_r3.py` no longer eagerly imports `numpy`.
+
+### 6.2 Real-Time Combined-CPU Watchdog & Additive `MeteredEpisodeRecord` Fields (C03)
+- `SubprocessIsolatedRunner(..., live_control_basis: str = "COMBINED_CPU_NS", poll_sleep_coarse_s: float = 0.008)`: by default, the real-time CPU watchdog enforces `live_combined_cpu_ns = live_child_tree_cpu_ns + live_parent_cpu_ns >= trigger_threshold_cpu_ms` while strictly preserving **`watchdog_headroom_ms = 0.0`** (`trigger_threshold_cpu_ms == max_cpu_ms`). Post-kill kernel teardown tail (`~0.65–1.05 ms` combined on WSL2 6.18) is disclosed verbatim with zero subtraction or estimation.
+- Additive `PlatformTimingCapabilities` fields: `cgroup_v2_mounted: bool`, `cgroup_v2_delegation_available: bool`, `cgroup_v2_self_path: Optional[str]`, `live_control_default_basis: str`.
+- Additive `MeteredEpisodeRecord` fields (default-initialized for backward compatibility):
+  - `combined_cpu_overrun_ns: int`, `combined_cpu_overrun_ms: float`
+  - `live_control_basis: str` (`"COMBINED_CPU_NS"` | `"IN_PROCESS_SELF_CPU_NS"` | `"CHILD_TREE_CPU_NS"`)
+  - `cgroup_v2_used: bool`, `cgroup_cpu_stat_usage_ns: Optional[int]`, `child_pre_cgroup_cpu_ns: Optional[int]`, `cgroup_procs_remaining_after_cleanup: int`
+  - `trigger_observed_child_cpu_ns: Optional[int]`, `trigger_observed_parent_cpu_ns: Optional[int]`, `trigger_observed_combined_cpu_ns: Optional[int]`, `trigger_observed_wall_ns: Optional[int]`
+
+### 6.3 Combined Full-Population Amortization & Strict Conservation Validation (C04)
+- Exported `validate_record_conservation(rec: MeteredEpisodeRecord) -> None` (enforced on every `FullPopulationLedger.record(rec)`): validates exact non-negative `int` types (`bool` rejected) and exact conservation (`IN_PROCESS`: `direct_child=0`, `parent_monitor=0`, `measured=self+desc`; `SUBPROCESS_ISOLATED`: `measured=direct_child+desc`; both: `combined=measured+parent_monitor`).
+- `aggregate_records()` / `FullPopulationLedger.summarize()` / `evaluate_suite_full_population()`:
+  - **`amortized_cpu_ms_per_episode`** (and alias `amortized_combined_cpu_ms_per_episode`) is defined as **`(Σcombined_cpu_ns + learn_calib_cpu_ns) / N_all`** (`amortization_basis = "COMBINED_CPU_PLUS_LEARN_OVER_ALL_EPISODES"`).
+  - Historical child-only amortization is retained explicitly as **`amortized_child_only_cpu_ms_per_episode = (Σmeasured_cpu_ns + learn_calib_cpu_ns) / N_all`**, alongside exact integer `learn_calib_cpu_ns`, `total_amortized_combined_cpu_ns`, and `total_amortized_child_only_cpu_ns`.
+  - **Empty batch (`N_all == 0`)**: explicitly returns `amortization_valid = False`, `amortization_basis = "EMPTY_BATCH_NO_VALID_ESTIMATE"`, `amortized_cpu_ms_per_episode = None`, `amortized_combined_cpu_ms_per_episode = None`, `amortized_child_only_cpu_ms_per_episode = None`, `mean_measured_cpu_ms = None`, `mean_combined_cpu_ms = None`, `mean_wall_ms = None`.
+  - Partition conservation (`by_category`, `by_outcome_class`, `by_task_domain`) additionally verifies `combined_max_cpu_overrun_ns` (`max`) alongside all additive integer counters and nanosecond totals with `0` error.

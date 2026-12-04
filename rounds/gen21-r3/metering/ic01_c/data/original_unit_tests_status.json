@@ -1,0 +1,50 @@
+{
+  "tests": [
+    {
+      "test": "test_01_platform_capabilities_and_frozen_protocol",
+      "status": "PASS",
+      "error_type": null,
+      "error": null
+    },
+    {
+      "test": "test_02_full_population_b7_inclusion_and_exact_conservation",
+      "status": "PASS",
+      "error_type": null,
+      "error": null
+    },
+    {
+      "test": "test_03_two_tier_overrun_and_orthogonal_output_bytes",
+      "status": "PASS",
+      "error_type": null,
+      "error": null
+    },
+    {
+      "test": "test_04_noncoop_infinite_cpu_vs_sleep_stall_vs_sigterm_ignore",
+      "status": "FAIL",
+      "error_type": "AssertionError",
+      "error": "Defect 3 false negative! MeteredEpisodeRecord(episode_id='nc_inf_cpu_4ms', category='noncooperative_probe', seed=None, execution_mode='SUBPROCESS_ISOLATED', task_domain='SYNTHETIC_PROBE', is_unidentifiable=False, outcome_class='TIMEOUT_KILLED', output='<ABSTAIN>', channel='ABSTAIN_WATCHDOG_CPU_LIMIT', budget_cpu_ms=4.0, budget_wall_ms=25.0, budget_output_bytes=64, cpu_tolerance_ms=0.2, wall_tolerance_ms=0.5, trigger_threshold_cpu_ms=4.0, trigger_threshold_wall_ms=25.0, measured_cpu_ns=3390000, measured_cpu_ms=3.39, child_utime_ns=0, child_stime_ns=3390000, direct_child_cpu_ns=3390000, descendants_cpu_ns=0, reaped_process_count=1, child_pre_task_cpu_ns=710740, child_self_clock_cpu_ns=None, parent_monitor_cpu_ns=1591393, parent_monitor_cpu_ms=1.5914, combined_cpu_ns=4981393, combined_cpu_ms=4.9814, cpu_measurement_source='OS_WAIT4_RUSAGE_CGROUP_V2_SUBREAPER', cpu_is_estimated=False, measured_wall_ns=5112701, measured_wall_ms=5.1127, signal_sent=True, signal_sent_num=9, termination_latency_ns=749681, termination_latency_ms=0.7497, last_observed_watchdog_cpu_ns=2962307, peak_rss_bytes=16588800, vm_rss_before_bytes=21749760, vm_rss_after_bytes=21749760, vm_hwm_after_bytes=21749760, rlimit_as_bytes=402653184, rlimit_as_applied=True, output_bytes_len=0, raw_output_bytes_len=0, output_truncated=False, output_byte_overrun=False, exit_code=None, termination_signal=9, termination_reason='WATCHDOG_CPU_LIMIT', exception_type=None, exception_message=None, hard_killed=True, strict_cpu_overrun=False, tolerance_cpu_overrun=False, cpu_overrun_ns=0, cpu_overrun_ms=0.0, combined_strict_cpu_overrun=True, combined_tolerance_cpu_overrun=True, strict_wall_overrun=False, tolerance_wall_overrun=False, wall_overrun_ns=0, wall_overrun_ms=0.0, internal_reported_cpu_ms=None, internal_reported_wall_ms=None, combined_cpu_overrun_ns=981393, combined_cpu_overrun_ms=0.9814, live_control_basis='COMBINED_CPU_NS', cgroup_v2_used=True, cgroup_cpu_stat_usage_ns=2816000, child_pre_cgroup_cpu_ns=574307, cgroup_procs_remaining_after_cleanup=0, trigger_observed_child_cpu_ns=2962307, trigger_observed_parent_cpu_ns=1137569, trigger_observed_combined_cpu_ns=4099876, trigger_observed_wall_ns=4145313)",
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\n  File \"/tmp/omega_v3_scratch/A02/ic01_c/work/rounds/gen21-r3/metering/tests/test_metering_r3_unit.py\", line 224, in test_04_noncoop_infinite_cpu_vs_sleep_stall_vs_sigterm_ignore\n    assert r_cpu.strict_cpu_overrun is True, f\"Defect 3 false negative! {r_cpu}\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Defect 3 false negative! MeteredEpisodeRecord(episode_id='nc_inf_cpu_4ms', category='noncooperative_probe', seed=None, execution_mode='SUBPROCESS_ISOLATED', task_domain='SYNTHETIC_PROBE', is_unidentifiable=False, outcome_class='TIMEOUT_KILLED', output='<ABSTAIN>', channel='ABSTAIN_WATCHDOG_CPU_LIMIT', budget_cpu_ms=4.0, budget_wall_ms=25.0, budget_output_bytes=64, cpu_tolerance_ms=0.2, wall_tolerance_ms=0.5, trigger_threshold_cpu_ms=4.0, trigger_threshold_wall_ms=25.0, measured_cpu_ns=3390000, measured_cpu_ms=3.39, child_utime_ns=0, child_stime_ns=3390000, direct_child_cpu_ns=3390000, descendants_cpu_ns=0, reaped_process_count=1, child_pre_task_cpu_ns=710740, child_self_clock_cpu_ns=None, parent_monitor_cpu_ns=1591393, parent_monitor_cpu_ms=1.5914, combined_cpu_ns=4981393, combined_cpu_ms=4.9814, cpu_measurement_source='OS_WAIT4_RUSAGE_CGROUP_V2_SUBREAPER', cpu_is_estimated=False, measured_wall_ns=5112701, measured_wall_ms=5.1127, signal_sent=True, signal_sent_num=9, termination_latency_ns=749681, termination_latency_ms=0.7497, last_observed_watchdog_cpu_ns=2962307, peak_rss_bytes=16588800, vm_rss_before_bytes=21749760, vm_rss_after_bytes=21749760, vm_hwm_after_bytes=21749760, rlimit_as_bytes=402653184, rlimit_as_applied=True, output_bytes_len=0, raw_output_bytes_len=0, output_truncated=False, output_byte_overrun=False, exit_code=None, termination_signal=9, termination_reason='WATCHDOG_CPU_LIMIT', exception_type=None, exception_message=None, hard_killed=True, strict_cpu_overrun=False, tolerance_cpu_overrun=False, cpu_overrun_ns=0, cpu_overrun_ms=0.0, combined_strict_cpu_overrun=True, combined_tolerance_cpu_overrun=True, strict_wall_overrun=False, tolerance_wall_overrun=False, wall_overrun_ns=0, wall_overrun_ms=0.0, internal_reported_cpu_ms=None, internal_reported_wall_ms=None, combined_cpu_overrun_ns=981393, combined_cpu_overrun_ms=0.9814, live_control_basis='COMBINED_CPU_NS', cgroup_v2_used=True, cgroup_cpu_stat_usage_ns=2816000, child_pre_cgroup_cpu_ns=574307, cgroup_procs_remaining_after_cleanup=0, trigger_observed_child_cpu_ns=2962307, trigger_observed_parent_cpu_ns=1137569, trigger_observed_combined_cpu_ns=4099876, trigger_observed_wall_ns=4145313)\n"
+    },
+    {
+      "test": "test_05_grandchild_and_setsid_escape_subreaper_accounting",
+      "status": "FAIL",
+      "error_type": "AssertionError",
+      "error": "",
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\n  File \"/tmp/omega_v3_scratch/A02/ic01_c/work/rounds/gen21-r3/metering/tests/test_metering_r3_unit.py\", line 293, in test_05_grandchild_and_setsid_escape_subreaper_accounting\n    assert r_esc.strict_cpu_overrun is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "test": "test_06_memory_limit_exception_and_anti_double_counting",
+      "status": "PASS",
+      "error_type": null,
+      "error": null
+    },
+    {
+      "test": "test_07_unmodified_r2_solver_output_invariance",
+      "status": "PASS",
+      "error_type": null,
+      "error": null
+    }
+  ],
+  "passed": 5,
+  "total": 7
+}

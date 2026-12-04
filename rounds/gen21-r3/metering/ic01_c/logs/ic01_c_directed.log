@@ -1,0 +1,16 @@
+=== [IC01-C 1/4] OS CAPABILITY PROBE & ZERO-FORK CGROUP V2 DELEGATION ===
+  delegation=SYSTEMD_USER_DBUS_ZERO_FORK root=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/omega-a02-632-1729c8.scope boot_wall=19.3637ms rusage_ch_delta=0ns numpy_eager=False
+
+=== [IC01-C 2/4] DIRECTED NON-BLIND MATRIX (PRODUCTION_BUDGET vs DIAGNOSTIC, N=2) ===
+  Total=50 (PROD=24, DIAG=26) | conserved=True zero_orphans=True rescue=False
+  OS truth (subproc n=42): max_child_diff=2.0us max_outer_pmon_gap=0.1351ms max_outer_wall_gap=0.1608ms
+  PRODUCTION_BUDGET gate: comb_tol_cpu_over=2 (['prod_fast_subproc_c2_w8#0', 'prod_fast_subproc_c2_w8#1']) wall_tol_over=0 out_over=0 zero_overruns=False
+
+=== [IC01-C 3/4] C04 AMORTIZATION & EMPTY/MIXED LEDGER VERIFICATION ===
+  empty_batch: valid=False amort=None
+  mixed_6ep_subproc: amort_comb=12.999ms (exp=12.999ms) | amort_child_diag=12.0557ms | exact_match=True
+
+=== [IC01-C 4/4] NORMAL SOLVER OUTPUT INVARIANCE (UNMODIFIED OmegaLPMR2) ===
+  episodes=9 inproc_identical=True subproc_identical=True subproc_comb_tol_over=1
+
+=== IC01-C DIRECTED VERIFICATION COMPLETE IN 0.71s ===

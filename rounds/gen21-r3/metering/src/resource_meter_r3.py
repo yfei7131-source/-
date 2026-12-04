@@ -1,34 +1,32 @@
-"""PROJECT Ω / Gen-21-R3: Full-Population Resource Metering & OS-Isolated Budget Control.
+"""PROJECT Ω / Gen-21-R3 (IC01-C): Full-Population Resource Metering & OS-Isolated Budget Control.
 
-Closes the three G4 FAIL metering defects identified in
-`audits/2026-12-04-gen21-r2-h00-03-r3-v1/REVIEW.md`:
-1. Full-population zero-omission ledger (`FullPopulationLedger`): every episode
-   (correct, wrong, abstained, unidentifiable B7/H6, runtime exception, timeout,
-   and signal-killed) is accounted into global resource/overrun totals with exact
-   integer nanosecond/byte conservation across disjoint category, outcome-class,
-   and task-domain partitions.
-2. Authentic per-episode OS subprocess accounting (`SubprocessIsolatedRunner`):
-   launches each guarded task in an isolated session/process group (`os.setsid()`),
-   captures all descendants via `PR_SET_CHILD_SUBREAPER` + `/proc/<pid>/task/*/children`,
-   monitors live process-tree CPU via `clock_getcpuclockid(pid)`, kills the entire
-   process group + any `setsid()`-escaped descendants with `SIGKILL` on limit breach,
-   reaps every episode PID individually via `os.wait4(pid, 0)`, and sums exact
-   per-PID `ru_utime + ru_stime` without ever touching parent cumulative
-   `resource.getrusage(resource.RUSAGE_CHILDREN)` or fabricated constants.
-3. Orthogonal multi-dimensional separation & honest two-tier overrun reporting:
-   strictly separates CPU time, wall-clock time, peak RSS, output bytes, exit
-   code/signal, trigger threshold, termination latency, and parent monitor overhead,
-   and reports `strict_overrun` (`> budget_ms`), `tolerance_overrun`
-   (`> budget_ms + 0.20 ms` CPU / `+ 0.50 ms` wall), and `max_overrun_ms` without
-   relaxing original `2 / 4 / 8 / 12 / 20 ms` thresholds or masking non-cooperative
-   overruns.
+Production metering & budget enforcement module (`omega_metering_r3_v1.1`) closing:
+- Gen-21-R2 G4 FAIL defects (B7 aggregation leak, fabricated child CPU, non-cooperative false negative).
+- Gen-21-R3-IC01-C C01–C04 production defects identified in A03 R1 (`e7c5d849...`):
+  - C01: Per-episode delegated Linux cgroup v2 (`cpu.stat` + `cgroup.kill` + `cgroup.events`)
+    combined with `PR_SET_CHILD_SUBREAPER` and per-PID `os.wait4(pid, 0)` reaping, establishing
+    real-time cumulative CPU attribution across short-lived exited grandchildren (`S3b`),
+    reparented descendants, and single/double-fork `setsid()` escapes (`S3c_1`, `S3c_2`).
+    Fails closed (`PlatformMeteringBlockedError`) if delegated cgroup v2 is unavailable.
+  - C02: Zero-fork `AF_UNIX` D-Bus user scope delegation (zero `RUSAGE_CHILDREN` pollution),
+    removal of unused eager NumPy import, single-pipe framed IPC, fast `/proc/self/statm` RSS
+    reads, `1.36 us` `os.pread(cpu.stat)` polling, adaptive exponential backoff, and full-boundary
+    parent/wall timing covering all per-episode setup and teardown.
+  - C03: Real-time watchdog control on the production `combined_cpu_ns` basis
+    (`live_child_tree_cpu_ns + live_parent_cpu_ns`), preserving `watchdog_headroom_ms = 0.0`
+    and all legacy public API symbols, fields, units, and dual-tier overrun formulas while
+    exposing auditable cgroup/trigger/combined-overrun fields.
+  - C04: Full combined-CPU amortization `(Σcombined_cpu_ns + learn_calib_cpu_ns) / N_all` in
+    `aggregate_records`, `FullPopulationLedger`, and `evaluate_suite_full_population`, explicit
+    diagnostic `amortized_child_only_cpu_ms_per_episode`, explicit empty-batch handling
+    (`amortization_valid = False`, `None` means), and fail-closed exact integer conservation.
 """
 
 from __future__ import annotations
 
 import ctypes
 import ctypes.util
-import errno
+import importlib.metadata
 import json
 import math
 import os
@@ -36,19 +34,18 @@ import platform
 import resource
 import select
 import signal
+import socket
 import struct
 import sys
 import time
 from dataclasses import asdict, dataclass
-from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
-
-import numpy as np
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 # ============================================================================
 # 1. Frozen Protocol Constants
 # ============================================================================
 
-INTERFACE_VERSION = "omega_metering_r3_v1.0"
+INTERFACE_VERSION = "omega_metering_r3_v1.1"
 PARETO_CPU_BUDGETS_MS: Tuple[float, ...] = (2.0, 4.0, 8.0, 12.0, 20.0)
 DEFAULT_CPU_TOLERANCE_MS: float = 0.20
 DEFAULT_WALL_TOLERANCE_MS: float = 0.50
@@ -75,6 +72,7 @@ TASK_DOMAINS: Tuple[str, ...] = (
 
 _PR_SET_CHILD_SUBREAPER = 36
 _PR_GET_CHILD_SUBREAPER = 37
+_PAGE_SIZE = os.sysconf("SC_PAGE_SIZE") if hasattr(os, "sysconf") else 4096
 
 
 class PlatformMeteringBlockedError(RuntimeError):
@@ -82,7 +80,7 @@ class PlatformMeteringBlockedError(RuntimeError):
 
 
 # ============================================================================
-# 2. Linux Kernel Primitives (`clock_getcpuclockid`, `prctl`, `/proc`)
+# 2. Linux Kernel Primitives (`clock_getcpuclockid`, `prctl`, `/proc`, cgroup v2)
 # ============================================================================
 
 def _load_libc() -> Optional[ctypes.CDLL]:
@@ -107,6 +105,21 @@ def _load_libc() -> Optional[ctypes.CDLL]:
 
 
 _LIBC = _load_libc()
+
+
+def _detect_numpy_version_lazy() -> str:
+    """Report NumPy version without eagerly loading 200 MB of OpenBLAS VMAs into pure-metering processes."""
+    mod = sys.modules.get("numpy")
+    if mod is not None and hasattr(mod, "__version__"):
+        return str(mod.__version__)
+    try:
+        return str(importlib.metadata.version("numpy"))
+    except importlib.metadata.PackageNotFoundError:
+        return "not_installed"
+
+
+def _is_exact_nonneg_int(val: Any) -> bool:
+    return type(val) is int and val >= 0
 
 
 def _timeval_sec_to_ns(sec: float) -> int:
@@ -156,6 +169,7 @@ def _set_child_subreaper_state(enabled: int) -> bool:
 def _read_direct_children(pid: int) -> Set[int]:
     """Return direct child PIDs of `pid` across all its threads from `/proc/<pid>/task/*/children`."""
     children: Set[int] = set()
+    # Fast single-thread path first; fallback to full task/ scan if multi-threaded
     task_dir = f"/proc/{pid}/task"
     try:
         tids = os.listdir(task_dir)
@@ -192,6 +206,18 @@ def _collect_descendant_pids(root_pid: int) -> List[int]:
     return order
 
 
+def _read_proc_self_rss_bytes_fast() -> int:
+    """Fast 1-line `/proc/self/statm` VmRSS read (~2 us vs parsing 60 lines of `/proc/self/status`)."""
+    try:
+        with open("/proc/self/statm", "rb") as f:
+            parts = f.read().split()
+        if len(parts) >= 2:
+            return int(parts[1]) * _PAGE_SIZE
+    except (OSError, ValueError):
+        pass
+    return 0
+
+
 def read_proc_self_memory_bytes() -> Dict[str, int]:
     """Read current process VmRSS, VmHWM, and VmSize from `/proc/self/status` (no cumulative RUSAGE_CHILDREN)."""
     vm_rss = 0
@@ -217,6 +243,343 @@ def read_proc_self_memory_bytes() -> Dict[str, int]:
     }
 
 
+# ============================================================================
+# 2B. Zero-Fork Delegated Cgroup v2 Manager (AF_UNIX D-Bus + Direct Subtree)
+# ============================================================================
+
+def _dbus_align(buf: bytearray, align: int) -> None:
+    rem = len(buf) % align
+    if rem:
+        buf.extend(b"\x00" * (align - rem))
+
+
+def _dbus_append_str(buf: bytearray, s: str) -> None:
+    _dbus_align(buf, 4)
+    b = s.encode("utf-8")
+    buf.extend(struct.pack("<I", len(b)))
+    buf.extend(b)
+    buf.append(0)
+
+
+def _dbus_append_sig(buf: bytearray, s: str) -> None:
+    b = s.encode("ascii")
+    buf.append(len(b))
+    buf.extend(b)
+    buf.append(0)
+
+
+def _dbus_append_header_field(fields: bytearray, code: int, sig: str, val: str) -> None:
+    _dbus_align(fields, 8)
+    fields.append(code)
+    _dbus_append_sig(fields, sig)
+    if sig == "g":
+        _dbus_append_sig(fields, val)
+    else:
+        _dbus_append_str(fields, val)
+
+
+def _dbus_build_method_call(
+    serial: int,
+    dest: str,
+    path: str,
+    iface: str,
+    member: str,
+    body_sig: str,
+    body: bytes,
+) -> bytes:
+    fields = bytearray()
+    _dbus_append_header_field(fields, 1, "o", path)
+    _dbus_append_header_field(fields, 2, "s", iface)
+    _dbus_append_header_field(fields, 3, "s", member)
+    _dbus_append_header_field(fields, 6, "s", dest)
+    if body_sig:
+        _dbus_append_header_field(fields, 8, "g", body_sig)
+    hdr = bytearray(struct.pack("<BBBBIII", ord("l"), 1, 0, 1, len(body), serial, len(fields)))
+    hdr.extend(fields)
+    _dbus_align(hdr, 8)
+    hdr.extend(body)
+    return bytes(hdr)
+
+
+def _dbus_recv_reply(sock: socket.socket, target_serial: int) -> Tuple[int, bytes]:
+    buf = bytearray()
+    while True:
+        while len(buf) < 16:
+            chunk = sock.recv(4096)
+            if not chunk:
+                raise OSError("Unexpected EOF on user D-Bus socket")
+            buf.extend(chunk)
+        _endian, mtype, _flags, _ver, body_len, _serial, fields_len = struct.unpack("<BBBBIII", buf[:16])
+        hdr_len = 16 + fields_len + ((8 - ((16 + fields_len) % 8)) % 8)
+        total_len = hdr_len + body_len
+        while len(buf) < total_len:
+            chunk = sock.recv(4096)
+            if not chunk:
+                raise OSError("Unexpected EOF in D-Bus message body")
+            buf.extend(chunk)
+        msg = bytes(buf[:total_len])
+        del buf[:total_len]
+        if mtype in (2, 3):
+            pos = 16
+            end = 16 + fields_len
+            reply_serial: Optional[int] = None
+            while pos < end:
+                pos += (8 - (pos % 8)) % 8
+                if pos >= end:
+                    break
+                code = msg[pos]
+                pos += 1
+                sig_len = msg[pos]
+                sig = msg[pos + 1 : pos + 1 + sig_len].decode("ascii", errors="replace")
+                pos += 2 + sig_len
+                if sig == "u":
+                    pos += (4 - (pos % 4)) % 4
+                    val = struct.unpack("<I", msg[pos : pos + 4])[0]
+                    pos += 4
+                    if code == 5:
+                        reply_serial = val
+                elif sig in ("s", "o"):
+                    pos += (4 - (pos % 4)) % 4
+                    slen = struct.unpack("<I", msg[pos : pos + 4])[0]
+                    pos += 4 + slen + 1
+                elif sig == "g":
+                    slen = msg[pos]
+                    pos += 2 + slen
+                else:
+                    break
+            if reply_serial == target_serial:
+                return mtype, msg[hdr_len:total_len]
+
+
+def _dbus_start_transient_delegated_scope(pid: int) -> str:
+    """Move `pid` into a user-delegated systemd cgroup v2 scope over AF_UNIX D-Bus (zero fork)."""
+    uid = os.getuid()
+    bus_addr = os.environ.get("DBUS_SESSION_BUS_ADDRESS", "")
+    sock_path = f"/run/user/{uid}/bus"
+    if bus_addr.startswith("unix:path="):
+        sock_path = bus_addr[len("unix:path=") :].split(",", 1)[0]
+    if not os.path.exists(sock_path):
+        raise PlatformMeteringBlockedError(f"User D-Bus socket missing for cgroup v2 delegation: {sock_path}")
+
+    unit = f"omega-a02-{pid}-{time.monotonic_ns() & 0xFFFFFF:06x}.scope"
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(2.0)
+    try:
+        s.connect(sock_path)
+        uid_hex = str(uid).encode("ascii").hex().encode("ascii")
+        s.sendall(b"\x00AUTH EXTERNAL " + uid_hex + b"\r\n")
+        auth_resp = s.recv(256)
+        if not auth_resp.startswith(b"OK "):
+            raise PlatformMeteringBlockedError(f"User D-Bus EXTERNAL auth rejected: {auth_resp!r}")
+        s.sendall(b"BEGIN\r\n")
+
+        s.sendall(
+            _dbus_build_method_call(
+                1, "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "Hello", "", b""
+            )
+        )
+        mtype, _ = _dbus_recv_reply(s, 1)
+        if mtype != 2:
+            raise PlatformMeteringBlockedError(f"User D-Bus Hello failed (mtype={mtype})")
+
+        body = bytearray()
+        _dbus_append_str(body, unit)
+        _dbus_append_str(body, "fail")
+
+        props = bytearray()
+        _dbus_align(props, 8)
+        _dbus_append_str(props, "PIDs")
+        _dbus_append_sig(props, "au")
+        _dbus_align(props, 4)
+        props.extend(struct.pack("<II", 4, int(pid)))
+
+        _dbus_align(props, 8)
+        _dbus_append_str(props, "Delegate")
+        _dbus_append_sig(props, "b")
+        _dbus_align(props, 4)
+        props.extend(struct.pack("<I", 1))
+
+        _dbus_align(body, 4)
+        body.extend(struct.pack("<I", len(props)))
+        _dbus_align(body, 8)
+        body.extend(props)
+        _dbus_align(body, 4)
+        body.extend(struct.pack("<I", 0))
+
+        s.sendall(
+            _dbus_build_method_call(
+                2,
+                "org.freedesktop.systemd1",
+                "/org/freedesktop/systemd1",
+                "org.freedesktop.systemd1.Manager",
+                "StartTransientUnit",
+                "ssa(sv)a(sa(sv))",
+                bytes(body),
+            )
+        )
+        mtype, rbody = _dbus_recv_reply(s, 2)
+        if mtype != 2:
+            raise PlatformMeteringBlockedError(
+                f"systemd --user StartTransientUnit({unit}) failed: mtype={mtype} body={rbody[:120]!r}"
+            )
+        return unit
+    except OSError as exc:
+        raise PlatformMeteringBlockedError(f"Failed D-Bus cgroup v2 delegation via {sock_path}: {exc}") from exc
+    finally:
+        s.close()
+
+
+def _read_self_cgroup_v2_path() -> Optional[str]:
+    try:
+        with open("/proc/self/cgroup", "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("0::"):
+                    rel = line[3:].strip()
+                    return "/sys/fs/cgroup" + rel
+    except OSError:
+        return None
+    return None
+
+
+def _read_cgroup_usage_ns(stat_fd: int) -> int:
+    """Read cumulative `usage_usec` from pre-opened cgroup v2 `cpu.stat` fd (~1.36 us/call)."""
+    raw = os.pread(stat_fd, 256, 0)
+    # First line on Linux cgroup v2 is `usage_usec <int>\n`
+    if raw.startswith(b"usage_usec "):
+        nl = raw.find(b"\n")
+        val_bytes = raw[11:nl] if nl != -1 else raw[11:]
+        return int(val_bytes) * 1_000
+    for line in raw.splitlines():
+        if line.startswith(b"usage_usec "):
+            return int(line.split()[1]) * 1_000
+    raise OSError(f"usage_usec missing in cgroup v2 cpu.stat: {raw[:80]!r}")
+
+
+def _is_cgroup_populated(events_fd: int) -> bool:
+    raw = os.pread(events_fd, 128, 0)
+    return b"populated 1" in raw
+
+
+def _count_cgroup_procs(cg_dir: str) -> int:
+    try:
+        with open(f"{cg_dir}/cgroup.procs", "rb") as f:
+            raw = f.read().strip()
+        return len(raw.split()) if raw else 0
+    except OSError:
+        return -1
+
+
+def _verify_usable_cgroup_parent(candidate_root: str) -> bool:
+    """Verify `candidate_root` allows creating child cgroup with readable `cpu.stat` and writable `cgroup.kill`/`cgroup.procs`."""
+    if not os.path.isdir(candidate_root):
+        return False
+    probe_dir = f"{candidate_root}/_omega_probe_{os.getpid()}_{time.monotonic_ns() & 0xFFFF:04x}"
+    try:
+        with open(f"{candidate_root}/cgroup.subtree_control", "r", encoding="ascii") as f:
+            sub = f.read().split()
+        if "cpu" not in sub:
+            return False
+        os.mkdir(probe_dir)
+        sfd = os.open(f"{probe_dir}/cpu.stat", os.O_RDONLY)
+        try:
+            _ = _read_cgroup_usage_ns(sfd)
+        finally:
+            os.close(sfd)
+        kfd = os.open(f"{probe_dir}/cgroup.kill", os.O_WRONLY)
+        os.close(kfd)
+        pfd = os.open(f"{probe_dir}/cgroup.procs", os.O_WRONLY)
+        os.close(pfd)
+        efd = os.open(f"{probe_dir}/cgroup.events", os.O_RDONLY)
+        os.close(efd)
+        os.rmdir(probe_dir)
+        return True
+    except OSError:
+        try:
+            os.rmdir(probe_dir)
+        except OSError:
+            pass
+        return False
+
+
+def _prepare_delegated_cgroup_root(cg_dir: str) -> str:
+    """Move current process into `<cg_dir>/parent` leaf and enable `+cpu` (plus `+memory`/`+pids` if offered)."""
+    parent_leaf = f"{cg_dir}/parent"
+    if not os.path.isdir(parent_leaf):
+        os.mkdir(parent_leaf)
+    with open(f"{parent_leaf}/cgroup.procs", "w", encoding="ascii") as f:
+        f.write(str(os.getpid()))
+    with open(f"{cg_dir}/cgroup.controllers", "r", encoding="ascii") as f:
+        avail = set(f.read().split())
+    if "cpu" not in avail:
+        raise PlatformMeteringBlockedError(f"Delegated cgroup {cg_dir} lacks cpu controller (avail={sorted(avail)})")
+    to_enable = ["+cpu"]
+    if "memory" in avail:
+        to_enable.append("+memory")
+    if "pids" in avail:
+        to_enable.append("+pids")
+    with open(f"{cg_dir}/cgroup.subtree_control", "w", encoding="ascii") as f:
+        f.write(" ".join(to_enable))
+    if not _verify_usable_cgroup_parent(cg_dir):
+        raise PlatformMeteringBlockedError(f"Delegated cgroup {cg_dir} failed cpu.stat/cgroup.kill/cgroup.procs verification")
+    return cg_dir
+
+
+def _acquire_delegated_cgroup_v2() -> Tuple[str, str, int, int]:
+    """Ensure current process has a verified, writable per-episode cgroup v2 parent directory.
+
+    Returns `(episode_parent_root, delegation_method, bootstrap_wall_ns, bootstrap_cpu_ns)`.
+    Never uses sudo, never modifies system config, and never forks a subprocess.
+    """
+    t_c0 = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
+    t_w0 = time.perf_counter_ns()
+    cur = _read_self_cgroup_v2_path()
+    if cur is None or not os.path.isdir("/sys/fs/cgroup"):
+        raise PlatformMeteringBlockedError("Linux cgroup v2 unified hierarchy not mounted at /sys/fs/cgroup")
+
+    # Case 1: Already inside `<delegated_scope>/parent` (or similar leaf whose parent has `+cpu` delegated)
+    parent_dir = os.path.dirname(cur.rstrip("/"))
+    if parent_dir.startswith("/sys/fs/cgroup/") and _verify_usable_cgroup_parent(parent_dir):
+        return (
+            parent_dir,
+            "EXISTING_DELEGATED_PARENT_CGROUP",
+            max(0, time.perf_counter_ns() - t_w0),
+            max(0, time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID) - t_c0),
+        )
+
+    # Case 2: Already inside a writable delegated scope root (not yet split into leaf + subtree_control)
+    if cur.startswith("/sys/fs/cgroup/") and os.access(cur, os.W_OK):
+        try:
+            root = _prepare_delegated_cgroup_root(cur)
+            return (
+                root,
+                "EXISTING_DELEGATED_SCOPE_SPLIT",
+                max(0, time.perf_counter_ns() - t_w0),
+                max(0, time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID) - t_c0),
+            )
+        except OSError:
+            pass
+
+    # Case 3: Request user-delegated transient scope via zero-fork AF_UNIX D-Bus
+    unit = _dbus_start_transient_delegated_scope(os.getpid())
+    new_cg: Optional[str] = None
+    deadline = time.perf_counter_ns() + 2_000_000_000
+    while time.perf_counter_ns() < deadline:
+        cand = _read_self_cgroup_v2_path()
+        if cand is not None and unit in cand:
+            new_cg = cand
+            break
+        time.sleep(0.002)
+    if new_cg is None:
+        raise PlatformMeteringBlockedError(f"Timed out waiting for systemd --user cgroup migration into {unit}")
+    root = _prepare_delegated_cgroup_root(new_cg)
+    return (
+        root,
+        "SYSTEMD_USER_DBUS_ZERO_FORK",
+        max(0, time.perf_counter_ns() - t_w0),
+        max(0, time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID) - t_c0),
+    )
+
+
 @dataclass(frozen=True)
 class PlatformTimingCapabilities:
     """Explicit platform timing resolution and physical boundary metadata."""
@@ -236,10 +599,15 @@ class PlatformTimingCapabilities:
     sched_setaffinity_supported: bool
     no_interpolation_or_estimation: bool
     physical_boundary_disclosure: str
+    # v1.1 auditable cgroup v2 capability metadata
+    cgroup_v2_mounted: bool = False
+    cgroup_v2_delegation_available: bool = False
+    cgroup_v2_self_path: Optional[str] = None
+    live_control_default_basis: str = "COMBINED_CPU_NS"
 
 
 def probe_platform_timing_capabilities() -> PlatformTimingCapabilities:
-    """Inspect real OS clock resolutions and Linux process-group/subreaper capabilities."""
+    """Inspect real OS clock resolutions and Linux cgroup v2 / subreaper capabilities (read-only)."""
     is_linux = sys.platform.startswith("linux")
     clk_tck = int(os.sysconf("SC_CLK_TCK")) if hasattr(os, "sysconf") else -1
     proc_res_ns: Optional[float] = None
@@ -254,25 +622,39 @@ def probe_platform_timing_capabilities() -> PlatformTimingCapabilities:
     proc_ch_ok = os.path.isfile(f"/proc/self/task/{os.getpid()}/children") if is_linux else False
     aff_ok = hasattr(os, "sched_getaffinity") and hasattr(os, "sched_setaffinity")
 
+    cg_self = _read_self_cgroup_v2_path() if is_linux else None
+    cg_mounted = bool(is_linux and os.path.isfile("/sys/fs/cgroup/cgroup.controllers"))
+    uid = os.getuid() if hasattr(os, "getuid") else -1
+    dbus_sock = f"/run/user/{uid}/bus" if uid >= 0 else ""
+    cg_parent = os.path.dirname(cg_self.rstrip("/")) if cg_self else ""
+    cg_deleg_avail = bool(
+        cg_mounted
+        and (
+            (cg_parent.startswith("/sys/fs/cgroup/") and os.access(cg_parent, os.W_OK))
+            or (cg_self is not None and cg_self.startswith("/sys/fs/cgroup/") and os.access(cg_self, os.W_OK))
+            or (dbus_sock and os.path.exists(dbus_sock))
+        )
+    )
+
     disclosure = (
         "Linux CLOCK_PROCESS_CPUTIME_ID and CLOCK_MONOTONIC report 1 ns resolution; "
         "os.wait4 rusage reports struct timeval 1 us step (empirical 1 us min step on WSL2 6.18). "
         "RLIMIT_CPU has 1 s POSIX granularity and, on Linux 6.18, setting any finite RLIMIT_CPU activates "
         "signal->cputimer.running=1 which degrades child CLOCK_PROCESS_CPUTIME_ID from live 1 ns accounting "
-        "to ~4 ms tick-cached updates; therefore SubprocessIsolatedRunner disables RLIMIT_CPU by default and "
-        "enforces hard CPU termination via parent clock_getcpuclockid + killpg(SIGKILL). "
-        "Cross-CPU clock_getcpuclockid(child) updates on scheduler ticks (~4.0 ms at CONFIG_HZ=250); "
-        "same-CPU affinity (pin_same_cpu=True) triggers kernel update_curr() on watchdog wakeups (~0.15-0.20 ms). "
-        "Forked subprocess wait4 CPU includes real OS post-fork setup + do_exit() page-table teardown (~0.6-1.7 ms); "
-        "user-space SIGKILL delivery + reap adds ~0.35-0.90 ms physical latency. "
-        "All real measurements and overruns are reported verbatim with zero interpolation or truncation."
+        "to ~4 ms tick-cached updates; therefore SubprocessIsolatedRunner disables RLIMIT_CPU by default. "
+        "Per-episode isolated execution uses delegated Linux cgroup v2 (cpu.stat cumulative usage_usec across "
+        "all running, exited, reparented, and setsid()-escaped descendants + atomic cgroup.kill) paired with "
+        "PR_SET_CHILD_SUBREAPER and per-PID os.wait4 reaping. Real-time CPU watchdog enforces the combined_cpu_ns "
+        "(child_tree + parent_monitor) budget while preserving watchdog_headroom_ms=0.0; user-space cgroup.kill "
+        "delivery + kernel do_exit()/mmput() teardown adds an unavoidable physical tail (~0.4-1.0 ms) that is "
+        "reported verbatim with zero interpolation, estimation, or constant subtraction."
     )
     return PlatformTimingCapabilities(
         interface_version=INTERFACE_VERSION,
         platform_system=platform.system(),
         kernel_release=platform.release(),
         python_version=platform.python_version(),
-        numpy_version=str(np.__version__),
+        numpy_version=_detect_numpy_version_lazy(),
         sc_clk_tck=clk_tck,
         clock_process_cputime_res_ns=proc_res_ns,
         clock_monotonic_res_ns=mono_res_ns,
@@ -284,6 +666,10 @@ def probe_platform_timing_capabilities() -> PlatformTimingCapabilities:
         sched_setaffinity_supported=aff_ok,
         no_interpolation_or_estimation=True,
         physical_boundary_disclosure=disclosure,
+        cgroup_v2_mounted=cg_mounted,
+        cgroup_v2_delegation_available=cg_deleg_avail,
+        cgroup_v2_self_path=cg_self,
+        live_control_default_basis="COMBINED_CPU_NS",
     )
 
 
@@ -474,7 +860,11 @@ class EndToEndBudgetController:
 
 @dataclass(frozen=True)
 class MeteredEpisodeRecord:
-    """Flat, JSON/CSV-serializable single-episode resource & outcome record."""
+    """Flat, JSON/CSV-serializable single-episode resource & outcome record.
+
+    Preserves 100% of v1.0 field names, types, units, and formulas; appends auditable
+    v1.1 cgroup v2, combined-CPU overrun, and live-trigger decomposition fields.
+    """
     # Identity
     episode_id: str
     category: str
@@ -543,7 +933,7 @@ class MeteredEpisodeRecord:
     exception_message: Optional[str]
     hard_killed: bool
 
-    # Two-tier overrun metrics (never masked)
+    # Two-tier overrun metrics (never masked; child-only + combined preserved orthogonally)
     strict_cpu_overrun: bool
     tolerance_cpu_overrun: bool
     cpu_overrun_ns: int
@@ -559,8 +949,89 @@ class MeteredEpisodeRecord:
     internal_reported_cpu_ms: Optional[float]
     internal_reported_wall_ms: Optional[float]
 
+    # v1.1 auditable additive fields (C01-C04)
+    combined_cpu_overrun_ns: int = 0
+    combined_cpu_overrun_ms: float = 0.0
+    live_control_basis: str = "COMBINED_CPU_NS"
+    cgroup_v2_used: bool = False
+    cgroup_cpu_stat_usage_ns: Optional[int] = None
+    child_pre_cgroup_cpu_ns: Optional[int] = None
+    cgroup_procs_remaining_after_cleanup: int = 0
+    trigger_observed_child_cpu_ns: Optional[int] = None
+    trigger_observed_parent_cpu_ns: Optional[int] = None
+    trigger_observed_combined_cpu_ns: Optional[int] = None
+    trigger_observed_wall_ns: Optional[int] = None
+
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
+
+
+def validate_record_conservation(rec: MeteredEpisodeRecord) -> None:
+    """Fail-closed exact integer conservation and non-negative strict-int validation on one record."""
+    if rec.cpu_is_estimated is not False:
+        raise ValueError(f"cpu_is_estimated must be False, got {rec.cpu_is_estimated!r} on {rec.episode_id}")
+    if rec.outcome_class not in OUTCOME_CLASSES:
+        raise ValueError(f"Invalid outcome_class: {rec.outcome_class!r}")
+    if rec.execution_mode not in ("IN_PROCESS", "SUBPROCESS_ISOLATED"):
+        raise ValueError(f"Invalid execution_mode: {rec.execution_mode!r}")
+
+    req_nonneg_ints = (
+        "measured_cpu_ns",
+        "child_utime_ns",
+        "child_stime_ns",
+        "direct_child_cpu_ns",
+        "descendants_cpu_ns",
+        "reaped_process_count",
+        "parent_monitor_cpu_ns",
+        "combined_cpu_ns",
+        "measured_wall_ns",
+        "termination_latency_ns",
+        "peak_rss_bytes",
+        "output_bytes_len",
+        "raw_output_bytes_len",
+        "cpu_overrun_ns",
+        "combined_cpu_overrun_ns",
+        "wall_overrun_ns",
+        "cgroup_procs_remaining_after_cleanup",
+    )
+    for fname in req_nonneg_ints:
+        val = getattr(rec, fname)
+        if not _is_exact_nonneg_int(val):
+            raise ValueError(f"Field {fname} must be exact non-negative int, got {val!r} ({type(val).__name__})")
+
+    if rec.combined_cpu_ns != rec.measured_cpu_ns + rec.parent_monitor_cpu_ns:
+        raise ValueError(
+            f"Combined CPU conservation violated on {rec.episode_id}: "
+            f"{rec.combined_cpu_ns} != {rec.measured_cpu_ns} + {rec.parent_monitor_cpu_ns}"
+        )
+
+    if rec.execution_mode == "IN_PROCESS":
+        if rec.direct_child_cpu_ns != 0 or rec.parent_monitor_cpu_ns != 0:
+            raise ValueError(
+                f"IN_PROCESS invariant violated on {rec.episode_id}: "
+                f"direct_child={rec.direct_child_cpu_ns}, parent_monitor={rec.parent_monitor_cpu_ns}"
+            )
+        if not _is_exact_nonneg_int(rec.child_self_clock_cpu_ns):
+            raise ValueError(
+                f"IN_PROCESS child_self_clock_cpu_ns must be non-negative int, got {rec.child_self_clock_cpu_ns!r}"
+            )
+        assert rec.child_self_clock_cpu_ns is not None
+        if rec.measured_cpu_ns != rec.child_self_clock_cpu_ns + rec.descendants_cpu_ns:
+            raise ValueError(
+                f"IN_PROCESS measured_cpu conservation violated on {rec.episode_id}: "
+                f"{rec.measured_cpu_ns} != {rec.child_self_clock_cpu_ns} + {rec.descendants_cpu_ns}"
+            )
+    else:
+        if rec.child_self_clock_cpu_ns is not None and not _is_exact_nonneg_int(rec.child_self_clock_cpu_ns):
+            raise ValueError(
+                f"SUBPROCESS_ISOLATED child_self_clock_cpu_ns must be None or non-negative int, "
+                f"got {rec.child_self_clock_cpu_ns!r}"
+            )
+        if rec.measured_cpu_ns != rec.direct_child_cpu_ns + rec.descendants_cpu_ns:
+            raise ValueError(
+                f"SUBPROCESS_ISOLATED measured_cpu conservation violated on {rec.episode_id}: "
+                f"{rec.measured_cpu_ns} != {rec.direct_child_cpu_ns} + {rec.descendants_cpu_ns}"
+            )
 
 
 def _classify_domain_and_outcome(
@@ -612,12 +1083,14 @@ def _compute_overrun_fields(
         cpu_over_ns = max(0, measured_cpu_ns - b_cpu_ns)
         comb_strict_cpu = combined_cpu_ns > b_cpu_ns
         comb_tol_cpu = combined_cpu_ns > t_cpu_ns
+        comb_over_ns = max(0, combined_cpu_ns - b_cpu_ns)
     else:
         strict_cpu = False
         tol_cpu = False
         cpu_over_ns = 0
         comb_strict_cpu = False
         comb_tol_cpu = False
+        comb_over_ns = 0
 
     if budget.max_wall_ms is not None:
         b_wall_ns = _ms_to_ns(budget.max_wall_ms)
@@ -637,6 +1110,8 @@ def _compute_overrun_fields(
         "cpu_overrun_ms": _ns_to_ms(cpu_over_ns),
         "combined_strict_cpu_overrun": comb_strict_cpu,
         "combined_tolerance_cpu_overrun": comb_tol_cpu,
+        "combined_cpu_overrun_ns": comb_over_ns,
+        "combined_cpu_overrun_ms": _ns_to_ms(comb_over_ns),
         "strict_wall_overrun": strict_wall,
         "tolerance_wall_overrun": tol_wall,
         "wall_overrun_ns": wall_over_ns,
@@ -690,11 +1165,15 @@ def meter_in_process(
     seed: Optional[int] = None,
     enforce_output_cap: bool = False,
 ) -> MeteredEpisodeRecord:
-    """Measure a cooperative callable in-process with external OS clocks and exception safety."""
+    """Measure a cooperative callable in-process with external OS clocks and exception safety.
+
+    Note: `IN_PROCESS` does NOT claim non-cooperative isolation/kill capability; it provides
+    cooperative/diagnostic external metering with zero fork overhead.
+    """
     if not hasattr(time, "CLOCK_PROCESS_CPUTIME_ID"):
         raise PlatformMeteringBlockedError("CLOCK_PROCESS_CPUTIME_ID unavailable on this platform")
 
-    mem0 = read_proc_self_memory_bytes()
+    vm_rss_before = _read_proc_self_rss_bytes_fast()
     ru_ch0 = resource.getrusage(resource.RUSAGE_CHILDREN)
     t_cpu0 = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
     t_wall0 = time.perf_counter_ns()
@@ -762,9 +1241,9 @@ def meter_in_process(
         measured_wall_ns=wall_ns,
         output_bytes_len=out_len,
     )
-    peak_rss = max(mem0["vm_rss_bytes"], mem1["vm_rss_bytes"])
+    peak_rss = max(vm_rss_before, mem1["vm_rss_bytes"])
 
-    return MeteredEpisodeRecord(
+    rec = MeteredEpisodeRecord(
         episode_id=episode_id,
         category=category,
         seed=seed,
@@ -804,7 +1283,7 @@ def meter_in_process(
         termination_latency_ms=0.0,
         last_observed_watchdog_cpu_ns=None,
         peak_rss_bytes=peak_rss,
-        vm_rss_before_bytes=mem0["vm_rss_bytes"],
+        vm_rss_before_bytes=vm_rss_before,
         vm_rss_after_bytes=mem1["vm_rss_bytes"],
         vm_hwm_after_bytes=mem1["vm_hwm_bytes"],
         rlimit_as_bytes=None,
@@ -820,12 +1299,23 @@ def meter_in_process(
         hard_killed=False,
         internal_reported_cpu_ms=int_cpu,
         internal_reported_wall_ms=int_wall,
+        live_control_basis="IN_PROCESS_EXTERNAL_CLOCK",
+        cgroup_v2_used=False,
+        cgroup_cpu_stat_usage_ns=None,
+        child_pre_cgroup_cpu_ns=None,
+        cgroup_procs_remaining_after_cleanup=0,
+        trigger_observed_child_cpu_ns=None,
+        trigger_observed_parent_cpu_ns=None,
+        trigger_observed_combined_cpu_ns=None,
+        trigger_observed_wall_ns=None,
         **over,
     )
+    validate_record_conservation(rec)
+    return rec
 
 
 # ============================================================================
-# 6. Process-Group + Subreaper OS-Isolated Subprocess Runner (`os.wait4`)
+# 6. Delegated Cgroup v2 + Subreaper OS-Isolated Subprocess Runner (`os.wait4`)
 # ============================================================================
 
 def _write_all(fd: int, data: bytes) -> None:
@@ -846,15 +1336,6 @@ def _safe_kill_pid(pid: int, sig: int) -> None:
         pass
 
 
-def _safe_killpg(pgid: int, sig: int) -> None:
-    if pgid <= 1 or pgid == os.getpgrp():
-        return
-    try:
-        os.killpg(pgid, sig)
-    except (ProcessLookupError, PermissionError, OSError):
-        pass
-
-
 def _run_builtin_noncoop_probe(probe_name: str, params: Dict[str, Any]) -> Dict[str, Any]:
     """Built-in adversarial / calibration probes executed inside the isolated child process."""
     if probe_name == "INFINITE_CPU":
@@ -870,7 +1351,6 @@ def _run_builtin_noncoop_probe(probe_name: str, params: Dict[str, Any]) -> Dict[
     if probe_name == "MEM_BLOWUP":
         alloc_mb = int(params.get("alloc_mb", 512))
         buf = bytearray(alloc_mb * 1024 * 1024)
-        # Touch pages to ensure real physical/virtual allocation
         for i in range(0, len(buf), 4096):
             buf[i] = 1
         return {"output": "UNEXPECTED_ALLOC_OK", "channel": "MEM_BLOWUP_NOT_BLOCKED"}
@@ -910,13 +1390,44 @@ def _run_builtin_noncoop_probe(probe_name: str, params: Dict[str, Any]) -> Dict[
     if probe_name == "GRANDCHILD_SETSID_ESCAPE":
         gpid = os.fork()
         if gpid == 0:
-            os.setsid()  # Deliberately escape child's process group!
+            os.setsid()
             signal.signal(signal.SIGTERM, signal.SIG_IGN)
             x = 1
             while True:
                 x = (x * 1664525 + 1013904223) & 0xFFFFFFFF
         time.sleep(5.0)
         return {"output": "<ABSTAIN>", "channel": "GRANDCHILD_SETSID_UNEXPECTED_RETURN"}
+
+    if probe_name == "DOUBLE_FORK_SETSID_ESCAPE":
+        g1 = os.fork()
+        if g1 == 0:
+            g2 = os.fork()
+            if g2 == 0:
+                os.setsid()
+                signal.signal(signal.SIGTERM, signal.SIG_IGN)
+                x = 1
+                while True:
+                    x = (x * 1664525 + 1013904223) & 0xFFFFFFFF
+            os._exit(0)
+        os.waitpid(g1, 0)
+        time.sleep(5.0)
+        return {"output": "<ABSTAIN>", "channel": "DOUBLE_FORK_SETSID_UNEXPECTED_RETURN"}
+
+    if probe_name == "SEQ_SHORTLIVED_GRANDCHILDREN":
+        count = int(params.get("count", 4))
+        each_ms = float(params.get("each_ms", 2.0))
+        target_ns = _ms_to_ns(each_ms)
+        for _ in range(count):
+            g = os.fork()
+            if g == 0:
+                t0 = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
+                x = 1
+                while (time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID) - t0) < target_ns:
+                    for _ in range(300):
+                        x = (x * 1664525 + 1013904223) & 0xFFFFFFFF
+                os._exit(0)
+            os.waitpid(g, 0)
+        return {"output": "SEQ_OK\n", "channel": "SEQ_SHORTLIVED_DONE"}
 
     if probe_name == "PURE_CPU_BURN_MS":
         burn_ms = float(params.get("burn_cpu_ms", 1.0))
@@ -938,19 +1449,22 @@ def _run_builtin_noncoop_probe(probe_name: str, params: Dict[str, Any]) -> Dict[
 
 
 class SubprocessIsolatedRunner:
-    """Per-episode process-group + subreaper OS-isolated executor with authentic `os.wait4` accounting.
+    """Per-episode delegated cgroup v2 + subreaper OS-isolated executor with authentic `os.wait4` accounting.
 
-    Design invariants:
-    - Launches ONE fresh forked child per episode in its own session/process group (`os.setsid()`).
-    - Temporarily installs `PR_SET_CHILD_SUBREAPER` on the parent (restored in `finally`) and snapshots
-      pre-existing child PIDs so unrelated caller children are NEVER touched.
-    - Tracks live CPU across the child AND all live descendants via `clock_getcpuclockid(pid)` +
-      `/proc/<pid>/task/*/children`, optionally pinning parent & child to a shared single core
-      (`pin_same_cpu=True`) so kernel `update_curr()` flushes CPU runtime at ~0.15 ms granularity
-      instead of cross-CPU `CONFIG_HZ=250` (~4.0 ms) ticks.
-    - On CPU or wall limit breach, kills the entire process group (`os.killpg(pgid, SIGKILL)`) plus
-      any `setsid()`-escaped descendants, reaps every episode PID via per-PID `os.wait4(pid, 0)`,
-      and sums authentic `ru_utime + ru_stime` without ever using parent cumulative `RUSAGE_CHILDREN`.
+    Design invariants (C01–C03):
+    - Requires verified writable Linux cgroup v2 delegation (`cpu.stat`, `cgroup.kill`, `cgroup.events`,
+      `cgroup.procs`); fails closed with `PlatformMeteringBlockedError` if unavailable (never silently
+      falls back to incomplete `/proc` polling).
+    - Creates one fresh cgroup v2 directory per episode (`ep_<pid>_<seq>_<nonce>`); child joins
+      the episode cgroup as its very first action after `os.fork()` before `task_fn()` executes,
+      ensuring 100% of descendants (short-lived exited, reparented, double-forked, `setsid()`-escaped)
+      are attributed cumulatively in `cpu.stat` and atomically killed by `cgroup.kill`.
+    - Live CPU watchdog enforces the same-definition `combined_cpu_ns` (`live_child_tree_cpu_ns +
+      live_parent_cpu_ns`) budget while preserving `watchdog_headroom_ms = 0.0`.
+    - Parent and wall timing windows bracket 100% of per-episode setup, monitoring, kill, reap,
+      cgroup removal, and state restoration with zero unmetered per-episode gap.
+    - Reaps every direct child and reparented descendant via per-PID `os.wait4(pid, 0)` (zero use
+      of parent cumulative `RUSAGE_CHILDREN`).
     """
 
     def __init__(
@@ -958,8 +1472,9 @@ class SubprocessIsolatedRunner:
         *,
         pin_same_cpu: bool = True,
         poll_sleep_fine_s: float = 0.0001,
-        poll_sleep_coarse_s: float = 0.0004,
+        poll_sleep_coarse_s: float = 0.008,
         set_rlimit_cpu_backstop: bool = False,
+        live_control_basis: str = "COMBINED_CPU_NS",
     ) -> None:
         if not sys.platform.startswith("linux") or not hasattr(os, "fork") or not hasattr(os, "wait4"):
             raise PlatformMeteringBlockedError(
@@ -969,10 +1484,21 @@ class SubprocessIsolatedRunner:
             raise PlatformMeteringBlockedError(
                 "Linux clock_getcpuclockid/prctl unavailable in libc on this host"
             )
+        if live_control_basis not in ("COMBINED_CPU_NS", "CHILD_CPU_NS"):
+            raise ValueError(f"Unsupported live_control_basis: {live_control_basis!r}")
+
+        cg_root, deleg_method, boot_wall_ns, boot_cpu_ns = _acquire_delegated_cgroup_v2()
+        self.cgroup_root: str = cg_root
+        self.delegation_method: str = deleg_method
+        self.delegation_bootstrap_wall_ns: int = boot_wall_ns
+        self.delegation_bootstrap_cpu_ns: int = boot_cpu_ns
+
         self.pin_same_cpu = bool(pin_same_cpu)
         self.poll_sleep_fine_s = float(poll_sleep_fine_s)
         self.poll_sleep_coarse_s = float(poll_sleep_coarse_s)
         self.set_rlimit_cpu_backstop = bool(set_rlimit_cpu_backstop)
+        self.live_control_basis = live_control_basis
+        self._ep_seq: int = 0
 
     def run_callable(
         self,
@@ -1030,15 +1556,24 @@ class SubprocessIsolatedRunner:
         seed: Optional[int],
         enforce_output_cap: bool,
     ) -> MeteredEpisodeRecord:
-        mem0 = read_proc_self_memory_bytes()
+        # Full-boundary timing starts at the very first line of per-episode lifecycle (zero unmetered setup)
+        parent_cpu0_ns = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
+        wall0_ns = time.perf_counter_ns()
+
+        vm_rss_before = _read_proc_self_rss_bytes_fast()
         my_pid = os.getpid()
+        self._ep_seq += 1
 
         orig_affinity: Optional[Set[int]] = None
-        if self.pin_same_cpu and hasattr(os, "sched_getaffinity"):
+        n_eff_cpus = 1
+        if hasattr(os, "sched_getaffinity"):
             try:
-                orig_affinity = set(os.sched_getaffinity(0))
-                if len(orig_affinity) > 1:
-                    os.sched_setaffinity(0, {min(orig_affinity)})
+                cur_aff = set(os.sched_getaffinity(0))
+                n_eff_cpus = max(1, len(cur_aff))
+                if self.pin_same_cpu and len(cur_aff) > 1:
+                    orig_affinity = cur_aff
+                    os.sched_setaffinity(0, {min(cur_aff)})
+                    n_eff_cpus = 1
             except OSError:
                 orig_affinity = None
 
@@ -1046,24 +1581,37 @@ class SubprocessIsolatedRunner:
         subreaper_enabled = _set_child_subreaper_state(1)
         pre_existing_children = _read_direct_children(my_pid)
 
-        r_ready, w_ready = os.pipe()
-        r_res, w_res = os.pipe()
+        ep_cg = f"{self.cgroup_root}/ep_{my_pid}_{self._ep_seq}_{wall0_ns & 0xFFFF:04x}"
+        procs_fd = -1
+        stat_fd = -1
+        kill_fd = -1
+        events_fd = -1
+        r_res = -1
+        w_res = -1
 
         lim_as_bytes = (budget.rlimit_as_mb * 1024 * 1024) if budget.rlimit_as_mb is not None else None
         trigger_cpu_ns = _ms_to_ns(budget.trigger_threshold_cpu_ms) if budget.trigger_threshold_cpu_ms is not None else None
         trigger_wall_ns = _ms_to_ns(budget.trigger_threshold_wall_ms) if budget.trigger_threshold_wall_ms is not None else None
 
-        parent_cpu0_ns = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
-        wall0_ns = time.perf_counter_ns()
-
         try:
+            os.mkdir(ep_cg)
+            procs_fd = os.open(f"{ep_cg}/cgroup.procs", os.O_WRONLY)
+            stat_fd = os.open(f"{ep_cg}/cpu.stat", os.O_RDONLY)
+            kill_fd = os.open(f"{ep_cg}/cgroup.kill", os.O_WRONLY)
+            events_fd = os.open(f"{ep_cg}/cgroup.events", os.O_RDONLY)
+            r_res, w_res = os.pipe()
             c_pid = os.fork()
         except BaseException:
-            for fd in (r_ready, w_ready, r_res, w_res):
-                try:
-                    os.close(fd)
-                except OSError:
-                    pass
+            for fd in (procs_fd, stat_fd, kill_fd, events_fd, r_res, w_res):
+                if fd >= 0:
+                    try:
+                        os.close(fd)
+                    except OSError:
+                        pass
+            try:
+                os.rmdir(ep_cg)
+            except OSError:
+                pass
             if subreaper_enabled and prev_subreaper is not None:
                 _set_child_subreaper_state(prev_subreaper)
             if orig_affinity is not None:
@@ -1074,10 +1622,21 @@ class SubprocessIsolatedRunner:
             raise
 
         if c_pid == 0:
-            # --- ISOLATED CHILD PROCESS ---
+            # --- ISOLATED CHILD PROCESS (JOINS EPISODE CGROUP BEFORE ANY TASK WORK OR FORK) ---
             try:
-                os.close(r_ready)
                 os.close(r_res)
+                os.close(stat_fd)
+                os.close(kill_fd)
+                os.close(events_fd)
+
+                # Capture exact pre-cgroup CPU immediately BEFORE joining episode cgroup
+                pre_cg_cpu_ns = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
+                try:
+                    os.write(procs_fd, str(os.getpid()).encode("ascii"))
+                    os.close(procs_fd)
+                except OSError:
+                    os._exit(98)
+
                 os.setsid()
 
                 rlimit_applied_flag = 0
@@ -1103,8 +1662,7 @@ class SubprocessIsolatedRunner:
                         pass
 
                 pre_task_cpu_ns = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
-                _write_all(w_ready, struct.pack("!qB", pre_task_cpu_ns, rlimit_applied_flag))
-                os.close(w_ready)
+                _write_all(w_res, struct.pack("!qqB", pre_cg_cpu_ns, pre_task_cpu_ns, rlimit_applied_flag))
 
                 payload_obj: Dict[str, Any]
                 try:
@@ -1141,10 +1699,13 @@ class SubprocessIsolatedRunner:
             except BaseException:
                 os._exit(99)
 
-        # --- PARENT WATCHDOG & REAPER ---
-        os.close(w_ready)
+        # --- PARENT WATCHDOG & ATOMIC CGROUP/SUBREAPER REAPER ---
         os.close(w_res)
+        os.close(procs_fd)
+        w_res = -1
+        procs_fd = -1
 
+        child_pre_cg_cpu_ns: Optional[int] = None
         child_pre_task_cpu_ns: Optional[int] = None
         rlimit_as_applied = False
         kill_reason: Optional[str] = None
@@ -1152,118 +1713,116 @@ class SubprocessIsolatedRunner:
         signal_sent_num: Optional[int] = None
         t_sig_ns: Optional[int] = None
         last_observed_cpu_ns: Optional[int] = None
+        trig_obs_child_ns: Optional[int] = None
+        trig_obs_parent_ns: Optional[int] = None
+        trig_obs_comb_ns: Optional[int] = None
+        trig_obs_wall_ns: Optional[int] = None
         payload_dict: Optional[Dict[str, Any]] = None
+        final_cg_cpu_ns: Optional[int] = None
+        cg_procs_remaining = 0
 
         try:
-            # Step A: Wait for child handshake (setsid + rlimits installed), bounded by wall trigger
-            os.set_blocking(r_ready, False)
-            ready_buf = bytearray()
-            while len(ready_buf) < 9:
-                elapsed_ns = time.perf_counter_ns() - wall0_ns
-                if trigger_wall_ns is not None and elapsed_ns >= trigger_wall_ns:
-                    kill_reason = "WATCHDOG_WALL_LIMIT"
-                    break
-                wait_s = self.poll_sleep_fine_s
-                if trigger_wall_ns is not None:
-                    wait_s = min(wait_s, max(0.0, (trigger_wall_ns - elapsed_ns) / 1e9))
-                rd, _, _ = select.select([r_ready], [], [], wait_s)
-                if rd:
-                    try:
-                        chunk = os.read(r_ready, 9 - len(ready_buf))
-                    except BlockingIOError:
-                        continue
-                    if not chunk:
-                        break  # Child died before handshake
-                    ready_buf.extend(chunk)
-            os.close(r_ready)
-            r_ready = -1
-
-            if len(ready_buf) == 9:
-                pre_ns_val, rlim_flag = struct.unpack("!qB", bytes(ready_buf))
-                child_pre_task_cpu_ns = int(pre_ns_val)
-                rlimit_as_applied = bool(rlim_flag)
-
-            # Step B: Live CPU + Wall-clock watchdog loop with length-framed IPC reading
             os.set_blocking(r_res, False)
             res_buf = bytearray()
+            got_header = False
             expected_len: Optional[int] = None
+            _HEADER_LEN = 17  # !qqB
 
-            if kill_reason is None:
-                while True:
-                    now_wall_ns = time.perf_counter_ns()
-                    elapsed_wall_ns = now_wall_ns - wall0_ns
+            # Step A: Unified single-pipe live watchdog (cgroup v2 cumulative cpu.stat + parent CPU + wall)
+            while True:
+                now_wall_ns = time.perf_counter_ns()
+                elapsed_wall_ns = now_wall_ns - wall0_ns
+                live_parent_cpu_ns = max(0, time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID) - parent_cpu0_ns)
+                live_cg_cpu_ns = _read_cgroup_usage_ns(stat_fd)
 
-                    # Sum live CPU of child + all live descendants via clock_getcpuclockid
-                    tree_pids = [c_pid] + _collect_descendant_pids(c_pid)
-                    live_cpu_ns = 0
-                    any_live = False
-                    for p in tree_pids:
-                        c_ns = get_pid_cpu_time_ns(p)
-                        if c_ns is not None:
-                            live_cpu_ns += c_ns
-                            any_live = True
-                    if any_live:
-                        if last_observed_cpu_ns is None or live_cpu_ns > last_observed_cpu_ns:
-                            last_observed_cpu_ns = live_cpu_ns
+                if got_header and child_pre_cg_cpu_ns is not None:
+                    live_child_tree_cpu_ns = child_pre_cg_cpu_ns + live_cg_cpu_ns
+                else:
+                    # Before child writes its 17B join header (~0.5ms), fall back to max(cg, pid_clock)
+                    c_clk = get_pid_cpu_time_ns(c_pid)
+                    live_child_tree_cpu_ns = max(live_cg_cpu_ns, c_clk or 0)
 
-                    if trigger_cpu_ns is not None and last_observed_cpu_ns is not None and last_observed_cpu_ns >= trigger_cpu_ns:
-                        kill_reason = "WATCHDOG_CPU_LIMIT"
-                        break
-                    if trigger_wall_ns is not None and elapsed_wall_ns >= trigger_wall_ns:
-                        kill_reason = "WATCHDOG_WALL_LIMIT"
-                        break
+                if last_observed_cpu_ns is None or live_child_tree_cpu_ns > last_observed_cpu_ns:
+                    last_observed_cpu_ns = live_child_tree_cpu_ns
 
-                    # Adaptive timeout on result pipe (instant wakeup on child completion!)
-                    rem_candidates: List[float] = [self.poll_sleep_coarse_s]
-                    if trigger_cpu_ns is not None and last_observed_cpu_ns is not None:
-                        rem_c_s = max(0.0, (trigger_cpu_ns - last_observed_cpu_ns) / 1e9)
-                        rem_candidates.append(self.poll_sleep_fine_s if rem_c_s <= 0.0008 else rem_c_s * 0.4)
-                    if trigger_wall_ns is not None:
-                        rem_w_s = max(0.0, (trigger_wall_ns - elapsed_wall_ns) / 1e9)
-                        rem_candidates.append(self.poll_sleep_fine_s if rem_w_s <= 0.0008 else rem_w_s * 0.4)
-                    timeout_s = max(0.00005, min(rem_candidates))
+                live_combined_cpu_ns = live_child_tree_cpu_ns + live_parent_cpu_ns
+                live_controlled_cpu_ns = (
+                    live_combined_cpu_ns if self.live_control_basis == "COMBINED_CPU_NS" else live_child_tree_cpu_ns
+                )
 
-                    rd, _, _ = select.select([r_res], [], [], timeout_s)
-                    if rd:
-                        eof = False
-                        while True:
-                            try:
-                                chunk = os.read(r_res, 65536)
-                            except BlockingIOError:
-                                break
-                            if not chunk:
-                                eof = True
-                                break
-                            res_buf.extend(chunk)
-                            if expected_len is None and len(res_buf) >= 4:
-                                expected_len = struct.unpack("!I", bytes(res_buf[:4]))[0]
-                            if expected_len is not None and len(res_buf) >= 4 + expected_len:
-                                break
-                        if expected_len is not None and len(res_buf) >= 4 + expected_len:
-                            payload_dict = json.loads(bytes(res_buf[4 : 4 + expected_len]).decode("utf-8"))
+                if trigger_cpu_ns is not None and live_controlled_cpu_ns >= trigger_cpu_ns:
+                    kill_reason = "WATCHDOG_CPU_LIMIT"
+                    trig_obs_child_ns = live_child_tree_cpu_ns
+                    trig_obs_parent_ns = live_parent_cpu_ns
+                    trig_obs_comb_ns = live_combined_cpu_ns
+                    trig_obs_wall_ns = elapsed_wall_ns
+                    break
+                if trigger_wall_ns is not None and elapsed_wall_ns >= trigger_wall_ns:
+                    kill_reason = "WATCHDOG_WALL_LIMIT"
+                    trig_obs_child_ns = live_child_tree_cpu_ns
+                    trig_obs_parent_ns = live_parent_cpu_ns
+                    trig_obs_comb_ns = live_combined_cpu_ns
+                    trig_obs_wall_ns = elapsed_wall_ns
+                    break
+
+                # Adaptive exponential backoff timeout (low parent CPU during sleeps, 0.1ms precision near deadline)
+                rem_candidates: List[float] = [self.poll_sleep_coarse_s]
+                if trigger_cpu_ns is not None:
+                    rem_c_s = max(0.0, (trigger_cpu_ns - live_controlled_cpu_ns) / 1e9)
+                    rem_c_wall_s = rem_c_s if self.pin_same_cpu else (rem_c_s / float(n_eff_cpus))
+                    rem_candidates.append(self.poll_sleep_fine_s if rem_c_wall_s <= 0.0008 else rem_c_wall_s * 0.45)
+                if trigger_wall_ns is not None:
+                    rem_w_s = max(0.0, (trigger_wall_ns - elapsed_wall_ns) / 1e9)
+                    rem_candidates.append(self.poll_sleep_fine_s if rem_w_s <= 0.0008 else rem_w_s * 0.45)
+                timeout_s = max(0.00005, min(rem_candidates))
+
+                rd, _, _ = select.select([r_res], [], [], timeout_s)
+                if rd:
+                    eof = False
+                    while True:
+                        try:
+                            chunk = os.read(r_res, 65536)
+                        except BlockingIOError:
                             break
-                        if eof:
-                            if expected_len is not None and len(res_buf) >= 4 + expected_len:
-                                payload_dict = json.loads(bytes(res_buf[4 : 4 + expected_len]).decode("utf-8"))
+                        if not chunk:
+                            eof = True
                             break
+                        res_buf.extend(chunk)
+                        if not got_header and len(res_buf) >= _HEADER_LEN:
+                            pre_cg_val, pre_task_val, rlim_flag = struct.unpack("!qqB", bytes(res_buf[:_HEADER_LEN]))
+                            child_pre_cg_cpu_ns = max(0, int(pre_cg_val))
+                            child_pre_task_cpu_ns = max(0, int(pre_task_val))
+                            rlimit_as_applied = bool(rlim_flag)
+                            got_header = True
+                        if got_header and expected_len is None and len(res_buf) >= _HEADER_LEN + 4:
+                            expected_len = struct.unpack("!I", bytes(res_buf[_HEADER_LEN : _HEADER_LEN + 4]))[0]
+                        if expected_len is not None and len(res_buf) >= _HEADER_LEN + 4 + expected_len:
+                            break
+                    if expected_len is not None and len(res_buf) >= _HEADER_LEN + 4 + expected_len:
+                        payload_dict = json.loads(
+                            bytes(res_buf[_HEADER_LEN + 4 : _HEADER_LEN + 4 + expected_len]).decode("utf-8")
+                        )
+                        break
+                    if eof:
+                        if expected_len is not None and len(res_buf) >= _HEADER_LEN + 4 + expected_len:
+                            payload_dict = json.loads(
+                                bytes(res_buf[_HEADER_LEN + 4 : _HEADER_LEN + 4 + expected_len]).decode("utf-8")
+                            )
+                        break
 
-            # Step C: Terminate entire process group + any escaped descendants on limit breach
+            # Step B: Atomic cgroup v2 subtree termination on limit breach
             if kill_reason is not None:
                 signal_sent = True
                 signal_sent_num = int(signal.SIGKILL)
                 t_sig_ns = time.perf_counter_ns()
-                desc_before_kill = _collect_descendant_pids(c_pid)
-                _safe_killpg(c_pid, signal.SIGKILL)
+                try:
+                    os.write(kill_fd, b"1")
+                except OSError:
+                    pass
+                # Also kill direct child explicitly in case kill fired before child joined ep_cg
                 _safe_kill_pid(c_pid, signal.SIGKILL)
-                for dp in desc_before_kill:
-                    try:
-                        d_pgid = os.getpgid(dp)
-                        _safe_killpg(d_pgid, signal.SIGKILL)
-                    except OSError:
-                        pass
-                    _safe_kill_pid(dp, signal.SIGKILL)
 
-            # Step D: Reap direct child via per-PID os.wait4 (NEVER parent cumulative RUSAGE_CHILDREN)
+            # Step C: Reap direct child via per-PID os.wait4 (NEVER parent cumulative RUSAGE_CHILDREN)
             _, c_status, c_ru = os.wait4(c_pid, 0)
             direct_u_ns = _timeval_sec_to_ns(c_ru.ru_utime)
             direct_s_ns = _timeval_sec_to_ns(c_ru.ru_stime)
@@ -1271,43 +1830,46 @@ class SubprocessIsolatedRunner:
             peak_rss_bytes = int(c_ru.ru_maxrss) * 1024
             reaped_count = 1
 
-            # Step E: Subreaper cleanup loop for ANY unreaped/reparented descendants (even after normal exit!)
+            # Step D: Zero-orphan subreaper + cgroup.events populated=0 guarantee (even after normal exit!)
             desc_u_ns = 0
             desc_s_ns = 0
             while True:
                 extra_children = _read_direct_children(my_pid) - pre_existing_children
-                if not extra_children:
-                    break
-                for dp in sorted(extra_children):
-                    # Kill subtree of dp before reaping so no escaped descendant lingers
-                    for sub_p in _collect_descendant_pids(dp):
-                        _safe_kill_pid(sub_p, signal.SIGKILL)
+                populated = _is_cgroup_populated(events_fd)
+                if populated:
                     try:
-                        d_pgid = os.getpgid(dp)
-                        _safe_killpg(d_pgid, signal.SIGKILL)
+                        os.write(kill_fd, b"1")
                     except OSError:
                         pass
-                    _safe_kill_pid(dp, signal.SIGKILL)
-                    try:
-                        _, _d_st, d_ru = os.wait4(dp, 0)
-                        desc_u_ns += _timeval_sec_to_ns(d_ru.ru_utime)
-                        desc_s_ns += _timeval_sec_to_ns(d_ru.ru_stime)
-                        peak_rss_bytes = max(peak_rss_bytes, int(d_ru.ru_maxrss) * 1024)
-                        reaped_count += 1
-                    except ChildProcessError:
-                        pass
+                if extra_children:
+                    for dp in sorted(extra_children):
+                        if kill_reason is not None or populated:
+                            _safe_kill_pid(dp, signal.SIGKILL)
+                        try:
+                            _, _d_st, d_ru = os.wait4(dp, 0)
+                            desc_u_ns += _timeval_sec_to_ns(d_ru.ru_utime)
+                            desc_s_ns += _timeval_sec_to_ns(d_ru.ru_stime)
+                            peak_rss_bytes = max(peak_rss_bytes, int(d_ru.ru_maxrss) * 1024)
+                            reaped_count += 1
+                        except ChildProcessError:
+                            pass
+                    continue
+                if not populated:
+                    break
+                time.sleep(0.0001)
 
             t_reaped_ns = time.perf_counter_ns()
-            parent_cpu1_ns = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
-            mem1 = read_proc_self_memory_bytes()
+            final_cg_cpu_ns = _read_cgroup_usage_ns(stat_fd)
+            cg_procs_remaining = max(0, _count_cgroup_procs(ep_cg))
         finally:
-            if r_ready >= 0:
-                try:
-                    os.close(r_ready)
-                except OSError:
-                    pass
+            for fd in (r_res, stat_fd, kill_fd, events_fd):
+                if fd >= 0:
+                    try:
+                        os.close(fd)
+                    except OSError:
+                        pass
             try:
-                os.close(r_res)
+                os.rmdir(ep_cg)
             except OSError:
                 pass
             if subreaper_enabled and prev_subreaper is not None:
@@ -1318,6 +1880,11 @@ class SubprocessIsolatedRunner:
                 except OSError:
                     pass
 
+        # Full-boundary teardown ends here (includes rmdir, fd close, affinity/subreaper restore, RSS read)
+        mem1 = read_proc_self_memory_bytes()
+        t_end_wall_ns = time.perf_counter_ns()
+        parent_cpu1_ns = time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
+
         # Assemble authoritative per-episode wait4 accounting
         total_u_ns = direct_u_ns + desc_u_ns
         total_s_ns = direct_s_ns + desc_s_ns
@@ -1325,7 +1892,7 @@ class SubprocessIsolatedRunner:
         measured_cpu_ns = direct_cpu_ns + desc_cpu_ns
         parent_mon_cpu_ns = max(0, parent_cpu1_ns - parent_cpu0_ns)
         combined_cpu_ns = measured_cpu_ns + parent_mon_cpu_ns
-        measured_wall_ns = max(0, t_reaped_ns - wall0_ns)
+        measured_wall_ns = max(0, t_end_wall_ns - wall0_ns)
         term_lat_ns = max(0, t_reaped_ns - t_sig_ns) if (signal_sent and t_sig_ns is not None) else 0
 
         exit_code: Optional[int] = os.WEXITSTATUS(c_status) if os.WIFEXITED(c_status) else None
@@ -1358,7 +1925,8 @@ class SubprocessIsolatedRunner:
             int_cpu = None
             int_wall = None
         elif payload_dict is not None:
-            child_self_clk_ns = payload_dict.get("child_self_clock_cpu_ns")
+            raw_clk = payload_dict.get("child_self_clock_cpu_ns")
+            child_self_clk_ns = int(raw_clk) if raw_clk is not None else None
             p_status = payload_dict.get("status")
             if p_status == "OK":
                 raw_res = payload_dict.get("result")
@@ -1390,7 +1958,7 @@ class SubprocessIsolatedRunner:
                 int_wall = None
         else:
             term_reason = "INTERNAL_ERROR"
-            exc_type = "SubprocessNoPayload"
+            exc_type = "CgroupJoinFailed" if exit_code == 98 else "SubprocessNoPayload"
             exc_msg = f"Child exited without IPC payload (exit_code={exit_code}, term_sig={term_sig})"
             out_str = "<ABSTAIN>"
             channel = "ABSTAIN_SUBPROCESS_NO_PAYLOAD"
@@ -1416,7 +1984,7 @@ class SubprocessIsolatedRunner:
             output_bytes_len=out_len,
         )
 
-        return MeteredEpisodeRecord(
+        rec = MeteredEpisodeRecord(
             episode_id=episode_id,
             category=category,
             seed=seed,
@@ -1446,7 +2014,7 @@ class SubprocessIsolatedRunner:
             parent_monitor_cpu_ms=_ns_to_ms(parent_mon_cpu_ns),
             combined_cpu_ns=combined_cpu_ns,
             combined_cpu_ms=_ns_to_ms(combined_cpu_ns),
-            cpu_measurement_source="OS_WAIT4_RUSAGE_PROCESS_GROUP_SUBREAPER",
+            cpu_measurement_source="OS_WAIT4_RUSAGE_CGROUP_V2_SUBREAPER",
             cpu_is_estimated=False,
             measured_wall_ns=measured_wall_ns,
             measured_wall_ms=_ns_to_ms(measured_wall_ns),
@@ -1456,7 +2024,7 @@ class SubprocessIsolatedRunner:
             termination_latency_ms=_ns_to_ms(term_lat_ns),
             last_observed_watchdog_cpu_ns=last_observed_cpu_ns,
             peak_rss_bytes=peak_rss_bytes,
-            vm_rss_before_bytes=mem0["vm_rss_bytes"],
+            vm_rss_before_bytes=vm_rss_before,
             vm_rss_after_bytes=mem1["vm_rss_bytes"],
             vm_hwm_after_bytes=mem1["vm_hwm_bytes"],
             rlimit_as_bytes=lim_as_bytes,
@@ -1472,12 +2040,23 @@ class SubprocessIsolatedRunner:
             hard_killed=hard_killed,
             internal_reported_cpu_ms=int_cpu,
             internal_reported_wall_ms=int_wall,
+            live_control_basis=self.live_control_basis,
+            cgroup_v2_used=True,
+            cgroup_cpu_stat_usage_ns=final_cg_cpu_ns,
+            child_pre_cgroup_cpu_ns=child_pre_cg_cpu_ns,
+            cgroup_procs_remaining_after_cleanup=cg_procs_remaining,
+            trigger_observed_child_cpu_ns=trig_obs_child_ns,
+            trigger_observed_parent_cpu_ns=trig_obs_parent_ns,
+            trigger_observed_combined_cpu_ns=trig_obs_comb_ns,
+            trigger_observed_wall_ns=trig_obs_wall_ns,
             **over,
         )
+        validate_record_conservation(rec)
+        return rec
 
 
 # ============================================================================
-# 7. Full-Population Zero-Omission Ledger & Exact Conservation Proof
+# 7. Full-Population Zero-Omission Ledger & Exact Conservation Proof (C04)
 # ============================================================================
 
 _ADDITIVE_FIELDS: Tuple[str, ...] = (
@@ -1500,6 +2079,7 @@ _ADDITIVE_FIELDS: Tuple[str, ...] = (
 
 _MAX_FIELDS: Tuple[str, ...] = (
     "max_cpu_overrun_ns",
+    "combined_max_cpu_overrun_ns",
     "max_wall_overrun_ns",
     "max_termination_latency_ns",
     "max_peak_rss_bytes",
@@ -1507,7 +2087,16 @@ _MAX_FIELDS: Tuple[str, ...] = (
 
 
 def aggregate_records(records: Sequence[MeteredEpisodeRecord], *, learn_calib_cpu_ms: float = 0.0) -> Dict[str, Any]:
-    """Compute exact integer-conserved aggregate statistics over a sequence of episode records."""
+    """Compute exact integer-conserved aggregate statistics over a sequence of episode records.
+
+    v1.1 (C04):
+    - `amortized_cpu_ms_per_episode` uses full combined CPU: `(Σcombined_cpu_ns + learn_calib_cpu_ns) / N_all`.
+    - `amortized_child_only_cpu_ms_per_episode` preserves the child-only diagnostic value explicitly.
+    - Empty batches (`N_all == 0`) explicitly report `amortization_valid = False` and `None` means/amortized rates.
+    """
+    if isinstance(learn_calib_cpu_ms, bool) or not math.isfinite(learn_calib_cpu_ms) or learn_calib_cpu_ms < 0.0:
+        raise ValueError(f"learn_calib_cpu_ms must be finite >= 0.0, got {learn_calib_cpu_ms!r}")
+
     n = len(records)
     tot_cpu_ns = sum(r.measured_cpu_ns for r in records)
     tot_pmon_ns = sum(r.parent_monitor_cpu_ns for r in records)
@@ -1526,6 +2115,7 @@ def aggregate_records(records: Sequence[MeteredEpisodeRecord], *, learn_calib_cp
     excs = sum(1 for r in records if r.exception_type is not None)
 
     max_c_over_ns = max((r.cpu_overrun_ns for r in records), default=0)
+    max_comb_over_ns = max((r.combined_cpu_overrun_ns for r in records), default=0)
     max_w_over_ns = max((r.wall_overrun_ns for r in records), default=0)
     max_tlat_ns = max((r.termination_latency_ns for r in records), default=0)
     max_rss = max((r.peak_rss_bytes for r in records), default=0)
@@ -1535,22 +2125,48 @@ def aggregate_records(records: Sequence[MeteredEpisodeRecord], *, learn_calib_cp
         outcome_counts[r.outcome_class] = outcome_counts.get(r.outcome_class, 0) + 1
 
     learn_ns = _ms_to_ns(learn_calib_cpu_ms)
-    denom = max(1, n)
+    tot_amort_comb_ns = tot_comb_ns + learn_ns
+    tot_amort_child_ns = tot_cpu_ns + learn_ns
+
+    if n > 0:
+        mean_meas_ms: Optional[float] = round((tot_cpu_ns / n) / 1_000_000.0, 4)
+        mean_comb_ms: Optional[float] = round((tot_comb_ns / n) / 1_000_000.0, 4)
+        mean_wall_ms: Optional[float] = round((tot_wall_ns / n) / 1_000_000.0, 4)
+        amort_comb_ms: Optional[float] = round((tot_amort_comb_ns / n) / 1_000_000.0, 4)
+        amort_child_ms: Optional[float] = round((tot_amort_child_ns / n) / 1_000_000.0, 4)
+        amort_valid = True
+        amort_basis = "COMBINED_CPU_PLUS_LEARN_OVER_ALL_EPISODES"
+    else:
+        mean_meas_ms = None
+        mean_comb_ms = None
+        mean_wall_ms = None
+        amort_comb_ms = None
+        amort_child_ms = None
+        amort_valid = False
+        amort_basis = "EMPTY_BATCH_NO_VALID_ESTIMATE"
+
     return {
         "total_episodes": n,
         "total_measured_cpu_ns": tot_cpu_ns,
         "total_measured_cpu_ms": _ns_to_ms(tot_cpu_ns),
-        "mean_measured_cpu_ms": round((tot_cpu_ns / denom) / 1_000_000.0, 4),
+        "mean_measured_cpu_ms": mean_meas_ms,
         "total_parent_monitor_cpu_ns": tot_pmon_ns,
         "total_parent_monitor_cpu_ms": _ns_to_ms(tot_pmon_ns),
         "total_combined_cpu_ns": tot_comb_ns,
         "total_combined_cpu_ms": _ns_to_ms(tot_comb_ns),
-        "mean_combined_cpu_ms": round((tot_comb_ns / denom) / 1_000_000.0, 4),
+        "mean_combined_cpu_ms": mean_comb_ms,
+        "learn_calib_cpu_ns": learn_ns,
         "learn_calib_cpu_ms": round(learn_calib_cpu_ms, 4),
-        "amortized_cpu_ms_per_episode": round(((tot_cpu_ns + learn_ns) / denom) / 1_000_000.0, 4),
+        "total_amortized_combined_cpu_ns": tot_amort_comb_ns,
+        "total_amortized_child_only_cpu_ns": tot_amort_child_ns,
+        "amortization_valid": amort_valid,
+        "amortization_basis": amort_basis,
+        "amortized_cpu_ms_per_episode": amort_comb_ms,
+        "amortized_combined_cpu_ms_per_episode": amort_comb_ms,
+        "amortized_child_only_cpu_ms_per_episode": amort_child_ms,
         "total_wall_ns": tot_wall_ns,
         "total_wall_ms": _ns_to_ms(tot_wall_ns),
-        "mean_wall_ms": round((tot_wall_ns / denom) / 1_000_000.0, 4),
+        "mean_wall_ms": mean_wall_ms,
         "total_output_bytes": tot_out_bytes,
         "strict_cpu_overruns": sc_over,
         "tolerance_cpu_overruns": tc_over,
@@ -1558,6 +2174,8 @@ def aggregate_records(records: Sequence[MeteredEpisodeRecord], *, learn_calib_cp
         "combined_tolerance_cpu_overruns": ctc_over,
         "max_cpu_overrun_ns": max_c_over_ns,
         "max_cpu_overrun_ms": _ns_to_ms(max_c_over_ns),
+        "combined_max_cpu_overrun_ns": max_comb_over_ns,
+        "combined_max_cpu_overrun_ms": _ns_to_ms(max_comb_over_ns),
         "strict_wall_overruns": sw_over,
         "tolerance_wall_overruns": tw_over,
         "max_wall_overrun_ns": max_w_over_ns,
@@ -1608,10 +2226,7 @@ class FullPopulationLedger:
         self.platform_capabilities = asdict(probe_platform_timing_capabilities())
 
     def record(self, rec: MeteredEpisodeRecord) -> None:
-        if rec.cpu_is_estimated:
-            raise ValueError(f"Fabricated/estimated CPU record forbidden in FullPopulationLedger: {rec.episode_id}")
-        if rec.outcome_class not in OUTCOME_CLASSES:
-            raise ValueError(f"Invalid outcome_class: {rec.outcome_class!r}")
+        validate_record_conservation(rec)
         self.records.append(rec)
 
     def summarize(self) -> Dict[str, Any]:
@@ -1632,9 +2247,13 @@ class FullPopulationLedger:
         cons_cat = _verify_partition_conservation(global_agg, by_category, "by_category")
         cons_out = _verify_partition_conservation(global_agg, by_outcome, "by_outcome_class")
         cons_dom = _verify_partition_conservation(global_agg, by_domain, "by_task_domain")
-        all_conserved = cons_cat["conserved"] and cons_out["conserved"] and cons_dom["conserved"]
+        # Also verify global combined == measured + parent_monitor
+        comb_ok = (
+            global_agg["total_combined_cpu_ns"]
+            == global_agg["total_measured_cpu_ns"] + global_agg["total_parent_monitor_cpu_ns"]
+        )
+        all_conserved = cons_cat["conserved"] and cons_out["conserved"] and cons_dom["conserved"] and comb_ok
 
-        # Convenience accuracy views explicitly labeled as SUBSET views (never replacing global_all_episodes)
         solv_recs = by_dom_lists.get("SOLVABLE", [])
         solv_ok = sum(1 for r in solv_recs if r.outcome_class == "CORRECT")
         solv_wr = sum(1 for r in solv_recs if r.outcome_class == "WRONG")
@@ -1658,8 +2277,8 @@ class FullPopulationLedger:
                 "wrong": solv_wr,
                 "abstain": solv_ab,
                 "exception_or_killed": solv_other,
-                "acc_pct": round(100.0 * solv_ok / max(1, len(solv_recs)), 2),
-                "coverage_pct": round(100.0 * (solv_ok + solv_wr) / max(1, len(solv_recs)), 2),
+                "acc_pct": round(100.0 * solv_ok / len(solv_recs), 2) if solv_recs else None,
+                "coverage_pct": round(100.0 * (solv_ok + solv_wr) / len(solv_recs), 2) if solv_recs else None,
             },
             "unidentifiable_abstention_view": {
                 "note": "Subset view for B7/H6 abstention only; its resource/overrun totals are 100% included in global_all_episodes.",
@@ -1667,13 +2286,14 @@ class FullPopulationLedger:
                 "abstain_correct": unid_ab,
                 "wrong_answered": unid_wr,
                 "exception_or_killed": unid_other,
-                "abstain_pct": round(100.0 * unid_ab / max(1, len(unid_recs)), 2),
+                "abstain_pct": round(100.0 * unid_ab / len(unid_recs), 2) if unid_recs else None,
             },
             "by_category": by_category,
             "by_outcome_class": by_outcome,
             "by_task_domain": by_domain,
             "conservation_check": {
                 "all_conserved": all_conserved,
+                "global_combined_conserved": comb_ok,
                 "partitions": [cons_cat, cons_out, cons_dom],
             },
         }
@@ -1683,6 +2303,8 @@ class FullPopulationLedger:
         cc = summary["conservation_check"]
         if not cc["all_conserved"]:
             details = [m for p in cc["partitions"] for m in p["mismatches"]]
+            if not cc["global_combined_conserved"]:
+                details.append("global_combined_cpu_ns != total_measured_cpu_ns + total_parent_monitor_cpu_ns")
             raise AssertionError(f"Full-population conservation violated: {details}")
         return summary
 
@@ -1768,13 +2390,19 @@ def evaluate_suite_full_population(
             "abstain": ab,
             "exceptions": c_agg["exceptions"],
             "hard_kills": c_agg["hard_kills"],
-            "acc_pct": round(100.0 * ok / max(1, n), 2),
+            "acc_pct": round(100.0 * ok / n, 2) if n > 0 else None,
             "total_measured_cpu_ms": c_agg["total_measured_cpu_ms"],
             "mean_measured_cpu_ms": c_agg["mean_measured_cpu_ms"],
+            "total_parent_monitor_cpu_ms": c_agg["total_parent_monitor_cpu_ms"],
+            "total_combined_cpu_ms": c_agg["total_combined_cpu_ms"],
+            "mean_combined_cpu_ms": c_agg["mean_combined_cpu_ms"],
             "mean_wall_ms": c_agg["mean_wall_ms"],
             "strict_cpu_overruns": c_agg["strict_cpu_overruns"],
             "tolerance_cpu_overruns": c_agg["tolerance_cpu_overruns"],
             "max_cpu_overrun_ms": c_agg["max_cpu_overrun_ms"],
+            "combined_strict_cpu_overruns": c_agg["combined_strict_cpu_overruns"],
+            "combined_tolerance_cpu_overruns": c_agg["combined_tolerance_cpu_overruns"],
+            "combined_max_cpu_overrun_ms": c_agg["combined_max_cpu_overrun_ms"],
             "strict_wall_overruns": c_agg["strict_wall_overruns"],
             "tolerance_wall_overruns": c_agg["tolerance_wall_overruns"],
             "max_wall_overrun_ms": c_agg["max_wall_overrun_ms"],

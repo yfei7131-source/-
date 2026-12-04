@@ -1,0 +1,10 @@
+[PASS] test_01_platform_capabilities_and_frozen_protocol (kernel=6.18.58.1-microsoft-standard-WSL2)
+Traceback (most recent call last):
+  File "/tmp/omega_v3_scratch/A02/ic01_c/work/rounds/gen21-r3/metering/tests/test_metering_r3_unit.py", line 412, in <module>
+    main()
+  File "/tmp/omega_v3_scratch/A02/ic01_c/work/rounds/gen21-r3/metering/tests/test_metering_r3_unit.py", line 402, in main
+    test_02_full_population_b7_inclusion_and_exact_conservation()
+  File "/tmp/omega_v3_scratch/A02/ic01_c/work/rounds/gen21-r3/metering/tests/test_metering_r3_unit.py", line 120, in test_02_full_population_b7_inclusion_and_exact_conservation
+    assert r_kill.strict_cpu_overrun is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

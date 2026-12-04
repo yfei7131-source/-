@@ -1,0 +1,47 @@
+{
+  "task_id": "Gen-21-R3-IC01-C",
+  "batch_start_utc": "2026-12-04T13:47:36Z",
+  "batch_end_utc": "2026-12-04T13:47:39Z",
+  "python_executable": "/home/zyd/miniforge3/envs/omega-rd/bin/python",
+  "python_version": "3.11.2",
+  "kernel": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "flock_path": "/tmp/omega_v3_shared/heavy_bench.lock",
+  "ext4_work_dir": "/tmp/omega_v3_scratch/A02/ic01_c/work",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "suites": {
+    "original_unit_tests_verbatim": {
+      "start_utc": "2026-12-04T13:47:36Z",
+      "end_utc": "2026-12-04T13:47:36Z",
+      "exit_code": 1
+    },
+    "original_unit_tests_per_func_audit": {
+      "start_utc": "2026-12-04T13:47:36Z",
+      "end_utc": "2026-12-04T13:47:37Z",
+      "exit_code": 0
+    },
+    "original_r3_regression_87ep": {
+      "start_utc": "2026-12-04T13:47:37Z",
+      "end_utc": "2026-12-04T13:47:38Z",
+      "exit_code": 0
+    },
+    "ic01_c_directed_suite": {
+      "start_utc": "2026-12-04T13:47:38Z",
+      "end_utc": "2026-12-04T13:47:39Z",
+      "exit_code": 0
+    }
+  },
+  "locked_pre_execution_sha256": {
+    "rounds/gen21-r3/metering/src/resource_meter_r3.py": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+    "rounds/gen21-r3/metering/src/__init__.py": "242c109ab76b04d5407ce8ca473607109bc1df51cbe2f83c145f31010674bf3b",
+    "rounds/gen21-r3/metering/tests/test_metering_r3_unit.py": "41c66187b7c50b61972112fc1e14f338332613130e7a127ad201999072d69b12",
+    "rounds/gen21-r3/metering/tests/run_metering_r3_verification.py": "d7cb0fdf772401f7677489c5e08585233bed141722c76244065c69b083f30396",
+    "rounds/gen21-r3/metering/ic01_c/run_ic01_c_verification.py": "987ced068231ffc14546aadb0f2629b97ef6e4fdf2a86cb3d4c8ac0cbefba507"
+  }
+}

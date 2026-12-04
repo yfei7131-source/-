@@ -62,3 +62,44 @@ flock /tmp/omega_v3_shared/heavy_bench.lock bash -c "
 - `data/regression_r3_episodes.csv`, `data/regression_r3_summary.json`: Raw 87-episode regression records and exact integer-conserved summary.
 - `logs/test_metering_r3_unit.log`, `logs/run_metering_r3_verification.log`: Verbatim execution logs.
 - `SHA256SUMS`: Cryptographic digest manifest for all files above.
+
+---
+
+## 5. Gen-21-R3-IC01-C Directed Remediation Reproduction & Deliverables (`ic01_c/`)
+
+### 5.1 One-Click IC01-C Full Batch Reproduction (Isolated ext4 + Non-Blocking `flock -n`)
+
+```bash
+REPO="/mnt/d/ai新架构及算力硬件开发/OMEGA_A02"
+WORK="/tmp/omega_v3_scratch/A02/ic01_c/repro"
+PY="/home/zyd/miniforge3/envs/omega-rd/bin/python"
+
+rm -rf "$WORK" && mkdir -p "$WORK/rounds/gen21-r3" /tmp/omega_v3_shared/coord
+cp -a "$REPO/rounds/gen21-r2" "$WORK/rounds/gen21-r2"
+cp -a "$REPO/rounds/gen21-r3/metering" "$WORK/rounds/gen21-r3/metering"
+
+(
+  exec 9>>/tmp/omega_v3_shared/heavy_bench.lock
+  flock -n 9 || { echo "LOCK_BUSY"; exit 42; }
+  cd "$WORK"
+  export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+
+  # 1. Original unmodified 7 unit tests (expected rc=1 on legacy child-only strict_cpu_overrun assertions under C03 combined-CPU watchdog)
+  "$PY" -u rounds/gen21-r3/metering/tests/test_metering_r3_unit.py || true
+
+  # 2. Original unmodified 87-episode regression protocol (runs on scratch copy without overwriting historical data/)
+  "$PY" -u rounds/gen21-r3/metering/tests/run_metering_r3_verification.py
+
+  # 3. IC01-C non-blind directed verification suite (OS probe, 50-trial PROD vs DIAG matrix, C04 amortization, OmegaLPMR2 invariance & NumPy floor)
+  "$PY" -u rounds/gen21-r3/metering/ic01_c/run_ic01_c_verification.py
+)
+```
+
+### 5.2 Incremental IC01-C Deliverables (`rounds/gen21-r3/metering/ic01_c/`)
+- `ic01_c/REPAIR_SCOPE_AND_CANDIDATE_LOCK.md`: Pre-execution candidate lock manifest (UTC timestamp, 5 locked SHA256s, OS probe summary, frozen matrix).
+- `ic01_c/IC01_C_REPORT.md`: Item-by-item C01–C04 root cause, source lines, historical non-A/B before/after evidence, dual-definition tables, honest PASS/PARTIAL/FAIL self-check, and residual risks.
+- `ic01_c/ic01_c_incremental.diff`: Exact git diff of `rounds/gen21-r3/metering/src/` against starting commit `eb5bf8b16d286205b0780a2752bdd71b647ca364`.
+- `ic01_c/run_ic01_c_verification.py`: Locked IC01-C non-blind directed verification runner.
+- `ic01_c/data/`: `batch_execution_receipt.json`, `os_capability_probe.json`, `original_unit_tests_status.json`, `ic01_c_directed_episodes_raw.jsonl`, `ic01_c_directed_trials.csv`, `ic01_c_directed_summary.json`.
+- `ic01_c/logs/`: `original_unit_tests.log`, `original_unit_tests_per_func.log`, `original_r3_regression.log`, `ic01_c_directed.log`.
+- `ic01_c/original_r3_regression/`: Complete isolated outputs of unmodified `tests/run_metering_r3_verification.py` (historical `data/` and `logs/` remain 0-byte unchanged).

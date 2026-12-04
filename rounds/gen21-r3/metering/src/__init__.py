@@ -19,6 +19,7 @@ from .resource_meter_r3 import (
     evaluate_suite_full_population,
     meter_in_process,
     probe_platform_timing_capabilities,
+    validate_record_conservation,
 )
 
 __all__ = [
@@ -40,4 +41,5 @@ __all__ = [
     "evaluate_suite_full_population",
     "meter_in_process",
     "probe_platform_timing_capabilities",
+    "validate_record_conservation",
 ]
