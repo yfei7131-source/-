@@ -1,21 +1,43 @@
 {
-  "schema_version": "omega_v3_dependency_state_v1",
-  "updated_utc": "2026-12-04T09:03:00Z",
+  "schema_version": "omega_v3_dependency_state_v2_ic01",
+  "updated_utc": "2026-12-04T11:20:00Z",
   "coordinator_agent": "A06",
   "roadmap_version": "V2.0",
   "workflow_version": "V3.0",
-  "stage": "STAGE_1_ADMISSION_AND_COORD_PUBLISHED",
-  "overall_status": "WAIT_UPSTREAM_AGENTS",
+  "management_task_id": "Gen-21-R3-IC01",
+  "stage": "IC01_STEP_A_CONTRACT_PUBLISHED_BLOCKED_ON_HC1_HC2",
+  "overall_status": "BLOCKED_HARD_SEMANTIC_CONFLICTS_PENDING_GPT_USER_RULING",
   "baselines": {
     "locked_execution_main_sha": "ce279d2560811275d3dceede29020d95a53fccff",
     "historical_research_archive_sha": "d487f1d1a5e7c9c50b16d22563711aa1fb4defff",
+    "audit_delivery_sync_ref_sha": "6c2614574acbd237eb550d40efaec8f1b86a8c1f",
+    "audit_delivery_sync_doc": "audits/2026-12-04-v3-first/DELIVERY_SYNC.md",
+    "a06_stage1_commit_sha": "ced982d99aa706cdbc30cd511463a32e2c222bfe",
     "remote_repo": "https://github.com/yfei7131-source/-"
   },
   "governance_model": {
     "final_decision_authority": "User",
-    "central_tech_and_gate_review_lead": "Gemini",
-    "progress_prompt_and_github_sync_lead": "GPT",
-    "root_files_readonly_note": "Remote baseline ce279d2560811275d3dceede29020d95a53fccff public files (AGENTS.md, PROJECT_STATUS.md, TASK_MATRIX.md, FILE_OWNERSHIP.md, GATE_MATRIX.md) retain historical GPT-review wording; kept strictly read-only per A06 instructions and discrepancy documented in integration/v3-first/STATE.md."
+    "independent_scientific_review_and_gate_management": "GPT",
+    "execution_prompt_independent_verification": "Gemini",
+    "engineering_execution": "Antigravity",
+    "evolution_note": "Current IC01 active governance restores GPT as independent scientific reviewer & gate manager, Gemini as independent execution-prompt verifier, Antigravity as engineering executor, and User as final decision authority. Historical wording in root files and Stage 1 ced982d record is preserved untouched without modifying root governance files or historical delivery reports."
+  },
+  "stage1_history": {
+    "a06_stage1_commit_sha": "ced982d99aa706cdbc30cd511463a32e2c222bfe",
+    "published_utc": "2026-12-04T09:09:47Z",
+    "environment_admission_status": "PASS_ADMITTED_ZERO_DEVIATION",
+    "stage1_logs_preserved_untouched": [
+      "integration/v3-first/logs/env_toolchain_audit.log",
+      "integration/v3-first/logs/capability_smoke_test.log",
+      "integration/v3-first/logs/worktree_and_fingerprint_audit.log",
+      "integration/v3-first/logs/branch_ownership_diff_audit.log"
+    ],
+    "full_github_sync_verified": {
+      "remote_branches": 6,
+      "original_files": 102,
+      "sha256sums_entries": "96/96",
+      "git_blob_parity": "102/102"
+    }
   },
   "environment_admission": {
     "status": "PASS_ADMITTED_ZERO_DEVIATION",
@@ -51,146 +73,198 @@
     "heavy_bench_holder": "/tmp/omega_v3_shared/heavy_bench.holder",
     "ext4_scratch_template": "/tmp/omega_v3_scratch/<AgentID>/",
     "d_drive_readonly_mirror": "/mnt/d/ai新架构及算力硬件开发/_omega_v3_coord/",
-    "timing_fs_policy": "EXT4_ONLY_NO_MNT_D_TIMING"
+    "timing_fs_policy": "EXT4_ONLY_NO_MNT_D_TIMING",
+    "blind_leak_prohibition": "Coord directories MUST NEVER contain blind prompts, seed labels, or blind evaluation outputs."
   },
-  "heavy_bench_schedule_priority": [
-    {
-      "tier": 1,
-      "agents": ["A02", "A04"],
-      "mode": "ALTERNATING_EXCLUSIVE_FLOCK",
-      "scope": "A02 metering calibration & minimal regression; A04 Gen-18 / C++ V2.2 real-time equivalence & performance re-verification"
+  "ic01": {
+    "task_id": "Gen-21-R3-IC01",
+    "nature": "CROSS_WINDOW_INTERFACE_ALIGNMENT_AND_DEPENDENCY_LOCK_NOT_NEW_SCIENTIFIC_ROUND",
+    "contract_file": "integration/v3-first/IC01_INTERFACE_CONTRACT.md",
+    "contract_version": "omega_ic01_a02_a03_contract_v1.0",
+    "audit_log_file": "integration/v3-first/logs/ic01_sha_and_frozen_fingerprint_audit.log",
+    "contract_compatibility_status": "BLOCKED",
+    "contract_compatibility_reason": "BLOCKED_HARD_SEMANTIC_CONFLICTS_HC1_HC2",
+    "layer1_syntactic_adaptable_probes": ["M1", "M2", "M6", "M7", "M8", "M9", "M10"],
+    "layer2_hard_blocked_probes": ["M3", "M4", "M5"],
+    "hard_semantic_conflicts": [
+      {
+        "id": "HC1",
+        "name": "ACTIVE_CPU_WATCHDOG_PREEMPTION_VS_WALL_ONLY_KILL_ASSERTIONS",
+        "affected_probes": ["M3", "M4a", "M4b", "M5"],
+        "summary": "A02 SubprocessIsolatedRunner enforces live process-tree CPU limits via clock_getcpuclockid + killpg(SIGKILL) at max_cpu_ms (e.g., 5.0/6.0 ms), whereas frozen A03 audit_a02_metering.py assumes wall-only kill and asserts spin_25 >= 12.0 ms, spin_45 - spin_15 >= 15.0 ms, M4a >= 11.0 ms (under 5ms CPU cap), M4b >= 10.0 ms (under 6ms CPU cap), M5 ep4/ep8 >= 10.0 ms (under 5ms CPU cap), and optional noncoop >= 6.0 ms (under 4ms CPU cap). Stripping max_cpu_ms in adapter is forbidden."
+      },
+      {
+        "id": "HC2",
+        "name": "HONEST_COMBINED_CPU_PARENT_MONITOR_OVERHEAD_VS_SLEEP_KILL_THRESHOLDS",
+        "affected_probes": ["M3", "M5"],
+        "summary": "A02 empirical WSL2 data (parent_child_accounting_comparison.csv) shows parent_monitor_cpu_ms = 1.564-2.065 ms per 6 ms wall wait during SLEEP_STALL (combined_cpu_ms = 2.775-3.320 ms at 6 ms wall). Reporting honest combined_cpu = parent_cpu + child_cpu exposes this real /proc-polling overhead and violates frozen M3 sleep_25 < 2.5 ms (and risks M5 ep6_sleep < 4.5 ms); dropping parent_cpu violates anti-masking rules and risks M5 OS conservation ratio [0.65, 1.25]."
+      }
+    ],
+    "locked_producer_a02": {
+      "branch": "agy/v3-a02-metering",
+      "commit_sha": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+      "module_path": "rounds/gen21-r3/metering/src/resource_meter_r3.py",
+      "blob_sha1": "155c9ee46627ae4cce20333359cc7a0672c08a0d",
+      "sha256": "3afa4d41dc584d1aeb0eef84cfbc25a4d851f54243af1500d620f1f4fd5d700a",
+      "bytes": 74220,
+      "state": "WAIT_FOR_A03"
     },
-    {
-      "tier": 2,
-      "agents": ["A03"],
-      "mode": "EXCLUSIVE_FLOCK",
-      "scope": "A03 Phase 2 independent adversarial metering acceptance against frozen A02 commit",
-      "requires": ["A02_METERING_COMMIT", "A03_PHASE1_PREREG_COMMIT"]
+    "locked_consumer_a03": {
+      "branch": "agy/v3-a03-validation",
+      "current_head_sha": "b42cc3cb2c4e97e266965e1ae7229c3710daf7f6",
+      "frozen_protocol_commit_sha": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+      "frozen_commit_iso": "2026-12-04T17:10:18+08:00",
+      "blind_ordering_verified": true,
+      "frozen_4_files_100pct_identical": true,
+      "frozen_4_files": {
+        "rounds/gen21-r3/validation/PRE_REGISTRATION.md": {
+          "blob_sha1": "9a118d18c1beb60ded293e1ed62ea169bee83284",
+          "sha256": "a75d98abdb4fa3aba3b4c8a6e8b8d28fb05fbf22bcbe8d6158593176b65cb2fa",
+          "bytes": 17350,
+          "blindness_inspection": "GIT_SHOW_READONLY_PROTOCOL"
+        },
+        "rounds/gen21-r3/validation/src/audit_a02_metering.py": {
+          "blob_sha1": "23d88a7105e8879b328e24b1eb27e5e7f800c8b5",
+          "sha256": "d39625a7e684623fcf95a5cb19357aadeea3aee876f026d9d007e7a0e8f14460",
+          "bytes": 51193,
+          "blindness_inspection": "GIT_SHOW_METERING_CONTRACT_ONLY"
+        },
+        "rounds/gen21-r3/validation/src/blind_suite_r3.py": {
+          "blob_sha1": "e423787d23d37685110cfd5003c2a25e3cad6609",
+          "sha256": "16ed4e4481a0054aeb40d9a1205098a7b77a65bd6adce777d000dd00fe963104",
+          "bytes": 16548,
+          "blindness_inspection": "HASH_ONLY_ZERO_CONTENT_READ"
+        },
+        "rounds/gen21-r3/validation/src/analyze_r3_results.py": {
+          "blob_sha1": "4cb23cb9370c681f8d8301a389fc927de4c12bc6",
+          "sha256": "32f03c1d11f446defeccf69a06e8f2249a104921820e3d0f0a8ea907cdad7d9e",
+          "bytes": 16649,
+          "blindness_inspection": "HASH_ONLY_ZERO_CONTENT_READ"
+        }
+      }
     },
-    {
-      "tier": 3,
-      "agents": ["A05", "A01"],
-      "mode": "ALTERNATING_EXCLUSIVE_FLOCK",
-      "scope": "A05 Channel C zero-instrumentation timing; A01 optional Phase 2 Candidate E budget self-check (only after A03 Phase 2 PASS)",
-      "requires": ["A03_PHASE2_METERING_PASS_FOR_A01"]
+    "paused_readonly_windows": {
+      "A01": {
+        "branch": "agy/v3-a01-mechanism",
+        "commit_sha": "a0622302327d5a0b1a807554ff4d9e032c838bdd",
+        "state": "PAUSED_READONLY",
+        "note": "Candidate E withdrawn following dev falsification; preserve negative results; do NOT wait for E."
+      },
+      "A04": {
+        "branch": "agy/v3-a04-oracle",
+        "commit_sha": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+        "state": "PAUSED_READONLY",
+        "note": "H00-03-R3-V2 live original Gen18/C++ V2.2 equivalence delivered; awaiting independent GPT review."
+      },
+      "A05": {
+        "branch": "agy/v3-a05-workload",
+        "commit_sha": "e986c67268ee62e1ea1143fc205fdc3fee3c7051",
+        "state": "PAUSED_READONLY",
+        "note": "Omega-LPM-R2 workload IR & CPU plan delivered; awaiting independent GPT review."
+      }
     },
-    {
-      "tier": 4,
-      "agents": ["A03"],
-      "mode": "EXCLUSIVE_FLOCK",
-      "scope": "A03 Phase 3 formal blind benchmark (A/B/C/D and optional frozen Candidate E)",
-      "requires": ["A03_PHASE2_METERING_PASS", "A01_FINAL_FREEZE_OR_NEGATIVE_STOP"]
+    "serial_gate_transitions": {
+      "step_A": {
+        "owner": "A06",
+        "action": "Publish IC01_INTERFACE_CONTRACT.md, frozen fingerprint audit, and updated DEPENDENCY_STATE.json",
+        "status": "COMPLETED_CONTRACT_BLOCKED_ON_HC1_HC2"
+      },
+      "step_B": {
+        "owner": "A03",
+        "action": "Develop read-only compatibility adapter per locked contract and run ONE formal M1-M10 verification while A02 remains frozen in WAIT_FOR_A03",
+        "status": "BLOCKED_PENDING_GPT_USER_RULING_ON_HC1_HC2",
+        "a02_lock_during_step_B": "WAIT_FOR_A03",
+        "anti_cheat_invariant": "A03 adapter MUST NOT strip max_cpu_ms, MUST NOT hide parent_monitor_cpu_ns, MUST NOT re-aggregate M1, MUST NOT issue kill/killpg in M4, MUST NOT truncate M8 output, and MUST NOT alter frozen 55dd9ad files without explicit GPT+User authorization."
+      },
+      "step_C": {
+        "owner": "A02 -> A06 -> A03",
+        "action": "Conditional unlock of A02 for AT MOST 1 targeted fix, followed by A06 locking new A02 commit SHA and A03 running 1 re-verification",
+        "status": "LOCKED_CONDITIONAL",
+        "unlock_preconditions": [
+          "A03 empirical M1-M10 run confirms real A02 production defect after excluding adapter issues",
+          "GPT independent review approves targeted fix scope",
+          "User issues explicit approval granting finite fix quota (1 max) via formal instruction or coord authorization token"
+        ],
+        "max_a02_fix_iterations": 1,
+        "a02_fix_authorization_token_present": false
+      },
+      "step_D": {
+        "owner": "GPT + User",
+        "action": "Mandatory stop & GPT independent review even if A03 reports M1-M10 10/10 PASS; formal A/B/C/D blind evaluation requires separate User/GPT authorization",
+        "status": "LOCKED_FORBIDDEN_IN_THIS_ROUND",
+        "formal_blind_abcd_authorized": false,
+        "wait_for_candidate_e": false
+      }
     }
-  ],
-  "dag_edges": [
-    {
-      "from": "A02_metering_locked",
-      "to": "A03_phase2_metering_acceptance",
-      "type": "HARD_DEPENDENCY"
-    },
-    {
-      "from": "A03_phase1_preregistration_commit",
-      "to": "A01_read_or_reference_by_A03",
-      "type": "BLIND_ORDERING_INVARIANT",
-      "rule": "A03 PRE_REGISTRATION.md commit hash and timestamp MUST strictly precede any read/reference of A01 branch commits"
-    },
-    {
-      "from": "A03_phase2_metering_acceptance_PASS",
-      "to": "A01_final_freeze_with_or_without_E",
-      "type": "HARD_DEPENDENCY"
-    },
-    {
-      "from": "A01_final_freeze_with_or_without_E",
-      "to": "A03_phase3_formal_blind_eval",
-      "type": "HARD_DEPENDENCY"
-    },
-    {
-      "from": "A03_phase3_formal_blind_eval",
-      "to": "A06_rc1_integration",
-      "type": "INTEGRATION_INPUT"
-    },
-    {
-      "from": "A04_oracle_reverify",
-      "to": "A06_rc1_integration",
-      "type": "INDEPENDENT_INTEGRATION_INPUT"
-    },
-    {
-      "from": "A05_workload_profile",
-      "to": "A06_rc1_integration",
-      "type": "INDEPENDENT_INTEGRATION_INPUT"
-    }
-  ],
+  },
   "branches": {
     "A01": {
-      "role": "Gen-21-R3 数学机制与最小自适应搜索分配",
+      "role": "Gen-21-R3 数学机制与反证（候选 E 已撤回）",
       "worktree_wsl": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A01",
       "branch": "agy/v3-a01-mechanism",
       "owned_prefix": "rounds/gen21-r3/mechanism/",
-      "audited_head_sha": "ce279d2560811275d3dceede29020d95a53fccff",
-      "has_delivery_commit": false,
-      "ownership_audit": "CLEAN_AT_BASELINE",
-      "status": "WAIT_DELIVERY_COMMIT",
-      "stage1_parallel_mode": "LOCK_FREE_STATIC_ANALYSIS"
+      "audited_head_sha": "a0622302327d5a0b1a807554ff4d9e032c838bdd",
+      "has_delivery_commit": true,
+      "ownership_audit": "PASS_0_OOB_13_FILES_12_SHA256",
+      "status": "PAUSED_READONLY"
     },
     "A02": {
       "role": "Gen-21-R3 资源计量与真实子进程 CPU 控制",
       "worktree_wsl": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A02",
       "branch": "agy/v3-a02-metering",
       "owned_prefix": "rounds/gen21-r3/metering/",
-      "audited_head_sha": "ce279d2560811275d3dceede29020d95a53fccff",
-      "has_delivery_commit": false,
-      "ownership_audit": "CLEAN_AT_BASELINE",
-      "status": "WAIT_DELIVERY_COMMIT",
-      "stage1_parallel_mode": "TIER1_HEAVY_BENCH_LOCK"
+      "audited_head_sha": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+      "has_delivery_commit": true,
+      "ownership_audit": "PASS_0_OOB_16_FILES_15_SHA256",
+      "status": "WAIT_FOR_A03"
     },
     "A03": {
-      "role": "Gen-21-R3 独立预注册盲测与反证",
+      "role": "Gen-21-R3 独立预注册盲测与计量验收",
       "worktree_wsl": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03",
       "branch": "agy/v3-a03-validation",
       "owned_prefix": "rounds/gen21-r3/validation/",
-      "audited_head_sha": "ce279d2560811275d3dceede29020d95a53fccff",
-      "has_delivery_commit": false,
-      "ownership_audit": "CLEAN_AT_BASELINE_WIP_IN_OWNED_DIR",
-      "status": "WAIT_DELIVERY_COMMIT",
-      "stage1_parallel_mode": "LOCK_FREE_PREREGISTRATION_FIRST"
+      "audited_head_sha": "b42cc3cb2c4e97e266965e1ae7229c3710daf7f6",
+      "frozen_protocol_sha": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+      "has_delivery_commit": true,
+      "ownership_audit": "PASS_0_OOB_7_FILES_6_SHA256_4_FROZEN_IDENTICAL",
+      "status": "IC01_STEP_B_BLOCKED_ON_HC1_HC2_PENDING_GPT_USER_RULING"
     },
     "A04": {
       "role": "H00-03-R3-V2 原始 Gen-18 Oracle 独立复验（非 R4）",
       "worktree_wsl": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A04",
       "branch": "agy/v3-a04-oracle",
       "owned_prefix": "hardware/h00-03-r3-v2/",
-      "audited_head_sha": "ce279d2560811275d3dceede29020d95a53fccff",
-      "has_delivery_commit": false,
-      "ownership_audit": "CLEAN_AT_BASELINE",
-      "status": "WAIT_DELIVERY_COMMIT",
-      "stage1_parallel_mode": "TIER1_HEAVY_BENCH_LOCK"
+      "audited_head_sha": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+      "has_delivery_commit": true,
+      "ownership_audit": "PASS_0_OOB_26_FILES_25_SHA256",
+      "status": "PAUSED_READONLY"
     },
     "A05": {
       "role": "Ω-LPM-R2 真实工作负载 IR 与热点测量",
       "worktree_wsl": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A05",
       "branch": "agy/v3-a05-workload",
       "owned_prefix": "hardware/h00-lpm-r2-workload/",
-      "audited_head_sha": "ce279d2560811275d3dceede29020d95a53fccff",
-      "has_delivery_commit": false,
-      "ownership_audit": "CLEAN_AT_BASELINE",
-      "status": "WAIT_DELIVERY_COMMIT",
-      "stage1_parallel_mode": "LOCK_FREE_STATIC_AND_COUNT_THEN_TIER3_TIMING"
+      "audited_head_sha": "e986c67268ee62e1ea1143fc205fdc3fee3c7051",
+      "has_delivery_commit": true,
+      "ownership_audit": "PASS_0_OOB_28_FILES_27_SHA256",
+      "status": "PAUSED_READONLY"
     },
     "A06": {
-      "role": "多工作区环境准入、排他锁调度、依赖审计与工程集成",
+      "role": "中央接口契约、依赖锁定与工程集成协调",
       "worktree_wsl": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A06",
       "branch": "agy/v3-a06-integration",
       "owned_prefix": "integration/v3-first/",
-      "audited_head_sha": "PENDING_STAGE1_COMMIT",
+      "stage1_commit_sha": "ced982d99aa706cdbc30cd511463a32e2c222bfe",
+      "audited_head_sha": "PENDING_IC01_COMMIT",
       "has_delivery_commit": true,
       "ownership_audit": "VERIFIED_SINGLE_DIRECTORY_ONLY",
-      "status": "STAGE1_PUBLISHED_WAIT_UPSTREAM_AGENTS",
+      "status": "IC01_STEP_A_PUBLISHED_STOPPED",
       "rc1_candidate_branch": "agy/v3-rc1-integration",
-      "rc1_status": "NOT_CREATED_WAIT_UPSTREAM_DELIVERY"
+      "rc1_status": "NOT_CREATED_PROHIBITED_IN_IC01"
     }
   },
   "inherited_gates_readonly": {
-    "authority_note": "A06 engineering integration NEVER alters scientific gate verdicts. All gate adjudications belong exclusively to Gemini central technical review and GPT merge/sync workflow.",
+    "authority_note": "A06 interface contract and dependency lock NEVER alter scientific gate verdicts. All gate adjudications belong exclusively to GPT independent scientific review and User final decision.",
     "omega_ai": {
       "G1": "PARTIAL",
       "G2": "PARTIAL",
@@ -207,6 +281,6 @@
       "H01": "HOLD"
     },
     "omega_q": "PAUSED_NO_RESTART",
-    "prohibited_scopes": ["Product_Agent", "H01", "RTL", "FPGA", "PCB", "ASIC", "Procurement", "Omega_Q"]
+    "prohibited_scopes": ["Gen-22", "Formal_Blind_ABCD_Without_Auth", "Product_Agent", "H01", "RTL", "FPGA", "PCB", "ASIC", "Procurement", "Omega_Q"]
   }
 }

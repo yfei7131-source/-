@@ -154,3 +154,44 @@ for f in STATE.md LOCK_PROTOCOL.md DEPENDENCY_STATE.json ENV_ADMISSION_AND_WORKT
   cp "/mnt/d/ai新架构及算力硬件开发/OMEGA_A06/integration/v3-first/$f" /mnt/d/ai新架构及算力硬件开发/_omega_v3_coord/
 done
 ```
+
+---
+
+## 8. `Gen-21-R3-IC01` 跨窗口接口契约与冻结指纹只读复核（盲态安全）
+
+```bash
+cd /mnt/d/ai新架构及算力硬件开发/OMEGA_A06
+
+# 8.1 核验全部 10 项锁定提交真实存在
+for sha in \
+  ce279d2560811275d3dceede29020d95a53fccff \
+  d487f1d1a5e7c9c50b16d22563711aa1fb4defff \
+  6c2614574acbd237eb550d40efaec8f1b86a8c1f \
+  ced982d99aa706cdbc30cd511463a32e2c222bfe \
+  eb5bf8b16d286205b0780a2752bdd71b647ca364 \
+  b42cc3cb2c4e97e266965e1ae7229c3710daf7f6 \
+  55dd9adbd71fe36fa02d444ad22b7577d60adb0c \
+  a0622302327d5a0b1a807554ff4d9e032c838bdd \
+  e38dfcbe48e7edb36e8de497900fd8751f248ca9 \
+  e986c67268ee62e1ea1143fc205fdc3fee3c7051; do
+  git cat-file -e "${sha}^{commit}" && echo "OK ${sha}"
+done
+
+# 8.2 盲态安全核对 A03 四项冻结文件在 55dd9ad 与 b42cc3c 之间 100% 字节一致（不读取盲测脚本正文）
+git ls-tree -r 55dd9adbd71fe36fa02d444ad22b7577d60adb0c rounds/gen21-r3/validation/
+git ls-tree -r b42cc3cb2c4e97e266965e1ae7229c3710daf7f6 rounds/gen21-r3/validation/
+
+# 8.3 核验 IC01 相对首轮 ced982d 与主基线 ce279d2 的 100% 单目录所有权边界
+git diff --name-only ced982d99aa706cdbc30cd511463a32e2c222bfe..HEAD
+git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..HEAD
+
+# 8.4 校验最新 SHA256SUMS（含 IC01_INTERFACE_CONTRACT.md 与首轮零改动原始日志）
+(cd integration/v3-first && sha256sum -c SHA256SUMS)
+
+# 8.5 同步 IC01 契约与依赖锁至共享协调目录（严禁包含任何盲测题目或标签）
+mkdir -p /tmp/omega_v3_shared/coord /mnt/d/ai新架构及算力硬件开发/_omega_v3_coord
+for f in IC01_INTERFACE_CONTRACT.md DEPENDENCY_STATE.json STATE.md REPRODUCE.md SHA256SUMS LOCK_PROTOCOL.md ENV_ADMISSION_AND_WORKTREE_AUDIT.md; do
+  cp "/mnt/d/ai新架构及算力硬件开发/OMEGA_A06/integration/v3-first/$f" /tmp/omega_v3_shared/coord/
+  cp "/mnt/d/ai新架构及算力硬件开发/OMEGA_A06/integration/v3-first/$f" /mnt/d/ai新架构及算力硬件开发/_omega_v3_coord/
+done
+```

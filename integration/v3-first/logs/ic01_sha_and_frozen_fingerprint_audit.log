@@ -1,0 +1,51 @@
+# Gen-21-R3-IC01 Step 1 Fail-Closed SHA & Frozen Fingerprint Audit Log (UTC: 2026-12-04T11:14:11Z)
+
+=== 1. A06 Fail-Closed Preconditions ===
+branch=agy/v3-a06-integration (expected=agy/v3-a06-integration, match=True)
+HEAD=ced982d99aa706cdbc30cd511463a32e2c222bfe (expected=ced982d99aa706cdbc30cd511463a32e2c222bfe, match=True)
+git_status_porcelain=CLEAN
+git_fetch_origin_prune=PASS (exit_code=0)
+
+=== 2. Locked Commits Verification (git cat-file -e <sha>^{commit}) ===
+  main_baseline                | ce279d2560811275d3dceede29020d95a53fccff | exists=True | state=LOCKED_BASELINE             | 2026-12-04T15:38:02+08:00 | Establish Antigravity multi-agent execution workflow V3.0 and six scoped research tasks
+  historical_archive_baseline  | d487f1d1a5e7c9c50b16d22563711aa1fb4defff | exists=True | state=HISTORICAL_ARCHIVE          | 2026-12-04T15:22:35+08:00 | Refresh current research baseline after verified full archive sync
+  audit_delivery_sync_ref      | 6c2614574acbd237eb550d40efaec8f1b86a8c1f | exists=True | state=AUDIT_REFERENCE             | 2026-12-04T18:13:17+08:00 | Verify all six V3 delivery branches and original file fingerprints
+  A06_start_head               | ced982d99aa706cdbc30cd511463a32e2c222bfe | exists=True | state=ACTIVE_IC01_STEP_A          | 2026-12-04T17:09:47+08:00 | A06 Stage 1: publish WSL2 env admission, six-worktree audit, lock protocol, and coord state
+  A02_production_metering      | eb5bf8b16d286205b0780a2752bdd71b647ca364 | exists=True | state=LOCKED_WAIT_FOR_A03         | 2026-12-04T17:26:21+08:00 | Gen-21-R3 A02: implement full-population metering, OS wait4 process-group guard, WSL2 calibration, and locked regressions
+  A03_current_head             | b42cc3cb2c4e97e266965e1ae7229c3710daf7f6 | exists=True | state=NEXT_IC01_STEP_B            | 2026-12-04T17:14:19+08:00 | A03 Stage 1 checkpoint: publish REPRODUCE.md, SHA256SUMS, and WAIT_FOR_A02 status
+  A03_frozen_protocol          | 55dd9adbd71fe36fa02d444ad22b7577d60adb0c | exists=True | state=FROZEN_PROTOCOL_ANCHOR      | 2026-12-04T17:10:18+08:00 | A03 Stage 1: freeze blind Gen-21-R3 pre-registration protocol and adversarial metering audit probes
+  A01_paused_readonly          | a0622302327d5a0b1a807554ff4d9e032c838bdd | exists=True | state=PAUSED_READONLY_E_WITHDRAWN | 2026-12-04T17:49:53+08:00 | Gen-21-R3 (A01): mathematical mechanism proof, R2 defect/tie-breaking counterexamples, and Candidate E dev falsification stop
+  A04_paused_readonly          | e38dfcbe48e7edb36e8de497900fd8751f248ca9 | exists=True | state=PAUSED_READONLY             | 2026-12-04T17:14:03+08:00 | H00-03-R3-V2 (A04): Record PUSH_PENDING_AUTH in STATE.md and refresh SHA256SUMS
+  A05_paused_readonly          | e986c67268ee62e1ea1143fc205fdc3fee3c7051 | exists=True | state=PAUSED_READONLY             | 2026-12-04T17:29:22+08:00 | A05(H00): Mark PUSH_PENDING_AUTH in STATE.md and refresh SHA256SUMS
+
+=== 3. Four Frozen Validation Files Byte-Parity (55dd9adbd71fe36fa02d444ad22b7577d60adb0c vs b42cc3cb2c4e97e266965e1ae7229c3710daf7f6) ===
+blindness_policy=ONLY git ls-tree + raw blob sha256 hashed for blind_suite_r3.py & analyze_r3_results.py (zero content read)
+  [FROZEN 100% IDENTICAL] rounds/gen21-r3/validation/PRE_REGISTRATION.md
+    blob_sha1(55dd9ad)=9a118d18c1beb60ded293e1ed62ea169bee83284 == blob_sha1(b42cc3c)=9a118d18c1beb60ded293e1ed62ea169bee83284
+    sha256=a75d98abdb4fa3aba3b4c8a6e8b8d28fb05fbf22bcbe8d6158593176b65cb2fa | bytes=17350
+  [FROZEN 100% IDENTICAL] rounds/gen21-r3/validation/src/analyze_r3_results.py
+    blob_sha1(55dd9ad)=4cb23cb9370c681f8d8301a389fc927de4c12bc6 == blob_sha1(b42cc3c)=4cb23cb9370c681f8d8301a389fc927de4c12bc6
+    sha256=32f03c1d11f446defeccf69a06e8f2249a104921820e3d0f0a8ea907cdad7d9e | bytes=16649
+  [FROZEN 100% IDENTICAL] rounds/gen21-r3/validation/src/audit_a02_metering.py
+    blob_sha1(55dd9ad)=23d88a7105e8879b328e24b1eb27e5e7f800c8b5 == blob_sha1(b42cc3c)=23d88a7105e8879b328e24b1eb27e5e7f800c8b5
+    sha256=d39625a7e684623fcf95a5cb19357aadeea3aee876f026d9d007e7a0e8f14460 | bytes=51193
+  [FROZEN 100% IDENTICAL] rounds/gen21-r3/validation/src/blind_suite_r3.py
+    blob_sha1(55dd9ad)=e423787d23d37685110cfd5003c2a25e3cad6609 == blob_sha1(b42cc3c)=e423787d23d37685110cfd5003c2a25e3cad6609
+    sha256=16ed4e4481a0054aeb40d9a1205098a7b77a65bd6adce777d000dd00fe963104 | bytes=16548
+
+=== 4. Non-Frozen Stage 1 Checkpoint Files in A03 (Informational) ===
+  [NON-FROZEN] rounds/gen21-r3/validation/REPRODUCE.md | blob(55dd9ad)=(added_in_b42cc3c) -> blob(b42cc3c)=5fe5db58bec67547ca1792077f2580506cd1b4e9 | sha256=5097b48400bbc4781bfbfe276989c58b01592414c54835cb5979e1fe7105c1c1
+  [NON-FROZEN] rounds/gen21-r3/validation/SHA256SUMS | blob(55dd9ad)=(added_in_b42cc3c) -> blob(b42cc3c)=ee565c45c68b26f45f571fc05f9d4d60644f4db9 | sha256=c1264e369e0faff2c339bbabc3cc1c1845186a36533d70b39d6e5c0a9f1b407a
+  [NON-FROZEN] rounds/gen21-r3/validation/STATE.md | blob(55dd9ad)=d763ac57ae6f2951462d20da45c6b84fa8aaf48d -> blob(b42cc3c)=a13c04067ffacafac41e750e0594b6c1ad35ebcd | sha256=20935bfcc22fc06f42182bb7996aa89f9df225e86eae2a4a776f4b685ca3f050
+
+=== 5. A02 Locked Production Metering Module Fingerprint ===
+  path=rounds/gen21-r3/metering/src/resource_meter_r3.py
+  commit=eb5bf8b16d286205b0780a2752bdd71b647ca364
+  blob_sha1=155c9ee46627ae4cce20333359cc7a0672c08a0d
+  sha256=3afa4d41dc584d1aeb0eef84cfbc25a4d851f54243af1500d620f1f4fd5d700a
+  bytes=74220
+
+=== 6. Blind Ordering Timestamp Proof ===
+  A03_frozen_protocol (55dd9ad) = 2026-12-04T17:10:18+08:00 < A02_production_metering (eb5bf8b) = 2026-12-04T17:26:21+08:00
+  A03_frozen_protocol (55dd9ad) = 2026-12-04T17:10:18+08:00 < A01_paused_readonly (a062230) = 2026-12-04T17:49:53+08:00
+  verdict=PASS_4_OF_4_FROZEN_IDENTICAL_AND_10_OF_10_COMMITS_VERIFIED
