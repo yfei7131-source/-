@@ -1,0 +1,77 @@
+{
+  "version": "gen21_r3_metering_preregistration_v1",
+  "owner": "A02",
+  "branch": "agy/v3-a02-metering",
+  "locked_main_baseline": "ce279d2560811275d3dceede29020d95a53fccff",
+  "historical_research_baseline": "d487f1d1a5e7c9c50b16d22563711aa1fb4defff",
+  "max_fix_regression_rounds": 2,
+  "fix_regression_rounds_used": 2,
+  "fix_regression_round_notes": [
+    "Round 1: Full 7/7 unit tests & conservation passed; CSV inspection uncovered Linux 6.18 kernel interaction where finite RLIMIT_CPU enables signal->cputimer.running=1 and degrades child CLOCK_PROCESS_CPUTIME_ID from 1 ns live reads to ~4 ms tick caching.",
+    "Round 2 (final): Disabled child RLIMIT_CPU by default (set_rlimit_cpu_backstop=False), added non-frozen child clock regression check and kernel calibration probe, and re-ran full locked suite under heavy_bench.lock."
+  ],
+  "a03_counterexample_patch_limit": 1,
+  "preserved_protocol_thresholds": {
+    "pareto_cpu_budgets_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+    "cpu_tolerance_ms": 0.20,
+    "wall_tolerance_ms": 0.50,
+    "default_max_output_bytes": 64,
+    "worker_rlimit_as_mb": 384
+  },
+  "environment_locks": {
+    "execution_fs": "/tmp/omega_v3_scratch/A02/",
+    "exclusive_lock": "/tmp/omega_v3_shared/heavy_bench.lock",
+    "single_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "locked_test_plan": {
+    "kernel_timing_calibration": {
+      "targets_ms": [0.1, 0.5, 1.0, 2.0, 4.0, 10.0],
+      "trials_per_target": 20,
+      "clocks_compared": [
+        "CLOCK_PROCESS_CPUTIME_ID",
+        "resource.getrusage(RUSAGE_SELF)",
+        "os.wait4(pid, 0) rusage (ru_utime + ru_stime)",
+        "clock_getcpuclockid(child_pid)"
+      ]
+    },
+    "parent_child_comparison": {
+      "probes": [
+        "INFINITE_CPU_4ms_cpu_20ms_wall",
+        "INFINITE_CPU_2ms_cpu_20ms_wall",
+        "SLEEP_STALL_20ms_cpu_6ms_wall",
+        "MEM_BLOWUP_20ms_cpu_20ms_wall",
+        "SIGTERM_IGNORE_BUSY_4ms_cpu_20ms_wall",
+        "GRANDCHILD_CPU_BUSY_4ms_cpu_20ms_wall",
+        "GRANDCHILD_SETSID_ESCAPE_4ms_cpu_20ms_wall",
+        "UNHANDLED_EXCEPTION_4ms_cpu_10ms_wall"
+      ],
+      "trials_per_probe": 5
+    },
+    "targeted_regression_suite": {
+      "historical_d_4ms_stress_cases": 6,
+      "b7_delayed_rejection_and_real_b7_seed42": 16,
+      "synthetic_adversarial_probes": 8,
+      "minimal_normal_solver_regression_seeds": [42],
+      "minimal_normal_categories": [
+        "B1_Unseen_Arity_1_And_3",
+        "B7_Unidentifiable_And_Adversarial",
+        "N3_New_NoSharedStructure_NegControl",
+        "N5_WP04_Adversarial_Separators"
+      ]
+    }
+  },
+  "acceptance_criteria_a02_internal": {
+    "C1_zero_conservation_error": "Global all-episode totals identically equal sum(by_category), sum(by_outcome_class), and sum(by_task_domain) to 0 ns and 0 count error.",
+    "C2_zero_fabricated_cpu": "Every record has cpu_is_estimated == False; no subprocess record uses parent cumulative RUSAGE_CHILDREN or hardcoded constants.",
+    "C3_noncoop_overrun_detection": "Non-cooperative CPU busy loops exceeding budget report strict_cpu_overrun == True with real wait4 CPU and explicit termination_latency_ms; sleep stalls report strict_wall_overrun == True and strict_cpu_overrun == False when CPU < budget.",
+    "C4_grandchild_and_sigterm_ignore_cleanup": "Zero leaked orphan/grandchild processes after episode completion; both child and grandchild CPU captured via per-PID wait4.",
+    "C5_normal_solver_output_invariance": "Wrapping unmodified OmegaLPMR2 produces 100% byte-identical outputs on normal regression suite (zero algorithm modification).",
+    "C6_honest_physical_boundary_disclosure": "If WSL2 user-space SIGKILL on tight 2ms/4ms non-cooperative loops exceeds budget + 0.20ms, report raw measurements and latency breakdown verbatim without smoothing or threshold relaxation.",
+    "C7_no_self_g4_pass": "A02 does not declare G4 PASS; handoff to A03 for independent blind adversarial verification."
+  }
+}

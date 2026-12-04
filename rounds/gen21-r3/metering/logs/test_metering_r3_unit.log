@@ -1,0 +1,8 @@
+[PASS] test_01_platform_capabilities_and_frozen_protocol (kernel=6.18.58.1-microsoft-standard-WSL2)
+[PASS] test_02_full_population_b7_inclusion_and_exact_conservation (n=9, all 9 outcome classes, global_strict_overruns=3, 0 ns drift)
+[PASS] test_03_two_tier_overrun_and_orthogonal_output_bytes (cpu_tier=2.082ms, wall_only=5.18ms/cpu=0.059ms)
+[PASS] test_04_noncoop_infinite_cpu_vs_sleep_stall_vs_sigterm_ignore (inf_cpu=4.994ms/lat=1.482ms, sleep_cpu=1.622ms/wall=7.94ms, sigterm_ign=4.702ms)
+[PASS] test_05_grandchild_and_setsid_escape_subreaper_accounting (gc_reaped=2/desc=5.883ms, setsid_esc_reaped=2/desc=5.827ms)
+[PASS] test_06_memory_limit_exception_and_anti_double_counting (mem_cpu=1.387ms, epA=11.486ms -> epB=2.469ms)
+[PASS] test_07_unmodified_r2_solver_output_invariance (9/9 byte-identical outputs, B7 included in global n=9, conserved=True)
+=== ALL 7 GEN-21-R3 METERING UNIT & ADVERSARIAL TESTS PASSED ===

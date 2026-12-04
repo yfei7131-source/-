@@ -1,0 +1,38 @@
+=== [1/4] REPRODUCING R2 G4 METERING DEFECTS (SCRATCH COPY) ===
+  D1_repro=True (R3_conserved=True) | D2_repro=True | D3_repro=True
+
+=== [2/4] WSL2 KERNEL TIMING PRECISION & QUANTIZATION CALIBRATION ===
+  load=0.1ms  | clk_tot= 0.9449ms | ru_self= 0.9320ms (diff= -14.7us) | wait4= 1.3825ms (exit_teardown=+480.8us)
+  load=0.5ms  | clk_tot= 1.3016ms | ru_self= 1.2885ms (diff= -12.8us) | wait4= 1.8225ms (exit_teardown=+525.3us)
+  load=1.0ms  | clk_tot= 1.7667ms | ru_self= 1.7525ms (diff= -14.7us) | wait4= 2.2955ms (exit_teardown=+539.6us)
+  load=2.0ms  | clk_tot= 2.7788ms | ru_self= 2.7630ms (diff= -14.7us) | wait4= 3.3255ms (exit_teardown=+535.1us)
+  load=4.0ms  | clk_tot= 5.3641ms | ru_self= 5.3395ms (diff= -16.0us) | wait4= 5.9865ms (exit_teardown=+583.3us)
+  load=10.0ms | clk_tot=10.9824ms | ru_self=10.9475ms (diff= -23.7us) | wait4=11.6510ms (exit_teardown=+606.3us)
+  Cross-CPU vs Same-CPU 4ms INFINITE_CPU watchdog:
+    cross_cpu_smp      | wait4_med=7.099ms max=7.451ms over_med=3.099ms term_lat_med=0.766ms parent_mon=2.275ms
+    same_cpu_affinity  | wait4_med=4.653ms max=4.796ms over_med=0.653ms term_lat_med=0.745ms parent_mon=1.423ms
+
+=== [3/4] PARENT-CHILD REAL ACCOUNTING COMPARISON (8 PROBES x 5 TRIALS) ===
+  INFINITE_CPU_4ms_cpu_20ms_wall               | wait4_med= 4.574ms over_med=0.574ms lat=0.767ms pmon=1.440ms | sc_over=5/5 sw_over=0/5
+  INFINITE_CPU_2ms_cpu_20ms_wall               | wait4_med= 2.604ms over_med=0.604ms lat=0.713ms pmon=1.331ms | sc_over=5/5 sw_over=0/5
+  SLEEP_STALL_20ms_cpu_6ms_wall                | wait4_med= 1.231ms over_med=0.000ms lat=0.676ms pmon=1.665ms | sc_over=0/5 sw_over=5/5
+  MEM_BLOWUP_20ms_cpu_20ms_wall                | wait4_med= 1.277ms over_med=0.000ms lat=0.000ms pmon=0.804ms | sc_over=0/5 sw_over=0/5
+  SIGTERM_IGNORE_BUSY_4ms_cpu_20ms_wall        | wait4_med= 4.687ms over_med=0.687ms lat=0.764ms pmon=1.410ms | sc_over=5/5 sw_over=0/5
+  GRANDCHILD_CPU_BUSY_4ms_cpu_20ms_wall        | wait4_med= 5.747ms over_med=1.747ms lat=1.468ms pmon=1.563ms | sc_over=5/5 sw_over=0/5
+  GRANDCHILD_SETSID_ESCAPE_4ms_cpu_20ms_wall   | wait4_med= 6.165ms over_med=2.165ms lat=1.367ms pmon=1.569ms | sc_over=5/5 sw_over=0/5
+  UNHANDLED_EXCEPTION_4ms_cpu_10ms_wall        | wait4_med= 2.375ms over_med=0.000ms lat=0.000ms pmon=1.293ms | sc_over=0/5 sw_over=0/5
+
+=== [4/4] STEP 3 TARGETED LOCKED REGRESSION SUITE ===
+  Global all episodes: n=87 | tot_cpu=182.24ms | strict_cpu_over=9 tol_cpu_over=9 max_cpu_over=4.1430ms | strict_wall_over=1 | kills=9 excs=2 | conserved=True
+  Normal solver invariance: 51/51 (all_identical=True)
+  By-category summary:
+    B1_Unseen_Arity_1_And_3                | n=15 cpu= 34.607ms sc_over= 0 tc_over= 0 max_ov= 0.000ms sw_over= 0 kills= 0 excs= 0
+    B7_Delayed_Rejection_Counterexample    | n= 1 cpu=  2.506ms sc_over= 1 tc_over= 1 max_ov= 1.506ms sw_over= 0 kills= 0 excs= 0
+    B7_Unidentifiable_And_Adversarial      | n=15 cpu= 13.999ms sc_over= 0 tc_over= 0 max_ov= 0.000ms sw_over= 0 kills= 0 excs= 0
+    D_4ms_Stress_InProcess                 | n= 6 cpu= 13.696ms sc_over= 0 tc_over= 0 max_ov= 0.000ms sw_over= 0 kills= 0 excs= 0
+    D_4ms_Stress_Subprocess                | n= 6 cpu= 22.572ms sc_over= 3 tc_over= 3 max_ov= 0.814ms sw_over= 0 kills= 3 excs= 0
+    N3_New_NoSharedStructure_NegControl    | n=12 cpu= 55.517ms sc_over= 0 tc_over= 0 max_ov= 0.000ms sw_over= 0 kills= 0 excs= 0
+    N5_WP04_Adversarial_Separators         | n=24 cpu=  7.838ms sc_over= 0 tc_over= 0 max_ov= 0.000ms sw_over= 0 kills= 0 excs= 0
+    Synthetic_Adversarial_Probes           | n= 8 cpu= 31.509ms sc_over= 5 tc_over= 5 max_ov= 4.143ms sw_over= 1 kills= 6 excs= 2
+
+=== ALL METERING R3 VERIFICATION PARTS COMPLETE IN 1.39s ===
