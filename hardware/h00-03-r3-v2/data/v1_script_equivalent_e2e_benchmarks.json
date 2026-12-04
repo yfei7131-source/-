@@ -1,0 +1,114 @@
+{
+  "status": "MEASURED_AFTER_G1_G2_G3_PASS",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu_count_logical": 12,
+    "note": "Measured inside 2-vCPU KVM container; standalone host multi-core scaling and physical energy remain subject to independent host audit."
+  },
+  "workload_bytes": {
+    "train_bytes": 5616,
+    "eval_bytes": 1280,
+    "repeats": 5
+  },
+  "stages": {
+    "train": {
+      "py_runs_ms": [
+        144.9951,
+        152.6862,
+        145.0599,
+        144.7215,
+        147.2864
+      ],
+      "cpp_runs_ms": [
+        8.1717,
+        8.0387,
+        7.6267,
+        7.5421,
+        7.5095
+      ],
+      "py_median_ms": 145.0599,
+      "cpp_median_ms": 7.6267,
+      "median_speedup_x": 19.02
+    },
+    "frozen_linear_eval": {
+      "py_runs_ms": [
+        26.1182,
+        28.4429,
+        25.9632,
+        27.862,
+        27.7954
+      ],
+      "cpp_runs_ms": [
+        1.4725,
+        1.4253,
+        1.4551,
+        1.4232,
+        1.4269
+      ],
+      "py_median_ms": 27.7954,
+      "cpp_median_ms": 1.4269,
+      "median_speedup_x": 19.4792
+    },
+    "frozen_coherent_eval": {
+      "py_runs_ms": [
+        47.8907,
+        49.5264,
+        48.1477,
+        47.7366,
+        48.2009
+      ],
+      "cpp_runs_ms": [
+        2.2222,
+        2.233,
+        2.2322,
+        2.6922,
+        2.1947
+      ],
+      "py_median_ms": 48.1477,
+      "cpp_median_ms": 2.2322,
+      "median_speedup_x": 21.5701
+    },
+    "online_coherent_eval": {
+      "py_runs_ms": [
+        65.3509,
+        66.1026,
+        64.2816,
+        64.4367,
+        65.0685
+      ],
+      "cpp_runs_ms": [
+        3.1465,
+        3.0909,
+        3.3161,
+        3.0819,
+        3.1531
+      ],
+      "py_median_ms": 65.0685,
+      "cpp_median_ms": 3.1465,
+      "median_speedup_x": 20.6797
+    },
+    "autoregressive_generate_32b": {
+      "py_runs_ms": [
+        0.5477,
+        0.5586,
+        0.5287,
+        1.1167,
+        0.5495
+      ],
+      "cpp_runs_ms": [
+        0.0604,
+        0.0717,
+        0.0638,
+        0.0959,
+        0.0536
+      ],
+      "py_median_ms": 0.5495,
+      "cpp_median_ms": 0.0638,
+      "median_speedup_x": 8.6089
+    }
+  },
+  "rss_kb": 119208.0,
+  "energy_status": "能耗尚未实测 (No physical RAPL/power meter in sandbox CPU environment)"
+}

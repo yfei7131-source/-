@@ -1,0 +1,153 @@
+{
+  "status": "EXECUTED_AGAINST_VERIFIED_ORIGINAL_GEN18",
+  "semantic_equivalence_pass": true,
+  "original_module_file": "/tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py",
+  "sha256_lock_report": {
+    "gen18_root": "/tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18",
+    "expected_commit": "a6b6a05ce21036cdc5abbfcab28ec6f772b92a5b",
+    "files": {
+      "src/omega_uqm_gen18.py": {
+        "exists": true,
+        "expected_sha256": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+        "actual_sha256": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+        "match": true
+      },
+      "src/resource_guard_gen18.py": {
+        "exists": true,
+        "expected_sha256": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+        "actual_sha256": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+        "match": true
+      }
+    },
+    "verified": true,
+    "status": "VERIFIED_ORIGINAL_GEN18"
+  },
+  "fp64_tolerances": {
+    "step_prob_abs_tol": 1e-11,
+    "bpc_abs_tol": 1e-10,
+    "alpha_abs_tol": 1e-11,
+    "dist_l1_tol": 1e-10,
+    "low_tail_rel_tol": 1e-08
+  },
+  "mode_step_equivalence": [
+    {
+      "online": false,
+      "coherent_mix": false,
+      "steps_checked": 320,
+      "py_bpc": 1.7582124548140186,
+      "cpp_bpc": 1.7582124548140186,
+      "bpc_abs_diff": 0.0,
+      "max_step_prob_diff": 1.1102230246251565e-16,
+      "max_step_alpha_diff": 4.163336342344337e-17,
+      "first_divergence": null,
+      "pass": true
+    },
+    {
+      "online": false,
+      "coherent_mix": true,
+      "steps_checked": 320,
+      "py_bpc": 1.723213027862886,
+      "cpp_bpc": 1.7232130278628859,
+      "bpc_abs_diff": 2.220446049250313e-16,
+      "max_step_prob_diff": 6.217248937900877e-15,
+      "max_step_alpha_diff": 4.163336342344337e-17,
+      "first_divergence": null,
+      "pass": true
+    },
+    {
+      "online": true,
+      "coherent_mix": false,
+      "steps_checked": 320,
+      "py_bpc": 1.6987255542060695,
+      "cpp_bpc": 1.6987255542060695,
+      "bpc_abs_diff": 0.0,
+      "max_step_prob_diff": 3.3306690738754696e-16,
+      "max_step_alpha_diff": 5.551115123125783e-16,
+      "first_divergence": null,
+      "pass": true
+    },
+    {
+      "online": true,
+      "coherent_mix": true,
+      "steps_checked": 320,
+      "py_bpc": 1.665694069582114,
+      "cpp_bpc": 1.6656940695821139,
+      "bpc_abs_diff": 2.220446049250313e-16,
+      "max_step_prob_diff": 7.327471962526033e-15,
+      "max_step_alpha_diff": 7.771561172376096e-16,
+      "first_divergence": null,
+      "pass": true
+    }
+  ],
+  "dist_and_checkpoint_audit": [
+    {
+      "coherent_mix": false,
+      "max_dist_l1": 6.7612473779454785e-15,
+      "max_low_tail_rel_err": 3.3061403265438253e-15,
+      "checkpoint_reload_l1": 0.0,
+      "pass": true
+    },
+    {
+      "coherent_mix": true,
+      "max_dist_l1": 5.989552929151765e-15,
+      "max_low_tail_rel_err": 3.3061403265438253e-15,
+      "checkpoint_reload_l1": 0.0,
+      "pass": true
+    }
+  ],
+  "case_suites": {
+    "OOD_1_1Hop": {
+      "total": 125,
+      "py_cpp_exact_match": 125,
+      "py_accuracy": 1.0,
+      "cpp_accuracy": 1.0
+    },
+    "OOD_2_6Hop": {
+      "total": 125,
+      "py_cpp_exact_match": 125,
+      "py_accuracy": 1.0,
+      "cpp_accuracy": 1.0
+    },
+    "OOD_3_LongCopy_CASM": {
+      "total": 125,
+      "py_cpp_exact_match": 125,
+      "py_accuracy": 1.0,
+      "cpp_accuracy": 1.0
+    },
+    "OOD_7_Ambiguity_Abstain": {
+      "total": 125,
+      "py_cpp_exact_match": 125,
+      "py_accuracy": 1.0,
+      "cpp_accuracy": 1.0
+    },
+    "T5_3Hop_MultiStep": {
+      "total": 125,
+      "py_cpp_exact_match": 125,
+      "py_accuracy": 1.0,
+      "cpp_accuracy": 1.0
+    },
+    "OOD_6_Mod11_Historical20": {
+      "total": 20,
+      "py_cpp_exact_match": 20,
+      "py_accuracy": 0.1,
+      "cpp_accuracy": 0.1
+    },
+    "Blind_40_Independent": {
+      "total": 40,
+      "py_cpp_exact_match": 40,
+      "py_accuracy": 1.0,
+      "cpp_accuracy": 1.0
+    }
+  },
+  "benchmarks": {
+    "status": "MEASURED_UNDER_VERIFIED_EQUIVALENCE",
+    "repeats": 5,
+    "train_speedup_x": 18.50078115155455,
+    "frozen_linear_speedup_x": 15.978534058624653,
+    "frozen_coherent_speedup_x": 20.213383283972433,
+    "online_coherent_speedup_x": 20.3428865886134,
+    "generate_speedup_x": 4.055863433204441,
+    "rss_kb": 48836.0
+  },
+  "energy_status": "能耗尚未实测 (No physical RAPL/power meter in sandbox CPU environment)"
+}

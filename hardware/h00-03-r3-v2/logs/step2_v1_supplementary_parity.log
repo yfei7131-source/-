@@ -1,0 +1,8 @@
+[PASS] Locked Gen-18 module loaded: /tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py
+[PASS] Locked C++ shared library loaded: /tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/src/libomega_engine_v2_r2.so (SHA256=31bf19f67c7c5a10e8a94b8e6b36e090ed30e1c742a66d9210f6e0e93bd4fc60)
+[PASS] Exported 1,280 step-by-step state trajectories to state_trajectories_r3_320x4.csv
+[PASS] Exported bilingual 21,032-step & LRU/CASM stress summary
+[PASS] Exported 16 full 256-dim probability vector comparisons
+[PASS] Exported 685x2 (1,370) discrete rollout parity records
+[PASS] Exported verified-equivalence E2E benchmark arrays
+Summary: ALL H00-03-R3-V1 SUPPLEMENTARY CHECKS PASSED (0 divergences).

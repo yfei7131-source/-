@@ -1,0 +1,5 @@
+[G1-LOCK] omega_uqm_gen18.__file__ = /tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py
+[G1-LOCK] libomega_engine_v2_r2.so = /tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/src/libomega_engine_v2_r2.so (SHA256=31bf19f67c7c5a10e8a94b8e6b36e090ed30e1c742a66d9210f6e0e93bd4fc60)
+[G1-LOCK] locked common corpus root = /tmp/omega_v3_scratch/A04/locked_common_snapshot
+[STEP2-1370] pass=True rollouts=1370/1370 gen_steps_mech_slot_exact=13618/13618 max_step_alpha_diff=0.000e+00 wall=2.57s
+[PASS] H00-03-R3-V2 full 1,370 rollout export & exclusive benchmark finished cleanly.

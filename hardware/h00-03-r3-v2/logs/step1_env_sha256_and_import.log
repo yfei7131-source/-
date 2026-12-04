@@ -1,0 +1,87 @@
+=== TIMESTAMP (UTC) ===
+2026-12-04T09:05:52Z
+=== ENVIRONMENT ===
+Linux Admin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION="24.04.5 LTS (Noble Numbat)"
+CPU(s):                                  12
+Model name:                              Intel(R) Core(TM) 5 210H
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+NUMA node0 CPU(s):                       0-11
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       690Mi       6.3Gi       4.1Mi       869Mi       6.9Gi
+Swap:          2.0Gi          0B       2.0Gi
+/usr/bin/g++
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+GNU Make 4.3
+Built for x86_64-pc-linux-gnu
+/home/zyd/miniforge3/envs/omega-rd/bin/python3
+Python 3.11.2
+numpy: 2.1.3 /home/zyd/miniforge3/envs/omega-rd/lib/python3.11/site-packages/numpy/__init__.py
+=== SINGLE-THREAD DETERMINISTIC ENV ===
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+=== GIT WORKSPACE BASELINE ===
+/mnt/d/ai新架构及算力硬件开发/OMEGA_A04
+agy/v3-a04-oracle
+ce279d2560811275d3dceede29020d95a53fccff
+=== MIRROR GEN-18 ORACLE SHA256 ===
+rounds/gen18/src/omega_uqm_gen18.py: OK
+rounds/gen18/src/resource_guard_gen18.py: OK
+=== MIRROR RESEARCH-SUPPORT SHA256 ===
+research-support/OMEGA_LOCKED_ORIGINAL_SOURCES.zip: OK
+research-support/OMEGA_GEMINI_COMMON_INPUTS.zip: OK
+=== LOCKED COMMON CORPUS SNAPSHOT SHA256 ===
+rounds/gen18/src/omega_uqm_gen18.py: OK
+rounds/gen18/src/resource_guard_gen18.py: OK
+rounds/gen20/src/omega_lpm_gen20.py: OK
+rounds/gen20/src/preregistered_blind_suite_gen20.py: OK
+rounds/gen20/src/resource_guard_gen20.py: OK
+PROJECT_STATUS.md: OK
+ROADMAP.md: OK
+audits/2026-12-04-gen21-r1-h00-03-r3/REVIEW.md: OK
+=== MIRROR R3 SHA256SUMS (17/17) ===
+Makefile: OK
+REPRODUCE.md: OK
+STATE.md: OK
+WP01_COMPILE_AND_SECURITY_CLOSURE_R3.md: OK
+data/original_gen18_parity_report.json: OK
+diffs/wp01_compile_and_security_fix.patch: OK
+include/omega_engine_abi_v2_r2.h: OK
+logs/asan_ubsan_security.log: OK
+logs/build_gcc12_strict.log: OK
+logs/tests_h00_03_r3.log: OK
+logs/verify_original_gen18.log: OK
+requirements.txt: OK
+src/omega_engine_v2_r2.cpp: OK
+src/run_all.py: OK
+src/verify_against_original_gen18.py: OK
+tests/test_ckpt_security_asan.cpp: OK
+tests/test_h00_03_r3_suite.py: OK
+=== MIRROR V1 SHA256SUMS (16/16) ===
+ORACLE_VALIDATION.md: OK
+STATE.md: OK
+data/discrete_outputs_685x2.json: OK
+data/equivalent_e2e_benchmarks.json: OK
+data/original_gen18_parity_report.json: OK
+data/probability_vectors_256d.json: OK
+data/state_trajectories_bilingual_summary.json: OK
+data/state_trajectories_r3_320x4.csv: OK
+logs/exit_codes.json: OK
+logs/step1_sha256_and_env.log: OK
+logs/step2_make_and_g3_regression.log: OK
+logs/step2_run_all_strict.log: OK
+logs/step2_verify_original_gen18_strict.log: OK
+logs/step3_v1_supplementary_parity.log: OK
+tests/repro_minimal_first_divergence_probe.py: OK
+tests/test_h00_03_r3_v1_oracle_parity.py: OK
+=== REAL PYTHON IMPORT PATH CHECK ===
+omega_uqm_gen18.__file__ = /tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py
+omega_uqm_gen18 sha256   = 78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639
+resource_guard_gen18.__file__ = /tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/resource_guard_gen18.py
+resource_guard_gen18 sha256   = 6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db

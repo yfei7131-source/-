@@ -1,0 +1,17 @@
+prompt_id,coherent_mix,active_mech,slot_key,h_ptr,py_alpha,cpp_alpha,abs_alpha_diff,py_ambig,cpp_ambig,py_argmax_byte,cpp_argmax_byte,dist_l1_diff,dist_max_abs_diff,low_tail_count_lt_1e_4,low_tail_max_rel_err,checkpoint_reload_l1_diff
+p1_role_and_ppmd_code,False,none,,8,0,0,0.000e+00,False,False,98,98,3.270e-15,2.998e-15,206,3.229e-15,0.000e+00
+p2_casm_span_copy,False,casm_span,sb:53543a,0.434222460937,0.9999999847700205,0.9999999847700205,0.000e+00,False,False,112,112,6.182e-15,5.995e-15,0,0.000e+00,0.000e+00
+p3_atq_graph_hop,False,atq_graph,atq,0.434222460937,0.99929104032660176,0.99929104032660176,0.000e+00,False,False,79,79,6.761e-15,6.550e-15,0,0.000e+00,0.000e+00
+p4_atq_ambiguity_abstain,False,none,,8,0,0,0.000e+00,True,True,0,0,0.000e+00,0.000e+00,0,0.000e+00,0.000e+00
+p5_oov_unseen_tail,False,none,,8,0,0,0.000e+00,False,False,32,32,3.269e-15,3.469e-16,206,3.306e-15,0.000e+00
+p6_casm_terminator,False,casm_span,sb:53543a,0.434222460937,0.9999999847700205,0.9999999847700205,0.000e+00,False,False,10,10,8.468e-15,8.216e-15,0,0.000e+00,0.000e+00
+p7_exact_suffix_anchor,False,atq_graph,atq,0.434222460937,0.99937646823371296,0.99937646823371296,0.000e+00,False,False,52,52,2.155e-18,2.439e-19,0,0.000e+00,0.000e+00
+p8_utf8_and_nul_prefix,False,none,,8,0,0,0.000e+00,False,False,84,84,5.311e-15,1.332e-15,206,5.270e-15,0.000e+00
+p1_role_and_ppmd_code,True,none,,8,0,0,0.000e+00,False,False,98,98,3.270e-15,2.998e-15,206,3.229e-15,0.000e+00
+p2_casm_span_copy,True,casm_span,sb:53543a,0.434222460937,0.9999999847700205,0.9999999847700205,0.000e+00,False,False,112,112,5.380e-15,5.218e-15,0,0.000e+00,0.000e+00
+p3_atq_graph_hop,True,atq_graph,atq,0.434222460937,0.99929104032660176,0.99929104032660176,0.000e+00,False,False,79,79,5.990e-15,5.773e-15,0,0.000e+00,0.000e+00
+p4_atq_ambiguity_abstain,True,none,,8,0,0,0.000e+00,True,True,0,0,0.000e+00,0.000e+00,0,0.000e+00,0.000e+00
+p5_oov_unseen_tail,True,none,,8,0,0,0.000e+00,False,False,32,32,3.269e-15,3.469e-16,206,3.306e-15,0.000e+00
+p6_casm_terminator,True,casm_span,sb:53543a,0.434222460937,0.9999999847700205,0.9999999847700205,0.000e+00,False,False,10,10,6.862e-15,6.661e-15,0,0.000e+00,0.000e+00
+p7_exact_suffix_anchor,True,atq_graph,atq,0.434222460937,0.99937646823371296,0.99937646823371296,0.000e+00,False,False,52,52,4.135e-15,3.997e-15,0,0.000e+00,0.000e+00
+p8_utf8_and_nul_prefix,True,none,,8,0,0,0.000e+00,False,False,84,84,5.311e-15,1.332e-15,206,5.270e-15,0.000e+00

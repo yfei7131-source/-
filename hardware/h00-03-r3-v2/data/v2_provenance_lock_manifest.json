@@ -1,0 +1,87 @@
+{
+  "omega_uqm_gen18_file": "/tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py",
+  "compiled_so_path": "/tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/src/libomega_engine_v2_r2.so",
+  "compiled_so_sha256": "31bf19f67c7c5a10e8a94b8e6b36e090ed30e1c742a66d9210f6e0e93bd4fc60",
+  "gxx_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "python_version": "3.11.2",
+  "numpy_version": "2.1.3",
+  "verified_fingerprints": [
+    {
+      "category": "gen18_oracle",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py",
+      "expected": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+      "actual": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+      "match": true
+    },
+    {
+      "category": "gen18_oracle",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/resource_guard_gen18.py",
+      "expected": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+      "actual": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+      "match": true
+    },
+    {
+      "category": "locked_common_corpus",
+      "path": "/tmp/omega_v3_scratch/A04/locked_common_snapshot/PROJECT_STATUS.md",
+      "expected": "e02ef0785729d9315882457b5c551783abddcc13eb6ad4b885fedcf729ee3138",
+      "actual": "e02ef0785729d9315882457b5c551783abddcc13eb6ad4b885fedcf729ee3138",
+      "match": true
+    },
+    {
+      "category": "locked_common_corpus",
+      "path": "/tmp/omega_v3_scratch/A04/locked_common_snapshot/ROADMAP.md",
+      "expected": "446fc62bdb6a382eed9b50f9334d1147fb37afc08e747ae16a2fc5face38925c",
+      "actual": "446fc62bdb6a382eed9b50f9334d1147fb37afc08e747ae16a2fc5face38925c",
+      "match": true
+    },
+    {
+      "category": "locked_common_corpus",
+      "path": "/tmp/omega_v3_scratch/A04/locked_common_snapshot/audits/2026-12-04-gen21-r1-h00-03-r3/REVIEW.md",
+      "expected": "1f1ddf1f55b5e7d1be09d129d97dc5e1971c2aae065563ba0394cc00f47ee371",
+      "actual": "1f1ddf1f55b5e7d1be09d129d97dc5e1971c2aae065563ba0394cc00f47ee371",
+      "match": true
+    },
+    {
+      "category": "r3_source",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/Makefile",
+      "expected": "8afa11812ca4363473d4866339e545d69f5e8b18a5b03179fac7e79c7cc12024",
+      "actual": "8afa11812ca4363473d4866339e545d69f5e8b18a5b03179fac7e79c7cc12024",
+      "match": true
+    },
+    {
+      "category": "r3_source",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/src/omega_engine_v2_r2.cpp",
+      "expected": "cbf10b5402f7891b72ffd031f7e237e51512289fdeb76edd8eefc3ee2dd24649",
+      "actual": "cbf10b5402f7891b72ffd031f7e237e51512289fdeb76edd8eefc3ee2dd24649",
+      "match": true
+    },
+    {
+      "category": "r3_source",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/include/omega_engine_abi_v2_r2.h",
+      "expected": "9f4cf4ee96ed0ecd4b3d3be94dcc3a0fbe0ffc032e12733923de4ca22af22592",
+      "actual": "9f4cf4ee96ed0ecd4b3d3be94dcc3a0fbe0ffc032e12733923de4ca22af22592",
+      "match": true
+    },
+    {
+      "category": "r3_source",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/src/verify_against_original_gen18.py",
+      "expected": "2bbc8b7521b99114f4dbcaf09422e7f8583c83741a09bfe58694745eb7538ee6",
+      "actual": "2bbc8b7521b99114f4dbcaf09422e7f8583c83741a09bfe58694745eb7538ee6",
+      "match": true
+    },
+    {
+      "category": "r3_source",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/src/run_all.py",
+      "expected": "545fd23ce2848820eab4ecd872784e21ba6176c17af588319308b1ea920e3f77",
+      "actual": "545fd23ce2848820eab4ecd872784e21ba6176c17af588319308b1ea920e3f77",
+      "match": true
+    },
+    {
+      "category": "r3_source",
+      "path": "/tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/WP01_COMPILE_AND_SECURITY_CLOSURE_R3.md",
+      "expected": "c435e7218001f52cf92cbac6d6a513cadbe4351182cb8333c75afb88740ca568",
+      "actual": "c435e7218001f52cf92cbac6d6a513cadbe4351182cb8333c75afb88740ca568",
+      "match": true
+    }
+  ]
+}

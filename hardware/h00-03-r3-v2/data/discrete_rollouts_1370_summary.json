@@ -1,0 +1,217 @@
+{
+  "total_rollouts": 1370,
+  "py_cpp_exact_output_matches": 1370,
+  "total_generation_steps_checked": 13618,
+  "py_cpp_exact_mech_slot_steps": 13618,
+  "global_max_step_alpha_diff": 0.0,
+  "first_divergence": null,
+  "pass": true,
+  "modes": {
+    "linear": {
+      "OOD_1_1Hop": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 500,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "atq_graph": 500
+        }
+      },
+      "OOD_2_6Hop": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 2875,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "atq_graph": 2875
+        }
+      },
+      "OOD_3_LongCopy_CASM": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 1424,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "casm_span": 1424
+        }
+      },
+      "OOD_7_Ambiguity_Abstain": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 125,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "none": 125
+        }
+      },
+      "T5_3Hop_MultiStep": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 1375,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "atq_graph": 1375
+        }
+      },
+      "OOD_6_Mod11_Historical20": {
+        "total_cases": 20,
+        "py_cpp_exact_output_match": 20,
+        "py_cpp_mech_slot_exact_cases": 20,
+        "total_gen_steps_checked": 40,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 0.1,
+        "cpp_accuracy": 0.1,
+        "py_correct_count": 2,
+        "cpp_correct_count": 2,
+        "mechanism_step_counts": {
+          "role_trans": 37,
+          "casm_span": 2,
+          "none": 1
+        }
+      },
+      "Blind_40_Independent": {
+        "total_cases": 40,
+        "py_cpp_exact_output_match": 40,
+        "py_cpp_mech_slot_exact_cases": 40,
+        "total_gen_steps_checked": 470,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 40,
+        "cpp_correct_count": 40,
+        "mechanism_step_counts": {
+          "casm_span": 250,
+          "atq_graph": 220
+        }
+      }
+    },
+    "coherent": {
+      "OOD_1_1Hop": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 500,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "atq_graph": 500
+        }
+      },
+      "OOD_2_6Hop": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 2875,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "atq_graph": 2875
+        }
+      },
+      "OOD_3_LongCopy_CASM": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 1424,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "casm_span": 1424
+        }
+      },
+      "OOD_7_Ambiguity_Abstain": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 125,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "none": 125
+        }
+      },
+      "T5_3Hop_MultiStep": {
+        "total_cases": 125,
+        "py_cpp_exact_output_match": 125,
+        "py_cpp_mech_slot_exact_cases": 125,
+        "total_gen_steps_checked": 1375,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 125,
+        "cpp_correct_count": 125,
+        "mechanism_step_counts": {
+          "atq_graph": 1375
+        }
+      },
+      "OOD_6_Mod11_Historical20": {
+        "total_cases": 20,
+        "py_cpp_exact_output_match": 20,
+        "py_cpp_mech_slot_exact_cases": 20,
+        "total_gen_steps_checked": 40,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 0.1,
+        "cpp_accuracy": 0.1,
+        "py_correct_count": 2,
+        "cpp_correct_count": 2,
+        "mechanism_step_counts": {
+          "role_trans": 37,
+          "casm_span": 2,
+          "none": 1
+        }
+      },
+      "Blind_40_Independent": {
+        "total_cases": 40,
+        "py_cpp_exact_output_match": 40,
+        "py_cpp_mech_slot_exact_cases": 40,
+        "total_gen_steps_checked": 470,
+        "max_step_alpha_diff": 0.0,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "py_correct_count": 40,
+        "cpp_correct_count": 40,
+        "mechanism_step_counts": {
+          "casm_span": 250,
+          "atq_graph": 220
+        }
+      }
+    }
+  }
+}

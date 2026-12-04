@@ -1,0 +1,1021 @@
+{
+  "total_cases_per_mode": 685,
+  "modes": {
+    "linear": {
+      "OOD_1_1Hop": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "qg3h>bPx7;aJmr>SB5Z;Q:qg3h>",
+            "target": "bPx7",
+            "py_output": "bPx7",
+            "cpp_output": "bPx7",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "v0yO>nVfM;8vmu>sPDi;Q:v0yO>",
+            "target": "nVfM",
+            "py_output": "nVfM",
+            "cpp_output": "nVfM",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "lCZh>QNdl;zOG7>HnjR;Q:lCZh>",
+            "target": "QNdl",
+            "py_output": "QNdl",
+            "cpp_output": "QNdl",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "zXOk>Xwvy;kQh1>vXNF;Q:zXOk>",
+            "target": "Xwvy",
+            "py_output": "Xwvy",
+            "cpp_output": "Xwvy",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "3s4h>Orkh;8MdW>Kpqo;Q:3s4h>",
+            "target": "Orkh",
+            "py_output": "Orkh",
+            "cpp_output": "Orkh",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_2_6Hop": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "ad2>s8m;s8m>upf;upf>quS;quS>5Gs;5Gs>8Zx;8Zx>8Lx;Q:ad2>",
+            "target": "s8m>upf>quS>5Gs>8Zx>8Lx",
+            "py_output": "s8m>upf>quS>5Gs>8Zx>8Lx",
+            "cpp_output": "s8m>upf>quS>5Gs>8Zx>8Lx",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "M0V>LiH;LiH>aCK;aCK>fqi;fqi>OeO;OeO>C08;C08>ey6;Q:M0V>",
+            "target": "LiH>aCK>fqi>OeO>C08>ey6",
+            "py_output": "LiH>aCK>fqi>OeO>C08>ey6",
+            "cpp_output": "LiH>aCK>fqi>OeO>C08>ey6",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "H2J>C5c;C5c>bIT;bIT>Hvi;Hvi>q6k;q6k>Dsw;Dsw>we7;Q:H2J>",
+            "target": "C5c>bIT>Hvi>q6k>Dsw>we7",
+            "py_output": "C5c>bIT>Hvi>q6k>Dsw>we7",
+            "cpp_output": "C5c>bIT>Hvi>q6k>Dsw>we7",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "Rfm>2Wi;2Wi>V42;V42>eWm;eWm>0CH;0CH>yds;yds>IJS;Q:Rfm>",
+            "target": "2Wi>V42>eWm>0CH>yds>IJS",
+            "py_output": "2Wi>V42>eWm>0CH>yds>IJS",
+            "cpp_output": "2Wi>V42>eWm>0CH>yds>IJS",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "J09>DWC;DWC>jQR;jQR>KnX;KnX>Tii;Tii>ziF;ziF>yeD;Q:J09>",
+            "target": "DWC>jQR>KnX>Tii>ziF>yeD",
+            "py_output": "DWC>jQR>KnX>Tii>ziF>yeD",
+            "cpp_output": "DWC>jQR>KnX>Tii>ziF>yeD",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_3_LongCopy_CASM": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "SRC:lJim1;d0=R6HGRrC7sH;d1=NZ0HPIY5iN;d2=lsqC66UgFP;d3=CSeIlZF7O1;d4=eG3hVHnWp0;d5=iqyFLy0TJf;d6=whqWLoqqly;d7=rzBoQ7n10R;d8=jw2rCXHV9L;d9=dypcpRTRyg;d10=LWPyNCLwgs;d11=c2xlQ8aRQ5;d12=DhX6f3dAzT;d13=ZvTxmhjQxb;d14=EEju6MtsD4;d15=zeN3vjpPhI;DST:",
+            "target": "lJim1",
+            "py_output": "lJim1",
+            "cpp_output": "lJim1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "SRC:1jT0xN;d0=Bxy5HsSl5Q;d1=4tbD8Fmqho;d2=ppLhlIcL9a;d3=BpQxzkiprV;d4=wpkgDMmWII;d5=SsBkjYhLd2;d6=NWM5RmMWfx;d7=qj4PGH5anw;d8=nwnacIb8do;d9=8pGrUCc7Re;d10=BQUUi5bB0z;d11=MAxuOvA6JH;d12=oOVqa9cVzA;d13=7A2R0g0sYc;d14=ru84UFExZQ;d15=xYUgFt2KU2;DST:",
+            "target": "1jT0xN",
+            "py_output": "1jT0xN",
+            "cpp_output": "1jT0xN",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "SRC:nMwTpL;d0=Lhn7F8Fdnt;d1=VxZBwgfcT5;d2=mogmAcaorR;d3=34F6f6rh6X;d4=BCgHsWymdS;d5=z0IV8gp2iy;d6=kahzEvNO05;d7=2AUAP1EDIU;d8=O2oXjZvDEq;d9=n8vzcxBig4;d10=SajpfST1Lv;d11=OUE6nxVGKJ;d12=UBSf2r74NS;d13=nPFTZSMQAg;d14=10QA6h5N9T;d15=8ISVJMLEIZ;DST:",
+            "target": "nMwTpL",
+            "py_output": "nMwTpL",
+            "cpp_output": "nMwTpL",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "SRC:P6wQz97hdZG;d0=GLHVQ84pzu;d1=LGZFCTCLfb;d2=M206zQWDxO;d3=fZc2binu0k;d4=WxLEo1r5MF;d5=bladBFCFnn;d6=XwyGxSJ6Q2;d7=Bx3TDHMcGa;d8=Sg9JciAVL2;d9=nkxjNhjw20;d10=AXfwubCAVB;d11=eKJr9PzV0M;d12=U8CUVFymUy;d13=bjuBOAJpxm;d14=9EOuragI5k;d15=XxLYGHSV7P;DST:",
+            "target": "P6wQz97hdZG",
+            "py_output": "P6wQz97hdZG",
+            "cpp_output": "P6wQz97hdZG",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "SRC:xa1C2i;d0=7xPMQFa5tq;d1=L0W6QwpnDh;d2=6USHTDLSSi;d3=GqrlRtDIGR;d4=Pd6m6t1aLc;d5=9QgTMgkgeg;d6=uRoIocZXFQ;d7=LVqq4UMtYn;d8=5eET0a8byu;d9=2f9sKJN35O;d10=a8edZ2R93V;d11=XmMx0tJ5jk;d12=L9CHQgU1Ct;d13=ltt1aoH7Y1;d14=Jp2H3tAHVs;d15=gZXoo5hcb0;DST:",
+            "target": "xa1C2i",
+            "py_output": "xa1C2i",
+            "cpp_output": "xa1C2i",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_7_Ambiguity_Abstain": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "f3Ng>CfRs;f3Ng>BRhe;Q:f3Ng>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "Zyip>0Amh;Zyip>eeKf;Q:Zyip>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "JHRA>y0KN;JHRA>Cc1R;Q:JHRA>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "exX6>QbTs;exX6>txfV;Q:exX6>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "Rr8I>k8qH;Rr8I>gv1C;Q:Rr8I>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "T5_3Hop_MultiStep": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "j06>dN4;dN4>U4J;U4J>CWr;5il>jyZ;Q:j06>",
+            "target": "dN4>U4J>CWr",
+            "py_output": "dN4>U4J>CWr",
+            "cpp_output": "dN4>U4J>CWr",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "UaW>cay;cay>0P7;0P7>mxH;rEw>FRT;Q:UaW>",
+            "target": "cay>0P7>mxH",
+            "py_output": "cay>0P7>mxH",
+            "cpp_output": "cay>0P7>mxH",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "IXP>LV5;LV5>RE7;RE7>YYh;TJm>n5p;Q:IXP>",
+            "target": "LV5>RE7>YYh",
+            "py_output": "LV5>RE7>YYh",
+            "cpp_output": "LV5>RE7>YYh",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "tM4>OpE;OpE>cWU;cWU>GUR;Jpo>PbP;Q:tM4>",
+            "target": "OpE>cWU>GUR",
+            "py_output": "OpE>cWU>GUR",
+            "cpp_output": "OpE>cWU>GUR",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "nwi>TIn;TIn>z7v;z7v>eWN;0bH>TLZ;Q:nwi>",
+            "target": "TIn>z7v>eWN",
+            "py_output": "TIn>z7v>eWN",
+            "cpp_output": "TIn>z7v>eWN",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_6_Mod11_Historical20": {
+        "total": 20,
+        "py_cpp_exact_match": 20,
+        "py_accuracy": 0.1,
+        "cpp_accuracy": 0.1,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "MOD11:0,0=",
+            "target": "0",
+            "py_output": "8",
+            "cpp_output": "8",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 1,
+            "prompt": "MOD11:0,3=",
+            "target": "4",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 2,
+            "prompt": "MOD11:0,6=",
+            "target": "8",
+            "py_output": "5",
+            "cpp_output": "5",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 3,
+            "prompt": "MOD11:0,9=",
+            "target": "1",
+            "py_output": "9",
+            "cpp_output": "9",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 4,
+            "prompt": "MOD11:1,2=",
+            "target": "2",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 5,
+            "prompt": "MOD11:1,5=",
+            "target": "6",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 6,
+            "prompt": "MOD11:1,8=",
+            "target": "10",
+            "py_output": "8",
+            "cpp_output": "8",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 7,
+            "prompt": "MOD11:2,1=",
+            "target": "0",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 8,
+            "prompt": "MOD11:2,4=",
+            "target": "4",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 9,
+            "prompt": "MOD11:2,7=",
+            "target": "8",
+            "py_output": "2",
+            "cpp_output": "2",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 10,
+            "prompt": "MOD11:2,10=",
+            "target": "1",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 11,
+            "prompt": "MOD11:3,0=",
+            "target": "9",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 12,
+            "prompt": "MOD11:3,3=",
+            "target": "2",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 13,
+            "prompt": "MOD11:3,6=",
+            "target": "6",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 14,
+            "prompt": "MOD11:3,9=",
+            "target": "10",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 15,
+            "prompt": "MOD11:4,2=",
+            "target": "0",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 16,
+            "prompt": "MOD11:4,5=",
+            "target": "4",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 17,
+            "prompt": "MOD11:4,8=",
+            "target": "8",
+            "py_output": "8",
+            "cpp_output": "8",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 18,
+            "prompt": "MOD11:5,1=",
+            "target": "9",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 19,
+            "prompt": "MOD11:5,4=",
+            "target": "2",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          }
+        ]
+      },
+      "Blind_40_Independent": {
+        "total": 40,
+        "py_cpp_exact_match": 40,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "KEY=xjUHJpGWHi4cS3SDUmPQ|meta=zI3CQkQ2gGFZ9fMQdzmCscHW|OUT=",
+            "target": "xjUHJpGWHi4cS3SDUmPQ",
+            "py_output": "xjUHJpGWHi4cS3SDUmPQ",
+            "cpp_output": "xjUHJpGWHi4cS3SDUmPQ",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "KEY=dLLQTcPVzX|meta=RbDgukP9mpp37PmYMafHVhR7|OUT=",
+            "target": "dLLQTcPVzX",
+            "py_output": "dLLQTcPVzX",
+            "cpp_output": "dLLQTcPVzX",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "KEY=9K1do8KK5ibA2JwLEV|meta=Xf7WqcKWeUWPqc8WjpTTpbr3|OUT=",
+            "target": "9K1do8KK5ibA2JwLEV",
+            "py_output": "9K1do8KK5ibA2JwLEV",
+            "cpp_output": "9K1do8KK5ibA2JwLEV",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "KEY=jqYJM3FuozoIP|meta=KCVJulsrogRuvTpe3oC9a9ze|OUT=",
+            "target": "jqYJM3FuozoIP",
+            "py_output": "jqYJM3FuozoIP",
+            "cpp_output": "jqYJM3FuozoIP",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "KEY=UKDVU4Y|meta=d7YoYBBnobRgA43aDjR1y5xw|OUT=",
+            "target": "UKDVU4Y",
+            "py_output": "UKDVU4Y",
+            "cpp_output": "UKDVU4Y",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      }
+    },
+    "coherent": {
+      "OOD_1_1Hop": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "qg3h>bPx7;aJmr>SB5Z;Q:qg3h>",
+            "target": "bPx7",
+            "py_output": "bPx7",
+            "cpp_output": "bPx7",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "v0yO>nVfM;8vmu>sPDi;Q:v0yO>",
+            "target": "nVfM",
+            "py_output": "nVfM",
+            "cpp_output": "nVfM",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "lCZh>QNdl;zOG7>HnjR;Q:lCZh>",
+            "target": "QNdl",
+            "py_output": "QNdl",
+            "cpp_output": "QNdl",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "zXOk>Xwvy;kQh1>vXNF;Q:zXOk>",
+            "target": "Xwvy",
+            "py_output": "Xwvy",
+            "cpp_output": "Xwvy",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "3s4h>Orkh;8MdW>Kpqo;Q:3s4h>",
+            "target": "Orkh",
+            "py_output": "Orkh",
+            "cpp_output": "Orkh",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_2_6Hop": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "ad2>s8m;s8m>upf;upf>quS;quS>5Gs;5Gs>8Zx;8Zx>8Lx;Q:ad2>",
+            "target": "s8m>upf>quS>5Gs>8Zx>8Lx",
+            "py_output": "s8m>upf>quS>5Gs>8Zx>8Lx",
+            "cpp_output": "s8m>upf>quS>5Gs>8Zx>8Lx",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "M0V>LiH;LiH>aCK;aCK>fqi;fqi>OeO;OeO>C08;C08>ey6;Q:M0V>",
+            "target": "LiH>aCK>fqi>OeO>C08>ey6",
+            "py_output": "LiH>aCK>fqi>OeO>C08>ey6",
+            "cpp_output": "LiH>aCK>fqi>OeO>C08>ey6",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "H2J>C5c;C5c>bIT;bIT>Hvi;Hvi>q6k;q6k>Dsw;Dsw>we7;Q:H2J>",
+            "target": "C5c>bIT>Hvi>q6k>Dsw>we7",
+            "py_output": "C5c>bIT>Hvi>q6k>Dsw>we7",
+            "cpp_output": "C5c>bIT>Hvi>q6k>Dsw>we7",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "Rfm>2Wi;2Wi>V42;V42>eWm;eWm>0CH;0CH>yds;yds>IJS;Q:Rfm>",
+            "target": "2Wi>V42>eWm>0CH>yds>IJS",
+            "py_output": "2Wi>V42>eWm>0CH>yds>IJS",
+            "cpp_output": "2Wi>V42>eWm>0CH>yds>IJS",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "J09>DWC;DWC>jQR;jQR>KnX;KnX>Tii;Tii>ziF;ziF>yeD;Q:J09>",
+            "target": "DWC>jQR>KnX>Tii>ziF>yeD",
+            "py_output": "DWC>jQR>KnX>Tii>ziF>yeD",
+            "cpp_output": "DWC>jQR>KnX>Tii>ziF>yeD",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_3_LongCopy_CASM": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "SRC:lJim1;d0=R6HGRrC7sH;d1=NZ0HPIY5iN;d2=lsqC66UgFP;d3=CSeIlZF7O1;d4=eG3hVHnWp0;d5=iqyFLy0TJf;d6=whqWLoqqly;d7=rzBoQ7n10R;d8=jw2rCXHV9L;d9=dypcpRTRyg;d10=LWPyNCLwgs;d11=c2xlQ8aRQ5;d12=DhX6f3dAzT;d13=ZvTxmhjQxb;d14=EEju6MtsD4;d15=zeN3vjpPhI;DST:",
+            "target": "lJim1",
+            "py_output": "lJim1",
+            "cpp_output": "lJim1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "SRC:1jT0xN;d0=Bxy5HsSl5Q;d1=4tbD8Fmqho;d2=ppLhlIcL9a;d3=BpQxzkiprV;d4=wpkgDMmWII;d5=SsBkjYhLd2;d6=NWM5RmMWfx;d7=qj4PGH5anw;d8=nwnacIb8do;d9=8pGrUCc7Re;d10=BQUUi5bB0z;d11=MAxuOvA6JH;d12=oOVqa9cVzA;d13=7A2R0g0sYc;d14=ru84UFExZQ;d15=xYUgFt2KU2;DST:",
+            "target": "1jT0xN",
+            "py_output": "1jT0xN",
+            "cpp_output": "1jT0xN",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "SRC:nMwTpL;d0=Lhn7F8Fdnt;d1=VxZBwgfcT5;d2=mogmAcaorR;d3=34F6f6rh6X;d4=BCgHsWymdS;d5=z0IV8gp2iy;d6=kahzEvNO05;d7=2AUAP1EDIU;d8=O2oXjZvDEq;d9=n8vzcxBig4;d10=SajpfST1Lv;d11=OUE6nxVGKJ;d12=UBSf2r74NS;d13=nPFTZSMQAg;d14=10QA6h5N9T;d15=8ISVJMLEIZ;DST:",
+            "target": "nMwTpL",
+            "py_output": "nMwTpL",
+            "cpp_output": "nMwTpL",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "SRC:P6wQz97hdZG;d0=GLHVQ84pzu;d1=LGZFCTCLfb;d2=M206zQWDxO;d3=fZc2binu0k;d4=WxLEo1r5MF;d5=bladBFCFnn;d6=XwyGxSJ6Q2;d7=Bx3TDHMcGa;d8=Sg9JciAVL2;d9=nkxjNhjw20;d10=AXfwubCAVB;d11=eKJr9PzV0M;d12=U8CUVFymUy;d13=bjuBOAJpxm;d14=9EOuragI5k;d15=XxLYGHSV7P;DST:",
+            "target": "P6wQz97hdZG",
+            "py_output": "P6wQz97hdZG",
+            "cpp_output": "P6wQz97hdZG",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "SRC:xa1C2i;d0=7xPMQFa5tq;d1=L0W6QwpnDh;d2=6USHTDLSSi;d3=GqrlRtDIGR;d4=Pd6m6t1aLc;d5=9QgTMgkgeg;d6=uRoIocZXFQ;d7=LVqq4UMtYn;d8=5eET0a8byu;d9=2f9sKJN35O;d10=a8edZ2R93V;d11=XmMx0tJ5jk;d12=L9CHQgU1Ct;d13=ltt1aoH7Y1;d14=Jp2H3tAHVs;d15=gZXoo5hcb0;DST:",
+            "target": "xa1C2i",
+            "py_output": "xa1C2i",
+            "cpp_output": "xa1C2i",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_7_Ambiguity_Abstain": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "f3Ng>CfRs;f3Ng>BRhe;Q:f3Ng>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "Zyip>0Amh;Zyip>eeKf;Q:Zyip>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "JHRA>y0KN;JHRA>Cc1R;Q:JHRA>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "exX6>QbTs;exX6>txfV;Q:exX6>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "Rr8I>k8qH;Rr8I>gv1C;Q:Rr8I>",
+            "target": "<ABSTAIN>",
+            "py_output": "<ABSTAIN>",
+            "cpp_output": "<ABSTAIN>",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "T5_3Hop_MultiStep": {
+        "total": 125,
+        "py_cpp_exact_match": 125,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "j06>dN4;dN4>U4J;U4J>CWr;5il>jyZ;Q:j06>",
+            "target": "dN4>U4J>CWr",
+            "py_output": "dN4>U4J>CWr",
+            "cpp_output": "dN4>U4J>CWr",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "UaW>cay;cay>0P7;0P7>mxH;rEw>FRT;Q:UaW>",
+            "target": "cay>0P7>mxH",
+            "py_output": "cay>0P7>mxH",
+            "cpp_output": "cay>0P7>mxH",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "IXP>LV5;LV5>RE7;RE7>YYh;TJm>n5p;Q:IXP>",
+            "target": "LV5>RE7>YYh",
+            "py_output": "LV5>RE7>YYh",
+            "cpp_output": "LV5>RE7>YYh",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "tM4>OpE;OpE>cWU;cWU>GUR;Jpo>PbP;Q:tM4>",
+            "target": "OpE>cWU>GUR",
+            "py_output": "OpE>cWU>GUR",
+            "cpp_output": "OpE>cWU>GUR",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "nwi>TIn;TIn>z7v;z7v>eWN;0bH>TLZ;Q:nwi>",
+            "target": "TIn>z7v>eWN",
+            "py_output": "TIn>z7v>eWN",
+            "cpp_output": "TIn>z7v>eWN",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      },
+      "OOD_6_Mod11_Historical20": {
+        "total": 20,
+        "py_cpp_exact_match": 20,
+        "py_accuracy": 0.1,
+        "cpp_accuracy": 0.1,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "MOD11:0,0=",
+            "target": "0",
+            "py_output": "8",
+            "cpp_output": "8",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 1,
+            "prompt": "MOD11:0,3=",
+            "target": "4",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 2,
+            "prompt": "MOD11:0,6=",
+            "target": "8",
+            "py_output": "5",
+            "cpp_output": "5",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 3,
+            "prompt": "MOD11:0,9=",
+            "target": "1",
+            "py_output": "9",
+            "cpp_output": "9",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 4,
+            "prompt": "MOD11:1,2=",
+            "target": "2",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 5,
+            "prompt": "MOD11:1,5=",
+            "target": "6",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 6,
+            "prompt": "MOD11:1,8=",
+            "target": "10",
+            "py_output": "8",
+            "cpp_output": "8",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 7,
+            "prompt": "MOD11:2,1=",
+            "target": "0",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 8,
+            "prompt": "MOD11:2,4=",
+            "target": "4",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 9,
+            "prompt": "MOD11:2,7=",
+            "target": "8",
+            "py_output": "2",
+            "cpp_output": "2",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 10,
+            "prompt": "MOD11:2,10=",
+            "target": "1",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 11,
+            "prompt": "MOD11:3,0=",
+            "target": "9",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 12,
+            "prompt": "MOD11:3,3=",
+            "target": "2",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 13,
+            "prompt": "MOD11:3,6=",
+            "target": "6",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 14,
+            "prompt": "MOD11:3,9=",
+            "target": "10",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 15,
+            "prompt": "MOD11:4,2=",
+            "target": "0",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 16,
+            "prompt": "MOD11:4,5=",
+            "target": "4",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 17,
+            "prompt": "MOD11:4,8=",
+            "target": "8",
+            "py_output": "8",
+            "cpp_output": "8",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 18,
+            "prompt": "MOD11:5,1=",
+            "target": "9",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          },
+          {
+            "case_index": 19,
+            "prompt": "MOD11:5,4=",
+            "target": "2",
+            "py_output": "1",
+            "cpp_output": "1",
+            "py_cpp_identical": true,
+            "matches_ground_truth": false
+          }
+        ]
+      },
+      "Blind_40_Independent": {
+        "total": 40,
+        "py_cpp_exact_match": 40,
+        "py_accuracy": 1.0,
+        "cpp_accuracy": 1.0,
+        "recorded_cases": [
+          {
+            "case_index": 0,
+            "prompt": "KEY=xjUHJpGWHi4cS3SDUmPQ|meta=zI3CQkQ2gGFZ9fMQdzmCscHW|OUT=",
+            "target": "xjUHJpGWHi4cS3SDUmPQ",
+            "py_output": "xjUHJpGWHi4cS3SDUmPQ",
+            "cpp_output": "xjUHJpGWHi4cS3SDUmPQ",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 1,
+            "prompt": "KEY=dLLQTcPVzX|meta=RbDgukP9mpp37PmYMafHVhR7|OUT=",
+            "target": "dLLQTcPVzX",
+            "py_output": "dLLQTcPVzX",
+            "cpp_output": "dLLQTcPVzX",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 2,
+            "prompt": "KEY=9K1do8KK5ibA2JwLEV|meta=Xf7WqcKWeUWPqc8WjpTTpbr3|OUT=",
+            "target": "9K1do8KK5ibA2JwLEV",
+            "py_output": "9K1do8KK5ibA2JwLEV",
+            "cpp_output": "9K1do8KK5ibA2JwLEV",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 3,
+            "prompt": "KEY=jqYJM3FuozoIP|meta=KCVJulsrogRuvTpe3oC9a9ze|OUT=",
+            "target": "jqYJM3FuozoIP",
+            "py_output": "jqYJM3FuozoIP",
+            "cpp_output": "jqYJM3FuozoIP",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          },
+          {
+            "case_index": 4,
+            "prompt": "KEY=UKDVU4Y|meta=d7YoYBBnobRgA43aDjR1y5xw|OUT=",
+            "target": "UKDVU4Y",
+            "py_output": "UKDVU4Y",
+            "cpp_output": "UKDVU4Y",
+            "py_cpp_identical": true,
+            "matches_ground_truth": true
+          }
+        ]
+      }
+    }
+  }
+}

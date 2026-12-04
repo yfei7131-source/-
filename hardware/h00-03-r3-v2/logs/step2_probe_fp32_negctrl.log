@@ -1,0 +1,24 @@
+{
+  "negative_control_fp32_detected": true,
+  "first_divergence": {
+    "online": false,
+    "coherent_mix": false,
+    "precision_mode": 1,
+    "step": 9,
+    "input_byte": 55,
+    "py_state": {
+      "mech": "role_trans",
+      "slot_key": "rt:1853",
+      "alpha": 0.9992927599082473,
+      "p_out": 0.48465718478022835
+    },
+    "cpp_state": {
+      "mech": "role_trans",
+      "slot_key": "rt:1853",
+      "alpha": 0.9992927599082473,
+      "p_out": 0.4846571852009323
+    },
+    "abs_prob_diff": 4.207039716597194e-10,
+    "abs_alpha_diff": 0.0
+  }
+}

@@ -1,0 +1,32 @@
+$ make all
+g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror -fPIC -shared -pthread src/omega_engine_v2_r2.cpp -o src/libomega_engine_v2_r2.so
+$ make asan
+g++ -O1 -g -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -pthread src/omega_engine_v2_r2.cpp tests/test_ckpt_security_asan.cpp -o tests/test_ckpt_security_asan
+./tests/test_ckpt_security_asan
+[PASS] case1_rolepat_len_255 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case2_rolepat_len_13 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case3_n_rt_dos_overflow -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case4_ppmd_cnt_dos -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case5_ppmd_n_it_gt_256 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case6_string_len_uint32_max -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case7_illegal_version_99 -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case8_truncated_valid_checksum -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case9_nan_mech_log_odds -> rejected with OMEGA_R2_ERR_CORRUPT_CKPT (-5)
+[PASS] case10_valid_roundtrip_asan -> exact BPC=3.060401909, abstained=1, 0 ASan/UBSan errors
+ASan/UBSan Security Summary: 10/10 PASS
+$ /home/zyd/miniforge3/envs/omega-rd/bin/python3 tests/test_h00_03_r3_suite.py
+=== PROJECT OMEGA-H / H00-03-R3: Portable G3 Test Suite ===
+[PASS] test_1_abi_version_and_invalid_budgets
+[PASS] test_2_sha256_lock_rejects_missing_and_tampered_oracle
+[PASS] test_3_thread_safety_batch_mt_and_concurrent_engines
+[PASS] test_4_wide_int_fwht_exact_and_bigint_overflow_fallback
+[PASS] test_5_hard_resource_limits_ops_mem_and_wall_timeout
+[PASS] test_6_checkpoint_roundtrip_and_corrupt_rejection
+[PASS] test_7_generate_eos_and_ambiguity_abstention
+Summary: 7/7 PASS
+
+$ /home/zyd/miniforge3/envs/omega-rd/bin/python3 src/verify_against_original_gen18.py --gen18-root ../../rounds/gen18 --strict
+=== PROJECT OMEGA-H / H00-03-R3: Strict Original Gen-18 Verification ===
+G1 Gate: PASS (/tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py)
+WP02 / G2 Semantic Equivalence PASS: True
+

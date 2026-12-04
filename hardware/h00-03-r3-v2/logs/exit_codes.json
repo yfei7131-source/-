@@ -1,0 +1,8 @@
+{
+  "run_all_strict": 0,
+  "v1_supplementary_parity": 0,
+  "probe_fp64": 0,
+  "probe_fp32_negative_control": 0,
+  "v2_full_1370_rollouts_and_mech_slot": 0,
+  "step3_exclusive_perf_bench": 0
+}

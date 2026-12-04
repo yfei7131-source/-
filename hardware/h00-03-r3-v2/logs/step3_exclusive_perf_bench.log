@@ -1,0 +1,18 @@
+[G1-LOCK] omega_uqm_gen18.__file__ = /tmp/omega_v3_scratch/A04/repo_mirror/rounds/gen18/src/omega_uqm_gen18.py
+[G1-LOCK] libomega_engine_v2_r2.so = /tmp/omega_v3_scratch/A04/repo_mirror/hardware/h00-03-r3/src/libomega_engine_v2_r2.so (SHA256=31bf19f67c7c5a10e8a94b8e6b36e090ed30e1c742a66d9210f6e0e93bd4fc60)
+[G1-LOCK] locked common corpus root = /tmp/omega_v3_scratch/A04/locked_common_snapshot
+[STEP3-BENCH] completed in 27.75s
+  Workload r3_scaled_4x (train=5616B, eval=1280B, n=9, warmup=1):
+    train                        py_med=159.3210ms (p95=168.6213, rng=12.3445) cpp_med= 8.8136ms (p95= 9.2922, rng=1.1056) speedup= 18.08x
+    frozen_linear_eval           py_med= 28.4519ms (p95= 31.3995, rng= 4.4785) cpp_med= 1.7831ms (p95= 2.1122, rng=0.5206) speedup= 15.96x
+    frozen_coherent_eval         py_med= 55.3219ms (p95= 61.3815, rng=12.6215) cpp_med= 2.8047ms (p95= 3.8560, rng=1.7409) speedup= 19.72x
+    online_linear_eval           py_med= 41.0953ms (p95= 42.9382, rng= 5.4653) cpp_med= 2.3284ms (p95= 2.8600, rng=0.7178) speedup= 17.65x
+    online_coherent_eval         py_med= 70.4037ms (p95= 75.6641, rng=10.9928) cpp_med= 3.7532ms (p95= 3.9384, rng=0.5583) speedup= 18.76x
+    autoregressive_generate_32b  py_med=  0.7842ms (p95=  1.0701, rng= 0.3821) cpp_med= 0.1967ms (p95= 0.3077, rng=0.1755) speedup=  3.99x
+  Workload locked_bilingual_doc (train=11907B, eval=5258B, n=7, warmup=1):
+    train                        py_med=456.7703ms (p95=491.8620, rng=95.5695) cpp_med=75.6750ms (p95=80.3954, rng=33.5122) speedup=  6.04x
+    frozen_linear_eval           py_med=166.9137ms (p95=184.7088, rng=36.1742) cpp_med=25.0305ms (p95=33.3094, rng=14.1958) speedup=  6.67x
+    frozen_coherent_eval         py_med=290.9368ms (p95=308.0846, rng=60.4110) cpp_med=27.6879ms (p95=38.2365, rng=18.9990) speedup= 10.51x
+    online_linear_eval           py_med=236.8659ms (p95=319.3269, rng=112.3228) cpp_med=36.1860ms (p95=47.1502, rng=17.0728) speedup=  6.55x
+    online_coherent_eval         py_med=393.3993ms (p95=417.6435, rng=74.3114) cpp_med=48.3986ms (p95=61.4728, rng=26.6663) speedup=  8.13x
+[PASS] H00-03-R3-V2 full 1,370 rollout export & exclusive benchmark finished cleanly.
