@@ -1,0 +1,174 @@
+{
+  "schema": "a01_r2_mechanism_profile_v1",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python_version": "3.11.2",
+  "numpy_version": "2.1.3",
+  "candidate_e_status": "WITHDRAWN_FALSIFIED_IN_DEV_2_OF_2",
+  "empirical_cost_law": {
+    "note": "Phase-1 mechanism cost-model profiling (non-formal timing; A02 metering owns formal budget claims).",
+    "tau_new_us_by_n_mod": {
+      "0": {
+        "n": 136,
+        "median_us": 3.725,
+        "mean_us": 4.153
+      },
+      "1": {
+        "n": 3,
+        "median_us": 5.4,
+        "mean_us": 5.421
+      },
+      "2": {
+        "n": 17,
+        "median_us": 6.287,
+        "mean_us": 6.479
+      },
+      "3": {
+        "n": 24,
+        "median_us": 7.103,
+        "mean_us": 7.423
+      },
+      "4": {
+        "n": 2,
+        "median_us": 8.414,
+        "mean_us": 8.414
+      }
+    },
+    "tau_dup_us": {
+      "n": 164,
+      "median_us": 0.39,
+      "mean_us": 0.42
+    }
+  },
+  "category_stage_profiles_12ms": {
+    "N3_New_NoSharedStructure_NegControl": {
+      "numeric_episodes": 36,
+      "lib_app_true_count": 15,
+      "mod_regime_true_count": 6,
+      "line1135_bug_episodes": 13,
+      "line1135_skips_min_max": [
+        1113,
+        2421
+      ],
+      "solved_stage_counts": {
+        "d1": 9,
+        "None": 12,
+        "d2_elem": 14,
+        "d3_u": 1
+      },
+      "mean_stage_cpu_ms": {
+        "d1_elem": 0.4467,
+        "d2_b": 0.2779,
+        "d2_elem": 1.5613,
+        "d2_u": 0.1457,
+        "d3_b": 0.8952,
+        "d3_elem": 0.1972,
+        "d3_u": 0.1581,
+        "u0": 0.0593,
+        "voc": 0.1277
+      }
+    },
+    "B2_Unseen_Subroutine_Composition": {
+      "numeric_episodes": 45,
+      "lib_app_true_count": 38,
+      "mod_regime_true_count": 8,
+      "line1135_bug_episodes": 17,
+      "line1135_skips_min_max": [
+        16,
+        2293
+      ],
+      "solved_stage_counts": {
+        "d3_b": 7,
+        "d2_b": 12,
+        "d2_u": 9,
+        "None": 10,
+        "d1": 1,
+        "u0": 5,
+        "d2_elem": 1
+      },
+      "mean_stage_cpu_ms": {
+        "d1_elem": 0.4445,
+        "d2_b": 0.2643,
+        "d2_elem": 2.8293,
+        "d2_u": 0.2599,
+        "d3_b": 0.2129,
+        "d3_elem": 0.0141,
+        "d3_u": 0.1451,
+        "u0": 0.0682,
+        "voc": 0.1814
+      }
+    },
+    "B5_Distribution_Shift": {
+      "numeric_episodes": 30,
+      "lib_app_true_count": 11,
+      "mod_regime_true_count": 0,
+      "line1135_bug_episodes": 0,
+      "line1135_skips_min_max": [
+        0,
+        0
+      ],
+      "solved_stage_counts": {
+        "d2_elem": 6,
+        "d1": 13,
+        "d2_u": 11
+      },
+      "mean_stage_cpu_ms": {
+        "d1_elem": 0.3163,
+        "d2_b": 0.0004,
+        "d2_elem": 1.626,
+        "d2_u": 0.0532,
+        "u0": 0.0343,
+        "voc": 0.1022
+      }
+    },
+    "N1_New_Arity4_And_1": {
+      "numeric_episodes": 36,
+      "lib_app_true_count": 33,
+      "mod_regime_true_count": 0,
+      "line1135_bug_episodes": 0,
+      "line1135_skips_min_max": [
+        0,
+        0
+      ],
+      "solved_stage_counts": {
+        "d2_elem": 21,
+        "d2_u": 9,
+        "d2_b": 6
+      },
+      "mean_stage_cpu_ms": {
+        "d1_elem": 0.5057,
+        "d2_b": 0.2624,
+        "d2_elem": 0.9629,
+        "d2_u": 0.2434,
+        "u0": 0.0588,
+        "voc": 0.2293
+      }
+    },
+    "H2_New_UnseenArity5_And_3_4_Comp": {
+      "numeric_episodes": 45,
+      "lib_app_true_count": 44,
+      "mod_regime_true_count": 0,
+      "line1135_bug_episodes": 1,
+      "line1135_skips_min_max": [
+        801,
+        801
+      ],
+      "solved_stage_counts": {
+        "None": 24,
+        "d2_u": 9,
+        "d2_b": 9,
+        "d2_elem": 3
+      },
+      "mean_stage_cpu_ms": {
+        "d1_elem": 0.9021,
+        "d2_b": 0.3547,
+        "d2_elem": 5.0701,
+        "d2_u": 0.2992,
+        "d3_b": 0.0159,
+        "d3_elem": 0.0,
+        "d3_u": 0.0221,
+        "u0": 0.1071,
+        "voc": 0.4124
+      }
+    }
+  }
+}

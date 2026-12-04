@@ -1,0 +1,49 @@
+=== A01 PHASE-1 MECHANISM ANALYSIS & FALSIFICATION REPLAY ===
+Python: 3.11.2 | NumPy: 2.1.3 | Status: WITHDRAWN_FALSIFIED_IN_DEV_2_OF_2
+
+[1/4] Generating Theorem 3 small-sample R^2 multiple-testing table...
+  m=6 P= 1 r>=0.50 | theory=0.1161 mc=0.1163
+  m=6 P= 1 r>=0.70 | theory=0.0378 mc=0.0377
+  m=6 P=12 r>=0.50 | theory=0.7726 mc=0.7712
+  m=6 P=12 r>=0.70 | theory=0.3705 mc=0.3687
+  m=6 P=20 r>=0.50 | theory=0.9153 mc=0.9141
+  m=6 P=20 r>=0.70 | theory=0.5377 mc=0.5315
+
+[2/4] Generating Theorem 4 arity retention & Stage-1 tie-breaking table...
+  arity_k=1              | elem= 26 top32=100.0% vc_ret=100.0% bcap8_u=2 add2v1_row=-1 add2v1_l1=-1
+  arity_k=2              | elem= 49 top32= 65.3% vc_ret= 60.7% bcap8_u=3 add2v1_row=30 add2v1_l1=34
+  arity_k=3              | elem= 79 top32= 40.5% vc_ret=  4.7% bcap8_u=2 add2v1_row=44 add2v1_l1=48
+  arity_k=4              | elem=107 top32= 29.9% vc_ret=  0.0% bcap8_u=1 add2v1_row=63 add2v1_l1=67
+  arity_k=5              | elem=154 top32= 20.8% vc_ret=  0.0% bcap8_u=0 add2v1_row=92 add2v1_l1=96
+  S3_counterexample_1    | elem= 49 top32= 65.3% vc_ret= 60.7% bcap8_u=3 add2v1_row=28 add2v1_l1=32
+  S3_counterexample_5    | elem= 49 top32= 65.3% vc_ret= 60.7% bcap8_u=3 add2v1_row=28 add2v1_l1=32
+  S3_counterexample_9    | elem= 47 top32= 68.1% vc_ret= 65.4% bcap8_u=3 add2v1_row=27 add2v1_l1=31
+  S3_counterexample_13   | elem= 47 top32= 68.1% vc_ret= 65.4% bcap8_u=3 add2v1_row=29 add2v1_l1=33
+
+[3/4] Profiling R2 Model D empirical cost law & Defect D1 (line-1135) counts...
+  tau_new_us_by_n_mod: {'0': {'n': 136, 'median_us': 3.725, 'mean_us': 4.153}, '1': {'n': 3, 'median_us': 5.4, 'mean_us': 5.421}, '2': {'n': 17, 'median_us': 6.287, 'mean_us': 6.479}, '3': {'n': 24, 'median_us': 7.103, 'mean_us': 7.423}, '4': {'n': 2, 'median_us': 8.414, 'mean_us': 8.414}}
+  tau_dup_us: {'n': 164, 'median_us': 0.39, 'mean_us': 0.42}
+  N3_New_NoSharedStructure_NegControl  | n=36 lib_app=15 line1135_eps=13 skips=[1113, 2421]
+  B2_Unseen_Subroutine_Composition     | n=45 lib_app=38 line1135_eps=17 skips=[16, 2293]
+  B5_Distribution_Shift                | n=30 lib_app=11 line1135_eps= 0 skips=[0, 0]
+  N1_New_Arity4_And_1                  | n=36 lib_app=33 line1135_eps= 0 skips=[0, 0]
+  H2_New_UnseenArity5_And_3_4_Comp     | n=45 lib_app=44 line1135_eps= 1 skips=[801, 801]
+
+[4/4] Replaying full Phase-1 Candidate E dev falsification record (val + synthetic S1-S5)...
+  --- Synthetic dev summary @ 4.0ms ---
+    S1_HighArity_4_5_Comp              | A=0/12(3.76ms) | C=8/12(3.12ms) | D=4/12(3.44ms) | E_init=8/12(3.26ms) | E_rev1=4/12(3.42ms) | E_rev2=5/12(3.28ms)
+    S2_ComposedUnary_Shifted           | A=0/12(3.73ms) | C=8/12(2.05ms) | D=6/12(2.49ms) | E_init=9/12(1.79ms) | E_rev1=9/12(1.79ms) | E_rev2=9/12(1.84ms)
+    S3_NonShared_BitwiseMax_SmallOut   | A=6/16(2.86ms) | C=0/16(3.40ms) | D=4/16(3.53ms) | E_init=0/16(3.82ms) | E_rev1=0/16(3.83ms) | E_rev2=2/16(3.66ms)
+    S4_DeepMod_SubMDL_Risk             | A=0/12(1.47ms) | C=4/12(1.90ms) | D=11/12(2.15ms) | E_init=8/12(2.88ms) | E_rev1=3/12(3.96ms) | E_rev2=6/12(2.77ms)
+  --- Synthetic dev summary @ 12.0ms ---
+    S1_HighArity_4_5_Comp              | A=4/12(9.89ms) | C=12/12(3.42ms) | D=8/12(7.84ms) | E_init=12/12(4.97ms) | E_rev1=12/12(4.81ms) | E_rev2=12/12(4.34ms)
+    S2_ComposedUnary_Shifted           | A=8/12(8.54ms) | C=12/12(3.09ms) | D=12/12(4.44ms) | E_init=9/12(3.74ms) | E_rev1=9/12(3.73ms) | E_rev2=9/12(3.79ms)
+    S3_NonShared_BitwiseMax_SmallOut   | A=8/16(3.60ms) | C=0/16(10.14ms) | D=8/16(5.86ms) | E_init=0/16(11.49ms) | E_rev1=5/16(10.10ms) | E_rev2=5/16(9.41ms)
+    S4_DeepMod_SubMDL_Risk             | A=0/12(1.29ms) | C=4/12(1.35ms) | D=11/12(1.92ms) | E_init=11/12(2.39ms) | E_rev1=11/12(2.46ms) | E_rev2=10/12(3.19ms)
+  --- Synthetic dev summary @ 20.0ms ---
+    S1_HighArity_4_5_Comp              | A=4/12(15.40ms) | C=12/12(3.13ms) | D=9/12(9.27ms) | E_init=12/12(4.62ms) | E_rev1=12/12(4.27ms) | E_rev2=12/12(3.99ms)
+    S2_ComposedUnary_Shifted           | A=12/12(8.34ms) | C=12/12(2.88ms) | D=12/12(4.06ms) | E_init=12/12(3.48ms) | E_rev1=12/12(3.57ms) | E_rev2=12/12(3.74ms)
+    S3_NonShared_BitwiseMax_SmallOut   | A=8/16(4.07ms) | C=0/16(16.96ms) | D=8/16(6.35ms) | E_init=4/16(17.89ms) | E_rev1=5/16(15.83ms) | E_rev2=5/16(15.16ms)
+    S4_DeepMod_SubMDL_Risk             | A=0/12(1.22ms) | C=4/12(1.40ms) | D=11/12(2.22ms) | E_init=11/12(3.12ms) | E_rev1=11/12(3.16ms) | E_rev2=10/12(4.79ms)
+
+=== A01 PHASE-1 ANALYSIS COMPLETE IN 8.88s ===

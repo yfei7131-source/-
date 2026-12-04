@@ -1,0 +1,7 @@
+[PASS] test_1_defect_d1_line1135_sub_mdl_break_present
+[PASS] test_2_defect_d3_bcap8_arity_starvation (k=4 -> 1/8 lifts, k=5 -> 0/10 lifts)
+[PASS] test_3_prop1_affine_invariance_and_prop2_positional_bias
+[PASS] test_4_theorem3_small_sample_r2_null_ceiling (P=20, m=6 -> >91% FP at R^2>=0.50)
+[PASS] test_5_theorem4_stage1_tie_breaking_eviction_and_arity_collapse
+[PASS] test_6_candidate_e_falsification_status_and_reproducibility (A/D solve S3[5]; E_init/rev1/rev2 fail)
+=== ALL 6 A01 MECHANISM & COUNTEREXAMPLE UNIT TESTS PASSED ===
