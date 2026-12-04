@@ -56,4 +56,4 @@
 - `ENGINE_SEMANTIC_CONTRACT.md`（T04 最小硬件无关计算引擎语义与接口契约）
 - `EQUIVALENCE_ACCEPTANCE_PLAN.json`（T04 机器可读逐例等价验收计划与负对照规范）
 - `SHA256SUMS`（上述 5 份交付物完整 SHA256 校验清单）
-- **远端同步状态**：待提交并推送 `agy/v3-a04-oracle` 后核查远端 Commit（严禁直推 `main` 或 force push）。
+- **远端同步状态**：**`PUSH_PENDING_AUTH_AND_TLS`**（在 WSL2 内执行 `GIT_TERMINAL_PROMPT=0 git push -u origin agy/v3-a04-oracle` 返回退出码 `128`：`fatal: unable to access 'https://github.com/yfei7131-source/-.git/': GnuTLS recv error (-110): The TLS connection was non-properly terminated.`，且 WSL2 会话未配置 GitHub 写入凭据；本地 `agy/v3-a04-oracle` 已保留精确提交，严禁直推 `main` 或 force push，请在已配置代理与 GitHub 凭据的宿主机终端推送 `agy/v3-a04-oracle` 并核查远端 Commit）。
