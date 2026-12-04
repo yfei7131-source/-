@@ -1,0 +1,27 @@
+# A06 Branch Ownership git diff Audit Log (Stage 1 Snapshot, UTC: 2026-12-04T09:02:23Z)
+baseline=ce279d2560811275d3dceede29020d95a53fccff
+
+=== A01 | branch=agy/v3-a01-mechanism | head=ce279d2560811275d3dceede29020d95a53fccff | allowed_prefix=rounds/gen21-r3/mechanism/ ===
+$ git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..agy/v3-a01-mechanism
+changed_count=0, violations=0
+
+=== A02 | branch=agy/v3-a02-metering | head=ce279d2560811275d3dceede29020d95a53fccff | allowed_prefix=rounds/gen21-r3/metering/ ===
+$ git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..agy/v3-a02-metering
+changed_count=0, violations=0
+
+=== A03 | branch=agy/v3-a03-validation | head=ce279d2560811275d3dceede29020d95a53fccff | allowed_prefix=rounds/gen21-r3/validation/ ===
+$ git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..agy/v3-a03-validation
+changed_count=0, violations=0
+
+=== A04 | branch=agy/v3-a04-oracle | head=ce279d2560811275d3dceede29020d95a53fccff | allowed_prefix=hardware/h00-03-r3-v2/ ===
+$ git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..agy/v3-a04-oracle
+changed_count=0, violations=0
+
+=== A05 | branch=agy/v3-a05-workload | head=ce279d2560811275d3dceede29020d95a53fccff | allowed_prefix=hardware/h00-lpm-r2-workload/ ===
+$ git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..agy/v3-a05-workload
+changed_count=0, violations=0
+
+=== A06 | branch=agy/v3-a06-integration | head=ce279d2560811275d3dceede29020d95a53fccff | allowed_prefix=integration/v3-first/ ===
+$ git diff --name-only ce279d2560811275d3dceede29020d95a53fccff..agy/v3-a06-integration
+changed_count=0, violations=0
+

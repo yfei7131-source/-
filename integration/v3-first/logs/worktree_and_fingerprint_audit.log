@@ -1,0 +1,66 @@
+# A06 Six-Worktree & Locked-Source Fingerprint Audit Log (UTC: 2026-12-04T09:02:12Z)
+
+=== git worktree list --porcelain ===
+worktree /mnt/c/Users/Admin（无密码）/PROJECT_OMEGA
+HEAD ce279d2560811275d3dceede29020d95a53fccff
+branch refs/heads/main
+
+worktree /mnt/d/ai新架构及算力硬件开发/OMEGA_A01
+HEAD ce279d2560811275d3dceede29020d95a53fccff
+branch refs/heads/agy/v3-a01-mechanism
+
+worktree /mnt/d/ai新架构及算力硬件开发/OMEGA_A02
+HEAD ce279d2560811275d3dceede29020d95a53fccff
+branch refs/heads/agy/v3-a02-metering
+
+worktree /mnt/d/ai新架构及算力硬件开发/OMEGA_A03
+HEAD ce279d2560811275d3dceede29020d95a53fccff
+branch refs/heads/agy/v3-a03-validation
+
+worktree /mnt/d/ai新架构及算力硬件开发/OMEGA_A04
+HEAD ce279d2560811275d3dceede29020d95a53fccff
+branch refs/heads/agy/v3-a04-oracle
+
+worktree /mnt/d/ai新架构及算力硬件开发/OMEGA_A05
+HEAD ce279d2560811275d3dceede29020d95a53fccff
+branch refs/heads/agy/v3-a05-workload
+
+worktree /mnt/d/ai新架构及算力硬件开发/OMEGA_A06
+HEAD ce279d2560811275d3dceede29020d95a53fccff
+branch refs/heads/agy/v3-a06-integration
+
+=== Six Worktree Status Inspection ===
+A01 | dir=OMEGA_A01 | branch=agy/v3-a01-mechanism (match=True) | HEAD=ce279d2560811275d3dceede29020d95a53fccff (baseline_match=True) | clean=True
+A02 | dir=OMEGA_A02 | branch=agy/v3-a02-metering (match=True) | HEAD=ce279d2560811275d3dceede29020d95a53fccff (baseline_match=True) | clean=True
+A03 | dir=OMEGA_A03 | branch=agy/v3-a03-validation (match=True) | HEAD=ce279d2560811275d3dceede29020d95a53fccff (baseline_match=True) | clean=False
+    ?? rounds/gen21-r3/
+A04 | dir=OMEGA_A04 | branch=agy/v3-a04-oracle (match=True) | HEAD=ce279d2560811275d3dceede29020d95a53fccff (baseline_match=True) | clean=True
+A05 | dir=OMEGA_A05 | branch=agy/v3-a05-workload (match=True) | HEAD=ce279d2560811275d3dceede29020d95a53fccff (baseline_match=True) | clean=True
+A06 | dir=OMEGA_A06 | branch=agy/v3-a06-integration (match=True) | HEAD=ce279d2560811275d3dceede29020d95a53fccff (baseline_match=True) | clean=False
+    ?? integration/v3-first/logs/
+
+=== Five Locked Original Gen-18 / Gen-20 Sources & Three Locked Archives (OMEGA_A06) ===
+78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639  rounds/gen18/src/omega_uqm_gen18.py  [expected_match=True]
+6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db  rounds/gen18/src/resource_guard_gen18.py  [expected_match=True]
+126af8c81ae3f50e27a0c8f3dc1a7f069c4621e950cf0ecb77f5d2e3fea306c5  rounds/gen20/src/omega_lpm_gen20.py  [expected_match=True]
+a2c96fd13d185c9113cf26faaf01cf6bcbebf57dabc487a0e0a008ea2f37d419  rounds/gen20/src/preregistered_blind_suite_gen20.py  [expected_match=True]
+8547a5250d437fedaa27e51bc313ae7ae08686b888ce18dfa81b219925874cb2  rounds/gen20/src/resource_guard_gen20.py  [expected_match=True]
+4032dbbaf1a1d1918b8e8491453db71333ff208b71edc8c364e426f820cafb46  research-support/OMEGA_LOCKED_ORIGINAL_SOURCES.zip  [expected_match=True]
+d6151df60c91e5bf94c3325dfbfd6797b9aa4958b620ed74e7f42a61a70780a5  research-support/OMEGA_GEMINI_COMMON_INPUTS.zip  [expected_match=True]
+c019f51ad669c3e574f9a3a20930c4c8fbe879ca1ead8e3a0729f54174ef822b  research-archives/PROJECT_OMEGA_FULL_ARCHIVE_GEN21_R2_H00_03_R3_V1.zip  [expected_match=True]
+
+=== Historical SHA256SUMS Manifest Verification (OMEGA_A06) ===
+rounds/gen18/SHA256SUMS: exit_code=0, verified=21/21
+rounds/gen20/SHA256SUMS: exit_code=0, verified=20/20
+rounds/gen21-r2/SHA256SUMS: exit_code=0, verified=27/27
+hardware/h00-03-r3/SHA256SUMS: exit_code=0, verified=17/17
+hardware/h00-03-r3-v1/SHA256SUMS: exit_code=0, verified=16/16
+
+=== Cross-Worktree Locked-Source Byte Parity (OMEGA_A01..A06) ===
+A01 (OMEGA_A01): 12/12 matched; mismatches=[]
+A02 (OMEGA_A02): 12/12 matched; mismatches=[]
+A03 (OMEGA_A03): 12/12 matched; mismatches=[]
+A04 (OMEGA_A04): 12/12 matched; mismatches=[]
+A05 (OMEGA_A05): 12/12 matched; mismatches=[]
+A06 (OMEGA_A06): 12/12 matched; mismatches=[]
+

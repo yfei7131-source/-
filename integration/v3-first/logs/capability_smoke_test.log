@@ -1,0 +1,34 @@
+# A06 Minimal Capability Smoke Test Log (UTC: 2026-12-04T09:02:11Z)
+scratch_dir=/tmp/omega_v3_scratch/A06
+
+=== 1. Python + NumPy Smoke Test ===
+python_executable=/home/zyd/miniforge3/envs/omega-rd/bin/python3
+python_version=3.11.2 | packaged by conda-forge | (main, Mar 31 2023, 17:51:05) [GCC 11.3.0]
+numpy_version=2.1.3
+matmul_shape=(64, 64), dtype=float64
+sum=249.302506773668, fro_norm=517.721863365337
+elapsed_monotonic_ms=54.374
+status=PASS
+
+=== 2. C++17 Strict Compile & Execution Smoke Test ===
+$ g++ -std=c++17 -O2 -Wall -Wextra -Werror /tmp/omega_v3_scratch/A06/smoke_cpp17.cpp -o /tmp/omega_v3_scratch/A06/smoke_cpp17
+compile_exit_code=0
+compile_stderr=(empty)
+$ /tmp/omega_v3_scratch/A06/smoke_cpp17
+run_exit_code=0
+run_stdout=cpp17_sum=524800 mono_sec=8358 cpu_ns=882090
+run_stderr=(empty)
+status=PASS
+
+=== 3. POSIX os.wait4 / clock_gettime / flock Smoke Test ===
+CLOCK_MONOTONIC=8358.252155s
+CLOCK_PROCESS_CPUTIME_ID=1.256292s
+CLOCK_THREAD_CPUTIME_ID=0.145904s
+os.wait4 child_pid=453, exit_code=0, ru_utime=0.015828s, ru_stime=0.000000s, ru_maxrss=18656 KiB
+fcntl.flock exclusive_contention_blocked=True
+cli_flock_while_held_exit_code=1 (expected != 0)
+cli_flock_after_release_exit_code=0, stdout='flock_cli_ok' (expected 0, 'flock_cli_ok')
+shared_heavy_bench_lock_exists=True (untouched/non-destructive check)
+shared_heavy_bench_holder_snapshot='(absent / unlocked)'
+status=PASS
+
