@@ -1,0 +1,288 @@
+{
+  "schema_version": "omega_h_equivalence_acceptance_plan_v1",
+  "task_id": "H00-ORACLE-01",
+  "owner_window": "A04",
+  "date_utc": "2026-12-04",
+  "governance_guards": {
+    "roadmap_version": "V2.0",
+    "workflow_version": "V3.1-PRE",
+    "h01_status": "HOLD",
+    "g5_status": "HOLD",
+    "physical_energy_status": "UNMEASURED",
+    "architecture_frozen": false,
+    "starts_h00_03_r4": false,
+    "starts_new_engine_implementation": false,
+    "does_not_replace_gpt_final_audit": true,
+    "no_gen18_perf_extrapolation_to_lpm_r2": true,
+    "scope_separation_note": "A04 owns semantic and correctness equivalence acceptance; A05 owns workload IR, cost model, and optimized CPU baseline planning."
+  },
+  "provenance": {
+    "locked_main_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+    "a04_inherited_commit": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+    "a05_workload_ir_commit": "e986c67268ee62e1ea1143fc205fdc3fee3c7051",
+    "workload_ir_schema_ref": "omega_h_workload_ir_lpm_r2_v6",
+    "locked_reference_files_sha256": {
+      "rounds/gen18/src/omega_uqm_gen18.py": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+      "rounds/gen18/src/resource_guard_gen18.py": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+      "hardware/h00-03-r3/include/omega_engine_abi_v2_r2.h": "9f4cf4ee96ed0ecd4b3d3be94dcc3a0fbe0ffc032e12733923de4ca22af22592",
+      "hardware/h00-03-r3/src/omega_engine_v2_r2.cpp": "cbf10b5402f7891b72ffd031f7e237e51512289fdeb76edd8eefc3ee2dd24649",
+      "hardware/h00-03-r3/tests/test_ckpt_security_asan.cpp": "f136702a64a0961493e5e6fafe9967d3730ed70716eabf0bde4c5f5ec1832600",
+      "rounds/gen21-r2/src/omega_lpm_r2.py": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+      "rounds/gen21-r2/src/resource_guard_r2.py": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304",
+      "rounds/gen21-r2/checkpoints/omega_lpm_r2_calibrated_library.json": "bc22081413f29614393945c4f59dd8e719391f3c725a4e6499950e17fe58e53f",
+      "e986c672:hardware/h00-lpm-r2-workload/data/omega_h_workload_ir_lpm_r2_v6.json": "e4047946dce4245aefdd928c516555451f9023fb0d5a068b5cf181d83bcf5619"
+    }
+  },
+  "inherited_gen18_baseline_evidence": {
+    "directory": "hardware/h00-03-r3-v2/",
+    "commit": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+    "status": "DELIVERED_EVIDENCE_PENDING_GPT_FINAL_AUDIT",
+    "step_trajectories_checked": 29978,
+    "max_step_prob_diff_fp64": 7.327471962526033e-15,
+    "max_step_alpha_diff_fp64": 7.771561172376096e-16,
+    "distributions_256d_checked": 16,
+    "max_dist_l1_diff": 8.4679e-15,
+    "max_low_tail_rel_err": 5.27e-15,
+    "checkpoint_reload_l1_diff": 0.0,
+    "discrete_rollouts_exact_match": "1370/1370",
+    "generation_steps_mech_slot_exact_match": "13618/13618",
+    "asan_ubsan_security_cases": "10/10 PASS",
+    "g3_engineering_suite": "7/7 PASS",
+    "fp32_negative_control_detected_step": 9,
+    "scope_boundary": "Gen-18 reference model (OmegaUQMGen18) only; NOT applicable to Omega-LPM-R2 performance."
+  },
+  "verification_modes": {
+    "MODE_E1_DETERMINISTIC_LOGICAL_BUDGET": {
+      "purpose": "Strict bit/case-level semantic parity between unmodified Python Oracle and compiled engine without hardware-speed divergence.",
+      "configuration": {
+        "max_cpu_ms": null,
+        "max_wall_ms": null,
+        "max_evals": 1800,
+        "fixed_depth3_bin_cap": 16,
+        "pythonhashseed": "0",
+        "single_thread_env": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "rationale": "In omega_lpm_r2.py:L1219-L1220, Depth-3 binary macro width b_cap depends on clock.remaining_effective_ms(), and EndToEndBudgetController stops early on elapsed CPU/wall time. Because a compiled implementation runs orders of magnitude faster than CPython, time-budgeted runs explore different frontiers; semantic equivalence must therefore be proven first under deterministic logical budgets."
+    },
+    "MODE_E2_REALTIME_BUDGET_AND_SAFETY_COMPLIANCE": {
+      "purpose": "Verify real-time CPU/wall/output-byte budget enforcement, safe abstention, and zero unverified hallucinations under active 2/4/8/12/20 ms budgets.",
+      "configuration": {
+        "budgets_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+        "max_output_bytes": 64,
+        "count_all_outcomes_including_abstain": true,
+        "pre_a02_guard_note": "Final child-process CPU accounting and strict/tolerance overrun thresholds must bind to audited A02 metering specification once locked."
+      },
+      "invariants": [
+        "Every OUTCOME_SOLVED output must satisfy all episode demonstrations with mdl_gain >= 4.5 bits and unique Top-16 prediction.",
+        "Every budget expiration must return OUTCOME_ABSTAIN with budget_exceeded=true and a valid REFUSE_*_BUDGET_EXCEEDED code.",
+        "Zero UTF-8 decoding errors and zero output_bytes_len > max_output_bytes across all episodes.",
+        "All outcomes (correct, wrong, unidentifiable B7/H6, and <ABSTAIN>) must be included in external resource accounting."
+      ]
+    }
+  },
+  "acceptance_gates": [
+    {
+      "gate_id": "EQ_0_ORACLE_SHA256_LOCK",
+      "mode": "PRECONDITION",
+      "description": "Verify exact SHA256 of unmodified Python Oracle source files and locked library checkpoint prior to loading.",
+      "source_refs": [
+        "rounds/gen21-r2/src/omega_lpm_r2.py",
+        "rounds/gen21-r2/src/resource_guard_r2.py",
+        "rounds/gen21-r2/checkpoints/omega_lpm_r2_calibrated_library.json"
+      ],
+      "pass_criteria": {
+        "sha256_exact_match": true,
+        "runtime_module_file_verified": true,
+        "on_missing_or_mismatch_exit_code": 2,
+        "on_missing_or_mismatch_status": "BLOCKED",
+        "allow_mock_or_rewritten_oracle": false
+      }
+    },
+    {
+      "gate_id": "EQ_1_PARSER_AND_SPAN_PARITY",
+      "mode": "MODE_E1_DETERMINISTIC_LOGICAL_BUDGET",
+      "a05_ir_op": "OP_L6_PARSE_STATE_BUILD_AND_SPAN",
+      "source_refs": [
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L56-L285",
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L1351-L1438"
+      ],
+      "required_test_cases": [
+        "Chunk-boundary token splicing invariance across chunk_chars in {17, 64, 1024}",
+        "Zero-whitelist delimiter mining on single-token and 3-token compound separators (including |NEXT|, ~, ###)",
+        "AMBIGUOUS_SEPARATOR boundary (< 2.0 bit margin with second_score > 4.0)",
+        "SpanProgram induction and execution on A05 prototype P5c (5,000-char/seg) and multi-var copy",
+        "UTF-8 bilingual and CJK prompts (tracking C25 UCD Unicode scope)"
+      ],
+      "tolerances": {
+        "parse_status_exact_match": true,
+        "rec_sep_and_demos_byte_exact": true,
+        "mdl_score_abs_tol_fp64": 1e-12,
+        "span_ops_and_output_exact_match": true
+      }
+    },
+    {
+      "gate_id": "EQ_2_INTEGER_ARITHMETIC_AND_OVERFLOW_PARITY",
+      "mode": "MODE_E1_DETERMINISTIC_LOGICAL_BUDGET",
+      "a05_ir_op": "OP_L3_OBS_SIGNATURE_EVAL_AND_DEDUP",
+      "source_refs": [
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L452-L592",
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L759-L783",
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L994-L1066"
+      ],
+      "required_edge_vectors": [
+        "Boundary values |v| == 100_000_000 (accepted) vs |v| == 100_000_001 (rejected -> None)",
+        "Negative dividend Euclidean modulo (e.g., -1 % 11 == 10, -13 % 7 == 1) and invalid p <= 1",
+        "Negative operand xor rejection (a < 0 or b < 0 -> None)",
+        "Negative exact-divisibility MITM mul inverse (t % s == 0, s < 0) and INT64_MIN / -1 guard",
+        "Large raw prompt integer inputs (> 2^31 and > 2^63) proving zero C++ signed overflow UB",
+        "Nested composite macro expansion (e.g., LIB_1 invoking LIB_0) vs eval_knode_single"
+      ],
+      "tolerances": {
+        "integer_signature_exact_match": true,
+        "validity_mask_exact_match": true,
+        "zero_ubsan_errors": true
+      }
+    },
+    {
+      "gate_id": "EQ_3_OBSERVATIONAL_EQUIVALENCE_SEARCH_PARITY",
+      "mode": "MODE_E1_DETERMINISTIC_LOGICAL_BUDGET",
+      "a05_ir_op": [
+        "OP_L1_STRATIFIED_DUAL_BANK_FRONTIER_SELECT",
+        "OP_L2_INCREMENTAL_R2_VOC_GATE",
+        "OP_L4_LIBRARY_LOOKUP_AND_MITM_RETRIEVAL",
+        "OP_L5_COMPOSITIONAL_PROGRAM_SEARCH_AND_ATQ"
+      ],
+      "source_refs": [
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L724-L1345",
+        "e986c672:hardware/h00-lpm-r2-workload/data/prototype_matrix.json"
+      ],
+      "required_coverage": [
+        "All 10 inference prototype traces from A05 Workload IR V6 (P1, P2, P3, P4, P5a, P5b, P5c, P6a, P6b, P7)",
+        "All 4 synthesis modes: A_MITM_NoLib, B_FixedLib_MITM, C_Gen21_R1_VOI, D_BayesMDL_Stratified_VOI",
+        "Full R1 historical suite + R2 blind holdout H1-H6 (including unidentifiable B7/H6 and corrupted 8-macro stress)"
+      ],
+      "tolerances": {
+        "discrete_output_exact_match_rate": 1.0,
+        "outcome_and_refusal_code_exact_match_rate": 1.0,
+        "evals_and_bank_sizes_exact_match_in_mode_e1": true,
+        "delta_r2_bin_abs_tol_fp64": 1e-12,
+        "mdl_gain_bits_abs_tol_fp64": 1e-12,
+        "confidence_abs_tol_fp64": 1e-12,
+        "winning_ast_semantic_equivalence": true,
+        "boundary_margin_audit_threshold": 1e-9
+      }
+    },
+    {
+      "gate_id": "EQ_4_ATQ_GRAPH_AND_CYCLE_ABSTENTION_PARITY",
+      "mode": "MODE_E1_DETERMINISTIC_LOGICAL_BUDGET",
+      "a05_ir_op": "OP_L5_COMPOSITIONAL_PROGRAM_SEARCH_AND_ATQ",
+      "source_refs": [
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L1445-L1526",
+        "hardware/h00-03-r3/src/omega_engine_v2_r2.cpp:L256-L379"
+      ],
+      "required_test_cases": [
+        "Multi-hop acyclic chains up to 64 hops (ATQ_CYCLE_SAFE_EOS)",
+        "Contradictory edges within max_window (ATQ_AMBIGUOUS_CONTRADICTION)",
+        "2-node and multi-node cycles (P6b, ATQ_CYCLE_DETECTED_ABSTAIN)",
+        "Sliding-window expiry (>512 bytes) and hard max_edges=256 LRU eviction without newlines"
+      ],
+      "tolerances": {
+        "output_bytes_exact_match": true,
+        "status_code_exact_match": true
+      }
+    },
+    {
+      "gate_id": "EQ_5_LIBRARY_LIFECYCLE_AND_CHECKPOINT_SECURITY",
+      "mode": "MODE_E1_DETERMINISTIC_LOGICAL_BUDGET",
+      "a05_ir_op": [
+        "OP_L4_LIBRARY_LOOKUP_AND_MITM_RETRIEVAL",
+        "OP_L6_PARSE_STATE_BUILD_AND_SPAN"
+      ],
+      "source_refs": [
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L604-L701",
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L1576-L1695",
+        "rounds/gen21-r2/src/omega_lpm_r2.py:L1860-L1898",
+        "hardware/h00-03-r3/tests/test_ckpt_security_asan.cpp:L1-L243"
+      ],
+      "required_checks": [
+        "Wake-Sleep compression parity on A05 L1_LEARN_WAKE_SLEEP (with explicit tie-break audit for omega_lpm_r2.py:L616/L663 set ordering)",
+        "Counterfactual validation calibration parity on A05 L2_LEARN_VAL_CALIB (beta_alpha, beta_beta, marginal_val_wins)",
+        "Binary and JSON library checkpoint roundtrip producing 0 output/posterior divergence",
+        "ASan/UBSan valid-checksum malformed-checkpoint rejection suite: illegal magic/version, cyclic macro graph, arity > 2, AST depth/node overflow, uint32_max string DoS, truncated payload, trailing bytes, NaN/Inf/<=0 beta parameters"
+      ],
+      "tolerances": {
+        "beta_posterior_abs_tol_fp64": 1e-12,
+        "checkpoint_roundtrip_diff": 0.0,
+        "malformed_checkpoint_rejection_rate": 1.0,
+        "asan_ubsan_errors": 0
+      }
+    },
+    {
+      "gate_id": "EQ_6_NEGATIVE_CONTROL_PROBE_SENSITIVITY",
+      "mode": "MODE_E1_DETERMINISTIC_LOGICAL_BUDGET",
+      "source_refs": [
+        "hardware/h00-03-r3-v1/tests/repro_minimal_first_divergence_probe.py:L1-L121"
+      ],
+      "mandatory_fault_injections": [
+        {
+          "control_id": "NEG_CTRL_1_CPP_TRUNC_MOD",
+          "injected_fault": "Replace Euclidean floor-mod ((a%p)+p)%p with C++ truncating a%p on negative intermediate signature",
+          "expected_outcome": "Verifier detects mismatch and exits non-zero with exact first-divergence record"
+        },
+        {
+          "control_id": "NEG_CTRL_2_MISSING_OVERFLOW_CLAMP",
+          "injected_fault": "Raise or disable |v| <= 100_000_000 guard",
+          "expected_outcome": "Verifier detects signature validity divergence on boundary test vector"
+        },
+        {
+          "control_id": "NEG_CTRL_3_DISABLE_ELEM_STRATIFICATION",
+          "injected_fault": "Drop elem_bank reservation in Depth-2 stratified frontier on N3 negative-transfer case (P4)",
+          "expected_outcome": "Verifier detects bank/solution divergence"
+        },
+        {
+          "control_id": "NEG_CTRL_4_DISABLE_ATQ_CYCLE_GUARD",
+          "injected_fault": "Disable visited set in CycleSafeBoundedATQ on P6b cycle prompt",
+          "expected_outcome": "Verifier detects refusal-code mismatch (missing ATQ_CYCLE_DETECTED_ABSTAIN)"
+        }
+      ]
+    },
+    {
+      "gate_id": "EQ_7_BUDGET_AND_OUTPUT_GUARD_COMPLIANCE",
+      "mode": "MODE_E2_REALTIME_BUDGET_AND_SAFETY_COMPLIANCE",
+      "provenance_tag": "[PRE-A02-GUARD]",
+      "a05_ir_op": "OP_L7_RESOURCE_GUARD_AND_ABORT_PRE_A02",
+      "source_refs": [
+        "rounds/gen21-r2/src/resource_guard_r2.py:L47-L588",
+        "audits/2026-12-04-gen21-r2-h00-03-r3-v1/REVIEW.md:L6"
+      ],
+      "required_checks": [
+        "UTF-8-safe output byte truncation on multi-byte CJK/emoji outputs exceeding max_output_bytes",
+        "All-population external CPU + wall overrun accounting including B7/H6 unidentifiable cases and all <ABSTAIN> outputs",
+        "Strict overrun and tolerance overrun reported separately without masking",
+        "Non-cooperative loop/stall/memory termination measured with true OS child CPU accounting (binding to audited A02 spec)"
+      ]
+    }
+  ],
+  "first_divergence_protocol": {
+    "stop_on_first_failure": true,
+    "block_performance_benchmarks_until_all_eq_gates_pass": true,
+    "required_diagnostic_fields": [
+      "gate_id",
+      "mode",
+      "case_id",
+      "prompt_utf8_hex",
+      "library_checkpoint_sha256",
+      "first_divergent_stage",
+      "python_oracle_snapshot",
+      "compiled_engine_snapshot",
+      "numeric_abs_diff_if_applicable",
+      "compiler_version_and_flags",
+      "minimal_repro_command"
+    ]
+  }
+}
