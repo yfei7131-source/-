@@ -1,0 +1,6 @@
+[PASS] test_1_output_byte_budget_0_1_2_empty_utf8 (max=2 -> 'XY' (2B), UTF8_4B -> '你')
+[PASS] test_2_semicolon_and_pipe_separator_fixed (25/25 across '; ', ' || ', '\t', '\n')
+[PASS] test_3_infinite_loop_graph_cycle_blocked (channel=ATQ_CYCLE_DETECTED_ABSTAIN)
+[PASS] test_4_wake_sleep_library_discovers_macros_and_solves_deep_b6 (macros=['mul($0, $0)', 'mul($0, 3)'], ch=OE_SYNTH(mod(add(LIB_0(x), LIB_1(LIB_0(y))), 17)))
+[PASS] test_5_resource_regressions_rlimit_and_checkpoint (RLIMIT_AS OK, ckpt diff=0.00e+00)
+=== ALL 5 GEN-20 AUTOMATED TESTS PASSED ===

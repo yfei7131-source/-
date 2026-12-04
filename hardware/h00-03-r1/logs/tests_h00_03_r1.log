@@ -1,0 +1,10 @@
+test_abi_v2_1_and_budget_rejection (tests.test_h00_03_r1_suite.TestOmegaHH0003R1.test_abi_v2_1_and_budget_rejection) ... ok
+test_checkpoint_v2_1_and_mt_determinism (tests.test_h00_03_r1_suite.TestOmegaHH0003R1.test_checkpoint_v2_1_and_mt_determinism) ... ok
+test_fixed_atq_and_casm_ood_tasks (tests.test_h00_03_r1_suite.TestOmegaHH0003R1.test_fixed_atq_and_casm_ood_tasks) ... ok
+test_sha256_lock_rejects_rewritten_oracle (tests.test_h00_03_r1_suite.TestOmegaHH0003R1.test_sha256_lock_rejects_rewritten_oracle) ... ok
+test_wide_int_overflow_safe_bigint_fallback (tests.test_h00_03_r1_suite.TestOmegaHH0003R1.test_wide_int_overflow_safe_bigint_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.025s
+
+OK

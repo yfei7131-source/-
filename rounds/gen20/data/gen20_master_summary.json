@@ -1,0 +1,386 @@
+{
+  "learned_macros": [
+    {
+      "name": "LIB_0",
+      "body": "mul($0, $0)",
+      "prior_bits": 1.8,
+      "compression_gain_bits": 17.5
+    },
+    {
+      "name": "LIB_1",
+      "body": "mul($0, 3)",
+      "prior_bits": 1.8,
+      "compression_gain_bits": 2.5
+    }
+  ],
+  "ablation_rows": [
+    {
+      "model": "Base_NoLibrary_1800",
+      "family": "Blind_1_Deep_Compositions",
+      "overall_exact_eos": 0.024,
+      "prediction_coverage": 0.032,
+      "conditional_accuracy": 0.6,
+      "abstention_rate": 0.968,
+      "hallucination_wrong_rate": 0.008,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "Base_NoLibrary_1800",
+      "family": "Blind_2_Separator_Variation_Copy",
+      "overall_exact_eos": 1.0,
+      "prediction_coverage": 1.0,
+      "conditional_accuracy": 1.0,
+      "abstention_rate": 0.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 0.0
+    },
+    {
+      "model": "Base_NoLibrary_1800",
+      "family": "Blind_3_Refusal_Noise_And_Cycles",
+      "overall_exact_eos": 1.0,
+      "prediction_coverage": 0.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 1.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "Base_NoLibrary_1800",
+      "family": "Blind_4_OutOfBasis_Cubic_Boundary",
+      "overall_exact_eos": 0.0,
+      "prediction_coverage": 0.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 1.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "Random_Expanded_DSL_1800",
+      "family": "Blind_1_Deep_Compositions",
+      "overall_exact_eos": 0.024,
+      "prediction_coverage": 0.032,
+      "conditional_accuracy": 0.6,
+      "abstention_rate": 0.968,
+      "hallucination_wrong_rate": 0.008,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "Random_Expanded_DSL_1800",
+      "family": "Blind_2_Separator_Variation_Copy",
+      "overall_exact_eos": 1.0,
+      "prediction_coverage": 1.0,
+      "conditional_accuracy": 1.0,
+      "abstention_rate": 0.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 0.0
+    },
+    {
+      "model": "Random_Expanded_DSL_1800",
+      "family": "Blind_3_Refusal_Noise_And_Cycles",
+      "overall_exact_eos": 1.0,
+      "prediction_coverage": 0.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 1.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "Random_Expanded_DSL_1800",
+      "family": "Blind_4_OutOfBasis_Cubic_Boundary",
+      "overall_exact_eos": 0.0,
+      "prediction_coverage": 0.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 1.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "WakeSleep_Library_LPM_1800",
+      "family": "Blind_1_Deep_Compositions",
+      "overall_exact_eos": 0.392,
+      "prediction_coverage": 0.4,
+      "conditional_accuracy": 0.98,
+      "abstention_rate": 0.6,
+      "hallucination_wrong_rate": 0.008,
+      "mean_synth_evals": 1491.7
+    },
+    {
+      "model": "WakeSleep_Library_LPM_1800",
+      "family": "Blind_2_Separator_Variation_Copy",
+      "overall_exact_eos": 1.0,
+      "prediction_coverage": 1.0,
+      "conditional_accuracy": 1.0,
+      "abstention_rate": 0.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 0.0
+    },
+    {
+      "model": "WakeSleep_Library_LPM_1800",
+      "family": "Blind_3_Refusal_Noise_And_Cycles",
+      "overall_exact_eos": 1.0,
+      "prediction_coverage": 0.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 1.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "WakeSleep_Library_LPM_1800",
+      "family": "Blind_4_OutOfBasis_Cubic_Boundary",
+      "overall_exact_eos": 0.0,
+      "prediction_coverage": 0.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 1.0,
+      "hallucination_wrong_rate": 0.0,
+      "mean_synth_evals": 1800.0
+    },
+    {
+      "model": "Modern_Small_TF_FewShot",
+      "family": "Blind_1_Deep_Compositions",
+      "overall_exact_eos": 0.008,
+      "prediction_coverage": 1.0,
+      "conditional_accuracy": 0.008,
+      "abstention_rate": 0.0,
+      "hallucination_wrong_rate": 0.992,
+      "mean_synth_evals": 0.0
+    },
+    {
+      "model": "Modern_Small_TF_FewShot",
+      "family": "Blind_2_Separator_Variation_Copy",
+      "overall_exact_eos": 0.0,
+      "prediction_coverage": 1.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 0.0,
+      "hallucination_wrong_rate": 1.0,
+      "mean_synth_evals": 0.0
+    },
+    {
+      "model": "Modern_Small_TF_FewShot",
+      "family": "Blind_3_Refusal_Noise_And_Cycles",
+      "overall_exact_eos": 0.0,
+      "prediction_coverage": 1.0,
+      "conditional_accuracy": 0.0,
+      "abstention_rate": 0.0,
+      "hallucination_wrong_rate": 1.0,
+      "mean_synth_evals": 0.0
+    },
+    {
+      "model": "Modern_Small_TF_FewShot",
+      "family": "Blind_4_OutOfBasis_Cubic_Boundary",
+      "overall_exact_eos": 0.06,
+      "prediction_coverage": 1.0,
+      "conditional_accuracy": 0.06,
+      "abstention_rate": 0.0,
+      "hallucination_wrong_rate": 0.94,
+      "mean_synth_evals": 0.0
+    }
+  ],
+  "language_rows": [
+    {
+      "domain": "Real_English_Prose",
+      "model": "LZ77_Retrieval",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 3.7592,
+      "online_bpc": 3.7487,
+      "train_ms": 71.006,
+      "eval_frozen_ms": 230.713,
+      "eval_online_ms": 235.755,
+      "os_vm_hwm_mb": 42.35
+    },
+    {
+      "domain": "Real_English_Prose",
+      "model": "FastStrongPPMD",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 2.5427,
+      "online_bpc": 2.0343,
+      "train_ms": 182.877,
+      "eval_frozen_ms": 67.662,
+      "eval_online_ms": 75.872,
+      "os_vm_hwm_mb": 57.2
+    },
+    {
+      "domain": "Real_English_Prose",
+      "model": "Optimized_CTW",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 4.3154,
+      "online_bpc": 3.7929,
+      "train_ms": 941.253,
+      "eval_frozen_ms": 194.936,
+      "eval_online_ms": 327.375,
+      "os_vm_hwm_mb": 68.23
+    },
+    {
+      "domain": "Real_English_Prose",
+      "model": "Modern_Small_TF_BudgetA_120st",
+      "budget_tier": "Budget_A_EqualTime",
+      "frozen_bpc": 4.8381,
+      "online_bpc": 5.3876,
+      "train_ms": 3161.463,
+      "eval_frozen_ms": 2132.759,
+      "eval_online_ms": 3838.639,
+      "os_vm_hwm_mb": 68.21
+    },
+    {
+      "domain": "Real_English_Prose",
+      "model": "Modern_Small_TF_BudgetB_320st",
+      "budget_tier": "Budget_B_Extended",
+      "frozen_bpc": 4.7739,
+      "online_bpc": 5.217,
+      "train_ms": 7898.359,
+      "eval_frozen_ms": 2144.705,
+      "eval_online_ms": 3737.365,
+      "os_vm_hwm_mb": 68.21
+    },
+    {
+      "domain": "Real_English_Prose",
+      "model": "OmegaLPM_Gen20_LM_Coherent",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 2.408,
+      "online_bpc": 1.9949,
+      "train_ms": 929.639,
+      "eval_frozen_ms": 763.714,
+      "eval_online_ms": 1042.578,
+      "os_vm_hwm_mb": 70.41
+    },
+    {
+      "domain": "Real_Python_Code",
+      "model": "LZ77_Retrieval",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 4.2911,
+      "online_bpc": 4.1985,
+      "train_ms": 80.469,
+      "eval_frozen_ms": 259.987,
+      "eval_online_ms": 262.215,
+      "os_vm_hwm_mb": 70.41
+    },
+    {
+      "domain": "Real_Python_Code",
+      "model": "FastStrongPPMD",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 5.0396,
+      "online_bpc": 2.7281,
+      "train_ms": 197.351,
+      "eval_frozen_ms": 153.442,
+      "eval_online_ms": 111.604,
+      "os_vm_hwm_mb": 72.96
+    },
+    {
+      "domain": "Real_Python_Code",
+      "model": "Optimized_CTW",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 6.1527,
+      "online_bpc": 4.4658,
+      "train_ms": 1030.805,
+      "eval_frozen_ms": 157.627,
+      "eval_online_ms": 422.749,
+      "os_vm_hwm_mb": 77.34
+    },
+    {
+      "domain": "Real_Python_Code",
+      "model": "Modern_Small_TF_BudgetA_120st",
+      "budget_tier": "Budget_A_EqualTime",
+      "frozen_bpc": 5.6766,
+      "online_bpc": 6.1354,
+      "train_ms": 3073.477,
+      "eval_frozen_ms": 2305.929,
+      "eval_online_ms": 4211.878,
+      "os_vm_hwm_mb": 77.34
+    },
+    {
+      "domain": "Real_Python_Code",
+      "model": "Modern_Small_TF_BudgetB_320st",
+      "budget_tier": "Budget_B_Extended",
+      "frozen_bpc": 5.6831,
+      "online_bpc": 6.1761,
+      "train_ms": 7516.749,
+      "eval_frozen_ms": 2301.489,
+      "eval_online_ms": 4191.657,
+      "os_vm_hwm_mb": 77.34
+    },
+    {
+      "domain": "Real_Python_Code",
+      "model": "OmegaLPM_Gen20_LM_Coherent",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 4.5107,
+      "online_bpc": 2.6807,
+      "train_ms": 1041.183,
+      "eval_frozen_ms": 820.58,
+      "eval_online_ms": 1106.842,
+      "os_vm_hwm_mb": 79.94
+    },
+    {
+      "domain": "Real_C_Headers",
+      "model": "LZ77_Retrieval",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 3.5158,
+      "online_bpc": 3.4785,
+      "train_ms": 62.832,
+      "eval_frozen_ms": 293.39,
+      "eval_online_ms": 301.056,
+      "os_vm_hwm_mb": 79.95
+    },
+    {
+      "domain": "Real_C_Headers",
+      "model": "FastStrongPPMD",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 3.1473,
+      "online_bpc": 2.0715,
+      "train_ms": 144.987,
+      "eval_frozen_ms": 78.959,
+      "eval_online_ms": 75.143,
+      "os_vm_hwm_mb": 79.96
+    },
+    {
+      "domain": "Real_C_Headers",
+      "model": "Optimized_CTW",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 4.803,
+      "online_bpc": 3.8166,
+      "train_ms": 762.456,
+      "eval_frozen_ms": 152.475,
+      "eval_online_ms": 315.139,
+      "os_vm_hwm_mb": 80.97
+    },
+    {
+      "domain": "Real_C_Headers",
+      "model": "Modern_Small_TF_BudgetA_120st",
+      "budget_tier": "Budget_A_EqualTime",
+      "frozen_bpc": 5.7722,
+      "online_bpc": 6.1328,
+      "train_ms": 3195.907,
+      "eval_frozen_ms": 1895.514,
+      "eval_online_ms": 3369.502,
+      "os_vm_hwm_mb": 80.97
+    },
+    {
+      "domain": "Real_C_Headers",
+      "model": "Modern_Small_TF_BudgetB_320st",
+      "budget_tier": "Budget_B_Extended",
+      "frozen_bpc": 5.4529,
+      "online_bpc": 6.6222,
+      "train_ms": 7607.534,
+      "eval_frozen_ms": 1840.756,
+      "eval_online_ms": 3393.555,
+      "os_vm_hwm_mb": 80.97
+    },
+    {
+      "domain": "Real_C_Headers",
+      "model": "OmegaLPM_Gen20_LM_Coherent",
+      "budget_tier": "Budget_A_Fast",
+      "frozen_bpc": 2.8527,
+      "online_bpc": 2.0019,
+      "train_ms": 771.457,
+      "eval_frozen_ms": 698.865,
+      "eval_online_ms": 788.024,
+      "os_vm_hwm_mb": 80.97
+    }
+  ],
+  "checkpoint": {
+    "file": "checkpoints/omega_lpm_gen20_python_code.json",
+    "size_bytes": 484002,
+    "bpc_before": 4.510665069919092,
+    "bpc_after_reload": 4.510665069919092,
+    "abs_diff": 0.0,
+    "bit_exact": true
+  }
+}

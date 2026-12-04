@@ -1,0 +1,49 @@
+=== Wake-Sleep Autonomous Library Discovery (from Disjoint Simple Tasks) ===
+[
+  {
+    "name": "LIB_0",
+    "body": "mul($0, $0)",
+    "prior_bits": 1.8,
+    "compression_gain_bits": 17.5
+  },
+  {
+    "name": "LIB_1",
+    "body": "mul($0, 3)",
+    "prior_bits": 1.8,
+    "compression_gain_bits": 2.5
+  }
+]
+
+=== Part 1 Controlled Equal-Budget Ablation (5 seeds, max_evals=1800, 5 Separated Metrics) ===
+  Base_NoLibrary_1800         | Deep(Cov=  3.2%, Ex=  2.4%, evals=1800.0) | SepCopy=100.0% | Refusal=100.0% | CubicOut(Abst=100.0%, Wr=  0.0%)
+  Random_Expanded_DSL_1800    | Deep(Cov=  3.2%, Ex=  2.4%, evals=1800.0) | SepCopy=100.0% | Refusal=100.0% | CubicOut(Abst=100.0%, Wr=  0.0%)
+  WakeSleep_Library_LPM_1800  | Deep(Cov= 40.0%, Ex= 39.2%, evals=1491.7) | SepCopy=100.0% | Refusal=100.0% | CubicOut(Abst=100.0%, Wr=  0.0%)
+  Modern_Small_TF_FewShot     | Deep(Cov=100.0%, Ex=  0.8%, evals=   0.0) | SepCopy=  0.0% | Refusal=  0.0% | CubicOut(Abst=  0.0%, Wr= 94.0%)
+
+=== Part 2 Open Real Language: Real_English_Prose (train=16000B, test=4500B) ===
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.7592 Onl=3.7487 | tr=   71.0ms ev= 230.7ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=2.5427 Onl=2.0343 | tr=  182.9ms ev=  67.7ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.3154 Onl=3.7929 | tr=  941.3ms ev= 194.9ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=4.8381 Onl=5.3876 | tr= 3161.5ms ev=2132.8ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=4.7739 Onl=5.2170 | tr= 7898.4ms ev=2144.7ms
+  OmegaLPM_Gen20_LM_Coherent     [Budget_A_Fast     ] | Frz=2.4080 Onl=1.9949 | tr=  929.6ms ev= 763.7ms
+
+=== Part 2 Open Real Language: Real_Python_Code (train=18000B, test=5000B) ===
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=4.2911 Onl=4.1985 | tr=   80.5ms ev= 260.0ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=5.0396 Onl=2.7281 | tr=  197.4ms ev= 153.4ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=6.1527 Onl=4.4658 | tr= 1030.8ms ev= 157.6ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.6766 Onl=6.1354 | tr= 3073.5ms ev=2305.9ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.6831 Onl=6.1761 | tr= 7516.7ms ev=2301.5ms
+  OmegaLPM_Gen20_LM_Coherent     [Budget_A_Fast     ] | Frz=4.5107 Onl=2.6807 | tr= 1041.2ms ev= 820.6ms
+
+=== Part 2 Open Real Language: Real_C_Headers (train=14000B, test=4000B) ===
+  LZ77_Retrieval                 [Budget_A_Fast     ] | Frz=3.5158 Onl=3.4785 | tr=   62.8ms ev= 293.4ms
+  FastStrongPPMD                 [Budget_A_Fast     ] | Frz=3.1473 Onl=2.0715 | tr=  145.0ms ev=  79.0ms
+  Optimized_CTW                  [Budget_A_Fast     ] | Frz=4.8030 Onl=3.8166 | tr=  762.5ms ev= 152.5ms
+  Modern_Small_TF_BudgetA_120st  [Budget_A_EqualTime] | Frz=5.7722 Onl=6.1328 | tr= 3195.9ms ev=1895.5ms
+  Modern_Small_TF_BudgetB_320st  [Budget_B_Extended ] | Frz=5.4529 Onl=6.6222 | tr= 7607.5ms ev=1840.8ms
+  OmegaLPM_Gen20_LM_Coherent     [Budget_A_Fast     ] | Frz=2.8527 Onl=2.0019 | tr=  771.5ms ev= 698.9ms
+
+Oracle (uninstrumented): train_18kb=169.6ms, eval_5kb=152.4ms, bpc=4.510665
+Checkpoint: {"file": "checkpoints/omega_lpm_gen20_python_code.json", "size_bytes": 484002, "bpc_before": 4.510665069919092, "bpc_after_reload": 4.510665069919092, "abs_diff": 0.0, "bit_exact": true}
+=== ALL GEN-20 EXPERIMENTS COMPLETED ===

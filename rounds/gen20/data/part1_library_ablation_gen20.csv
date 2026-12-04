@@ -1,0 +1,17 @@
+model,family,overall_exact_eos,prediction_coverage,conditional_accuracy,abstention_rate,hallucination_wrong_rate,mean_synth_evals
+Base_NoLibrary_1800,Blind_1_Deep_Compositions,0.024,0.032,0.6,0.968,0.008,1800.0
+Base_NoLibrary_1800,Blind_2_Separator_Variation_Copy,1.0,1.0,1.0,0.0,0.0,0.0
+Base_NoLibrary_1800,Blind_3_Refusal_Noise_And_Cycles,1.0,0.0,0.0,1.0,0.0,1800.0
+Base_NoLibrary_1800,Blind_4_OutOfBasis_Cubic_Boundary,0.0,0.0,0.0,1.0,0.0,1800.0
+Random_Expanded_DSL_1800,Blind_1_Deep_Compositions,0.024,0.032,0.6,0.968,0.008,1800.0
+Random_Expanded_DSL_1800,Blind_2_Separator_Variation_Copy,1.0,1.0,1.0,0.0,0.0,0.0
+Random_Expanded_DSL_1800,Blind_3_Refusal_Noise_And_Cycles,1.0,0.0,0.0,1.0,0.0,1800.0
+Random_Expanded_DSL_1800,Blind_4_OutOfBasis_Cubic_Boundary,0.0,0.0,0.0,1.0,0.0,1800.0
+WakeSleep_Library_LPM_1800,Blind_1_Deep_Compositions,0.392,0.4,0.98,0.6,0.008,1491.7
+WakeSleep_Library_LPM_1800,Blind_2_Separator_Variation_Copy,1.0,1.0,1.0,0.0,0.0,0.0
+WakeSleep_Library_LPM_1800,Blind_3_Refusal_Noise_And_Cycles,1.0,0.0,0.0,1.0,0.0,1800.0
+WakeSleep_Library_LPM_1800,Blind_4_OutOfBasis_Cubic_Boundary,0.0,0.0,0.0,1.0,0.0,1800.0
+Modern_Small_TF_FewShot,Blind_1_Deep_Compositions,0.008,1.0,0.008,0.0,0.992,0.0
+Modern_Small_TF_FewShot,Blind_2_Separator_Variation_Copy,0.0,1.0,0.0,0.0,1.0,0.0
+Modern_Small_TF_FewShot,Blind_3_Refusal_Noise_And_Cycles,0.0,1.0,0.0,0.0,1.0,0.0
+Modern_Small_TF_FewShot,Blind_4_OutOfBasis_Cubic_Boundary,0.06,1.0,0.06,0.0,0.94,0.0

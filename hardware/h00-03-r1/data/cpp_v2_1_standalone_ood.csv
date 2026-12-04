@@ -1,0 +1,6 @@
+task,cases,cpp_v2_1_accuracy_pct
+T5_3Hop_MultiStep,125,100.0
+OOD_1_UnseenDelim_MultiCharKV,125,100.0
+OOD_2_LengthExtrap_6Hop_Shuffled,125,100.0
+OOD_3_VarLen_Copy_LongDistractor,125,100.0
+OOD_7_Ambiguity_Refusal,125,100.0
