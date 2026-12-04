@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_b/src/run_ic01_b_smoke.py", line 178, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_b/src/run_ic01_b_smoke.py", line 73, in main
+    r_in = adapter.run_measured(lambda: solver.solve_episode("SMOKE:INPROC_OK", 64), b_norm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_b/src/ic01_b_a02_compat_adapter.py", line 425, in run_measured
+    proj, ov_ns = validate_and_project_record(outer_rec)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_b/src/ic01_b_a02_compat_adapter.py", line 115, in validate_and_project_record
+    raise AdapterSemanticGapError(
+ic01_b_a02_compat_adapter.AdapterSemanticGapError: Child tree ns conservation violated on 'ic01b_inproc_000001': measured=4389 != direct(0) + desc(0)

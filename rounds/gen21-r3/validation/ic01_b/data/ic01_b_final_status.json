@@ -1,0 +1,79 @@
+{
+  "schema_version": "omega_ic01_b_a03_result_v1",
+  "task_id": "Gen-21-R3-IC01-B",
+  "approved_option": "OPTION_C_NONBLIND_DUAL_TRACK",
+  "agent": "A03",
+  "branch": "agy/v3-a03-validation",
+  "anchors": {
+    "main_baseline_sha": "ce279d2560811275d3dceede29020d95a53fccff",
+    "historical_archive_sha": "d487f1d1a5e7c9c50b16d22563711aa1fb4defff",
+    "a03_frozen_4file_sha": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+    "a03_ic01b_start_head_sha": "b42cc3cb2c4e97e266965e1ae7229c3710daf7f6",
+    "a03_ic01b_prereg_sha": "fab9bf61255bd17d5256a405611e44d5f07a29c4",
+    "a06_ic01_v1_contract_sha": "5ee825a8e964ed4b438495e6d2d0f7d9594f63af",
+    "a06_ic01_b_addendum_sha": "7994c5777958af55c405fd904ca4a206ad605a8f",
+    "a02_locked_metering_sha": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+    "a02_resource_meter_r3_sha256": "3afa4d41dc584d1aeb0eef84cfbc25a4d851f54243af1500d620f1f4fd5d700a"
+  },
+  "smoke_gate": {
+    "executed_runs": 1,
+    "max_allowed_runs": 1,
+    "status": "FAIL",
+    "exit_code": 1,
+    "log_file": "rounds/gen21-r3/validation/ic01_b/logs/ic01_b_smoke.log",
+    "exception_type": "AdapterSemanticGapError",
+    "exception_message": "Child tree ns conservation violated on 'ic01b_inproc_000001': measured=4389 != direct(0) + desc(0)",
+    "strict_no_retry_stop_enforced": true
+  },
+  "mandatory_three_track_statuses": {
+    "ORIGINAL_M1_M10": {
+      "status": "BLOCKED",
+      "executed": false,
+      "passed": 0,
+      "total": 10,
+      "reason": "Blocked at pre-Track-1 single Smoke gate by A03 ADAPTER_DEFECT; strictly halted per Gen-21-R3-IC01-B §2.B.3 no-retry rule without modifying Commit 1 files or consuming heavy_bench.lock."
+    },
+    "SUPPLEMENT_S1_S4": {
+      "status": "BLOCKED",
+      "executed": false,
+      "passed": 0,
+      "total": 4,
+      "reason": "Blocked at pre-Track-2 single Smoke gate by A03 ADAPTER_DEFECT (identical unconditioned IN_PROCESS check also present at run_ic01_b_track2_s1_s4.py:617); strictly halted without re-running."
+    },
+    "RESOURCE_CONTROL": {
+      "status": "NOT_EVALUATED_BLIND",
+      "nonblind_smoke_blocked": true,
+      "formal_blind_authorized": false,
+      "inherited_g4_gate": "FAIL",
+      "inherited_h01_gate": "HOLD",
+      "candidate_architecture_status": "OMEGA_LPM_R2_NOT_FROZEN"
+    }
+  },
+  "attribution_list": [
+    {
+      "item": "IC01-B Smoke Gate (Check 1: IN_PROCESS record projection)",
+      "status": "FAIL",
+      "attribution": ["ADAPTER_DEFECT"],
+      "a02_fault": false,
+      "a03_locations": [
+        "rounds/gen21-r3/validation/ic01_b/src/ic01_b_a02_compat_adapter.py:114-118",
+        "rounds/gen21-r3/validation/ic01_b/src/run_ic01_b_track2_s1_s4.py:617",
+        "rounds/gen21-r3/validation/ic01_b/PRE_REGISTRATION_SUPPLEMENT.md (Section 4 item 1)"
+      ],
+      "a02_valid_reference": "eb5bf8b:rounds/gen21-r3/metering/src/resource_meter_r3.py:784-795",
+      "root_cause": "In A02 IN_PROCESS mode, meter_in_process validly sets direct_child_cpu_ns=0, descendants_cpu_ns=ch_delta_ns, child_self_clock_cpu_ns=self_cpu_ns, and measured_cpu_ns=self_cpu_ns+ch_delta_ns (4389 ns on ic01b_inproc_000001). A03's adapter erroneously asserted measured_cpu_ns == direct_child_cpu_ns + descendants_cpu_ns unconditionally without scoping that sub-identity to SUBPROCESS_ISOLATED mode.",
+      "proposed_targeted_erratum_pending_gpt_user_approval": "Scope `measured_cpu_ns == direct_child_cpu_ns + descendants_cpu_ns` to `execution_mode == 'SUBPROCESS_ISOLATED'`, and assert `measured_cpu_ns == child_self_clock_cpu_ns + descendants_cpu_ns` with `direct_child_cpu_ns == 0` for `execution_mode == 'IN_PROCESS'`."
+    }
+  ],
+  "historical_evidence_preserved": {
+    "stage1_r2_negative_control": "BLOCKED (5/10) — preserved without re-running",
+    "stage1_initial_a02_load_block": "exit_code=2 missing ExternalEpisodeMeter/EpisodeMeter — preserved",
+    "ic01_v1_hard_conflicts": "HC1/HC2 documented at 5ee825a8... — preserved unchanged"
+  },
+  "immutability_and_blind_safety": {
+    "frozen_4_files_55dd9ad_zero_diff": true,
+    "prereg_supplement_commit1_zero_diff": true,
+    "blind_suite_executed_or_read": false,
+    "a02_extra_repair_quota_approved": false
+  }
+}

@@ -40,3 +40,28 @@
 - `G3`: `PARTIAL` (inherited from R2; awaiting Stage-3 formal blind evaluation)
 - `G4`: `FAIL` (inherited from R2; awaiting `A02` delivery and Stage-2 `METERING_AUDIT_PASS`)
 - `Ω-LPM-R2`: **`NOT FROZEN`**
+
+---
+
+## 5. Gen-21-R3-IC01-B Incremental Update (Option C Non-Blind Dual-Track Metering Verification — 2026-12-04)
+
+- **Governance**: User retains final R&D/product decisions; **GPT** handles independent scientific review & gate management; **Gemini** independently verifies execution prompts; **Antigravity** executes engineering.
+- **Anchored Commits**:
+  - `A06` IC01 v1.0 contract: `5ee825a8e964ed4b438495e6d2d0f7d9594f63af` (`IC01_INTERFACE_CONTRACT.md`, `BLOCKED` on `HC1`/`HC2` preserved unchanged)
+  - `A06` IC01-B addendum: `7994c5777958af55c405fd904ca4a206ad605a8f` (`IC01_B_CONTRACT_ADDENDUM.md`, SHA256 `71de94bc3d76689b870036f823c949c5acacef020630f5a65dab5407fb3f063f`)
+  - `A02` locked production metering: `eb5bf8b16d286205b0780a2752bdd71b647ca364` (`resource_meter_r3.py`, SHA256 `3afa4d41dc584d1aeb0eef84cfbc25a4d851f54243af1500d620f1f4fd5d700a`; `15/15` `SHA256SUMS` verified in read-only `git archive`)
+  - `A03` IC01-B Commit 1 (`A03_IC01B_PREREG_SHA`): `fab9bf61255bd17d5256a405611e44d5f07a29c4` (`ic01_b/PRE_REGISTRATION_SUPPLEMENT.md` SHA256 `a8bf3933d31a30c89f68a6186ac861f8c664eb543297ebd20f8c7ed62034958b`, **0 bytes modified post-Commit 1**)
+  - `A03` frozen 4 files (`55dd9adbd71fe36fa02d444ad22b7577d60adb0c`): **0 bytes modified**; blind scripts hash-verified only, never executed.
+
+### Mandatory Three-Track Status (Strict Non-Substitution)
+| Status Key | Verdict | Summary |
+| :--- | :---: | :--- |
+| **`ORIGINAL_M1_M10`** | **`BLOCKED`** | `0/10` executed — halted at pre-Track-1 single Smoke gate (`ic01_b/logs/ic01_b_smoke.log`) due to A03 `ADAPTER_DEFECT`, strictly obeying `Gen-21-R3-IC01-B` §2.B.3 no-retry stop rule (`heavy_bench.lock` untouched) |
+| **`SUPPLEMENT_S1_S4`** | **`BLOCKED`** | `0/4` executed — halted at pre-Track-2 single Smoke gate due to A03 `ADAPTER_DEFECT` |
+| **`RESOURCE_CONTROL`** | **`NOT_EVALUATED_BLIND`** | Non-blind Track 1/2 blocked at Smoke; formal `A/B/C/D` blind testing not authorized. Inherited **`G4 FAIL`**, **`H01 HOLD`**, **`Ω-LPM-R2 NOT FROZEN`** unchanged; `A02 extra_repair_quota_approved = false`. |
+
+### Five-Class Attribution Summary
+- **`ADAPTER_DEFECT`** (`ic01_b/src/ic01_b_a02_compat_adapter.py:114-118`, plus identical unconditioned check at `ic01_b/src/run_ic01_b_track2_s1_s4.py:617` and `ic01_b/PRE_REGISTRATION_SUPPLEMENT.md` §4.1):
+  - Single Smoke run failed on Check 1 (`SMOKE:INPROC_OK`, `exit 1`) with `AdapterSemanticGapError: Child tree ns conservation violated on 'ic01b_inproc_000001': measured=4389 != direct(0) + desc(0)`.
+  - Verified against `eb5bf8b:rounds/gen21-r3/metering/src/resource_meter_r3.py:784-795`: in valid `IN_PROCESS` mode, `direct_child_cpu_ns=0`, `child_self_clock_cpu_ns=self_cpu_ns`, `descendants_cpu_ns=ch_delta_ns`, and `measured_cpu_ns=self_cpu_ns+ch_delta_ns`. This is **100% an A03 adapter bug**, not an A02 production defect.
+  - Full forensic report & targeted 1-time erratum proposal archived in `ic01_b/IC01_B_REPORT.md` and `ic01_b/data/ic01_b_final_status.json`. Stopped immediately for **GPT** independent review.

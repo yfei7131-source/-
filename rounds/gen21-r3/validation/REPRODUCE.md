@@ -56,3 +56,42 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 
 ## 4. Stage-3 Status
 - **Status**: `WAIT_FOR_A02` (Stage 2 not started because `agy/v3-a02-metering` remains at baseline `ce279d2560811275d3dceede29020d95a53fccff`). Stage-3 runner commands and raw data paths will be appended upon Stage-2 `METERING_AUDIT_PASS` and `A01` final freeze.
+
+---
+
+## 5. Gen-21-R3-IC01-B Reproduction & Integrity Verification (Option C Dual-Track)
+
+- **Commit 1 (`A03_IC01B_PREREG_SHA`)**: `fab9bf61255bd17d5256a405611e44d5f07a29c4`
+- **A06 IC01-B Addendum Anchor**: `7994c5777958af55c405fd904ca4a206ad605a8f`
+- **A02 Locked Metering Anchor**: `eb5bf8b16d286205b0780a2752bdd71b647ca364`
+
+```bash
+source /home/zyd/miniforge3/etc/profile.d/conda.sh
+conda activate omega-rd
+cd /mnt/d/ai新架构及算力硬件开发/OMEGA_A03
+
+# 1. Verify 0-byte immutability of Stage-1 4 frozen files & Commit-1 PRE_REGISTRATION_SUPPLEMENT.md
+git diff 55dd9adbd71fe36fa02d444ad22b7577d60adb0c -- \
+  rounds/gen21-r3/validation/PRE_REGISTRATION.md \
+  rounds/gen21-r3/validation/src/audit_a02_metering.py \
+  rounds/gen21-r3/validation/src/blind_suite_r3.py \
+  rounds/gen21-r3/validation/src/analyze_r3_results.py
+git diff fab9bf61255bd17d5256a405611e44d5f07a29c4 -- \
+  rounds/gen21-r3/validation/ic01_b/PRE_REGISTRATION_SUPPLEMENT.md
+
+# 2. Verify 100% ownership & SHA256SUMS
+git diff --name-only ce279d2560811275d3dceede29020d95a53fccff
+(cd rounds/gen21-r3/validation && sha256sum -c SHA256SUMS)
+
+# 3. Reproduce the exact single non-blind Smoke ADAPTER_DEFECT against read-only exported A02
+mkdir -p /tmp/omega_v3_scratch/A03/deps/eb5bf8b16d286205b0780a2752bdd71b647ca364
+git archive eb5bf8b16d286205b0780a2752bdd71b647ca364 \
+  | tar -x -C /tmp/omega_v3_scratch/A03/deps/eb5bf8b16d286205b0780a2752bdd71b647ca364
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  python -u rounds/gen21-r3/validation/ic01_b/src/run_ic01_b_smoke.py \
+  --a02-dir /tmp/omega_v3_scratch/A03/deps/eb5bf8b16d286205b0780a2752bdd71b647ca364 \
+  --a02-commit eb5bf8b16d286205b0780a2752bdd71b647ca364 \
+  --out-json /tmp/omega_v3_scratch/A03/ic01_b_smoke.json
+```
+
+*(Track 1 `run_ic01_b_track1_m1_m10.py` and Track 2 `run_ic01_b_track2_s1_s4.py` were NOT executed because Smoke failed and `Gen-21-R3-IC01-B` §2.B.3 mandates immediate stop without retry.)*
