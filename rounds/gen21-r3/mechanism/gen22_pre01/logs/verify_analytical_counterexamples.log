@@ -1,0 +1,181 @@
+{
+  "schema": "gen22_pre01_analytical_counterexamples_v1",
+  "isolation_note": "Pure deterministic algebraic & exact op-count verification; ZERO CPU benchmarking or Monte Carlo.",
+  "t01_theorem3_correction": {
+    "theorem3_correction_m6_k2": [
+      {
+        "r_threshold": 0.5,
+        "single_probe_beta_half_2": 0.116117,
+        "iid_P12_overstated": 0.772626,
+        "iid_P20_overstated": 0.915297,
+        "exact_d2_subspace_supremum_beta_1_1p5": 0.353553,
+        "ratio_iid20_to_d2": 2.589
+      },
+      {
+        "r_threshold": 0.7,
+        "single_probe_beta_half_2": 0.037841,
+        "iid_P12_overstated": 0.370548,
+        "iid_P20_overstated": 0.537686,
+        "exact_d2_subspace_supremum_beta_1_1p5": 0.164317,
+        "ratio_iid20_to_d2": 3.272
+      },
+      {
+        "r_threshold": 0.8,
+        "single_probe_beta_half_2": 0.01613,
+        "iid_P12_overstated": 0.17728,
+        "iid_P20_overstated": 0.27764,
+        "exact_d2_subspace_supremum_beta_1_1p5": 0.089443,
+        "ratio_iid20_to_d2": 3.104
+      }
+    ]
+  },
+  "t01_theorem4_inversion_counterexample": {
+    "case_a_full_rank4_nonneg_bool_chain_m5": {
+      "k": 4,
+      "m": 5,
+      "distinct_rows": 5,
+      "prior_overclaimed_max_slots": 0,
+      "upper_bound_N_lt_7_3": 51,
+      "actual_N_lt_7_3": 29,
+      "actual_var_const_in_top32": 3,
+      "surviving_var_const_in_top32": [
+        "add(1, v0)",
+        "sub(v0, 1)",
+        "xor(1, v0)"
+      ]
+    },
+    "case_b_6_distinct_rows_neg_collinear_m6": {
+      "k": 4,
+      "m": 6,
+      "distinct_rows": 6,
+      "prior_overclaimed_max_slots": 0,
+      "upper_bound_N_lt_7_3": 51,
+      "actual_N_lt_7_3": 23,
+      "actual_var_const_in_top32": 9,
+      "surviving_var_const_in_top32": [
+        "add(1, v0)",
+        "sub(v0, 1)",
+        "add(2, v0)",
+        "sub(v0, 2)",
+        "add(3, v0)",
+        "sub(v0, 3)",
+        "add(1, v1)",
+        "sub(v1, 1)",
+        "add(2, v1)"
+      ]
+    }
+  },
+  "t01_defect_d3_collision_counterexample": {
+    "k": 2,
+    "formula_prediction_assuming_no_collisions": 3,
+    "actual_novel_unary_lifts": 2,
+    "novel_lifts": [
+      "sq(v1)",
+      "2*v1"
+    ],
+    "colliding_lifts": [
+      "sq(v0)",
+      "2*v0"
+    ]
+  },
+  "t04_probe_m1_m2_counterexamples": {
+    "probe_additive_counterexample": {
+      "target": "x^2 + 3*z + 2 on positive inputs",
+      "exact_partial_matches_per_subexpr": {
+        "x": 0,
+        "z": 0,
+        "x^2": 0,
+        "3*z": 0,
+        "x^2+3*z": 0,
+        "3*z+2": 0
+      }
+    },
+    "m1_noninvertible_max_witness_branches_m6": 64,
+    "m2_mod_vs_xor_m6_indistinguishability": {
+      "y_mod": [
+        2,
+        13,
+        0,
+        1,
+        14,
+        5
+      ],
+      "y_xor": [
+        7,
+        4,
+        4,
+        16,
+        4,
+        1
+      ],
+      "y_mod_range": [
+        0,
+        14
+      ],
+      "y_xor_range": [
+        1,
+        16
+      ],
+      "y_mod_monotone": false,
+      "y_xor_monotone": false,
+      "y_mod_nonzero_diff_orders": 5,
+      "y_xor_nonzero_diff_orders": 5,
+      "ood_penalty_bits_at_q_1e_4": 13.288
+    }
+  },
+  "t04_m3_op_counts_and_failure_boundary": {
+    "n3_add2_v1_bee_pi0": {
+      "solved": true,
+      "ops": 299,
+      "solved_cost": 36,
+      "expr": "add(xor(v0,add(v1,2)), 1)"
+    },
+    "n3_add3_v1_bee_pi0_rescues_elem32_eviction": {
+      "solved": true,
+      "ops": 322,
+      "solved_cost": 36,
+      "expr": "add(xor(v0,add(v1,3)), 2)"
+    },
+    "n3_k3_add3_v2_bee_pi0_rescues_k3_eviction": {
+      "solved": true,
+      "ops": 733,
+      "solved_cost": 36,
+      "expr": "add(xor(v0,add(v2,3)), 2)"
+    },
+    "k5_3v4sq_plus_v0_plus_v1_nolib": {
+      "solved": false,
+      "ops": 4000,
+      "solved_cost": null,
+      "expr": null
+    },
+    "k5_3v4sq_plus_v0_plus_v1_ro_macro_mitm": {
+      "solved": true,
+      "ops": 21,
+      "solved_cost": 27,
+      "expr": "LIB_1(LIB_2(v4), add(v0,v1))"
+    },
+    "mod17_3xsq_plus_y_ro_macro_mitm": {
+      "solved": true,
+      "ops": 6,
+      "solved_cost": 22,
+      "expr": "mod(LIB_1(LIB_2(v0), v1), 17)"
+    },
+    "levin_mixture_adversarial_100_corrupted_macros": {
+      "lambda": 0.25,
+      "ops_track0_needed": 299,
+      "total_interleaved_ops_with_100_corrupted_macros": 398,
+      "theoretical_upper_bound_ceil": 399,
+      "actual_slowdown_factor": 1.3311,
+      "bound_holds": true
+    },
+    "m3_failure_boundary_fb1_borderline_cliff": {
+      "borderline_budget_E_max": 343,
+      "ops_track0": 299,
+      "ops_m3_lambda_0p25": 398,
+      "track0_solves": true,
+      "m3_times_out": true
+    }
+  }
+}
+
+=== ALL DETERMINISTIC ANALYTICAL COUNTEREXAMPLE CHECKS PASSED ===

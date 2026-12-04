@@ -1,0 +1,136 @@
+{
+  "schema_version": "project_omega_gen22_pre01_next_experiment_v1",
+  "status": "PREREGISTERED_NOT_EXECUTED_IN_PRE01",
+  "window": "A01",
+  "round": "Gen-22-PRE01",
+  "recommended_candidate": {
+    "id": "M3_LM_EGBS",
+    "name": "Dual-Track Cost-Indexed Levin-Mixture Bottom-Up Search with Offline E-Graph Abstraction & Read-Only Partial-Inverse Macro-MITM",
+    "prior_art_lineage": [
+      "Bee Search (Ameen & Lelis, JAIR 2023, arXiv:2310.04327)",
+      "babble (Cao et al., POPL 2023, DOI:10.1145/3571207)",
+      "Stitch (Bowers et al., POPL 2023, DOI:10.1145/3571234)",
+      "FlashMeta (Polozov & Gulwani, OOPSLA 2015, DOI:10.1145/2814270.2814310)",
+      "Duet (Lee, POPL 2021, DOI:10.1145/3434335)",
+      "OOPS (Schmidhuber, ML 2004, DOI:10.1023/B:MACH.0000039775.02595.ef)",
+      "LevinTS (Orseau et al., NeurIPS 2018, arXiv:1811.10928)"
+    ],
+    "eliminated_candidates": [
+      {
+        "id": "M1_EIBD_STANDALONE",
+        "reason": "Non-invertible max witness branching (2^m = 64 branches at m=6, compounding exponentially across layers) and online E-graph congruence-closure overhead exceeding 2/4 ms CPU budgets; only offline E-graph compression and O(1) read-only partial-inverse macro MITM salvaged into M3."
+      },
+      {
+        "id": "M2_CN_BUS",
+        "reason": "No worst-case OOD negative-transfer bound (+13.288 bits penalty at miscalibrated q_phi=1e-4), m=6 mod-vs-xor feature indistinguishability, and CPU neural scoring latency mismatched against 3.7 us signature evaluation."
+      }
+    ]
+  },
+  "locked_baselines": {
+    "repo_url": "https://github.com/yfei7131-source/-",
+    "main_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+    "a01_prior_commit": "a0622302327d5a0b1a807554ff4d9e032c838bdd",
+    "a02_metering_commit": "3af4d9027465843081bcf205e14ac95c87e32b86"
+  },
+  "governance_and_prerequisites": {
+    "start_blocked_until": [
+      "A03 finishes IC01-D and releases exclusive heavy_bench.lock",
+      "Central management (GPT / User) explicitly authorizes a future prototyping & equal-actual-cost evaluation round",
+      "Metering harness inherited strictly unchanged from A02 commit 3af4d9027465843081bcf205e14ac95c87e32b86"
+    ],
+    "invariants_preserved_unchanged": {
+      "gates": "G1-G4 unchanged; no softening of any gate or threshold",
+      "cpu_budget_protocol_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+      "g4_budget_jitter_tolerance_ms": 0.2,
+      "negative_transfer_max_drop_pp": 2.5,
+      "omega_lpm_r2_production_source_modified": false,
+      "candidate_e_restarted": false,
+      "transformer_superiority_claimed": false
+    }
+  },
+  "equal_actual_cost_metering_protocol": {
+    "primary_cost_metric": "process_plus_child_cpu_time_ms (RUSAGE_SELF + RUSAGE_CHILDREN / clock_gettime CLOCK_PROCESS_CPUTIME_ID via A02 harness)",
+    "secondary_cost_metrics": [
+      "wall_clock_ms",
+      "exact_signature_eval_ops",
+      "peak_VmRSS_kb",
+      "amortized_offline_sleep_cpu_ms_per_episode"
+    ],
+    "full_population_accounting": {
+      "include_unidentifiable_subtasks_B7_H6": true,
+      "include_abstentions_timeouts_and_exceptions": true,
+      "exclude_any_episodes_post_hoc": false
+    },
+    "offline_learning_amortization_rule": "Measure total offline Sleep E-graph + Stitch abstraction CPU time C_learn(T), divide by N downstream test episodes, and report both online-only CPU solve curves AND net amortized total CPU time C_learn/N + E[C_ret + T_solve] against A0 (NoLib-R2)."
+  },
+  "ablation_ladder": [
+    {
+      "arm_id": "A0_NoLib_R2",
+      "description": "Frozen Ω-LPM-R2 Model A baseline (no library, original elem_cap=32)."
+    },
+    {
+      "arm_id": "D_Omega_LPM_R2",
+      "description": "Frozen Ω-LPM-R2 Model D reference baseline (unmodified)."
+    },
+    {
+      "arm_id": "A1_Bee_Pi0",
+      "description": "Pure elementary cost-bucketed Bee Search (Track 0 only, lambda=0.0, no library, no elem_cap=32 truncation). Tests Hypothesis H1 & FP1."
+    },
+    {
+      "arm_id": "M3_RO_Only",
+      "description": "Cost-bucketed Bee Search + Read-Only Partial-Inverse Macro-MITM only (zero macro bank writes). Tests Hypothesis H3."
+    },
+    {
+      "arm_id": "M3_Full_lam020",
+      "description": "Full M3 (LM-EGBS) with deterministic stride interleaving (1-lambda=0.80 Track 0, lambda=0.20 Track L; strictly isolated banks B_0 and B_L; offline E-graph canonical library + RO-Macro-MITM)."
+    },
+    {
+      "arm_id": "M3_Full_lam035",
+      "description": "Full M3 (LM-EGBS) with deterministic stride interleaving (1-lambda=0.65 Track 0, lambda=0.35 Track L) to map the FB1 borderline cliff vs shared-task speedup frontier."
+    }
+  ],
+  "evaluation_stages_and_splits": {
+    "stage_1_dev_only_check": {
+      "splits": ["val_seed_9001", "synthetic_S1_to_S5_dev"],
+      "blind_test_access": "STRICTLY_FORBIDDEN_FOR_A01",
+      "max_preregistered_dev_revisions": 1
+    },
+    "stage_2_adversarial_stress_test": {
+      "name": "100_corrupted_macros_library_pollution_test",
+      "setup": "Inject 100 syntactically valid but task-irrelevant/adversarial unary and binary macros into Track L knowledge state K.",
+      "expected_property_FP4": "M3_Full N3 solve rate changes by <= 1.0 pp relative to clean library (confirming library-size-independent Theorem M3-1 bound), while peak VmRSS remains bounded."
+    },
+    "stage_3_independent_blind_verification": {
+      "executor": "A03_independent_validation_window_only",
+      "splits": ["N3_non_shared", "B2_B5_shared", "H2_N1_high_arity_k4_k5", "H5_H6_B7_full_population"],
+      "budgets_ms": [2.0, 4.0, 8.0, 12.0, 20.0]
+    }
+  },
+  "falsifiable_pass_fail_criteria": {
+    "FP1_A1_no_regression_on_N3": {
+      "condition": "A1_Bee_Pi0 N3 solve rate >= A0_NoLib_R2 - 1.0 pp at every budget in {2, 4, 8, 12, 20} ms AND strictly improves on k>=3 (var,const) tasks.",
+      "failure_action": "Diagnose Python bucket allocation overhead; if unrecoverable under 2 ms CPU budget, reject Bee Search bucketization."
+    },
+    "FP2_M3_negative_transfer_hard_gate": {
+      "condition": "At least one preregistered lambda in {0.20, 0.35} achieves M3_Full N3 solve rate >= A0_NoLib_R2 - 2.5 pp at EVERY budget in {2, 4, 8, 12, 20} ms (target <= 0.0 pp drop).",
+      "failure_action": "HARD_REJECT_M3 (FB1 borderline cliff falsifies static Levin mixture in finite 2-20 ms regime)."
+    },
+    "FP3_M3_net_positive_transfer_gain": {
+      "condition": "The passing lambda arm achieves >= +15.0 pp solve-rate gain over A0_NoLib_R2 on shared tasks (B2/B5/H2/N1) at 4 ms and 8 ms AND >= +20.0 pp over D_Omega_LPM_R2 on high-arity k in {4,5} tasks.",
+      "failure_action": "HARD_REJECT_M3 (insufficient net cross-task compression gain)."
+    },
+    "FP4_corrupted_library_invariance": {
+      "condition": "Under 100 corrupted macros, M3_Full N3 solve rate degrades by <= 1.0 pp compared to clean M3_Full.",
+      "failure_action": "HARD_REJECT_M3 (bank isolation or read-only probe invariant broken)."
+    },
+    "FP5_G4_metering_and_net_amortized_cost": {
+      "condition": "0% G4 budget overrun (> budget + 0.2 ms) across 100% of episodes AND total amortized CPU time (C_learn/N + E[C_ret + T_solve]) < E[T_solve(A0)] at matched or higher solve rate.",
+      "failure_action": "HARD_REJECT_M3 (violates G4 strict CPU budget or Computational-Cost Compression Inequality)."
+    }
+  },
+  "hard_stop_rules": [
+    "No post-hoc budget redefinition, no selective dropping of B7/H6/timeout episodes, no blind-test hyperparameter tuning.",
+    "At most 1 preregistered dev revision allowed before independent blind verification; if FP1-FP5 are not met after 1 dev revision, immediately withdraw M3 with status NO_VIABLE_CANDIDATE.",
+    "Passing this experiment validates M3 ONLY for discrete verifiable symbolic induction under 2-20 ms CPU budgets; it does NOT authorize claiming general superiority over Transformers."
+  ]
+}
