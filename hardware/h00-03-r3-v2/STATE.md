@@ -68,4 +68,4 @@
 ## 4. 远端同步状态
 
 - 分支：`agy/v3-a04-oracle`（基线 `ce279d2560811275d3dceede29020d95a53fccff`）
-- 同步标记：待本轮校验与推送后在提交说明与最终汇报中确认（若远端认证受阻将更新为 `PUSH_PENDING_AUTH`）。
+- 同步标记：**`PUSH_PENDING_AUTH`**（在 WSL2 内执行 `GIT_TERMINAL_PROMPT=0 git push -u origin agy/v3-a04-oracle` 时，因当前 WSL2 会话未配置 GitHub 写入认证凭据返回 `fatal: could not read Username for 'https://github.com': terminal prompts disabled`，退出码 `128`；本地已完整保留精确提交，严禁直推 `main` 或 force push，可在已认证环境直接执行 `git push -u origin agy/v3-a04-oracle` 完成同步）。
