@@ -1,0 +1,124 @@
+{
+  "directed_50_audit": {
+    "total_jsonl_rows": 50,
+    "total_csv_rows": 50,
+    "production_count": 24,
+    "diagnostic_count": 26,
+    "v11_schema_conservation_errors_count": 0,
+    "production_zero_tol_overrun_count": 22,
+    "production_combined_tol_overrun_ids": [
+      "prod_fast_subproc_c2_w8#0",
+      "prod_fast_subproc_c2_w8#1"
+    ],
+    "production_wall_tol_overrun_ids": [],
+    "production_output_overrun_ids": [],
+    "prod_fast_subproc_c2_w8_samples": [
+      {
+        "case_id": "prod_fast_subproc_c2_w8#0",
+        "episode_id": "prod_fast_subproc_c2_w8_t0",
+        "child_ms": 1.371,
+        "pmon_ms": 1.506639,
+        "combined_ms": 2.877639,
+        "combined_tol_overrun": true
+      },
+      {
+        "case_id": "prod_fast_subproc_c2_w8#1",
+        "episode_id": "prod_fast_subproc_c2_w8_t1",
+        "child_ms": 1.162,
+        "pmon_ms": 1.18664,
+        "combined_ms": 2.34864,
+        "combined_tol_overrun": true
+      }
+    ],
+    "diagnostic_cpu_kills_total": 16,
+    "diagnostic_cpu_kills_combined_tol_overrun": 16,
+    "diagnostic_wall_kills_total": 6,
+    "diagnostic_wall_kills_wall_tol_overrun": 6,
+    "all_50_total_combined_cpu_ns": 242461272,
+    "prod_24_total_combined_cpu_ns": 63839830,
+    "diag_26_total_combined_cpu_ns": 178621442,
+    "exact_match_with_a02_summary_and_report": true,
+    "mismatches": []
+  },
+  "old_87_regression_audit": {
+    "csv_file": "regression_r3_episodes.csv",
+    "n_rows": 87,
+    "recomputed": {
+      "total_episodes": 87,
+      "total_measured_cpu_ns": 182242891,
+      "total_parent_monitor_cpu_ns": 24875352,
+      "total_combined_cpu_ns": 207118243,
+      "total_wall_ns": 210900989,
+      "strict_cpu_overruns": 9,
+      "tolerance_cpu_overruns": 9,
+      "combined_strict_cpu_overruns": 11,
+      "combined_tolerance_cpu_overruns": 11,
+      "strict_wall_overruns": 1,
+      "tolerance_wall_overruns": 1,
+      "output_byte_overruns": 0,
+      "hard_kills": 9
+    },
+    "summary_reported": {
+      "total_episodes": 87,
+      "total_measured_cpu_ns": 182242891,
+      "total_parent_monitor_cpu_ns": 24875352,
+      "total_combined_cpu_ns": 207118243,
+      "total_wall_ns": 210900989,
+      "strict_cpu_overruns": 9,
+      "tolerance_cpu_overruns": 9,
+      "combined_strict_cpu_overruns": 11,
+      "combined_tolerance_cpu_overruns": 11,
+      "strict_wall_overruns": 1,
+      "tolerance_wall_overruns": 1,
+      "output_byte_overruns": 0,
+      "hard_kills": 9
+    },
+    "row_conservation_errors": 0,
+    "reported_amortized_cpu_ms_per_episode": 2.0947,
+    "expected_amortized_combined_ms": 2.3807,
+    "expected_amortized_child_only_ms": 2.0947,
+    "exact_match_with_summary": true,
+    "mismatches": []
+  },
+  "new_87_regression_audit": {
+    "csv_file": "regression_r3_episodes.csv",
+    "n_rows": 87,
+    "recomputed": {
+      "total_episodes": 87,
+      "total_measured_cpu_ns": 165738587,
+      "total_parent_monitor_cpu_ns": 21614063,
+      "total_combined_cpu_ns": 187352650,
+      "total_wall_ns": 211213058,
+      "strict_cpu_overruns": 2,
+      "tolerance_cpu_overruns": 2,
+      "combined_strict_cpu_overruns": 11,
+      "combined_tolerance_cpu_overruns": 10,
+      "strict_wall_overruns": 1,
+      "tolerance_wall_overruns": 1,
+      "output_byte_overruns": 0,
+      "hard_kills": 9
+    },
+    "summary_reported": {
+      "total_episodes": 87,
+      "total_measured_cpu_ns": 165738587,
+      "total_parent_monitor_cpu_ns": 21614063,
+      "total_combined_cpu_ns": 187352650,
+      "total_wall_ns": 211213058,
+      "strict_cpu_overruns": 2,
+      "tolerance_cpu_overruns": 2,
+      "combined_strict_cpu_overruns": 11,
+      "combined_tolerance_cpu_overruns": 10,
+      "strict_wall_overruns": 1,
+      "tolerance_wall_overruns": 1,
+      "output_byte_overruns": 0,
+      "hard_kills": 9
+    },
+    "row_conservation_errors": 0,
+    "reported_amortized_cpu_ms_per_episode": 2.1535,
+    "expected_amortized_combined_ms": 2.1535,
+    "expected_amortized_child_only_ms": 1.905,
+    "exact_match_with_summary": true,
+    "mismatches": []
+  },
+  "all_offline_audits_consistent": true
+}

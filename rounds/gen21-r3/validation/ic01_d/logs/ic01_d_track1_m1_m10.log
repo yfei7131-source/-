@@ -1,0 +1,13 @@
+[PASS] M1 | B7 unidentifiable delayed-rejection global ledger inclusion :: ov_all_n=5, ov_strict=1 (b7=1), ov_tol=1, ov_max=2.528132ms (b7=2.528132ms), ov_tot_cpu=3.761438ms vs cat_sum=3.761ms
+[PASS] M2 | All-outcome accounting completeness (correct/wrong/abstain/unid/exception/hard-kill) :: captured=6/6, exc_captured=True, exc={'label': 'exception_overrun', 'cpu': 3.020055, 'strict_over': True, 'tol_over': True, 'channel': 'EXCEPTION_RuntimeError', 'output': '<ABSTAIN>'}, kill={'label': 'hard_kill_overrun', 'cpu': 2.785118, 'wall': 2.869784, 'strict_over': True, 'tol_over': True, 'hard_killed': True}
+[FAIL] M3 | Killed subprocess real kernel CPU (spin vs sleep vs half-sleep-half-spin + scaling) :: spin25_cpu=9.91ms(wall=9.95), sleep25_cpu=3.36ms(wall=26.05), half25_cpu=7.56ms(wall=17.78), spin15=6.07ms -> spin45=7.66ms, noncoop_ok=False
+[FAIL] M4 | Grandchild process CPU accounting & orphan-kill integrity :: 4a_completed_gc: cpu=6.01ms strict=True (ok=False); 4b_killed_gc: killed=True gc_pid=655 orphan_alive=False cpu=7.14ms wall=7.17ms strict=True (ok=False)
+[FAIL] M5 | Sequential 8-episode isolation (no RUSAGE_CHILDREN carryover or lifetime double-counting) :: ep4=6.17ms, ep5=3.13ms, ep6_sleep=3.22ms, ep8=8.42ms, sum=56.47ms vs OS_total=61.55ms (ratio=0.918)
+[PASS] M6 | Termination latency truthfulness (<= budget + 3.5ms) & clean respawn :: max_outer_wall=13.44ms (bound=15.5ms), max_report_diff=0.389ms, respawn_ok=True
+[PASS] M7 | Strict vs tolerance overrun boundary separation (0.20ms CPU / 0.50ms wall) & orthogonality :: below=True, band(cpu=5.0949ms)=True, above=True, wall_ortho=True
+[PASS] M8 | Output byte budget enforcement, UTF-8 safety & overrun flagging :: utf8_ok=True, out_bytes=31 (>16), output_byte_overrun=True
+[PASS] M9 | RLIMIT_AS memory containment & OS RSS reporting :: mem_ok=True (rss=26.51MB), contained=True, recovered=True
+[PASS] M10 | Historical R2 4ms long-input stress + B7 seed=42 metering regression :: stress_tol_over=False, B7_abstain=15/15, B7_tol_over=0
+
+=== A03 INDEPENDENT METERING AUDIT VERDICT: BLOCKED (7/10) ===
+[IC01-D Track 1 Launcher] audit_a02_metering.main() exit_code=1 | sidecar_records=63 | adapter_overhead_ms=6.4001

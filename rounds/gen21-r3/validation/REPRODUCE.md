@@ -155,3 +155,52 @@ python -B rounds/gen21-r3/validation/ic01_b/src/run_ic01_b_track2_s1_s4.py \
   --track1-sidecar-json "${SCRATCH}/ic01_b_r1_track1_sidecar.json" \
   --out-dir "${SCRATCH}/track2"
 ```
+
+
+---
+
+## 7. Gen-21-R3-IC01-D Independent Verification of A02 v1.1 (`3af4d902`)
+
+Reproduce the locked IC01-D non-blind verification batch (`D_PREREG_COMMIT`: `44751d838d2f309f46a77d04d3dc598447a9bac2`) inside WSL2 Ubuntu 24.04.5 (`Linux 6.18.58.1-microsoft-standard-WSL2 x86_64`, Conda `omega-rd` Python 3.11.2 / NumPy 2.1.3) with active `systemd --user` cgroup v2 delegation (`XDG_RUNTIME_DIR=/run/user/1000`, `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus`):
+
+```bash
+set -euo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+
+REPO="/mnt/d/ai新架构及算力硬件开发/OMEGA_A03"
+A02_SHA="3af4d9027465843081bcf205e14ac95c87e32b86"
+SCRATCH="/tmp/omega_v3_scratch/A03/ic01_d"
+A02_DIR="${SCRATCH}/deps/${A02_SHA}"
+mkdir -p "${A02_DIR}" "${SCRATCH}/work"
+
+# 1. Read-only archive export of target A02 v1.1 commit & SHA256 verification
+git -C "${REPO}" archive "${A02_SHA}" rounds/gen21-r3/metering rounds/gen21-r2 | tar -x -C "${A02_DIR}"
+(cd "${A02_DIR}/rounds/gen21-r3/metering" && sha256sum -c SHA256SUMS)
+
+# 2. Verify Stage-1 4 frozen blobs (55dd9ad), ic01_b/ immutability, and PREREG_SHA256SUMS
+cd "${REPO}"
+git diff --exit-code 55dd9adbd71fe36fa02d444ad22b7577d60adb0c -- \
+  rounds/gen21-r3/validation/PRE_REGISTRATION.md \
+  rounds/gen21-r3/validation/src/audit_a02_metering.py \
+  rounds/gen21-r3/validation/src/blind_suite_r3.py \
+  rounds/gen21-r3/validation/src/analyze_r3_results.py
+(cd rounds/gen21-r3/validation/ic01_d && sha256sum -c PREREG_SHA256SUMS)
+
+# 3. Single pre-batch Smoke gate (12/12 PASS, exit_code=0)
+python -B rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_smoke.py \
+  --a02-dir "${A02_DIR}" --a02-commit "${A02_SHA}" \
+  --out-json "${SCRATCH}/work/ic01_d_smoke.json"
+
+# 4. Exclusive non-blocking heavy lock batch (1x Track 1 M1-M10 + 1x D02-D05 suite)
+flock -n /tmp/omega_v3_shared/heavy_bench.lock bash -lc "
+  python -B '${REPO}/rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_track1_m1_m10.py' \
+    --a02-dir '${A02_DIR}' --a02-commit '${A02_SHA}' \
+    --out-json '${SCRATCH}/work/ic01_d_track1_m1_m10.json' \
+    --sidecar-json '${SCRATCH}/work/ic01_d_track1_sidecar.json' || true
+  python -B '${REPO}/rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_suite.py' \
+    --a02-dir '${A02_DIR}' --a02-commit '${A02_SHA}' \
+    --out-dir '${SCRATCH}/work/suite' || true
+"
+```
+
+Note: In the locked IC01-D batch (`44751d83`), `run_ic01_d_suite.py:684` exited `rc=2` at `D05.3` (omitted `--out-dir` for `--d05-3-worker`) after logging all 87 D03/D04 trials, D05.1, and D05.2 (`5/7 PASS`). Per the causal-freeze rule, zero code edits or retries were performed; verbatim logs and pure offline parsed tables are archived under `rounds/gen21-r3/validation/ic01_d/{data,logs}/`.

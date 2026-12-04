@@ -1,0 +1,40 @@
+=== IC01-D D05.2: Independent Item-by-Item Execution of Unmodified test_metering_r3_unit.py ===
+test_file_sha256=41c66187b7c50b61972112fc1e14f338332613130e7a127ad201999072d69b12
+
+--- test_01_platform_capabilities_and_frozen_protocol | status=PASS rc=0 (0.1083s) ---
+[STDOUT]
+[PASS] test_01_platform_capabilities_and_frozen_protocol (kernel=6.18.58.1-microsoft-standard-WSL2)
+
+--- test_02_full_population_b7_inclusion_and_exact_conservation | status=PASS rc=0 (0.1592s) ---
+[STDOUT]
+[PASS] test_02_full_population_b7_inclusion_and_exact_conservation (n=9, all 9 outcome classes, global_strict_overruns=3, 0 ns drift)
+
+--- test_03_two_tier_overrun_and_orthogonal_output_bytes | status=PASS rc=0 (0.0902s) ---
+[STDOUT]
+[PASS] test_03_two_tier_overrun_and_orthogonal_output_bytes (cpu_tier=2.065ms, wall_only=5.14ms/cpu=0.049ms)
+
+--- test_04_noncoop_infinite_cpu_vs_sleep_stall_vs_sigterm_ignore | status=FAIL rc=1 (0.1651s) ---
+[STDERR]
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "/tmp/omega_v3_scratch/A03/ic01_d/deps/3af4d9027465843081bcf205e14ac95c87e32b86/rounds/gen21-r3/metering/tests/test_metering_r3_unit.py", line 241, in test_04_noncoop_infinite_cpu_vs_sleep_stall_vs_sigterm_ignore
+    assert r_slp.measured_cpu_ms < 5.0  # Real wait4 fork+teardown CPU, never fabricated 0.05
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+--- test_05_grandchild_and_setsid_escape_subreaper_accounting | status=FAIL rc=1 (0.178s) ---
+[STDERR]
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "/tmp/omega_v3_scratch/A03/ic01_d/deps/3af4d9027465843081bcf205e14ac95c87e32b86/rounds/gen21-r3/metering/tests/test_metering_r3_unit.py", line 280, in test_05_grandchild_and_setsid_escape_subreaper_accounting
+    assert r_gc.strict_cpu_overrun is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+--- test_06_memory_limit_exception_and_anti_double_counting | status=PASS rc=0 (0.3359s) ---
+[STDOUT]
+[PASS] test_06_memory_limit_exception_and_anti_double_counting (mem_cpu=1.992ms, epA=12.276ms -> epB=2.993ms)
+
+--- test_07_unmodified_r2_solver_output_invariance | status=PASS rc=0 (0.2564s) ---
+[STDOUT]
+[PASS] test_07_unmodified_r2_solver_output_invariance (9/9 byte-identical outputs, B7 included in global n=9, conserved=True)

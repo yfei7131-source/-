@@ -1,0 +1,290 @@
+{
+  "task_id": "Gen-21-R3-IC01-D",
+  "agent": "A03",
+  "branch": "agy/v3-a03-validation",
+  "starting_head_sha": "e7c5d849f6d77ed5b4d90d97c5b0bce599556757",
+  "d_prereg_commit_sha": "44751d838d2f309f46a77d04d3dc598447a9bac2",
+  "a02_target_commit_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+  "a02_resource_meter_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+  "a02_interface_version": "omega_metering_r3_v1.1",
+  "a02_historical_ref_sha": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+  "a06_historical_locks_untouched": [
+    "5ee825a8e964ed4b438495e6d2d0f7d9594f63af",
+    "7994c5777958af55c405fd904ca4a206ad605a8f"
+  ],
+  "stage1_frozen_4blobs_anchor": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+  "stage1_frozen_4blobs_bytes_changed": 0,
+  "ic01_b_bytes_changed": 0,
+  "d_prereg_locked_files_bytes_changed": 0,
+  "blind_execution_performed": false,
+  "a02_new_revision_quota_requested": false,
+  "mainline_integration_claimed": false,
+  "status_summary": {
+    "ORIGINAL_M1_M10": "FAIL",
+    "ORIGINAL_M1_M10_DETAIL": "BLOCKED (7/10 PASS; M3, M4, M5 FAIL; exit_code=1; original Stage-2 METERING_AUDIT_PASS does not hold)",
+    "D01": "PASS",
+    "D02": "PASS",
+    "D03": "PARTIAL",
+    "D04": "FAIL",
+    "D05": "PARTIAL_BLOCKED_AT_D05_3",
+    "D06": "FAIL",
+    "OS_ACCOUNTING": "PASS",
+    "LIVE_CONTROL": "PASS",
+    "FINAL_RESOURCE_CONTROL": "FAIL",
+    "PRODUCTION_BUDGET": "FAIL",
+    "PERFORMANCE_BOUNDARY": "EMPIRICAL_BOUNDARY_OBSERVED",
+    "RESOURCE_CONTROL": "NOT_EVALUATED_BLIND"
+  },
+  "inherited_gates_unchanged": {
+    "G1": "PARTIAL",
+    "G2": "PARTIAL",
+    "G3": "PARTIAL",
+    "G4": "FAIL",
+    "OMEGA_LPM_R2": "NOT_FROZEN",
+    "H01": "HOLD",
+    "historical_maturity_estimate_not_acceptance_pct": {
+      "omega_pct": 25,
+      "omega_h_pct": 5,
+      "overall_pct": 15
+    }
+  },
+  "execution_receipt": {
+    "lock_file": "/tmp/omega_v3_shared/heavy_bench.lock",
+    "lock_acquired_utc": "2026-12-04T15:13:20Z",
+    "lock_released_utc": "2026-12-04T15:13:27Z",
+    "smoke_runs": 1,
+    "smoke_exit_code": 0,
+    "smoke_checks_passed": 12,
+    "smoke_checks_total": 12,
+    "m1_m10_runs": 1,
+    "m1_m10_exit_code": 1,
+    "d02_d05_suite_runs": 1,
+    "d02_d05_suite_exit_code": 1,
+    "observer_rescue_used_any": false
+  },
+  "quantitative_metrics": {
+    "d02_os_accounting": {
+      "logged_trials_total": 87,
+      "os_ok_count": 87,
+      "subprocess_trials": 62,
+      "subprocess_child_diff_max_ms": 0.004,
+      "subprocess_pmon_gap_min_ms": 0.084,
+      "subprocess_pmon_gap_max_ms": 0.194,
+      "subprocess_wall_diff_min_ms": 0.084,
+      "subprocess_wall_diff_max_ms": 0.191,
+      "inproc_trials": 25,
+      "inproc_wall_diff_min_ms": 0.066,
+      "inproc_wall_diff_max_ms": 0.314,
+      "smoke_dedicated_host_init": {
+        "delegation_method": "SYSTEMD_USER_DBUS_ZERO_FORK",
+        "rusage_children_delta_during_init_ns": 0,
+        "import_numpy_wall_ms": 177.2379,
+        "import_numpy_cpu_ms": 88.5659,
+        "import_meter_wall_ms": 82.0392,
+        "import_meter_cpu_ms": 40.2725,
+        "runner_init_wall_ms": 21.7955,
+        "runner_init_cpu_ms": 1.0600,
+        "amortized_runner_init_cpu_ms": {
+          "N1": 1.0600,
+          "N10": 0.1060,
+          "N50": 0.0212,
+          "N100": 0.0106,
+          "N465": 0.0023
+        },
+        "amortized_runner_init_wall_ms": {
+          "N1": 21.7955,
+          "N10": 2.1796,
+          "N50": 0.4359,
+          "N100": 0.2180,
+          "N465": 0.0469
+        }
+      }
+    },
+    "d03_lifecycle": {
+      "trials_total": 10,
+      "os_ok": 10,
+      "cpu_kill_cases_expected": 8,
+      "cpu_kill_cases_fired_watchdog_cpu_limit": 8,
+      "combined_tol_overruns": 9,
+      "wall_tol_overruns": 0,
+      "s3b_c4_combined_ms": [5.314, 5.596],
+      "s3b_c5_combined_ms": [6.650, 6.938],
+      "s3c1_c4_combined_ms": [5.496, 5.207],
+      "s3c2_doublefork_setsid_c4_combined_ms": [5.289, 5.187],
+      "s3a_normal_c20_combined_ms": [20.401, 20.180]
+    },
+    "d04_1_warm_production": {
+      "fixed_denominator": 50,
+      "effectively_measured": 50,
+      "unexecuted_or_blocked": 0,
+      "zero_overrun_count": 45,
+      "combined_tol_overrun_count": 5,
+      "wall_tol_overrun_count": 0,
+      "output_overrun_count": 0,
+      "inproc_pass_count": 25,
+      "inproc_total": 25,
+      "subproc_pass_count": 20,
+      "subproc_total": 25,
+      "subproc_c2_w8_overrun_count": 5,
+      "subproc_c2_w8_combined_ms": {
+        "min": 2.236,
+        "median": 2.610,
+        "max": 2.750,
+        "samples": [2.750, 2.541, 2.610, 2.687, 2.236]
+      },
+      "subproc_all_25_combined_min_ms": 2.177,
+      "subproc_all_25_combined_max_ms": 4.370,
+      "subproc_c20_jitter_spikes_ms": [4.370, 4.063]
+    },
+    "d04_2_cold_diagnostic": {
+      "trials_total": 6,
+      "c2_w8_overruns": 3,
+      "c2_w8_combined_ms": [3.145, 3.135, 3.166],
+      "c4_w12_overruns": 0,
+      "c4_w12_combined_ms": [3.467, 3.205, 3.034],
+      "per_trial_import_bootstrap_breakdown_available": false,
+      "unavailable_reason": "Lost prior to JSON flush due to ADAPTER_DEFECT at run_ic01_d_suite.py:684"
+    },
+    "d04_3_tail_spin_diagnostic": {
+      "trials_total": 15,
+      "watchdog_cpu_limit_count": 15,
+      "combined_tol_overruns": 15,
+      "c2_w60_combined_ms": [6.916, 6.717, 2.880],
+      "c4_w60_combined_ms": [6.749, 6.838, 6.804],
+      "c8_w60_combined_ms": [9.213, 9.158, 9.159],
+      "c12_w60_combined_ms": [13.628, 13.093, 13.819],
+      "c20_w60_combined_ms": [21.295, 21.098, 21.196],
+      "per_trial_trigger_telemetry_available": false,
+      "unavailable_reason": "Lost prior to JSONL flush due to ADAPTER_DEFECT at run_ic01_d_suite.py:684; see 14 flushed Track 1 + Smoke WATCHDOG_CPU_LIMIT records for exact trigger-vs-tail decomposition"
+    },
+    "d04_4_sleep_diagnostic": {
+      "trials_total": 6,
+      "watchdog_wall_limit_count": 6,
+      "combined_tol_overruns": 0,
+      "wall_tol_overruns": 6,
+      "pmon_range_ms": [1.878, 2.273],
+      "wall_excess_range_ms": [1.245, 1.502]
+    },
+    "d05_cost_and_regression": {
+      "d05_1_offline_recomputation_consistent": true,
+      "d05_2_unit_tests_passed": 5,
+      "d05_2_unit_tests_total": 7,
+      "d05_2_failed_tests": [
+        {
+          "test": "test_04_noncoop_infinite_cpu_vs_sleep_stall_vs_sigterm_ignore",
+          "line": "test_metering_r3_unit.py:241",
+          "assertion": "assert r_slp.measured_cpu_ms < 5.0",
+          "attributions": ["PLATFORM_LIMIT", "UNRESOLVED"]
+        },
+        {
+          "test": "test_05_grandchild_and_setsid_escape_subreaper_accounting",
+          "line": "test_metering_r3_unit.py:280",
+          "assertion": "assert r_gc.strict_cpu_overrun is True",
+          "attributions": ["VALIDATOR_SEMANTIC_CONFLICT"]
+        }
+      ],
+      "d05_3_status": "BLOCKED",
+      "d05_3_executed_episodes": 0,
+      "d05_3_reason": "ADAPTER_DEFECT at run_ic01_d_suite.py:684 (--d05-3-worker invoked without required --out-dir, rc=2)"
+    },
+    "d06_original_m1_m10": {
+      "verdict": "BLOCKED",
+      "exit_code": 1,
+      "passed_probes": 7,
+      "total_probes": 10,
+      "passed_probe_ids": ["M1", "M2", "M6", "M7", "M8", "M9", "M10"],
+      "failed_probe_ids": ["M3", "M4", "M5"],
+      "track1_sidecar_records": 63,
+      "track1_adapter_projection_overhead_ms": 6.400087
+    }
+  },
+  "attributions": [
+    {
+      "classes": ["VALIDATOR_SEMANTIC_CONFLICT"],
+      "summary": "Frozen M3/M4/M5 spin assertions expect wall-driven burn (>=10-15ms) and test_05 asserts child-only strict_cpu_overrun=True under COMBINED_CPU_NS live watchdog",
+      "record_ids": [
+        "ic01d_subproc_000009",
+        "ic01d_subproc_000015",
+        "ic01d_subproc_000017",
+        "ic01d_noncoop_000018",
+        "ic01d_subproc_000020",
+        "ic01d_subproc_000022",
+        "ic01d_subproc_000030",
+        "ic01d_subproc_000038",
+        "nc_grandchild_busy"
+      ],
+      "source_lines": [
+        "rounds/gen21-r3/validation/src/audit_a02_metering.py:576,591,605,653,677,746,754",
+        "rounds/gen21-r3/metering/tests/test_metering_r3_unit.py:280"
+      ]
+    },
+    {
+      "classes": ["VALIDATOR_SEMANTIC_CONFLICT", "PRODUCTION_DEFECT", "PLATFORM_LIMIT"],
+      "summary": "M3 sleep_low_cpu (<2.5ms) failed at 3.3636ms combined (child=1.225ms < 2.5ms, pmon=2.1386ms)",
+      "record_ids": ["ic01d_subproc_000011"],
+      "source_lines": [
+        "rounds/gen21-r3/validation/src/audit_a02_metering.py:573",
+        "rounds/gen21-r3/metering/src/resource_meter_r3.py:1584-1870"
+      ]
+    },
+    {
+      "classes": ["ADAPTER_DEFECT"],
+      "summary": "A03 run_ic01_d_suite.py:684 omitted required --out-dir for --d05-3-worker (rc=2), blocking D05.3 (0 executed) and aborting before flushing D02-D04 JSONL/summary files",
+      "record_ids": ["D05.3"],
+      "source_lines": ["rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_suite.py:684,706,911"]
+    },
+    {
+      "classes": ["PRODUCTION_DEFECT", "PLATFORM_LIMIT"],
+      "summary": "Warm near-zero-work SUBPROCESS_ISOLATED floor (2.177-4.370ms) causes 5/5 (100%) overrun at 2ms and two 4.063/4.370ms jitter spikes; cold 2ms 3/3 overrun (3.135-3.166ms)",
+      "record_ids": [
+        "d04_warm_subproc_c2_w8#0..4",
+        "d04_warm_subproc_c20_w44#1..2",
+        "d04_cold_subproc_c2_w8#0..2"
+      ],
+      "source_lines": ["rounds/gen21-r3/metering/src/resource_meter_r3.py:1584-1870"]
+    },
+    {
+      "classes": ["PRODUCTION_DEFECT", "PLATFORM_LIMIT"],
+      "summary": "Deterministic post-trigger teardown tail (+0.68-1.05ms CPU, +1.25-1.50ms wall) causes 100% of watchdog kills to breach tolerance under watchdog_headroom_ms=0.0",
+      "record_ids": [
+        "d03_s3b_*",
+        "d03_s3c*",
+        "d04_tail_spin_*",
+        "d04_sleep_kill_*",
+        "ic01d_noncoop_000004"
+      ],
+      "source_lines": ["rounds/gen21-r3/metering/src/resource_meter_r3.py:1730-1895"]
+    },
+    {
+      "classes": ["PRODUCTION_DEFECT", "PLATFORM_LIMIT"],
+      "summary": "pin_same_cpu=True + select() causes ~4ms WSL2 EEVDF scheduling-slice starvation on pure-spin workloads (D04.3 2/4ms up to 6.916ms; M3 spin25 9.910ms; M5 ep8 8.417ms)",
+      "record_ids": [
+        "d04_tail_spin_c2_w60#0..1",
+        "d04_tail_spin_c4_w60#0..2",
+        "ic01d_subproc_000009",
+        "ic01d_subproc_000013",
+        "ic01d_subproc_000017",
+        "ic01d_subproc_000038",
+        "ic01d_subproc_000050"
+      ],
+      "source_lines": ["rounds/gen21-r3/metering/src/resource_meter_r3.py:1573-1576,1770-1779"]
+    },
+    {
+      "classes": ["PLATFORM_LIMIT", "UNRESOLVED"],
+      "summary": "test_04 failed at L241 (assert r_slp.measured_cpu_ms < 5.0) without printing exact value",
+      "record_ids": ["nc_sleep_6ms"],
+      "source_lines": ["rounds/gen21-r3/metering/tests/test_metering_r3_unit.py:241"]
+    },
+    {
+      "classes": ["UNRESOLVED"],
+      "summary": "D05.3 2x6 ledger + N=0 + negative controls unexecuted due to A03 ADAPTER_DEFECT; minor doc drift in METERING_INTERFACE.md:222 vs resource_meter_r3.py:1302",
+      "record_ids": ["D05.3", "ic01d_inproc_000001"],
+      "source_lines": [
+        "rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_suite.py:684",
+        "rounds/gen21-r3/metering/METERING_INTERFACE.md:222",
+        "rounds/gen21-r3/metering/src/resource_meter_r3.py:1302"
+      ]
+    }
+  ],
+  "current_state": "STOPPED_FOR_GPT_AUDIT"
+}

@@ -85,3 +85,30 @@
 | **`RESOURCE_CONTROL`** | **`FAIL` (`NON_BLIND_DIAGNOSTIC_ONLY`)** | `8/20` Track 2 formal `PRODUCTION_BUDGET` trials (`s3b c4_w40`, `s3c1 c4_w20`, `s3c2 c4_w20`, `floor_fast_subproc c2_w8`) + `2/6` `S4c` subprocess `4ms` episodes breached combined tolerance. Formal `A/B/C/D` blind NOT executed. Inherited **`G4 FAIL`**, **`H01 HOLD`**, **`Ω-LPM-R2 NOT FROZEN`** unchanged. |
 
 - **Current Status**: **`STOPPED_FOR_GPT_AUDIT`** (all R1 deliverables archived and pushed; zero blind execution, zero Gen-22/H01/Agent/Ω-Q/manufacturing).
+
+
+---
+
+## 7. Gen-21-R3-IC01-D Incremental Update (Independent Verification of A02 v1.1 & Physical Boundary Audit — 2026-12-04)
+
+- **Authorization & Governance**: User explicitly authorized `EXEC` directly for A03 (no Gemini pre-review); **GPT** performs independent scientific acceptance and gate adjudication; **A03 never self-signs scientific gate `PASS`**. No new A02 revision quota requested or consumed.
+- **Anchored Commits & Immutability**:
+  - Target `A02` under test: `3af4d9027465843081bcf205e14ac95c87e32b86` (`omega_metering_r3_v1.1`, `resource_meter_r3.py` SHA256 `769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5`, `34/34` `SHA256SUMS` verified in read-only `git archive` export).
+  - Historical `A02` (`eb5bf8b1`), `A06` shared contracts (`5ee825a8`, `7994c577`), `ic01_b/` (entire directory), and Stage-1 4 frozen blobs (`55dd9adbd71fe36fa02d444ad22b7577d60adb0c`): **0 bytes modified**. Formal `A/B/C/D` blind scripts remain hash-verified only, never executed.
+  - **`D_PREREG_COMMIT`**: `44751d838d2f309f46a77d04d3dc598447a9bac2` (sealed `ic01_d/PRE_REGISTRATION_IC01_D.md`, `DEPENDENCY_LOCK.json`, `PREREG_SHA256SUMS`, and all 6 `ic01_d/src/*.py` prior to any timed run; **0 bytes modified** in `D_RESULT_COMMIT`).
+  - **`D_RESULT_COMMIT`**: Archives single Smoke (`12/12 PASS`, `exit_code=0`), Track 1 `M1–M10` (`7/10 BLOCKED`, `exit_code=1`, 63 sidecar records), `D02–D05` single locked batch (`87/87` logged D03/D04 trials, `D05.1` offline recomputation, `D05.2` item-by-item 7 unit tests `5/7 PASS`, `D05.3` `BLOCKED` due to A03 `ADAPTER_DEFECT` at `run_ic01_d_suite.py:684`), `ic01_d/IC01_D_REPORT.md`, `ic01_d/data/ic01_d_final_status.json`, execution receipt (`heavy_bench.lock` acquired `15:13:20Z` / released `15:13:27Z`), and updated `SHA256SUMS`.
+
+### Mandatory Independent Status (Gen-21-R3-IC01-D, Zero Substitution)
+| Status Key | Verdict | Summary |
+| :--- | :---: | :--- |
+| **`ORIGINAL_M1_M10`** / **`D06`** | **`FAIL` (`BLOCKED`, `7/10`)** | `M1/M2/M6/M7/M8/M9/M10` PASS; `M3/M4/M5` FAIL (`exit_code=1`). Original Stage-2 `METERING_AUDIT_PASS` does **NOT** hold. |
+| **`D01`** | **`PASS`** | Smoke `12/12` + Track 1 `63/63` exact 0-ns conservation & combined trigger separation; minor doc drift (`METERING_INTERFACE.md:222` vs `resource_meter_r3.py:1302`). |
+| **`D02`** / **`OS_ACCOUNTING`** | **`PASS`** | `87/87` trials `os_ok=True` (`child_diff <= 0.004 ms`, `pmon_gap 0.084–0.194 ms <= 1.20 ms`, `wall_diff 0.084–0.191 ms <= 1.20 ms`, `0` orphans/residual cgroups). Both R1 observer artifact and A02 setup/teardown boundary gap independently confirmed **CLOSED**. |
+| **`D03`** / **`LIVE_CONTROL`** | **`PARTIAL`** / **`PASS`*** | `OS_ACCOUNTING=PASS (10/10)`, `LIVE_CONTROL=PASS (8/8)` — cgroup v2 `cpu.stat` + `cgroup.kill` closed `S3b` (`5.31–6.94 ms` vs R1 `10.44–17.20 ms`) and double-fork `setsid()` `S3c_2` (`5.19–5.29 ms WATCHDOG_CPU_LIMIT` vs R1 `21.12–21.25 ms WALL_LIMIT`). Caveat: pure-spin `pin_same_cpu` 4 ms slice starvation observed in D04.3/Track 1. |
+| **`FINAL_RESOURCE_CONTROL`** | **`FAIL`** | Under `watchdog_headroom_ms = 0.0`, `9/10` D03, `15/15` D04.3, `6/6` D04.4 (wall), and `13/13` Track 1 CPU kills breached tolerance (`+0.68–1.05 ms` deterministic teardown tail + up to `+4.92 ms` single-core 4 ms quantum overshoot). |
+| **`D04`** / **`PRODUCTION_BUDGET`** | **`FAIL` (`45/50`)** | Fixed warm production denominator `N=50` (`50/50` measured, `0` unexecuted): `IN_PROCESS 25/25` PASS; `SUBPROCESS_ISOLATED 20/25` PASS (`5/5` `2 ms` overran `2.20 ms` tol: `2.236–2.750 ms`; `4 ms` `55–68%` consumed on zero work; two `4.063/4.370 ms` warm jitter spikes in `20 ms` bucket). |
+| **`PERFORMANCE_BOUNDARY`** | **`EMPIRICAL_BOUNDARY_OBSERVED`** | Warm NumPy-loaded `SUBPROCESS_ISOLATED` floor `2.177–4.370 ms` (`2 ms` `100%` overrun); cold `3.034–3.467 ms`. Scoped strictly to WSL2 6.18 + fork-per-episode + cgroup v2; does NOT claim universal Linux infeasibility. |
+| **`D05`** | **`PARTIAL` (`BLOCKED_AT_D05_3`)** | `D05.1=PASS` (50 directed + old/new 87 CSVs 100% consistent; combined amortization fix confirmed); `D05.2=5/7 PASS / 2/7 FAIL` (`test_04` L241 `PLATFORM_LIMIT/UNRESOLVED`; `test_05` L280 `VALIDATOR_SEMANTIC_CONFLICT`); `D05.3=BLOCKED (0 executed)` due to A03 `ADAPTER_DEFECT` at `run_ic01_d_suite.py:684` (no patch/retry per freeze rule). |
+| **`RESOURCE_CONTROL`** | **`NOT_EVALUATED_BLIND`** | Formal `A/B/C/D` blind NOT executed. Inherited **`G1–G3 PARTIAL`**, **`G4 FAIL`**, **`Ω-LPM-R2 NOT FROZEN`**, **`H01 HOLD`** unchanged. Historical maturity estimate: **`Ω 25%`**, **`Ω-H 5%`**, overall **`15%`**. |
+
+- **Current Status**: **`STOPPED_FOR_GPT_AUDIT`** (IC01-D report, logs, offline parsed tables, and receipt archived; awaiting GPT independent review and user decision).
