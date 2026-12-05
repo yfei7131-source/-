@@ -236,3 +236,25 @@ flock -n /tmp/omega_v3_shared/heavy_bench.lock \
   python -B "${REPO}/rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py" \
     --a02-dir "${A02_DIR}" --out-dir "${SCRATCH}/work/formal" --formal
 ```
+
+
+---
+
+## 9. G4-A03-01 / Phase A Static Verification (Zero Timed Execution)
+
+Verify frozen Phase A deliverables under `rounds/gen21-r3/validation/g4_a03_01/` without acquiring `heavy_bench.lock` or launching timed experiments:
+
+```bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+PY="/home/zyd/miniforge3/envs/omega-rd/bin/python"
+DIR="/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/g4_a03_01"
+OUT="/tmp/omega_v3_scratch/A03/g4_phase_a_static"
+mkdir -p "${OUT}"
+
+"${PY}" -B "${DIR}/src/verify_g4_a03_01_correctness.py" --static-self-check --out-dir "${OUT}"
+"${PY}" -B "${DIR}/src/run_g4_a03_01_phase_b.py" --static-self-check --out-dir "${OUT}"
+(cd "${DIR}" && sha256sum -c PHASE_A_SHA256SUMS)
+```
+
+Phase B formal execution commands remain locked in `rounds/gen21-r3/validation/g4_a03_01/PRE_REGISTRATION.md` §6 and are refused fail-closed until A02 candidate commit lock & GPT Phase B authorization are supplied.

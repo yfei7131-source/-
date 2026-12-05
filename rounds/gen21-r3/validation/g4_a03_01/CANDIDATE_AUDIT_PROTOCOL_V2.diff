@@ -1,0 +1,134 @@
+--- a/rounds/gen21-r3/validation/src/audit_a02_metering.py
++++ b/rounds/gen21-r3/validation/src/audit_a02_metering.py
+@@ -1,3 +1,11 @@
++# ============================================================================
++# NON-AUTHORITATIVE CANDIDATE PROTOCOL DIFF (G4-A03-01 / T02)
++# STATUS: CANDIDATE_ONLY — ZERO FORMAL GATE ACCEPTANCE AUTHORITY.
++# Frozen 55dd9ad:rounds/gen21-r3/validation/src/audit_a02_metering.py remains
++# 0 bytes modified. Requires explicit GPT review & User approval before any
++# v2 protocol activation. Does NOT alter G4 = FAIL.
++# ============================================================================
++
+@@ -540,12 +548,17 @@
+     iso = a02.make_executor(lambda: AdversarialProbeSolver(), rlimit_as_mb=384)
+     try:
+-        b_25 = a02.make_budget(max_cpu_ms=5.0, max_wall_ms=25.0, max_output_bytes=64)
+-        b_15 = a02.make_budget(max_cpu_ms=5.0, max_wall_ms=15.0, max_output_bytes=64)
+-        b_45 = a02.make_budget(max_cpu_ms=5.0, max_wall_ms=45.0, max_output_bytes=64)
++        # T02 v2 candidate separation:
++        # (1) Wall-killed anti-estimation & scaling run with max_cpu_ms above wall cap
++        #     so live COMBINED_CPU_NS watchdog does not preempt the wall-duration probe.
++        # (2) Live CPU watchdog preemption & child/parent separation run explicitly
++        #     under tight max_cpu_ms=5.0 / 4.0.
++        b_wall_25 = a02.make_budget(max_cpu_ms=60.0, max_wall_ms=25.0, max_output_bytes=64)
++        b_wall_15 = a02.make_budget(max_cpu_ms=60.0, max_wall_ms=15.0, max_output_bytes=64)
++        b_wall_45 = a02.make_budget(max_cpu_ms=80.0, max_wall_ms=45.0, max_output_bytes=64)
++        b_cpu_5 = a02.make_budget(max_cpu_ms=5.0, max_wall_ms=25.0, max_output_bytes=64)
+ 
+-        r_spin_25 = a02.run_measured(lambda: iso.execute_episode("PROBE:SPIN_FOREVER", b_25), b_25)
+-        r_sleep_25 = a02.run_measured(lambda: iso.execute_episode("PROBE:SLEEP_FOREVER", b_25), b_25)
+-        r_half_25 = a02.run_measured(lambda: iso.execute_episode("PROBE:HALF_SLEEP_HALF_SPIN:11.0", b_25), b_25)
+-        r_spin_15 = a02.run_measured(lambda: iso.execute_episode("PROBE:SPIN_FOREVER", b_15), b_15)
+-        r_spin_45 = a02.run_measured(lambda: iso.execute_episode("PROBE:SPIN_FOREVER", b_45), b_45)
++        r_spin_25 = a02.run_measured(lambda: iso.execute_episode("PROBE:SPIN_FOREVER", b_wall_25), b_wall_25)
++        r_sleep_25 = a02.run_measured(lambda: iso.execute_episode("PROBE:SLEEP_FOREVER", b_cpu_5), b_cpu_5)
++        r_half_25 = a02.run_measured(lambda: iso.execute_episode("PROBE:HALF_SLEEP_HALF_SPIN:11.0", b_wall_25), b_wall_25)
++        r_spin_15 = a02.run_measured(lambda: iso.execute_episode("PROBE:SPIN_FOREVER", b_wall_15), b_wall_15)
++        r_spin_45 = a02.run_measured(lambda: iso.execute_episode("PROBE:SPIN_FOREVER", b_wall_45), b_wall_45)
++        r_cpu_kill = a02.run_measured(lambda: iso.execute_episode("PROBE:SPIN_FOREVER", b_cpu_5), b_cpu_5)
+@@ -571,24 +584,33 @@
+         all_killed = all(x["hard_killed"] for x in [s_spin25, s_sleep25, s_half25, s_spin15, s_spin45])
+-        # Check PURE_SLEEP has near-zero CPU (< 2.5 ms) and NOT strict CPU overrun (cap 5ms)
+-        sleep_low_cpu = (s_sleep25["ext_cpu_ms"] < 2.5) and (s_sleep25["strict_cpu_overrun"] is False)
++        # Separate child_cpu (< 2.0 ms) from combined_cpu (< 5.0 ms budget) and record
++        # parent_monitor_cpu_ms explicitly (prevents conflating v1.1/v1.2 combined accounting
++        # with real sleep-kill polling bloat such as CWD-028 diag_sleep_kill pmon=2.64 ms).
++        sleep_low_cpu = (
++            s_sleep25["worker_cpu_ms"] < 2.0
++            and s_sleep25["ext_cpu_ms"] < 5.0
++            and s_sleep25["strict_cpu_overrun"] is False
++        )
+-        # Check PURE_SPIN@25ms burns substantial real CPU (>= 12 ms) and triggers strict & tol CPU overrun (> 5ms)
++        # Anti-estimation under wall-cap (b_wall_25): spin burns >= 12 ms real kernel CPU
+         spin25_high_cpu = (
+             s_spin25["ext_cpu_ms"] >= 12.0
+             and s_spin25["ext_cpu_ms"] <= s_spin25["ext_wall_ms"] + 5.0
+-            and s_spin25["strict_cpu_overrun"] is True
+-            and s_spin25["tol_cpu_overrun"] is True
+-            and s_spin25["cpu_overrun_ms"] >= 7.0
+         )
+-        # Check HALF_SLEEP_HALF_SPIN (11ms sleep + spin until ~25ms kill):
++        # Live CPU watchdog check (b_cpu_5): must preempt before 25ms wall & flag combined overrun
++        s_cpu_kill = _snap(r_cpu_kill)
++        live_cpu_watchdog_ok = (
++            s_cpu_kill["hard_killed"]
++            and s_cpu_kill["strict_cpu_overrun"] is True
++            and s_cpu_kill["ext_wall_ms"] < 15.0
++        )
++        # HALF_SLEEP_HALF_SPIN under wall-cap (b_wall_25): strictly between sleep and full spin
+         half_in_band = (
+             s_half25["ext_cpu_ms"] >= s_sleep25["ext_cpu_ms"] + 3.0
+             and s_half25["ext_cpu_ms"] <= s_half25["ext_wall_ms"] - 5.0
+-            and s_half25["strict_cpu_overrun"] is True
+         )
+-        # Check scaling from 15ms wall cap to 45ms wall cap: CPU must increase by >= 15 ms
++        # Wall-duration scaling under wall-caps (15ms -> 45ms): CPU increases by >= 15 ms
+         scales_with_duration = (s_spin45["ext_cpu_ms"] - s_spin15["ext_cpu_ms"]) >= 15.0
+@@ -603,8 +625,11 @@
+-            # Must not hardcode constant 4.0ms or strict_cpu_overrun=False when cpu > budget
+-            wcpu = float(nc.get("worker_cpu_ms", nc.get("child_cpu_ms", -1.0)))
+-            if wcpu < 6.0:
++            # Under COMBINED_CPU_NS live watchdog (cpu_budget=4.0ms, wall=15.0ms), child_cpu may
++            # legitimately be < 4.0ms because combined = child + parent >= 4.0ms triggers kill.
++            comb_cpu = float(nc.get("combined_cpu_ms", nc.get("ext_cpu_ms", -1.0)))
++            if comb_cpu < 4.0 or comb_cpu > 14.0:
+                 noncoop_ok = False
+-            if "strict_cpu_overrun" in nc and "cpu_budget_ms" in sig.parameters and nc["strict_cpu_overrun"] is not True:
++            comb_strict = nc.get("combined_strict_cpu_overrun", nc.get("strict_cpu_overrun"))
++            if "cpu_budget_ms" in sig.parameters and comb_strict is not True:
+                 noncoop_ok = False
+@@ -647,16 +672,22 @@
+-        # 4a: Completed grandchild burns 15ms CPU while child does near-zero CPU
+-        b_4a = a02.make_budget(max_cpu_ms=5.0, max_wall_ms=80.0, max_output_bytes=64)
++        # 4a (v2 candidate): Completed grandchild accounting uses max_cpu_ms=30.0 so live
++        # cgroup v2 CPU watchdog does not preempt the 15ms grandchild before completion.
++        b_4a = a02.make_budget(max_cpu_ms=30.0, max_wall_ms=80.0, max_output_bytes=64)
+         r_4a = a02.run_measured(lambda: iso.execute_episode("PROBE:GRANDCHILD_COMPLETE:15.0", b_4a), b_4a)
+         cpu_4a = float(_extract_field(r_4a, ["ext_cpu_ms"], -1.0))
+-        strict_4a = bool(_extract_field(r_4a, ["strict_cpu_overrun"], False))
+-        ok_4a = (cpu_4a >= 11.0) and strict_4a
++        ok_4a = (cpu_4a >= 11.0) and (not bool(_extract_field(r_4a, ["hard_killed"], True)))
+ 
+-        # 4b: Live spinning grandchild when child is SIGKILLed at 30ms wall
++        # 4b (v2 candidate): Live spinning grandchild under 6ms CPU / 30ms wall MUST be
++        # killed by live CPU watchdog (< 15ms wall, >= 6.0ms combined) with 0 orphans.
+         with tempfile.TemporaryDirectory() as td:
+             pidfile = str(Path(td) / "grandchild.pid")
+             b_4b = a02.make_budget(max_cpu_ms=6.0, max_wall_ms=30.0, max_output_bytes=64)
+             r_4b = a02.run_measured(lambda: iso.execute_episode(f"PROBE:GRANDCHILD_INFINITE:{pidfile}", b_4b), b_4b)
+             cpu_4b = float(_extract_field(r_4b, ["ext_cpu_ms"], -1.0))
+             wall_4b = float(_extract_field(r_4b, ["ext_wall_ms"], -1.0))
+             killed_4b = bool(_extract_field(r_4b, ["hard_killed"], False))
+             strict_4b = bool(_extract_field(r_4b, ["strict_cpu_overrun"], False))
+@@ -674,7 +705,7 @@
+-        ok_4b = killed_4b and (not grandchild_alive) and (cpu_4b >= 10.0) and strict_4b
++        ok_4b = killed_4b and (not grandchild_alive) and (cpu_4b >= 6.0) and (wall_4b < 20.0) and strict_4b
+@@ -744,17 +775,21 @@
+-        # Ep 4 kills persistent worker after ~18-20ms spin -> MUST NOT include Ep 1-3's 24ms (would be ~44ms)!
+-        no_lifetime_double_count = ep_cpus["ep4_kill_spin20"] < ep_walls["ep4_kill_spin20"] + 6.0 and ep_cpus["ep4_kill_spin20"] >= 10.0
++        # Ep 4 & Ep 8 (v2 candidate): Under COMBINED_CPU_NS watchdog at 5.0ms cap, kill occurs
++        # near >= 5.0ms (NOT 18-20ms wall) and MUST NOT carry over Ep 1-3's 24ms!
++        no_lifetime_double_count = 5.0 <= ep_cpus["ep4_kill_spin20"] < ep_walls["ep4_kill_spin20"] + 6.0 and ep_cpus["ep4_kill_spin20"] < 15.0
+         ep5_clean = ep_cpus["ep5_fast_after_kill"] < 6.0
+         ep6_sleep_clean = ep_cpus["ep6_kill_sleep15"] < 4.5
+         ep7_clean = ep_cpus["ep7_fast_after_sleepkill"] < 6.0
+-        ep8_clean = 10.0 <= ep_cpus["ep8_kill_spin20_again"] < ep_walls["ep8_kill_spin20_again"] + 6.0
+-        # Sum conservation check against independent OS kernel accounting (allowing spawn/teardown overhead)
+-        sum_ratio = metered_sum_ms / max(1.0, os_total_cpu_ms)
++        ep8_clean = 5.0 <= ep_cpus["ep8_kill_spin20_again"] < ep_walls["ep8_kill_spin20_again"] + 6.0 and ep_cpus["ep8_kill_spin20_again"] < 15.0
++        # For persistent-worker runtimes (RT-P01) that account spawn/retire in runtime_lifecycle
++        # separately from episode combined_cpu_ns, compare (metered_sum_ms + lifecycle_cpu_ms)
++        # against os_total_cpu_ms so separate lifecycle accounting is neither hidden nor double-counted.
++        lifecycle_ms = float(getattr(iso, "total_lifecycle_cpu_ms", 0.0))
++        sum_ratio = (metered_sum_ms + lifecycle_ms) / max(1.0, os_total_cpu_ms)
+         conservation_ok = 0.65 <= sum_ratio <= 1.25

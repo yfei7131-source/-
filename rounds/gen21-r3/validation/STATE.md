@@ -135,3 +135,19 @@
 - **Preserved Historical Verdicts (Unchanged, Not Overwritten)**: `D05.1 = PASS`, `D05.2 = FAIL (5/7)`, `D03 = PARTIAL`, `D04 = FAIL (PRODUCTION_BUDGET = FAIL 45/50)`, `D06 / ORIGINAL_M1_M10 = FAIL (BLOCKED, 7/10)`, `FINAL_RESOURCE_CONTROL = FAIL`, `RESOURCE_CONTROL = NOT_EVALUATED_BLIND`, **`G1–G3 PARTIAL`**, **`G4 FAIL`** (`G4` does NOT auto-pass), **`Ω-LPM-R2 NOT FROZEN`**, **`H01 HOLD`**, historical maturity `Ω 25% / Ω-H 5% / overall 15%`.
 
 - **Current Status**: **`STOPPED_FOR_GPT_AUDIT`**.
+
+
+---
+
+## 9. G4-A03-01 / Phase A Incremental Freeze (Minimal Verification Suite & Phase B Pre-Registration — 2026-12-06)
+
+- **Branch / Starting HEAD**: `rd/omega-a03-validation` | `312ce427e7f751ce5d35d9d324e93b42b00233a6`
+- **Phase Posture**: **`PHASE_A_FROZEN_WAITING_FOR_A02_AND_GPT`** — **ZERO formal timed experiments executed** (`heavy_bench.lock` untouched; zero blind files accessed).
+- **Locked Anchors (0 Bytes Modified)**:
+  - Governance & gate matrix (`b5d81764`), RT-P01 baseline (`b08cccc3`: `resource_meter_r3.py` `769624ed...`, `persistent_worker_runtime.py` `2c099319...`), Stage-1 4 frozen blobs (`55dd9ad`), historical `ic01_b/`, `ic01_d/`, and `ic01_d/r1/` evidence.
+- **Frozen Phase A Deliverables (`rounds/gen21-r3/validation/g4_a03_01/`)**:
+  - **`T01` (`src/verify_g4_a03_01_correctness.py`)**: Reuses `15` v1.1/CWD-025 controls (`ic01_d/r1`) and adds `22` deterministic non-timed RT-P01 checks (learning cost, lifecycle types, missing/anti-zero-fill, conservation, anti-double-counting) for `BASE` vs `R1a` [vs `R1b`] differential verification (`--static-self-check` PASS).
+  - **`T02` (`CANDIDATE_AUDIT_PROTOCOL_V2.diff` + `PRE_REGISTRATION.md` §3)**: Reuses IC01-D `CWD-017` analysis and closes remaining `M3` (`L573`, `L586`, `L605/607`), `M4` (`L653/677`), `M5` (`L746/754`, `L756-757` RT-P01 lifecycle ratio), and `CWD-018` conflicts; **non-authoritative candidate only** (zero gate authority; `55dd9ad:audit_a02_metering.py` untouched).
+  - **`T03` (`src/run_g4_a03_01_phase_b.py` + `PRE_REGISTRATION.md` §4–§5 + `DEPENDENCY_LOCK_PHASE_A.json`)**: Minimal `84`-episode/arm Phase B matrix (`28` fixed warm production denom + cold `N=1`, `N=10` ladder, `CWD-015`/`CWD-016` tail/slice, adversarial `S3b/S3c/daemon`, `CWD-028` sleep-kill polling `R1b` delta, dirty-recycle canary, mixed `learn=64.8 ms` ledger) across `BASE` / `R1a` / optional `R1b` under unchanged `2/4/8/12/20 ms`, `0.20 ms` CPU tol, `headroom=0.0`, with outer independent OS observer & fail-closed `--phase-b-authorized` gate (`--static-self-check` PASS; `unauth_refused_rc=2`).
+- **Gates Unchanged**: **`G1–G3 PARTIAL`**, **`G4 FAIL`**, **`Ω-LPM-R2 NOT FROZEN`**, **`H01 HOLD`**, **`RESOURCE_CONTROL = NOT_EVALUATED_BLIND`**.
+- **Resume Condition**: Lock delivered A02 `R1a` (and optional `R1b`) commit SHA(s) + obtain explicit **GPT** Phase B authorization before acquiring `heavy_bench.lock`.

@@ -1,0 +1,65 @@
+{
+  "task_id": "G4-A03-01",
+  "phase": "PHASE_A_FREEZE_ONLY",
+  "agent": "A03",
+  "branch": "rd/omega-a03-validation",
+  "starting_head_sha": "312ce427e7f751ce5d35d9d324e93b42b00233a6",
+  "governance_anchor_sha": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+  "stage1_frozen_4blobs_anchor": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+  "stage1_frozen_4blobs_sha256": {
+    "PRE_REGISTRATION.md": "a75d98abdb4fa3aba3b4c8a6e8b8d28fb05fbf22bcbe8d6158593176b65cb2fa",
+    "src/audit_a02_metering.py": "d39625a7e684623fcf95a5cb19357aadeea3aee876f026d9d007e7a0e8f14460",
+    "src/blind_suite_r3.py": "16ed4e4481a0054aeb40d9a1205098a7b77a65bd6adce777d000dd00fe963104",
+    "src/analyze_r3_results.py": "32f03c1d11f446defeccf69a06e8f2249a104921820e3d0f0a8ea907cdad7d9e"
+  },
+  "rt_p01_baseline_commit_sha": "b08cccc315ffdb3f4d157460739ddc38012b980a",
+  "rt_p01_baseline_files_sha256": {
+    "rounds/gen21-r3/metering/src/resource_meter_r3.py": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+    "rounds/gen21-r3/metering/rt_p01/src/persistent_worker_runtime.py": "2c099319d9c6a44865f2a0dc33756fbdc5c0b93608ecef5628cc758eab89e847",
+    "rounds/gen21-r3/metering/rt_p01/STATE.md": "143be1579f59df87ccc4e093236987a966cf829151062fa5989214213331e3d2",
+    "rounds/gen21-r3/metering/rt_p01/METERING_CONTRACT_DRAFT.md": "9cbe3cca3d7899ceb185f37a0efe1b4f2e4965025616c4d2015990c610b2c312"
+  },
+  "reused_a03_historical_anchors": {
+    "ic01_d_prereg_sha": "44751d838d2f309f46a77d04d3dc598447a9bac2",
+    "ic01_d_result_sha": "3c967bc13f3d00d35163eed3142502be16b03d48",
+    "ic01_d_r1_prereg_sha": "64b98b790916ed7c66b44490b1eb7cf67cdb7d03",
+    "ic01_d_r1_result_sha": "c2e3aeaa61abd353c0320789f9a4599e7e72d17c"
+  },
+  "phase_a_frozen_deliverables_sha256": {
+    "CANDIDATE_AUDIT_PROTOCOL_V2.diff": "0e766c13620a4a39b13b68e382d51722c60418cceef4ac89f0a087b8e243ab35",
+    "src/__init__.py": "4f6c8460a1a9efcb991639887396447ec468cd92f3f87b0966e8f641fb3fa130",
+    "src/verify_g4_a03_01_correctness.py": "415df2cd3559076ea02787feb2baee2280d698532aae106433696ff9e1ed9326",
+    "src/run_g4_a03_01_phase_b.py": "1eb2e46a4871e335045678209d67523754bac0902ae79b66e6c9106c52c82524"
+  },
+  "pending_before_phase_b": {
+    "a02_candidate_r1a_commit_sha": null,
+    "a02_candidate_r1a_files_sha256": null,
+    "a02_candidate_r1b_commit_sha": null,
+    "a02_candidate_r1b_files_sha256": null,
+    "gpt_phase_b_authorization_recorded": false,
+    "note": "Populate candidate commit locks prior to Phase B without modifying frozen verification logic or acceptance criteria."
+  },
+  "phase_b_fixed_matrix_summary": {
+    "t01_non_timed_checks_per_arm": 37,
+    "t03_timed_episodes_per_arm": 84,
+    "t03_fixed_production_denominator_per_arm": 28,
+    "frozen_cpu_budgets_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+    "frozen_wall_budgets_ms": [8.0, 12.0, 20.0, 28.0, 44.0],
+    "cpu_tolerance_ms": 0.2,
+    "wall_tolerance_ms": 0.5,
+    "watchdog_headroom_ms": 0.0,
+    "rlimit_as_mb": 384,
+    "max_output_bytes": 64
+  },
+  "gates_unchanged": {
+    "G1": "PARTIAL",
+    "G2": "PARTIAL",
+    "G3": "PARTIAL",
+    "G4": "FAIL",
+    "OMEGA_LPM_R2": "NOT_FROZEN",
+    "H01": "HOLD",
+    "RESOURCE_CONTROL": "NOT_EVALUATED_BLIND"
+  },
+  "phase_a_timed_experiments_executed": false,
+  "blind_material_accessed": false
+}
