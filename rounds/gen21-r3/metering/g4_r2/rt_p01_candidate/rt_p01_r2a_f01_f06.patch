@@ -1,0 +1,483 @@
+--- rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py	2026-12-06 02:17:46.255730000 +0800
++++ rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py	2026-12-06 03:55:27.584851000 +0800
+@@ -893,8 +893,52 @@
+         raise ValueError(
+             f"Record {rec.episode_id}: episode_total_with_lifecycle_cpu_ns={rec.episode_total_with_lifecycle_cpu_ns} != {expected_with_lc}"
+         )
++    if type(rec.hard_killed) is not bool:
++        raise ValueError(f"Record {rec.episode_id}: hard_killed must be bool, got {rec.hard_killed!r}")
++    if type(rec.is_cold_start) is not bool:
++        raise ValueError(f"Record {rec.episode_id}: is_cold_start must be bool, got {rec.is_cold_start!r}")
++    if type(rec.worker_reused) is not bool:
++        raise ValueError(f"Record {rec.episode_id}: worker_reused must be bool, got {rec.worker_reused!r}")
++    if rec.is_cold_start and rec.worker_reused:
++        raise ValueError(
++            f"Record {rec.episode_id}: conflicting cold/warm flags "
++            f"(is_cold_start=True and worker_reused=True are mutually exclusive)"
++        )
++    if rec.worker_episode_index is not None:
++        if not _is_exact_nonneg_int(rec.worker_episode_index):
++            raise ValueError(
++                f"Record {rec.episode_id}: worker_episode_index must be None or non-negative exact int, "
++                f"got {rec.worker_episode_index!r}"
++            )
++        if rec.worker_episode_index == 0 and (not rec.is_cold_start or rec.worker_reused):
++            raise ValueError(
++                f"Record {rec.episode_id}: worker_episode_index=0 requires "
++                f"is_cold_start=True and worker_reused=False "
++                f"(got is_cold_start={rec.is_cold_start}, worker_reused={rec.worker_reused})"
++            )
++        if rec.worker_episode_index > 0 and (rec.is_cold_start or not rec.worker_reused):
++            raise ValueError(
++                f"Record {rec.episode_id}: worker_episode_index={rec.worker_episode_index} (>0) requires "
++                f"is_cold_start=False and worker_reused=True "
++                f"(got is_cold_start={rec.is_cold_start}, worker_reused={rec.worker_reused})"
++            )
++    elif rec.worker_instance_id is not None and (not rec.is_cold_start and not rec.worker_reused):
++        raise ValueError(
++            f"Record {rec.episode_id}: worker-attributed episode must set exactly one of "
++            f"is_cold_start or worker_reused (both are False)"
++        )
++    if rec.worker_reused and rec.attributed_spawn_cpu_ns > 0:
++        raise ValueError(
++            f"Record {rec.episode_id}: reused warm episode (worker_reused=True) cannot carry "
++            f"attributed_spawn_cpu_ns={rec.attributed_spawn_cpu_ns} > 0"
++        )
+     if rec.hard_killed and rec.child_self_clock_cpu_ns is not None:
+         raise ValueError(f"Record {rec.episode_id}: hard_killed episode must not fabricate child_self_clock_cpu_ns")
++    if rec.hard_killed and rec.worker_children_rusage_delta_ns is not None:
++        raise ValueError(
++            f"Record {rec.episode_id}: hard_killed episode must have worker_children_rusage_delta_ns=None "
++            f"(got {rec.worker_children_rusage_delta_ns!r}; zero-filling unobservable rusage is forbidden)"
++        )
+     if rec.hard_killed and rec.state_audit_passed is not None:
+         raise ValueError(f"Record {rec.episode_id}: hard_killed episode must have state_audit_passed=None")
+ 
+@@ -2267,15 +2311,17 @@
+         return ev
+ 
+     def lifecycle_summary(self) -> Dict[str, Any]:
+-        spawn_events = [e for e in self.lifecycle_events if e.event_type in ("COLD_SPAWN", "RESPAWN")]
+-        retire_events = [e for e in self.lifecycle_events if e.event_type in ("CLEAN_RETIRE", "KILL_RETIRE")]
++        spawn_events = [e for e in self.lifecycle_events if e.event_type in _VALID_SPAWN_EVENT_TYPES]
++        retire_events = [e for e in self.lifecycle_events if e.event_type in _VALID_RETIRE_EVENT_TYPES]
+         kill_events = [e for e in self.lifecycle_events if e.event_type == "KILL_RETIRE"]
+         tot_spawn_cpu = sum(e.total_cpu_ns for e in spawn_events)
+         tot_spawn_wall = sum(e.wall_ns for e in spawn_events)
+         tot_teardown_cpu = sum(e.total_cpu_ns for e in retire_events)
+         tot_teardown_wall = sum(e.wall_ns for e in retire_events)
+         tot_lifecycle_cpu = self.runtime_init_cpu_ns + tot_spawn_cpu + tot_teardown_cpu
+-        all_conserved = all(e.lifetime_cg_conserved is True for e in retire_events)
++        unretired_workers = max(0, len(spawn_events) - len(retire_events))
++        completeness = "COMPLETE" if unretired_workers == 0 else "PARTIAL"
++        all_conserved = (unretired_workers == 0) and all(e.lifetime_cg_conserved is True for e in retire_events)
+         max_abs_w4_diff = max(
+             (abs(e.lifetime_cg_plus_precg_vs_wait4_diff_ns) for e in retire_events if e.lifetime_cg_plus_precg_vs_wait4_diff_ns is not None),
+             default=None,
+@@ -2283,6 +2329,8 @@
+         return {
+             "delegation_method": self.delegation_method,
+             "cgroup_root": self.cgroup_root,
++            "lifecycle_completeness_status": completeness,
++            "unretired_workers_count": unretired_workers,
+             "runtime_init_cpu_ns": self.runtime_init_cpu_ns,
+             "runtime_init_cpu_ms": _ns_to_ms(self.runtime_init_cpu_ns),
+             "runtime_init_wall_ns": self.runtime_init_wall_ns,
+@@ -2309,6 +2357,8 @@
+ # Full-Population Conserved Runtime Ledger (Cold + Warm + Lifecycle + Learn)
+ # ============================================================================
+ 
++LIFECYCLE_COMPLETENESS_STATES: Tuple[str, ...] = ("COMPLETE", "PARTIAL", "UNAVAILABLE")
++
+ _VALID_SPAWN_EVENT_TYPES: Tuple[str, ...] = ("COLD_SPAWN", "RESPAWN", "DIRTY_RESPAWN", "KILL_RESPAWN")
+ _VALID_RETIRE_EVENT_TYPES: Tuple[str, ...] = ("CLEAN_RETIRE", "KILL_RETIRE")
+ _VALID_LIFECYCLE_EVENT_TYPES: Tuple[str, ...] = _VALID_SPAWN_EVENT_TYPES + _VALID_RETIRE_EVENT_TYPES
+@@ -2348,14 +2398,33 @@
+     runtime_lifecycle: Optional[Dict[str, Any]],
+     *,
+     records: Optional[Sequence[RtP01EpisodeRecord]] = None,
+-) -> Optional[Dict[str, int]]:
+-    """Fail-closed validation of RT-P01 runtime_lifecycle summary & event consistency.
++) -> Optional[Dict[str, Any]]:
++    """Fail-closed validation of RT-P01 runtime_lifecycle summary, per-worker FSM, and bidirectional conservation.
+ 
+-    Distinguishes:
+-    - `runtime_lifecycle is None` -> returns None (unknown/omitted lifecycle cost; NEVER zero-filled).
+-    - Provided `dict` with all 4 required exact non-neg int ns fields == 0 -> valid explicit zero cost.
+-    - Provided non-dict, missing required fields, bool/float/str/negative values, broken conservation,
+-      event-vs-summary mismatch, duplicate spawn/retire events, or double-counted kill teardown -> ValueError.
++    G4-R2 (R2a) invariants:
++    1. Completeness states (F03 / F06 / SUPP-03):
++       - `runtime_lifecycle is None` -> returns None (`UNAVAILABLE`; never zero-filled).
++       - Valid dict with unretired workers (`spawns > retires` or active workers in `events`) -> `PARTIAL`:
++         legitimate partial statistics are allowed, but `worker_lifetime_conserved` is forced False
++         (never vacuously conserved) and full-lifecycle amortization is disallowed (`None`).
++       - Valid dict with all spawned workers retired (`spawns == retires`) and conserved -> `COMPLETE`.
++    2. Per-worker lifecycle finite state machine (F04 / SUPP-01):
++       - Strict legal transitions per `worker_instance_id`: `UNBORN -> ACTIVE` (spawn) -> `RETIRED` (retire).
++       - Rejects orphan retires (`UNBORN -> RETIRED`), out-of-order events (`RETIRED -> spawn`),
++         duplicate spawns/retires, and summary count violations (`retires > spawns`, `kills > retires`).
++    3. Bidirectional cost conservation on identical metering basis (F05 / SUPP-02):
++       - Metering basis alignment:
++         * `record.measured_cpu_ns` = per-episode cgroup v2 `cpu.stat` (`usage_usec * 1000`) differential
++           for worker + descendants during that episode (excludes `parent_monitor_cpu_ns`,
++           `lifetime_boot_cg_ns`, and `lifetime_idle_teardown_cg_ns`).
++         * `retire_event.lifetime_ep_sum_ns` = accumulated sum of `measured_cpu_ns` across all episodes
++           executed by that retired `worker_instance_id` inside its cgroup v2 leaf.
++       - For every retired worker carrying `lifetime_ep_sum_ns`, verifies exact bidirectional equality:
++           `sum(r.measured_cpu_ns for r on wid) == lifetime_ep_sum_ns(wid)`
++         rejecting both over-accounting (`>`) and under-accounting / omitted episodes (`<`).
++    4. Record-to-lifecycle consistency (F02):
++       - When `events` is present, every record with `worker_instance_id` must belong to a spawned worker,
++         and cold-start `attributed_spawn_cpu_ns` cannot exceed that worker's spawn event total.
+     """
+     if runtime_lifecycle is None:
+         return None
+@@ -2383,33 +2452,71 @@
+         "worker_spawns_count",
+         "worker_retires_count",
+         "worker_kills_count",
++        "unretired_workers_count",
+         "total_worker_spawn_wall_ns",
+         "total_worker_teardown_wall_ns",
+     ):
+         if opt_int_key in runtime_lifecycle:
+             _require_exact_nonneg_int(runtime_lifecycle, opt_int_key, ctx="runtime_lifecycle")
+ 
++    declared_all_ok: Optional[bool] = None
+     if "worker_lifetime_conservation_all_ok" in runtime_lifecycle:
+         ok_flag = runtime_lifecycle["worker_lifetime_conservation_all_ok"]
+         if type(ok_flag) is not bool:
+             raise ValueError(
+                 f"runtime_lifecycle: 'worker_lifetime_conservation_all_ok' must be bool, got {ok_flag!r} ({type(ok_flag).__name__})"
+             )
+-        if ok_flag is False:
+-            raise ValueError("runtime_lifecycle: worker_lifetime_conservation_all_ok is False (unconserved worker lifetime)")
++        declared_all_ok = ok_flag
++
++    declared_completeness: Optional[str] = None
++    if "lifecycle_completeness_status" in runtime_lifecycle:
++        cs = runtime_lifecycle["lifecycle_completeness_status"]
++        if not isinstance(cs, str) or cs not in ("COMPLETE", "PARTIAL"):
++            raise ValueError(
++                f"runtime_lifecycle: 'lifecycle_completeness_status' must be 'COMPLETE' or 'PARTIAL', got {cs!r}"
++            )
++        declared_completeness = cs
++
++    # Validate summary count ordering even when events list is absent (F04 summary guard)
++    has_spawns_cnt = "worker_spawns_count" in runtime_lifecycle
++    has_retires_cnt = "worker_retires_count" in runtime_lifecycle
++    has_kills_cnt = "worker_kills_count" in runtime_lifecycle
++    if has_retires_cnt and runtime_lifecycle["worker_retires_count"] > 0 and not has_spawns_cnt:
++        raise ValueError(
++            "runtime_lifecycle: worker_retires_count > 0 without worker_spawns_count (orphan retire risk)"
++        )
++    if has_spawns_cnt and has_retires_cnt:
++        if runtime_lifecycle["worker_retires_count"] > runtime_lifecycle["worker_spawns_count"]:
++            raise ValueError(
++                f"runtime_lifecycle: orphan retire count detected "
++                f"(worker_retires_count={runtime_lifecycle['worker_retires_count']} > "
++                f"worker_spawns_count={runtime_lifecycle['worker_spawns_count']})"
++            )
++    if has_kills_cnt and runtime_lifecycle["worker_kills_count"] > 0 and not has_retires_cnt:
++        raise ValueError(
++            "runtime_lifecycle: worker_kills_count > 0 without worker_retires_count"
++        )
++    if has_kills_cnt and has_retires_cnt:
++        if runtime_lifecycle["worker_kills_count"] > runtime_lifecycle["worker_retires_count"]:
++            raise ValueError(
++                f"runtime_lifecycle: worker_kills_count={runtime_lifecycle['worker_kills_count']} > "
++                f"worker_retires_count={runtime_lifecycle['worker_retires_count']}"
++            )
+ 
+     retired_ep_sum_by_worker: Dict[str, int] = {}
+-    if "events" in runtime_lifecycle:
++    spawn_total_by_worker: Dict[str, int] = {}
++    worker_states: Dict[str, str] = {}
++    has_events = "events" in runtime_lifecycle
++    ev_spawn_cnt = 0
++    ev_retire_cnt = 0
++
++    if has_events:
+         events = runtime_lifecycle["events"]
+         if not isinstance(events, list):
+             raise ValueError(f"runtime_lifecycle: 'events' must be a list, got {type(events).__name__}")
+ 
+-        seen_spawn_workers: Set[str] = set()
+-        seen_retire_workers: Set[str] = set()
+         ev_spawn_sum = 0
+         ev_retire_sum = 0
+-        ev_spawn_cnt = 0
+-        ev_retire_cnt = 0
+         ev_kill_cnt = 0
+ 
+         for idx, ev in enumerate(events):
+@@ -2434,16 +2541,28 @@
+                     f"{ctx}: event total_cpu_ns={tot_ns} != parent({p_ns}) + pre_cg({pre_ns}) + cgroup({cg_ns})"
+                 )
+ 
++            cur_state = worker_states.get(wid, "UNBORN")
+             if ev_type in _VALID_SPAWN_EVENT_TYPES:
+-                if wid in seen_spawn_workers:
+-                    raise ValueError(f"{ctx}: duplicate spawn event for worker_instance_id={wid!r}")
+-                seen_spawn_workers.add(wid)
++                if cur_state == "ACTIVE":
++                    raise ValueError(f"{ctx}: duplicate spawn event for active worker_instance_id={wid!r}")
++                if cur_state == "RETIRED":
++                    raise ValueError(
++                        f"{ctx}: illegal state transition RETIRED -> ACTIVE (spawn after retire) "
++                        f"for worker_instance_id={wid!r}"
++                    )
++                worker_states[wid] = "ACTIVE"
++                spawn_total_by_worker[wid] = tot_ns
+                 ev_spawn_sum += tot_ns
+                 ev_spawn_cnt += 1
+             else:
+-                if wid in seen_retire_workers:
+-                    raise ValueError(f"{ctx}: duplicate retire event for worker_instance_id={wid!r}")
+-                seen_retire_workers.add(wid)
++                if cur_state == "UNBORN":
++                    raise ValueError(
++                        f"{ctx}: orphan retire event ({ev_type}) without preceding spawn "
++                        f"for worker_instance_id={wid!r}"
++                    )
++                if cur_state == "RETIRED":
++                    raise ValueError(f"{ctx}: duplicate retire event for already-retired worker_instance_id={wid!r}")
++                worker_states[wid] = "RETIRED"
+                 if ev_type == "KILL_RETIRE":
+                     # Kill parent teardown is already inside the killed episode's parent_monitor_cpu_ns;
+                     # non-zero parent_cpu_ns or worker_pre_cgroup_cpu_ns here would double-count!
+@@ -2484,20 +2603,55 @@
+             raise ValueError(
+                 f"runtime_lifecycle events mismatch: sum(retire events)={ev_retire_sum} != total_worker_teardown_cpu_ns={teardown_ns}"
+             )
+-        if "worker_spawns_count" in runtime_lifecycle and runtime_lifecycle["worker_spawns_count"] != ev_spawn_cnt:
++        if has_spawns_cnt and runtime_lifecycle["worker_spawns_count"] != ev_spawn_cnt:
+             raise ValueError(
+                 f"runtime_lifecycle events mismatch: worker_spawns_count={runtime_lifecycle['worker_spawns_count']} != {ev_spawn_cnt}"
+             )
+-        if "worker_retires_count" in runtime_lifecycle and runtime_lifecycle["worker_retires_count"] != ev_retire_cnt:
++        if has_retires_cnt and runtime_lifecycle["worker_retires_count"] != ev_retire_cnt:
+             raise ValueError(
+                 f"runtime_lifecycle events mismatch: worker_retires_count={runtime_lifecycle['worker_retires_count']} != {ev_retire_cnt}"
+             )
+-        if "worker_kills_count" in runtime_lifecycle and runtime_lifecycle["worker_kills_count"] != ev_kill_cnt:
++        if has_kills_cnt and runtime_lifecycle["worker_kills_count"] != ev_kill_cnt:
+             raise ValueError(
+                 f"runtime_lifecycle events mismatch: worker_kills_count={runtime_lifecycle['worker_kills_count']} != {ev_kill_cnt}"
+             )
+ 
+-    # Cross-check against episode records (anti-omission & anti-duplicate-episode check)
++    # Determine unretired worker count & lifecycle completeness status (F03 / F06)
++    if has_events:
++        unretired_workers = sum(1 for st in worker_states.values() if st == "ACTIVE")
++    elif has_spawns_cnt and has_retires_cnt:
++        unretired_workers = runtime_lifecycle["worker_spawns_count"] - runtime_lifecycle["worker_retires_count"]
++    elif has_spawns_cnt:
++        unretired_workers = runtime_lifecycle["worker_spawns_count"]
++    else:
++        unretired_workers = 0
++
++    if "unretired_workers_count" in runtime_lifecycle and runtime_lifecycle["unretired_workers_count"] != unretired_workers:
++        raise ValueError(
++            f"runtime_lifecycle: unretired_workers_count={runtime_lifecycle['unretired_workers_count']} != "
++            f"derived unretired_workers={unretired_workers}"
++        )
++
++    if unretired_workers > 0:
++        if declared_completeness == "COMPLETE":
++            raise ValueError(
++                f"runtime_lifecycle: declared lifecycle_completeness_status='COMPLETE' "
++                f"conflicts with {unretired_workers} unretired worker(s)"
++            )
++        completeness_status = "PARTIAL"
++        worker_lifetime_conserved = False  # Never vacuously True while unretired workers exist (F03)
++    else:
++        completeness_status = "PARTIAL" if declared_completeness == "PARTIAL" else "COMPLETE"
++        if completeness_status == "COMPLETE":
++            if declared_all_ok is False:
++                raise ValueError(
++                    "runtime_lifecycle: worker_lifetime_conservation_all_ok is False (unconserved worker lifetime)"
++                )
++            worker_lifetime_conserved = True
++        else:
++            worker_lifetime_conserved = False
++
++    # Cross-check against episode records (F02, F04, F05 bidirectional conservation)
+     if records is not None:
+         rec_attr_spawn = sum(r.attributed_spawn_cpu_ns for r in records)
+         rec_attr_teardown = sum(r.attributed_teardown_cpu_ns for r in records)
+@@ -2511,18 +2665,44 @@
+                 f"Cross-ledger inconsistency: sum(record.attributed_teardown_cpu_ns)={rec_attr_teardown} > "
+                 f"runtime_lifecycle.total_worker_teardown_cpu_ns={teardown_ns}"
+             )
++        if has_events:
++            for r in records:
++                if r.worker_instance_id is not None and r.worker_instance_id not in worker_states:
++                    raise ValueError(
++                        f"Cross-ledger inconsistency: record {r.episode_id!r} references unknown/unspawned "
++                        f"worker_instance_id={r.worker_instance_id!r}"
++                    )
++                if (
++                    r.is_cold_start
++                    and r.worker_instance_id is not None
++                    and r.worker_instance_id in spawn_total_by_worker
++                    and r.attributed_spawn_cpu_ns > spawn_total_by_worker[r.worker_instance_id]
++                ):
++                    raise ValueError(
++                        f"Cross-ledger inconsistency: record {r.episode_id!r} attributed_spawn_cpu_ns="
++                        f"{r.attributed_spawn_cpu_ns} exceeds spawn event total "
++                        f"{spawn_total_by_worker[r.worker_instance_id]} for worker {r.worker_instance_id!r}"
++                    )
+         if retired_ep_sum_by_worker:
++            # Bidirectional conservation on identical metering basis (F05 / SUPP-02):
++            # sum(r.measured_cpu_ns for r on wid) == retire_event.lifetime_ep_sum_ns
+             rec_meas_by_worker: Dict[str, int] = {}
+             for r in records:
+                 if r.worker_instance_id is not None:
+                     rec_meas_by_worker[r.worker_instance_id] = (
+                         rec_meas_by_worker.get(r.worker_instance_id, 0) + r.measured_cpu_ns
+                     )
+-            for wid, rec_sum in rec_meas_by_worker.items():
+-                if wid in retired_ep_sum_by_worker and rec_sum > retired_ep_sum_by_worker[wid]:
++            for wid, expected_ep_sum in retired_ep_sum_by_worker.items():
++                rec_sum = rec_meas_by_worker.get(wid, 0)
++                if rec_sum > expected_ep_sum:
+                     raise ValueError(
+-                        f"Cross-ledger duplicate/over-accounting risk for worker {wid!r}: "
+-                        f"sum(records.measured_cpu_ns)={rec_sum} > lifetime_ep_sum_ns={retired_ep_sum_by_worker[wid]}"
++                        f"Cross-ledger over-accounting / duplicate risk for retired worker {wid!r}: "
++                        f"sum(records.measured_cpu_ns)={rec_sum} > lifetime_ep_sum_ns={expected_ep_sum}"
++                    )
++                if rec_sum < expected_ep_sum:
++                    raise ValueError(
++                        f"Cross-ledger under-accounting / omitted episodes for retired worker {wid!r}: "
++                        f"sum(records.measured_cpu_ns)={rec_sum} < lifetime_ep_sum_ns={expected_ep_sum}"
+                     )
+ 
+     return {
+@@ -2530,6 +2710,9 @@
+         "total_worker_spawn_cpu_ns": spawn_ns,
+         "total_worker_teardown_cpu_ns": teardown_ns,
+         "total_worker_lifecycle_cpu_ns": lc_cpu_ns,
++        "lifecycle_completeness_status": completeness_status,
++        "unretired_workers_count": unretired_workers,
++        "worker_lifetime_conserved": worker_lifetime_conserved,
+     }
+ 
+ 
+@@ -2541,8 +2724,14 @@
+ ) -> Dict[str, Any]:
+     learn_calib_cpu_ms = _validate_learn_calib_cpu_ms(learn_calib_cpu_ms)
+     seen_worker_ep_keys: Set[Tuple[str, int]] = set()
++    seen_episode_ids: Set[str] = set()
+     for r in records:
+         validate_record_conservation(r)
++        if r.episode_id in seen_episode_ids:
++            raise ValueError(
++                f"Duplicate episode_id detected in records: {r.episode_id!r} (double-counting risk)"
++            )
++        seen_episode_ids.add(r.episode_id)
+         if r.worker_instance_id is not None and r.worker_episode_index is not None:
+             key = (r.worker_instance_id, r.worker_episode_index)
+             if key in seen_worker_ep_keys:
+@@ -2565,14 +2754,25 @@
+     tot_amort_child_only_ns = tot_cpu_ns + learn_ns
+ 
+     if lc_validated is not None:
+-        lc_status = "MEASURED"
++        completeness_status: str = lc_validated["lifecycle_completeness_status"]
++        unretired_workers_count: Optional[int] = lc_validated["unretired_workers_count"]
++        worker_lc_conserved: Optional[bool] = lc_validated["worker_lifetime_conserved"]
+         rt_init_ns: Optional[int] = lc_validated["runtime_init_cpu_ns"]
+         spawn_ns: Optional[int] = lc_validated["total_worker_spawn_cpu_ns"]
+         teardown_ns: Optional[int] = lc_validated["total_worker_teardown_cpu_ns"]
+         lc_cpu_ns: Optional[int] = lc_validated["total_worker_lifecycle_cpu_ns"]
+         lc_cpu_ms: Optional[float] = _ns_to_ms(lc_cpu_ns)
+-        tot_amort_full_lc_ns: Optional[int] = tot_comb_ns + lc_cpu_ns + learn_ns
++        if completeness_status == "COMPLETE":
++            lc_status = "MEASURED"
++            tot_amort_full_lc_ns: Optional[int] = tot_comb_ns + lc_cpu_ns + learn_ns
++        else:
++            # PARTIAL lifecycle: expose partial totals honestly, NEVER emit full-lifecycle amortization (F03 / F06)
++            lc_status = "PARTIAL_UNRETIRED_WORKERS"
++            tot_amort_full_lc_ns = None
+     else:
++        completeness_status = "UNAVAILABLE"
++        unretired_workers_count = None
++        worker_lc_conserved = None
+         lc_status = "UNKNOWN_OMITTED"
+         rt_init_ns = None
+         spawn_ns = None
+@@ -2587,11 +2787,16 @@
+         mean_wall_ms: Optional[float] = _ns_to_ms(tot_wall_ns // n)
+         amort_ep_only_ms: Optional[float] = round(tot_amort_ep_only_ns / (n * 1_000_000.0), 4)
+         amort_child_ms: Optional[float] = round(tot_amort_child_only_ns / (n * 1_000_000.0), 4)
+-        if tot_amort_full_lc_ns is not None:
++        if completeness_status == "COMPLETE" and tot_amort_full_lc_ns is not None:
+             amort_valid = True
+             full_lc_amort_valid = True
+             amort_basis = "FULL_COMBINED_PLUS_LIFECYCLE_PLUS_LEARN_OVER_ALL_EPISODES"
+             amort_full_lc_ms: Optional[float] = round(tot_amort_full_lc_ns / (n * 1_000_000.0), 4)
++        elif completeness_status == "PARTIAL":
++            amort_valid = False
++            full_lc_amort_valid = False
++            amort_basis = "PARTIAL_LIFECYCLE_EPISODE_ONLY_AVAILABLE"
++            amort_full_lc_ms = None
+         else:
+             amort_valid = False
+             full_lc_amort_valid = False
+@@ -2630,6 +2835,9 @@
+         "total_combined_cpu_ms": _ns_to_ms(tot_comb_ns),
+         "mean_combined_cpu_ms": mean_comb_ms,
+         "lifecycle_cost_status": lc_status,
++        "lifecycle_completeness_status": completeness_status,
++        "unretired_workers_count": unretired_workers_count,
++        "worker_lifetime_conserved": worker_lc_conserved,
+         "runtime_init_cpu_ns": rt_init_ns,
+         "total_worker_spawn_cpu_ns": spawn_ns,
+         "total_worker_teardown_cpu_ns": teardown_ns,
+@@ -2680,9 +2888,13 @@
+         self.run_label = run_label
+         self.learn_calib_cpu_ms = _validate_learn_calib_cpu_ms(learn_calib_cpu_ms)
+         self.records: List[RtP01EpisodeRecord] = []
++        self._seen_episode_ids: Set[str] = set()
+ 
+     def record(self, rec: RtP01EpisodeRecord) -> None:
+         validate_record_conservation(rec)
++        if rec.episode_id in self._seen_episode_ids:
++            raise ValueError(f"Duplicate episode_id recorded in RtP01Ledger: {rec.episode_id!r}")
++        self._seen_episode_ids.add(rec.episode_id)
+         self.records.append(rec)
+ 
+     def summarize(self, *, runtime_lifecycle: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+@@ -2737,9 +2949,15 @@
+             _check_part("by_outcome_class", by_oc),
+             _check_part("by_task_domain", by_dom),
+         ]
+-        lc_ok = True if runtime_lifecycle is None else (
+-            runtime_lifecycle.get("worker_lifetime_conservation_all_ok", True) is True
+-        )
++        lc_completeness = g["lifecycle_completeness_status"]
++        if lc_completeness == "COMPLETE":
++            lc_ok = True
++        elif lc_completeness == "PARTIAL":
++            lc_ok = False
++        else:
++            # UNAVAILABLE (runtime_lifecycle=None): episode & partition conservation still checked,
++            # while full_lifecycle_conserved explicitly reports False.
++            lc_ok = True
+         global_comb_ok = g["total_combined_cpu_ns"] == g["total_measured_cpu_ns"] + g["total_parent_monitor_cpu_ns"]
+         return {
+             "run_label": self.run_label,
+@@ -2749,7 +2967,9 @@
+             "conservation_check": {
+                 "all_conserved": all(p["conserved"] for p in parts) and global_comb_ok and lc_ok,
+                 "global_combined_conserved": global_comb_ok,
+-                "worker_lifetime_conserved": lc_ok,
++                "worker_lifetime_conserved": lc_ok if lc_completeness != "UNAVAILABLE" else False,
++                "full_lifecycle_conserved": lc_completeness == "COMPLETE",
++                "lifecycle_completeness_status": lc_completeness,
+                 "partitions": parts,
+             },
+         }

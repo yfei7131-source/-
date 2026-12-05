@@ -1,0 +1,54 @@
+{
+  "a03_script_commit": "0213ec07bd6630798fe1cce12bcf9d762b8fd75c",
+  "R1b_LOCKED": {
+    "frozen_37_passed": 34,
+    "frozen_37_total": 37,
+    "frozen_37_failed": [
+      "rt_hardkill_zero_fill_rusage",
+      "rt_cold_and_warm_both_true",
+      "rt_unretired_worker_not_vacuously_conserved"
+    ],
+    "supp_01_02_03": {
+      "SUPP-01": {
+        "passed": false,
+        "exc": null,
+        "detail": "SILENT_RETURN: {'interface_version': 'omega_metering_r3_v1.2_draft', 'runtime_architecture': 'PERSISTENT_CGROUP_WORKER_RT_P01', 'total_episodes': 1, 'cold_episodes_count': 0, 'warm_episodes_count': 1, 'total_measure"
+      },
+      "SUPP-02": {
+        "passed": false,
+        "exc": null,
+        "detail": "SILENT_RETURN: {'interface_version': 'omega_metering_r3_v1.2_draft', 'runtime_architecture': 'PERSISTENT_CGROUP_WORKER_RT_P01', 'total_episodes': 1, 'cold_episodes_count': 0, 'warm_episodes_count': 1, 'total_measure"
+      },
+      "SUPP-03": {
+        "passed": false,
+        "none_labeled_full": false,
+        "omitted_eps_labeled_full": true,
+        "unretired_worker_labeled_full": true
+      }
+    }
+  },
+  "R2a_CANDIDATE": {
+    "frozen_37_passed": 37,
+    "frozen_37_total": 37,
+    "frozen_37_failed": [],
+    "supp_01_02_03": {
+      "SUPP-01": {
+        "passed": true,
+        "exc": "ValueError",
+        "detail": "runtime_lifecycle: orphan retire count detected (worker_retires_count=1 > worker_spawns_count=0)"
+      },
+      "SUPP-02": {
+        "passed": true,
+        "exc": "ValueError",
+        "detail": "Cross-ledger under-accounting / omitted episodes for retired worker 'w_test_0001': sum(records.measured_cpu_ns)=1 < lifetime_ep_sum_ns=1000000"
+      },
+      "SUPP-03": {
+        "passed": true,
+        "none_labeled_full": false,
+        "omitted_eps_labeled_full": false,
+        "unretired_worker_labeled_full": false
+      }
+    }
+  }
+}
+[PASS] R2a differential verification: R1b 34/37 + SUPP 0/3 -> R2a 37/37 + SUPP-01/02/03 3/3 + edge cases PASS
