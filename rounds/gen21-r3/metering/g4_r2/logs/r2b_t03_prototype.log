@@ -1,0 +1,58 @@
+{
+  "episodes": [
+    {
+      "id": "t03_coop_complete",
+      "status": "COMPLETED",
+      "admitted": true,
+      "work_units": 5,
+      "hard_killed": false,
+      "worker_recycled": false,
+      "combined_cpu_ms": 2.2118,
+      "measured_wall_ms": 2.4379
+    },
+    {
+      "id": "t03_coop_early_stop",
+      "status": "COOP_EARLY_STOP",
+      "admitted": true,
+      "work_units": 267,
+      "hard_killed": false,
+      "worker_recycled": false,
+      "combined_cpu_ms": 10.4861,
+      "measured_wall_ms": 10.4111
+    },
+    {
+      "id": "t03_infeasible_reject",
+      "status": "ADMISSION_REJECTED",
+      "admitted": false,
+      "work_units": 0,
+      "hard_killed": false,
+      "worker_recycled": false,
+      "combined_cpu_ms": null,
+      "measured_wall_ms": null
+    },
+    {
+      "id": "t03_rogue_noncoop_ce1",
+      "status": "OS_HARD_KILLED",
+      "admitted": true,
+      "work_units": 0,
+      "hard_killed": true,
+      "worker_recycled": true,
+      "combined_cpu_ms": 5.261,
+      "measured_wall_ms": 5.382
+    }
+  ],
+  "summary": {
+    "total_submitted_tasks": 4,
+    "admitted_tasks": 3,
+    "admission_rejected_tasks": 1,
+    "completed_tasks": 1,
+    "coop_early_stopped_tasks": 1,
+    "os_hard_killed_tasks": 1,
+    "total_effective_work_units": 272,
+    "admission_rejection_rate": 0.25,
+    "non_completion_rate": 0.75
+  },
+  "all_conserved": true,
+  "lifecycle_completeness_status": "COMPLETE"
+}
+[PASS] ALL G4-R2 T03 BOUNDED-QUANTUM PROTOTYPE FUNCTIONAL & COUNTEREXAMPLE TESTS PASSED
