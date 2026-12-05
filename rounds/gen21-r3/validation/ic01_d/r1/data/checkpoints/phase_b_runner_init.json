@@ -1,0 +1,11 @@
+{
+  "initial_cgroup_path": "/sys/fs/cgroup/non-systemd",
+  "post_init_cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/omega-a02-22083-313819.scope/parent",
+  "delegation_method": "SYSTEMD_USER_DBUS_ZERO_FORK",
+  "cgroup_root": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/omega-a02-22083-313819.scope",
+  "runner_init_cpu_ns": 3628526,
+  "runner_init_wall_ns": 27890514,
+  "delegation_bootstrap_cpu_ns": 3579245,
+  "delegation_bootstrap_wall_ns": 27840047,
+  "rusage_children_delta_during_init_ns": 0
+}

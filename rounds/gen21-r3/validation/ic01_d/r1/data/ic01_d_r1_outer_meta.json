@@ -1,0 +1,53 @@
+{
+  "task_id": "Gen-21-R3-IC01-D-R1",
+  "timestamp_utc": "2026-12-05T06:41:05.606955Z",
+  "outer_pid": 22081,
+  "outer_cgroup_path": "/sys/fs/cgroup/non-systemd",
+  "anchors": {
+    "resource_meter_r3.py": {
+      "path": "/tmp/omega_v3_scratch/A03/ic01_d_r1/deps/3af4d9027465843081bcf205e14ac95c87e32b86/rounds/gen21-r3/metering/src/resource_meter_r3.py",
+      "sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+      "match": true
+    },
+    "run_ic01_d_suite.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_suite.py",
+      "sha256": "a6d3fbdeafe15aff35cd372a7d227979a259ec21b8c11298a16d8e497d1a6981",
+      "match": true
+    },
+    "ic01_d_a02_compat_adapter.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/src/ic01_d_a02_compat_adapter.py",
+      "sha256": "e4d0b717946134f5bd1834eff02061506b59c492041af4b9848244b22e3b81de",
+      "match": true
+    },
+    "ic01_d_os_observer.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/src/ic01_d_os_observer.py",
+      "sha256": "3965a99f8bb1b62238e58371c0ed0a30e612767c500ed39eee9d1995dac0726d",
+      "match": true
+    }
+  },
+  "output_dir_check": {
+    "out_dir": "/tmp/omega_v3_scratch/A03/ic01_d_r1/work/formal",
+    "exists": true,
+    "writable_and_fsync_ok": true,
+    "probe_latency_ms": 7.0257
+  },
+  "worker_cmd": [
+    "/home/zyd/miniforge3/envs/omega-rd/bin/python",
+    "-B",
+    "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py",
+    "--d05-3-worker",
+    "--worker-mode",
+    "formal",
+    "--a02-dir",
+    "/tmp/omega_v3_scratch/A03/ic01_d_r1/deps/3af4d9027465843081bcf205e14ac95c87e32b86",
+    "--out-dir",
+    "/tmp/omega_v3_scratch/A03/ic01_d_r1/work/formal",
+    "--out-json",
+    "/tmp/omega_v3_scratch/A03/ic01_d_r1/work/formal/ic01_d_r1_d05_3_summary.json"
+  ],
+  "worker_returncode": 0,
+  "worker_summary_exists": true,
+  "outer_observer_outside_worker_cgroup": true,
+  "outer_residual_ep_cgroups_after_worker_exit": [],
+  "wall_seconds": 0.8631
+}

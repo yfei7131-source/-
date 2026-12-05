@@ -1,0 +1,23 @@
+[IC01-D-R1 FORMAL] outer_pid=22081 outer_cgroup=/sys/fs/cgroup/non-systemd
+[IC01-D-R1 FORMAL] launching isolated worker: /home/zyd/miniforge3/envs/omega-rd/bin/python -B /mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py --d05-3-worker --worker-mode formal --a02-dir /tmp/omega_v3_scratch/A03/ic01_d_r1/deps/3af4d9027465843081bcf205e14ac95c87e32b86 --out-dir /tmp/omega_v3_scratch/A03/ic01_d_r1/work/formal --out-json /tmp/omega_v3_scratch/A03/ic01_d_r1/work/formal/ic01_d_r1_d05_3_summary.json
+=== [D05.3 Phase A] IN_PROCESS 6-episode ledger (learn=64.8 ms) ===
+[D05.3/IN_PROCESS] #1 d05_ledger_inproc_s42_D05_Solvable_000_ok | outcome=CORRECT term=NORMAL ch=0.0032ms cb=0.0032ms w=0.0031ms ctol=False os_ok=True [persisted]
+[D05.3/IN_PROCESS] #2 d05_ledger_inproc_s42_D05_Solvable_001_wrong | outcome=WRONG term=NORMAL ch=0.0051ms cb=0.0051ms w=0.0047ms ctol=False os_ok=True [persisted]
+[D05.3/IN_PROCESS] #3 d05_ledger_inproc_s42_D05_Solvable_002_abstain | outcome=ABSTAIN_SOLVABLE term=NORMAL ch=0.0055ms cb=0.0055ms w=0.0052ms ctol=False os_ok=True [persisted]
+[D05.3/IN_PROCESS] #4 d05_ledger_inproc_s42_D05_Solvable_003_crash | outcome=RUNTIME_EXCEPTION term=RUNTIME_EXCEPTION ch=0.8374ms cb=0.8374ms w=0.8372ms ctol=False os_ok=True [persisted]
+[D05.3/IN_PROCESS] #5 d05_ledger_inproc_s42_D05_Solvable_004_coop_overrun | outcome=ABSTAIN_SOLVABLE term=COOPERATIVE_BUDGET_ABSTAIN ch=5.0220ms cb=5.0220ms w=5.0215ms ctol=True os_ok=True [persisted]
+[D05.3/IN_PROCESS] #6 d05_ledger_inproc_s42_B7_Unidentifiable_And_Adversarial_000_b7_delayed | outcome=UNIDENTIFIABLE_ABSTAIN term=NORMAL ch=1.0108ms cb=1.0108ms w=1.0106ms ctol=False os_ok=True [persisted]
+=== [D05.3 Phase B] SUBPROCESS_ISOLATED 6-episode ledger (learn=64.8 ms) ===
+[D05.3/RUNNER_INIT] method=SYSTEMD_USER_DBUS_ZERO_FORK init_cpu=3.6285ms init_wall=27.8905ms rusage_children_delta=0ns
+[D05.3/SUBPROC] #7 d05_ledger_subproc_s42_D05_Solvable_000_ok | outcome=CORRECT term=NORMAL ch=1.8700ms pm=2.1709ms cb=4.0409ms w=4.0825ms pmon_gap=0.1214ms ctol=False os_ok=True [persisted]
+[D05.3/SUBPROC] #8 d05_ledger_subproc_s42_D05_Solvable_001_wrong | outcome=WRONG term=NORMAL ch=1.4380ms pm=2.3315ms cb=3.7695ms w=3.7806ms pmon_gap=0.1717ms ctol=False os_ok=True [persisted]
+[D05.3/SUBPROC] #9 d05_ledger_subproc_s42_D05_Solvable_002_abstain | outcome=ABSTAIN_SOLVABLE term=NORMAL ch=1.3440ms pm=1.9812ms cb=3.3252ms w=3.3290ms pmon_gap=0.1138ms ctol=False os_ok=True [persisted]
+[D05.3/SUBPROC] #10 d05_ledger_subproc_s42_D05_Solvable_003_crash | outcome=RUNTIME_EXCEPTION term=RUNTIME_EXCEPTION ch=2.2730ms pm=1.8664ms cb=4.1394ms w=4.2298ms pmon_gap=0.1127ms ctol=False os_ok=True [persisted]
+[D05.3/SUBPROC] #11 d05_ledger_subproc_s42_D05_Solvable_004_hardkill | outcome=TIMEOUT_KILLED term=WATCHDOG_CPU_LIMIT ch=2.2240ms pm=2.6624ms cb=4.8864ms w=4.8898ms pmon_gap=0.1064ms ctol=True os_ok=True [persisted]
+[D05.3/SUBPROC] #12 d05_ledger_subproc_s42_B7_Unidentifiable_And_Adversarial_000_b7_delayed | outcome=UNIDENTIFIABLE_ABSTAIN term=NORMAL ch=2.4510ms pm=1.8199ms cb=4.2709ms w=4.2753ms pmon_gap=0.1126ms ctol=True os_ok=True [persisted]
+=== [D05.3 Phase C] Empty Batch N=0 check ===
+[D05.3/N=0] passed=True amort_valid=False amort_ms=None basis=EMPTY_BATCH_NO_VALID_ESTIMATE
+=== [D05.3 Phase D] Non-Timed Negative Controls (15 checks) ===
+[D05.3/NEG] ledger_rejected=11/11 direct_agg_validates_invariants=False (0/4)
+=== [D05.3 Phase E] Independent Cost & Conservation Recomputation from Persisted JSONL ===
+[D05.3/DONE] persisted=12/12 inproc_audit_ok=True inproc_os_ok=True subproc_audit_ok=True subproc_os_ok=True n0_ok=True ledger_neg_ok=True direct_agg_validates=False

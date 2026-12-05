@@ -1,0 +1,101 @@
+{
+  "smoke_version": "ic01_d_r1_d05_3_smoke_v1",
+  "timestamp_utc": "2026-12-05T06:40:21.338156Z",
+  "outer_pid": 22026,
+  "outer_cgroup_path": "/sys/fs/cgroup/non-systemd",
+  "verdict": "PASS",
+  "checks_passed": 8,
+  "checks_total": 8,
+  "checks": {
+    "locked_anchors_verified": true,
+    "output_dir_writable_fsync": true,
+    "static_cli_contract_fixed_out_dir": true,
+    "incremental_sink_crash_survival": true,
+    "worker_exit_zero": true,
+    "worker_smoke_passed": true,
+    "outer_observer_outside_worker_cgroup": true,
+    "outer_zero_residual_ep_cgroups": true
+  },
+  "anchors": {
+    "resource_meter_r3.py": {
+      "path": "/tmp/omega_v3_scratch/A03/ic01_d_r1/deps/3af4d9027465843081bcf205e14ac95c87e32b86/rounds/gen21-r3/metering/src/resource_meter_r3.py",
+      "sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+      "match": true
+    },
+    "run_ic01_d_suite.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_suite.py",
+      "sha256": "a6d3fbdeafe15aff35cd372a7d227979a259ec21b8c11298a16d8e497d1a6981",
+      "match": true
+    },
+    "ic01_d_a02_compat_adapter.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/src/ic01_d_a02_compat_adapter.py",
+      "sha256": "e4d0b717946134f5bd1834eff02061506b59c492041af4b9848244b22e3b81de",
+      "match": true
+    },
+    "ic01_d_os_observer.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/src/ic01_d_os_observer.py",
+      "sha256": "3965a99f8bb1b62238e58371c0ed0a30e612767c500ed39eee9d1995dac0726d",
+      "match": true
+    }
+  },
+  "output_dir_check": {
+    "out_dir": "/tmp/omega_v3_scratch/A03/ic01_d_r1/work/smoke",
+    "exists": true,
+    "writable_and_fsync_ok": true,
+    "probe_latency_ms": 9.5131
+  },
+  "static_cli_contract_check": {
+    "worker_cmd_contains_out_dir": true,
+    "positive_parse_ok": true,
+    "negative_missing_out_dir_exit_code": 2,
+    "negative_missing_out_dir_rejected_rc2": true,
+    "help_rc_zero": true,
+    "all_static_cli_checks_ok": true
+  },
+  "persistence_crash_self_test": {
+    "simulated_exception_caught": true,
+    "persisted_jsonl_count_before_crash": 2,
+    "persisted_csv_count_before_crash": 2,
+    "crash_survival_ok": true
+  },
+  "worker_cmd": [
+    "/home/zyd/miniforge3/envs/omega-rd/bin/python",
+    "-B",
+    "/mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py",
+    "--d05-3-worker",
+    "--worker-mode",
+    "smoke",
+    "--a02-dir",
+    "/tmp/omega_v3_scratch/A03/ic01_d_r1/deps/3af4d9027465843081bcf205e14ac95c87e32b86",
+    "--out-dir",
+    "/tmp/omega_v3_scratch/A03/ic01_d_r1/work/smoke",
+    "--out-json",
+    "/tmp/omega_v3_scratch/A03/ic01_d_r1/work/smoke/ic01_d_r1_smoke_worker.json"
+  ],
+  "worker_returncode": 0,
+  "worker_stdout": "",
+  "worker_stderr": "",
+  "worker_summary": {
+    "worker_mode": "smoke",
+    "worker_pid": 22029,
+    "out_dir": "/tmp/omega_v3_scratch/A03/ic01_d_r1/work/smoke",
+    "resource_meter_file": "/tmp/omega_v3_scratch/A03/ic01_d_r1/deps/3af4d9027465843081bcf205e14ac95c87e32b86/rounds/gen21-r3/metering/src/resource_meter_r3.py",
+    "resource_meter_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+    "interface_version": "omega_metering_r3_v1.1",
+    "initial_cgroup_path": "/sys/fs/cgroup/non-systemd",
+    "post_init_cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/omega-a02-22029-d9385c.scope/parent",
+    "delegation_method": "SYSTEMD_USER_DBUS_ZERO_FORK",
+    "cgroup_root": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/omega-a02-22029-d9385c.scope",
+    "rusage_children_delta_during_init_ns": 0,
+    "residual_ep_cgroups": [],
+    "inproc_smoke_conserved": true,
+    "subproc_smoke_conserved": true,
+    "inproc_smoke_outcome": "CORRECT",
+    "subproc_smoke_outcome": "CORRECT",
+    "subproc_cgroup_v2_used": true,
+    "subproc_live_control_basis": "COMBINED_CPU_NS",
+    "worker_smoke_passed": true
+  },
+  "outer_residual_ep_cgroups": [],
+  "wall_seconds": 1.0337
+}

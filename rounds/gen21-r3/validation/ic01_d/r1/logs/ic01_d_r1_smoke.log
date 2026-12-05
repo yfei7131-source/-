@@ -1,0 +1,9 @@
+[IC01-D-R1 SMOKE] verdict=PASS (8/8 checks)
+  - locked_anchors_verified: True
+  - output_dir_writable_fsync: True
+  - static_cli_contract_fixed_out_dir: True
+  - incremental_sink_crash_survival: True
+  - worker_exit_zero: True
+  - worker_smoke_passed: True
+  - outer_observer_outside_worker_cgroup: True
+  - outer_zero_residual_ep_cgroups: True

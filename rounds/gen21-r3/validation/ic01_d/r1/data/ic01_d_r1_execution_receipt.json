@@ -1,0 +1,47 @@
+{
+  "task_id": "Gen-21-R3-IC01-D-R1",
+  "agent": "A03",
+  "branch": "agy/v3-a03-validation",
+  "starting_head_sha": "3c967bc13f3d00d35163eed3142502be16b03d48",
+  "d_r1_prereg_commit_sha": "64b98b790916ed7c66b44490b1eb7cf67cdb7d03",
+  "a02_target_commit_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+  "a02_resource_meter_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+  "lock_file": "/tmp/omega_v3_shared/heavy_bench.lock",
+  "lock_reinitialized_after_wsl_restart": true,
+  "lock_acquired_utc": "2026-12-05T06:41:04Z",
+  "lock_released_utc": "2026-12-05T06:41:05Z",
+  "lock_final_state": "RELEASED_IDLE",
+  "ext4_scratch_dir": "/tmp/omega_v3_scratch/A03/ic01_d_r1/work",
+  "env": {
+    "os_pretty": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "executions": {
+    "lightweight_smoke": {
+      "runs": 1,
+      "start_utc": "2026-12-05T06:40:19Z",
+      "end_utc": "2026-12-05T06:40:21Z",
+      "exit_code": 0,
+      "checks_passed": 8,
+      "checks_total": 8
+    },
+    "d05_3_formal": {
+      "runs": 1,
+      "start_utc": "2026-12-05T06:41:04Z",
+      "end_utc": "2026-12-05T06:41:05Z",
+      "exit_code": 0,
+      "persisted_records": 12
+    }
+  }
+}

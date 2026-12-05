@@ -204,3 +204,35 @@ flock -n /tmp/omega_v3_shared/heavy_bench.lock bash -lc "
 ```
 
 Note: In the locked IC01-D batch (`44751d83`), `run_ic01_d_suite.py:684` exited `rc=2` at `D05.3` (omitted `--out-dir` for `--d05-3-worker`) after logging all 87 D03/D04 trials, D05.1, and D05.2 (`5/7 PASS`). Per the causal-freeze rule, zero code edits or retries were performed; verbatim logs and pure offline parsed tables are archived under `rounds/gen21-r3/validation/ic01_d/{data,logs}/`.
+
+
+---
+
+## 8. Gen-21-R3-IC01-D-R1 Targeted D05.3 Reproduction (`64b98b79`)
+
+Reproduce the targeted D05.3 remediation run (`D_R1_PREREG_COMMIT`: `64b98b790916ed7c66b44490b1eb7cf67cdb7d03`, zero re-execution of historical 87 trials / D05.1 / D05.2 / D06) inside WSL2 Ubuntu 24.04.5 (`Linux 6.18.58.1-microsoft-standard-WSL2 x86_64`, Conda `omega-rd` Python 3.11.2 / NumPy 2.1.3):
+
+```bash
+set -euo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+
+REPO="/mnt/d/ai新架构及算力硬件开发/OMEGA_A03"
+A02_SHA="3af4d9027465843081bcf205e14ac95c87e32b86"
+SCRATCH="/tmp/omega_v3_scratch/A03/ic01_d_r1"
+A02_DIR="${SCRATCH}/deps/${A02_SHA}"
+mkdir -p "${A02_DIR}" "${SCRATCH}/work/smoke" "${SCRATCH}/work/formal"
+
+# 1. Read-only archive export of locked A02 3af4d902 & integrity check
+git -C "${REPO}" archive "${A02_SHA}" rounds/gen21-r3/metering rounds/gen21-r2 | tar -x -C "${A02_DIR}"
+(cd "${A02_DIR}/rounds/gen21-r3/metering" && sha256sum -c SHA256SUMS)
+(cd "${REPO}/rounds/gen21-r3/validation/ic01_d/r1" && sha256sum -c PREREG_R1_SHA256SUMS)
+
+# 2. Lightweight static CLI/dir + persistence + worker startup Smoke (8/8 PASS)
+python -B "${REPO}/rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py" \
+  --a02-dir "${A02_DIR}" --out-dir "${SCRATCH}/work/smoke" --smoke
+
+# 3. Single exclusive-lock formal D05.3 run (2x6 ledger + N=0 + 15 negative controls + independent recomputation)
+flock -n /tmp/omega_v3_shared/heavy_bench.lock \
+  python -B "${REPO}/rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py" \
+    --a02-dir "${A02_DIR}" --out-dir "${SCRATCH}/work/formal" --formal
+```

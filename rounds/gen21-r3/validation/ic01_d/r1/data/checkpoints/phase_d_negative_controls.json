@@ -1,0 +1,85 @@
+{
+  "controls": {
+    "agg_neg_learn": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "learn_calib_cpu_ms must be finite >= 0.0, got -1.0"
+    },
+    "agg_bool_learn": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "learn_calib_cpu_ms must be finite >= 0.0, got True"
+    },
+    "agg_nan_learn": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "learn_calib_cpu_ms must be finite >= 0.0, got nan"
+    },
+    "agg_inf_learn": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "learn_calib_cpu_ms must be finite >= 0.0, got inf"
+    },
+    "ledger_reject_bool_as_int": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "Field measured_cpu_ns must be exact non-negative int, got True (bool)"
+    },
+    "ledger_reject_negative_int": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "Field measured_cpu_ns must be exact non-negative int, got -5 (int)"
+    },
+    "ledger_reject_broken_conservation": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "Combined CPU conservation violated on d05_ledger_inproc_s42_D05_Solvable_000_ok: 3166 != 3165 + 0"
+    },
+    "ledger_reject_cpu_is_estimated": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "cpu_is_estimated must be False, got True on d05_ledger_inproc_s42_D05_Solvable_000_ok"
+    },
+    "ledger_reject_bad_mode": {
+      "raised": true,
+      "exception_type": "ValueError",
+      "message": "Invalid execution_mode: 'INVALID_MODE'"
+    },
+    "ledger_reject_missing_fields": {
+      "raised": true,
+      "exception_type": "AttributeError",
+      "message": "'_MissingFieldObj' object has no attribute 'cpu_is_estimated'"
+    },
+    "direct_agg_on_missing_fields": {
+      "raised": true,
+      "exception_type": "AttributeError",
+      "message": "'_MissingFieldObj' object has no attribute 'measured_cpu_ns'"
+    },
+    "direct_agg_on_broken_conservation": {
+      "raised": false,
+      "exception_type": null,
+      "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': 3165, 'total_measured_cpu_ms': 0.0032, 'mean_measured_cpu_ms': 0.0032, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3166, 'total_combined_cpu_m"
+    },
+    "direct_agg_on_bool_as_int": {
+      "raised": false,
+      "exception_type": null,
+      "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': 1, 'total_measured_cpu_ms': 0.0, 'mean_measured_cpu_ms': 0.0, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3165, 'total_combined_cpu_ms': 0.003"
+    },
+    "direct_agg_on_negative_int": {
+      "raised": false,
+      "exception_type": null,
+      "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': -5, 'total_measured_cpu_ms': -0.0, 'mean_measured_cpu_ms': -0.0, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3165, 'total_combined_cpu_ms': 0."
+    },
+    "direct_agg_on_cpu_is_estimated": {
+      "raised": false,
+      "exception_type": null,
+      "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': 3165, 'total_measured_cpu_ms': 0.0032, 'mean_measured_cpu_ms': 0.0032, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3165, 'total_combined_cpu_m"
+    }
+  },
+  "ledger_contract_controls_passed_count": 11,
+  "ledger_contract_controls_total": 11,
+  "ledger_negative_controls_all_rejected": true,
+  "direct_agg_boundary_rejected_count": 0,
+  "direct_agg_boundary_total": 4,
+  "direct_aggregate_records_validates_record_invariants": false
+}

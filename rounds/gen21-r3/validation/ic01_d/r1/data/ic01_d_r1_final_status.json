@@ -1,0 +1,161 @@
+{
+  "task_id": "Gen-21-R3-IC01-D-R1",
+  "agent": "A03",
+  "branch": "agy/v3-a03-validation",
+  "starting_head_sha": "3c967bc13f3d00d35163eed3142502be16b03d48",
+  "d_r1_prereg_commit_sha": "64b98b790916ed7c66b44490b1eb7cf67cdb7d03",
+  "ic01_d_prereg_commit_sha": "44751d838d2f309f46a77d04d3dc598447a9bac2",
+  "a02_target_commit_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+  "a02_resource_meter_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+  "a02_interface_version": "omega_metering_r3_v1.1",
+  "immutability_verified": {
+    "a02_bytes_changed": 0,
+    "stage1_4blobs_55dd9ad_bytes_changed": 0,
+    "ic01_b_bytes_changed": 0,
+    "ic01_d_prereg_44751d83_bytes_changed": 0,
+    "ic01_d_results_3c967bc_bytes_changed": 0,
+    "d_r1_prereg_64b98b79_bytes_changed": 0,
+    "a06_shared_locks_bytes_changed": 0
+  },
+  "scope_compliance": {
+    "only_d05_3_executed": true,
+    "historical_87_trials_rerun": false,
+    "d05_1_rerun": false,
+    "d05_2_rerun": false,
+    "d06_m1_m10_rerun": false,
+    "a01_m3_or_a02_new_runtime_tested": false,
+    "blind_suite_executed": false,
+    "d05_3_formal_runs_count": 1
+  },
+  "d05_3_r1_status": {
+    "D05_3_OVERALL": "PARTIAL_LEDGER_PASS_DIRECT_AGG_UNVALIDATED",
+    "D05_3_SMOKE": "PASS (8/8)",
+    "D05_3_IN_PROCESS_6EP_LEDGER": "PASS (6/6 persisted, 0-ns conserved, OS truth 6/6, amort=11.9473ms/ep)",
+    "D05_3_SUBPROCESS_6EP_LEDGER": "PASS (6/6 persisted, 0-ns conserved, OS truth 6/6, amort_comb=14.8721ms/ep, amort_child=12.7333ms/ep)",
+    "D05_3_EMPTY_BATCH_N0": "PASS (amortization_valid=False, None rates, EMPTY_BATCH_NO_VALID_ESTIMATE)",
+    "D05_3_LEDGER_NEGATIVE_CONTROLS": "PASS (11/11 rejected)",
+    "D05_3_DIRECT_AGGREGATE_RECORDS_NEGATIVE_CONTROLS": "FAIL (0/4 rejected; standalone aggregate_records lacks validate_record_conservation guard)"
+  },
+  "preserved_historical_ic01_d_verdicts_unchanged": {
+    "ORIGINAL_M1_M10": "FAIL (BLOCKED, 7/10; M3/M4/M5 FAIL; exit_code=1)",
+    "D01": "PASS",
+    "D02": "PASS (87/87 os_ok=True)",
+    "D03": "PARTIAL (OS_ACCOUNTING=PASS 10/10, LIVE_CONTROL=PASS 8/8, FINAL_RESOURCE_CONTROL=FAIL 9/10)",
+    "D04": "FAIL (PRODUCTION_BUDGET=FAIL 45/50; warm 2ms subproc 5/5 overrun)",
+    "D05_1": "PASS",
+    "D05_2": "FAIL (5/7 PASS; test_04:L241 & test_05:L280 FAIL)",
+    "D06": "FAIL (BLOCKED, 7/10)",
+    "OS_ACCOUNTING": "PASS",
+    "LIVE_CONTROL": "PASS",
+    "FINAL_RESOURCE_CONTROL": "FAIL",
+    "PRODUCTION_BUDGET": "FAIL",
+    "PERFORMANCE_BOUNDARY": "EMPIRICAL_BOUNDARY_OBSERVED",
+    "RESOURCE_CONTROL": "NOT_EVALUATED_BLIND"
+  },
+  "inherited_gates_unchanged": {
+    "G1": "PARTIAL",
+    "G2": "PARTIAL",
+    "G3": "PARTIAL",
+    "G4": "FAIL",
+    "OMEGA_LPM_R2": "NOT_FROZEN",
+    "H01": "HOLD",
+    "historical_maturity_estimate": {
+      "omega_pct": 25,
+      "omega_h_pct": 5,
+      "overall_pct": 15
+    }
+  },
+  "d05_3_quantitative_cost_summary": {
+    "learn_calib_cpu_ns": 64800000,
+    "learn_calib_cpu_ms": 64.8,
+    "learn_calib_excluded_from_all_partitions": true,
+    "in_process_6ep": {
+      "n": 6,
+      "a02_measured_cpu_ns": 6884084,
+      "a02_parent_monitor_cpu_ns": 0,
+      "a02_combined_cpu_ns": 6884084,
+      "a02_wall_ns": 6882333,
+      "indep_outer_combined_cpu_ns": 8292346,
+      "outer_invocation_overhead_cpu_ns": 1408262,
+      "amortized_combined_ms_per_ep": 11.9473,
+      "amortized_child_only_ms_per_ep": 11.9473,
+      "outer_gross_amortized_ms_per_ep": 12.1821,
+      "combined_strict_overruns": 1,
+      "combined_tol_overruns": 1,
+      "os_ok_count": 6
+    },
+    "subprocess_isolated_6ep": {
+      "n": 6,
+      "runner_init_delegation_method": "SYSTEMD_USER_DBUS_ZERO_FORK",
+      "runner_init_cpu_ns": 3628526,
+      "runner_init_wall_ns": 27890514,
+      "runner_init_rusage_children_delta_ns": 0,
+      "a02_measured_cpu_ns": 11600000,
+      "a02_parent_monitor_cpu_ns": 12832313,
+      "a02_combined_cpu_ns": 24432313,
+      "a02_wall_ns": 24586925,
+      "indep_outer_child_cpu_ns": 11603000,
+      "indep_outer_self_cpu_ns": 13570846,
+      "indep_outer_combined_cpu_ns": 25173846,
+      "outer_invocation_overhead_cpu_ns": 741533,
+      "amortized_combined_ms_per_ep": 14.8721,
+      "amortized_child_only_ms_per_ep": 12.7333,
+      "outer_gross_amortized_ms_per_ep": 14.9956,
+      "full_session_diag_amort_incl_init_ms_at_N6": 15.4768,
+      "child_strict_overruns": 0,
+      "child_tol_overruns": 0,
+      "combined_strict_overruns": 4,
+      "combined_tol_overruns": 2,
+      "hard_kills": 1,
+      "exceptions": 1,
+      "os_ok_count": 6
+    }
+  },
+  "attributions": [
+    {
+      "classes": ["ADAPTER_DEFECT"],
+      "status": "CLOSED_IN_R1",
+      "summary": "Fixed original run_ic01_d_suite.py:684 missing --out-dir and delayed persistence via independent incremental validator run_ic01_d_r1_d05_3.py (0 bytes modified on frozen files)",
+      "source_lines": [
+        "rounds/gen21-r3/validation/ic01_d/src/run_ic01_d_suite.py:684,706",
+        "rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py"
+      ]
+    },
+    {
+      "classes": ["PRODUCTION_DEFECT"],
+      "status": "NEW_EMPIRICAL_FINDING",
+      "summary": "Standalone rm.aggregate_records() does not call validate_record_conservation(), silently aggregating broken conservation, bool-as-int, negative int, and cpu_is_estimated=True (0/4 rejected when bypassing FullPopulationLedger.record())",
+      "record_ids": [
+        "direct_agg_on_broken_conservation",
+        "direct_agg_on_bool_as_int",
+        "direct_agg_on_negative_int",
+        "direct_agg_on_cpu_is_estimated"
+      ],
+      "source_lines": ["rounds/gen21-r3/metering/src/resource_meter_r3.py:2089-2126"]
+    },
+    {
+      "classes": ["PRODUCTION_DEFECT", "PLATFORM_LIMIT"],
+      "status": "CORROBORATES_IC01_D",
+      "summary": "In 4ms subprocess ledger: zero-work ok reached 4.0409ms (strict overrun), hardkill reached 4.8864ms (+0.864ms teardown tail), and 1.0ms B7 delayed abstain reached 4.2709ms (combined tol overrun)",
+      "record_ids": [
+        "d05_ledger_subproc_s42_D05_Solvable_000_ok",
+        "d05_ledger_subproc_s42_D05_Solvable_004_hardkill",
+        "d05_ledger_subproc_s42_B7_Unidentifiable_And_Adversarial_000_b7_delayed"
+      ],
+      "source_lines": ["rounds/gen21-r3/metering/src/resource_meter_r3.py:1584-1895"]
+    },
+    {
+      "classes": ["UNRESOLVED"],
+      "status": "OPEN_FOR_GPT_AND_USER",
+      "summary": "Decide whether standalone aggregate_records() requires internal validate_record_conservation() in a future authorized A02 update; all historical IC01-D architectural & gate questions remain open",
+      "source_lines": ["rounds/gen21-r3/metering/src/resource_meter_r3.py:2089"]
+    }
+  ],
+  "lock_receipt": {
+    "lock_file": "/tmp/omega_v3_shared/heavy_bench.lock",
+    "acquired_utc": "2026-12-05T06:41:04Z",
+    "released_utc": "2026-12-05T06:41:05Z",
+    "final_state": "RELEASED_IDLE"
+  },
+  "current_state": "STOPPED_FOR_GPT_AUDIT"
+}

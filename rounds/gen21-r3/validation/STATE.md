@@ -112,3 +112,26 @@
 | **`RESOURCE_CONTROL`** | **`NOT_EVALUATED_BLIND`** | Formal `A/B/C/D` blind NOT executed. Inherited **`G1–G3 PARTIAL`**, **`G4 FAIL`**, **`Ω-LPM-R2 NOT FROZEN`**, **`H01 HOLD`** unchanged. Historical maturity estimate: **`Ω 25%`**, **`Ω-H 5%`**, overall **`15%`**. |
 
 - **Current Status**: **`STOPPED_FOR_GPT_AUDIT`** (IC01-D report, logs, offline parsed tables, and receipt archived; awaiting GPT independent review and user decision).
+
+
+---
+
+## 8. Gen-21-R3-IC01-D-R1 Incremental Update (Targeted D05.3 Remediation & Completion — 2026-12-05)
+
+- **Unique Scope**: Completed ONLY **`D05.3`** (which had `0` executed episodes in IC01-D due to A03's `ADAPTER_DEFECT` at frozen `ic01_d/src/run_ic01_d_suite.py:684` omitting `--out-dir`). Zero historical experiments (`D03`, `D04`, `D05.1`, `D05.2`, `D06/M1–M10`, 87 trials) were re-run; zero A01 M3, A02 new runtime, or `A/B/C/D` blind testing executed.
+- **Anchored Commits & Immutability**:
+  - Target locked `A02`: `3af4d9027465843081bcf205e14ac95c87e32b86` (`resource_meter_r3.py` SHA256 `769624ed...`, `34/34` `SHA256SUMS` verified in read-only `git archive` export).
+  - Frozen `55dd9ad` 4 blobs, `ic01_b/`, IC01-D pre-reg (`44751d83`, incl. `run_ic01_d_suite.py`), IC01-D results (`3c967bc`), and A06 shared locks (`5ee825a8`, `7994c577`): **`0` bytes modified**.
+  - **`D_R1_PREREG_COMMIT`**: `64b98b790916ed7c66b44490b1eb7cf67cdb7d03` (sealed `ic01_d/r1/PRE_REGISTRATION_IC01_D_R1.md`, `DEPENDENCY_LOCK_R1.json`, `PREREG_R1_SHA256SUMS`, `src/run_ic01_d_r1_d05_3.py`, `src/d05_3_fix_reference.diff`; **`0` bytes modified** in `D_R1_RESULT_COMMIT`).
+  - **`D_R1_RESULT_COMMIT`**: Archives lightweight Smoke (`8/8 PASS`, `exit_code=0`), single exclusive-lock formal D05.3 (`heavy_bench.lock` acquired `2026-12-05T06:41:04Z` / released `06:41:05Z`, `12/12` episodes persisted incrementally via `flush()+os.fsync()` to raw JSONL & CSV + 4 atomic phase checkpoints), independent cost recomputation, `ic01_d/r1/IC01_D_R1_REPORT.md`, `ic01_d/r1/data/ic01_d_r1_final_status.json`, and updated `SHA256SUMS`.
+
+### Targeted D05.3 Verdict & Preserved Historical Verdicts (Zero Substitution)
+- **`D05.3` Core Ledger (`2×6` + Conservation + Amortization)**: **`PASS`** — `12/12` persisted, `0` schema/conservation/partition/API mismatches, `12/12` `os_ok=True`, `0` residual `ep_*` cgroups:
+  - `IN_PROCESS` (`N=6`, `learn=64.8 ms`): `A02 combined = 6.8841 ms` (`indep = 8.2923 ms`, wrapper gap `+1.4083 ms`), `amortized = 11.9473 ms/ep` (exact API match).
+  - `SUBPROCESS_ISOLATED` (`N=6`, `learn=64.8 ms`): `runner_init = 3.6285 ms CPU / 27.8905 ms wall` (`SYSTEMD_USER_DBUS_ZERO_FORK`, `rusage_children_delta = 0 ns`, separated); `A02 measured = 11.6000 ms`, `pmon = 12.8323 ms`, `combined = 24.4323 ms` (`indep = 25.1738 ms`, wrapper gap `+0.7415 ms`), `amortized_combined = 14.8721 ms/ep`, `amortized_child_only = 12.7333 ms/ep` (exact API match; `learn_calib = 0` in all 3 partitions). Secondary observation: `#7 ok = 4.0409 ms` (strict overrun), `#11 hardkill = 4.8864 ms` (`+0.864 ms` tail, tol overrun), `#12 b7_delayed` (`1.0 ms` work) `= 4.2709 ms` (tol overrun), corroborating IC01-D boundary audit.
+- **`D05.3` Empty Batch (`N=0`)**: **`PASS`** (`amortization_valid=False`, `EMPTY_BATCH_NO_VALID_ESTIMATE`, all rates `None`).
+- **`D05.3` Negative Controls (`15` checks)**: **`PARTIAL`** — `11/11` `FullPopulationLedger.record()` & `learn_calib` controls rejected (`PASS`); **`0/4`** standalone direct `aggregate_records([corrupted_rec])` controls rejected (`broken_conservation`, `bool_as_int`, `negative_int`, `cpu_is_estimated=True` -> empirical **`PRODUCTION_DEFECT`** defense-in-depth omission at `resource_meter_r3.py:2089-2126`).
+- **Overall Targeted `D05.3` Status**: **`PARTIAL` (`LEDGER_PASS / DIRECT_AGG_UNVALIDATED`)** (`ADAPTER_DEFECT` from IC01-D is closed).
+- **Preserved Historical Verdicts (Unchanged, Not Overwritten)**: `D05.1 = PASS`, `D05.2 = FAIL (5/7)`, `D03 = PARTIAL`, `D04 = FAIL (PRODUCTION_BUDGET = FAIL 45/50)`, `D06 / ORIGINAL_M1_M10 = FAIL (BLOCKED, 7/10)`, `FINAL_RESOURCE_CONTROL = FAIL`, `RESOURCE_CONTROL = NOT_EVALUATED_BLIND`, **`G1–G3 PARTIAL`**, **`G4 FAIL`** (`G4` does NOT auto-pass), **`Ω-LPM-R2 NOT FROZEN`**, **`H01 HOLD`**, historical maturity `Ω 25% / Ω-H 5% / overall 15%`.
+
+- **Current Status**: **`STOPPED_FOR_GPT_AUDIT`**.
