@@ -1,0 +1,770 @@
+{
+  "schema_version": 1,
+  "task": "PROJECT-SPLIT-01-R1",
+  "status": "CANDIDATE_PENDING_GPT_ACCEPTANCE",
+  "interfaces": "DRAFT_CANDIDATE_NOT_FROZEN",
+  "lock_epoch": "f7e25484c883e23b34aff9a78ae2fe2e1668beb0",
+  "target_regressions": "RECORDED_IN_R1_DELIVERY",
+  "heavy_bench_lock": "/tmp/omega_v3_shared/heavy_bench.lock",
+  "resolution": {
+    "selector": [
+      "source_repository",
+      "source_commit",
+      "source_path",
+      "sha256"
+    ],
+    "missing": "FAIL_CLOSED",
+    "digest_mismatch": "FAIL_CLOSED",
+    "fallback_to_branch_tip_allowed": false
+  },
+  "build_dependency_graph": [
+    {
+      "consumer": "PROJECT Ω-H Pro",
+      "provider": "PROJECT Ω",
+      "groups": [
+        "omega-lpm-r2-oracle",
+        "gen18-oracle",
+        "metering-v1.1",
+        "omega-lpm-r2-checksum-fixture"
+      ]
+    }
+  ],
+  "joint_contract_publication": {
+    "approval": [
+      "PROJECT Ω",
+      "PROJECT Ω-H Pro",
+      "GPT independent validation",
+      "user"
+    ],
+    "managed_via_immutable_versions": true,
+    "architecture_build_depends_on_server": false
+  },
+  "joint_pending_defects": [
+    "A05-COMPAT-01",
+    "A05-COMPAT-02",
+    "A05-COMPAT-04",
+    "A05-COMPAT-07",
+    "CWD-029"
+  ],
+  "groups": {
+    "omega-lpm-r2-oracle": {
+      "version": "locked-pre-freeze",
+      "accountable_project": "PROJECT Ω",
+      "origin_use": "agy/v3-a04-oracle",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/src/omega_lpm_r2.py",
+          "git_blob_sha1": "bba8b6e365795264b4780903fa70dc46cb02e1a6",
+          "bytes": 82463,
+          "sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/src/resource_guard_r2.py",
+          "git_blob_sha1": "c5f5458ce091b861b1261fd0e4364f4057a114e0",
+          "bytes": 26600,
+          "sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/checkpoints/omega_lpm_r2_calibrated_library.json",
+          "git_blob_sha1": "489d57ad1356e7cdf60d6626840bc4f3463a8d91",
+          "bytes": 2287,
+          "sha256": "bc22081413f29614393945c4f59dd8e719391f3c725a4e6499950e17fe58e53f"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/SHA256SUMS",
+          "git_blob_sha1": "db49ea58be9f1d174c4b05fd505fb7a1d9e42eec",
+          "bytes": 2622,
+          "sha256": "8ac1a312b535546893979af61ade278e269435dd1d8246f8a3965bb10a102be4"
+        }
+      ]
+    },
+    "gen18-oracle": {
+      "version": "historical",
+      "accountable_project": "PROJECT Ω",
+      "origin_use": "agy/v3-a04-oracle",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen18/src/omega_uqm_gen18.py",
+          "git_blob_sha1": "936073cf1aa7395f3039e5aa00ecf593fe5d5421",
+          "bytes": 40645,
+          "sha256": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen18/src/resource_guard_gen18.py",
+          "git_blob_sha1": "9bfd15b9306e53215256e5001c65f0efb10f7e85",
+          "bytes": 10501,
+          "sha256": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen18/SHA256SUMS",
+          "git_blob_sha1": "292fd39ad9bd116b44de58c32aed2d9f250830fa",
+          "bytes": 2023,
+          "sha256": "9cadedc2085dded6f04d11301175bd72096dc2e7fd32cda7fcdbe837b5c6304a"
+        }
+      ]
+    },
+    "metering-v1.1": {
+      "version": "omega_metering_r3_v1.1",
+      "accountable_project": "PROJECT Ω",
+      "origin_use": "agy/v3-a05-workload",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a02-metering",
+          "source_commit": "3af4d9027465843081bcf205e14ac95c87e32b86",
+          "source_path": "rounds/gen21-r3/metering/METERING_INTERFACE.md",
+          "git_blob_sha1": "30e28fb238507d58881c6779a7708a26b5936c6a",
+          "bytes": 18308,
+          "sha256": "a6fb3034850773c5890b3571f4f6330453d33e5b006a3be6775d50db70a531ec",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "interfaces/metering/METERING_INTERFACE.md",
+            "sha256": "a6fb3034850773c5890b3571f4f6330453d33e5b006a3be6775d50db70a531ec",
+            "git_blob_sha1": "30e28fb238507d58881c6779a7708a26b5936c6a"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a02-metering",
+          "source_commit": "3af4d9027465843081bcf205e14ac95c87e32b86",
+          "source_path": "rounds/gen21-r3/metering/src/resource_meter_r3.py",
+          "git_blob_sha1": "ddd229156d7fce77f7068f4e27856634daf8adad",
+          "bytes": 101072,
+          "sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a02-metering",
+          "source_commit": "3af4d9027465843081bcf205e14ac95c87e32b86",
+          "source_path": "rounds/gen21-r3/metering/SHA256SUMS",
+          "git_blob_sha1": "552097213a9cab8e740b49f85607be5c3b4f3298",
+          "bytes": 3521,
+          "sha256": "d6e379e8e7eb4ecad8ad280605ce9371ed5c897dd24e05197b619af83aa05728"
+        }
+      ]
+    },
+    "metering-v1.2": {
+      "version": "v1.2_draft",
+      "accountable_project": "PROJECT Ω",
+      "origin_use": "reference-only",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a02-metering",
+          "source_commit": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+          "source_path": "rounds/gen21-r3/metering/rt_p01/METERING_CONTRACT_DRAFT.md",
+          "git_blob_sha1": "4e7e894d512223165bff040609f942db78fc54c6",
+          "bytes": 13699,
+          "sha256": "9cbe3cca3d7899ceb185f37a0efe1b4f2e4965025616c4d2015990c610b2c312"
+        }
+      ]
+    },
+    "oracle02": {
+      "version": "Oracle02",
+      "accountable_project": "PROJECT Ω-H Pro",
+      "origin_use": "joint-contract",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a04-oracle",
+          "source_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "source_path": "hardware/h00-03-r3-v2/oracle02/src/deterministic_oracle_adapter.py",
+          "git_blob_sha1": "36f4ca51c593abc0c4cc40d110b637c4c776e1bb",
+          "bytes": 44869,
+          "sha256": "118f6c53b7957e7fe6de6881d79dceb35961e005773a9c0a5a7441178e8cfb66",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/oracle/h00-03-r3-v2/oracle02/src/deterministic_oracle_adapter.py",
+            "sha256": "118f6c53b7957e7fe6de6881d79dceb35961e005773a9c0a5a7441178e8cfb66",
+            "git_blob_sha1": "36f4ca51c593abc0c4cc40d110b637c4c776e1bb"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a04-oracle",
+          "source_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "source_path": "hardware/h00-03-r3-v2/oracle02/EQUIVALENCE_ACCEPTANCE_PLAN_V2.json",
+          "git_blob_sha1": "e01036442276a0675d7ed4566e04e75a4137cf17",
+          "bytes": 10765,
+          "sha256": "d85019d61deb71ea53032e8badf86aab3bfd88cd0e29a353983891f9e88ce0c9",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/oracle/h00-03-r3-v2/oracle02/EQUIVALENCE_ACCEPTANCE_PLAN_V2.json",
+            "sha256": "d85019d61deb71ea53032e8badf86aab3bfd88cd0e29a353983891f9e88ce0c9",
+            "git_blob_sha1": "e01036442276a0675d7ed4566e04e75a4137cf17"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a04-oracle",
+          "source_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "source_path": "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py",
+          "git_blob_sha1": "30628bd2e235e44123dec2a14a9715724765c3a6",
+          "bytes": 35240,
+          "sha256": "31a603b80ac6e20e641f521f2199d968fa95582032ac5403cbc3cd221960bc97",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/oracle/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py",
+            "sha256": "31a603b80ac6e20e641f521f2199d968fa95582032ac5403cbc3cd221960bc97",
+            "git_blob_sha1": "30628bd2e235e44123dec2a14a9715724765c3a6"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a04-oracle",
+          "source_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "source_path": "hardware/h00-03-r3-v2/oracle02/SHA256SUMS",
+          "git_blob_sha1": "90e305b77041ab5ea05f65c2294cb7f990aeaa8a",
+          "bytes": 858,
+          "sha256": "80ec1acc369d256498c1dad745a1219366b82486c8fbe5e8c43ae5d71289301d",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/oracle/h00-03-r3-v2/oracle02/SHA256SUMS",
+            "sha256": "80ec1acc369d256498c1dad745a1219366b82486c8fbe5e8c43ae5d71289301d",
+            "git_blob_sha1": "90e305b77041ab5ea05f65c2294cb7f990aeaa8a"
+          }
+        }
+      ]
+    },
+    "raw-e1-e2": {
+      "version": "V2",
+      "accountable_project": "PROJECT Ω-H Pro",
+      "origin_use": "joint-contract",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a04-oracle",
+          "source_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "source_path": "hardware/h00-03-r3-v2/oracle02/ENGINE_SEMANTIC_CONTRACT_V2.md",
+          "git_blob_sha1": "19b48d4105a1768307edb7a47697741e0c74de47",
+          "bytes": 23366,
+          "sha256": "1e28a85e788cb13bfbdeec9feac3c1cd80031d0aef9513e880750d85024ecb4e",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/oracle/h00-03-r3-v2/oracle02/ENGINE_SEMANTIC_CONTRACT_V2.md",
+            "sha256": "1e28a85e788cb13bfbdeec9feac3c1cd80031d0aef9513e880750d85024ecb4e",
+            "git_blob_sha1": "19b48d4105a1768307edb7a47697741e0c74de47"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a04-oracle",
+          "source_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "source_path": "hardware/h00-03-r3-v2/oracle02/ABI_SEMANTIC_FIELDS.json",
+          "git_blob_sha1": "549a70f8d1ef7c29c0dbf7d0186c7222292543bf",
+          "bytes": 21326,
+          "sha256": "162807fd824cb152d6a540a2ecd3e7f0daa0435442c8932a13a6662bfbf624f9",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/oracle/h00-03-r3-v2/oracle02/ABI_SEMANTIC_FIELDS.json",
+            "sha256": "162807fd824cb152d6a540a2ecd3e7f0daa0435442c8932a13a6662bfbf624f9",
+            "git_blob_sha1": "549a70f8d1ef7c29c0dbf7d0186c7222292543bf"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a04-oracle",
+          "source_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "source_path": "hardware/h00-03-r3-v2/oracle02/ORACLE_SEMANTIC_DIFF.csv",
+          "git_blob_sha1": "8cae00cf7dec801a262ce4404cf61ee2076d34ab",
+          "bytes": 15229,
+          "sha256": "55c742b7aaf53b95762ef9d108e5395d849e83ab926730693a32cc3167834665",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/oracle/h00-03-r3-v2/oracle02/ORACLE_SEMANTIC_DIFF.csv",
+            "sha256": "55c742b7aaf53b95762ef9d108e5395d849e83ab926730693a32cc3167834665",
+            "git_blob_sha1": "8cae00cf7dec801a262ce4404cf61ee2076d34ab"
+          }
+        }
+      ]
+    },
+    "workload-ir": {
+      "version": "V6",
+      "accountable_project": "PROJECT Ω-H Pro",
+      "origin_use": "joint-contract",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/data/omega_h_workload_ir_lpm_r2_v6.json",
+          "git_blob_sha1": "9402e5884e6ee3dd45776a7b88fae9c619911ac6",
+          "bytes": 24765,
+          "sha256": "e4047946dce4245aefdd928c516555451f9023fb0d5a068b5cf181d83bcf5619",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/data/omega_h_workload_ir_lpm_r2_v6.json",
+            "sha256": "e4047946dce4245aefdd928c516555451f9023fb0d5a068b5cf181d83bcf5619",
+            "git_blob_sha1": "9402e5884e6ee3dd45776a7b88fae9c619911ac6"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/WORKLOAD_IR_LPM_R2_SPEC.md",
+          "git_blob_sha1": "da6fedd4682a7b5525bda3658e6cc59accaead8f",
+          "bytes": 24950,
+          "sha256": "5af63d0f762c82760481c9963be8770cae5db155d6670cd0c293b43d93934ecb",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/WORKLOAD_IR_LPM_R2_SPEC.md",
+            "sha256": "5af63d0f762c82760481c9963be8770cae5db155d6670cd0c293b43d93934ecb",
+            "git_blob_sha1": "da6fedd4682a7b5525bda3658e6cc59accaead8f"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/data/prototype_matrix.json",
+          "git_blob_sha1": "79194eb83f0d6570b43b24bb19734fc64a045c4a",
+          "bytes": 13694,
+          "sha256": "498251670f27341c82690de489933b9a03dd22b791843801ddf4683f3a9e52eb",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/data/prototype_matrix.json",
+            "sha256": "498251670f27341c82690de489933b9a03dd22b791843801ddf4683f3a9e52eb",
+            "git_blob_sha1": "79194eb83f0d6570b43b24bb19734fc64a045c4a"
+          }
+        }
+      ]
+    },
+    "abi": {
+      "version": "cpu_p01 ABI v1",
+      "accountable_project": "PROJECT Ω-H Pro",
+      "origin_use": "joint-contract",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/cpu_p01/include/omega_lpm_r2_cpu_abi_v1.h",
+          "git_blob_sha1": "0f44967d157a42110373a6fdb1fb65d89c146559",
+          "bytes": 27001,
+          "sha256": "7a72992bb39ab78a9ad3d6e61fcdc6931981a8ffbeea1fac0e90603447284f33",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/cpu_p01/include/omega_lpm_r2_cpu_abi_v1.h",
+            "sha256": "7a72992bb39ab78a9ad3d6e61fcdc6931981a8ffbeea1fac0e90603447284f33",
+            "git_blob_sha1": "0f44967d157a42110373a6fdb1fb65d89c146559"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/cpu_p01/ABI_FIELD_MAPPING.csv",
+          "git_blob_sha1": "b7d5e049e44c0567f451d25a93d0427410db7c63",
+          "bytes": 16007,
+          "sha256": "3293f873488dad29a5e99c3a822cd700c4f1b5af909f0ade690671782a18924a",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/cpu_p01/ABI_FIELD_MAPPING.csv",
+            "sha256": "3293f873488dad29a5e99c3a822cd700c4f1b5af909f0ade690671782a18924a",
+            "git_blob_sha1": "b7d5e049e44c0567f451d25a93d0427410db7c63"
+          }
+        }
+      ]
+    },
+    "workload-correctness": {
+      "version": "WP01/WP02",
+      "accountable_project": "PROJECT Ω-H Pro",
+      "origin_use": "joint-validation",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/cpu_p01/tests/test_wp01_wp02_unit.cpp",
+          "git_blob_sha1": "111a4c2840fa7dde834ee612c8f89d623eced288",
+          "bytes": 16894,
+          "sha256": "097c5d92ae45ef978fa955b57b93fbeec339e018bc6b56c44f34f1bdadbf8b90",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/cpu_p01/tests/test_wp01_wp02_unit.cpp",
+            "sha256": "097c5d92ae45ef978fa955b57b93fbeec339e018bc6b56c44f34f1bdadbf8b90",
+            "git_blob_sha1": "111a4c2840fa7dde834ee612c8f89d623eced288"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/cpu_p01/tests/verify_wp01_wp02_vs_python.py",
+          "git_blob_sha1": "29a7dfecb2e47c140b0fba36f905abc62f85f94d",
+          "bytes": 21374,
+          "sha256": "7ba5673fa521475fbd2228fab9da562c2c35c83c7142c0a5efff305a763dfe05",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/cpu_p01/tests/verify_wp01_wp02_vs_python.py",
+            "sha256": "7ba5673fa521475fbd2228fab9da562c2c35c83c7142c0a5efff305a763dfe05",
+            "git_blob_sha1": "29a7dfecb2e47c140b0fba36f905abc62f85f94d"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/cpu_p01/scripts/build_and_test.sh",
+          "git_blob_sha1": "e7479f3c7354fe6fe739df14665e0978587061d5",
+          "bytes": 4191,
+          "sha256": "b9aa57d4b7820ed9017a3942f20448c0f2e5fffa8e53cd3d89036d95d0cb041a",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/cpu_p01/scripts/build_and_test.sh",
+            "sha256": "b9aa57d4b7820ed9017a3942f20448c0f2e5fffa8e53cd3d89036d95d0cb041a",
+            "git_blob_sha1": "e7479f3c7354fe6fe739df14665e0978587061d5"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a05-workload",
+          "source_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "source_path": "hardware/h00-lpm-r2-workload/cpu_p01/SHA256SUMS",
+          "git_blob_sha1": "a78480d40fabb81ff27c8efef97f6209294ea6e8",
+          "bytes": 1513,
+          "sha256": "57545a54e72f98cfea962494ee7a768eb6ab16fdd496dc74420a36795175de97",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "engines/cpu_baseline/h00-lpm-r2-workload/cpu_p01/SHA256SUMS",
+            "sha256": "57545a54e72f98cfea962494ee7a768eb6ab16fdd496dc74420a36795175de97",
+            "git_blob_sha1": "a78480d40fabb81ff27c8efef97f6209294ea6e8"
+          }
+        }
+      ]
+    },
+    "shared-contract": {
+      "version": "IC02 draft",
+      "accountable_project": "JOINT",
+      "origin_use": "joint-contract",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a06-integration",
+          "source_commit": "f7e25484c883e23b34aff9a78ae2fe2e1668beb0",
+          "source_path": "integration/v3-first/v32_ic02/CROSS_REPO_INTERFACE_CONTRACT_DRAFT.md",
+          "git_blob_sha1": "c8247dfa3817a1f5d9be377eed9366cff0461724",
+          "bytes": 6739,
+          "sha256": "7b187eb31e959155a12c36cb8405d72154f0b5261bcffe942c9ee8dd9f95e91f",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "interfaces/v32_ic02/CROSS_REPO_INTERFACE_CONTRACT_DRAFT.md",
+            "sha256": "7b187eb31e959155a12c36cb8405d72154f0b5261bcffe942c9ee8dd9f95e91f",
+            "git_blob_sha1": "c8247dfa3817a1f5d9be377eed9366cff0461724"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a06-integration",
+          "source_commit": "f7e25484c883e23b34aff9a78ae2fe2e1668beb0",
+          "source_path": "integration/v3-first/v32_ic02/UNIFIED_INTERFACE_CANDIDATE_R2.json",
+          "git_blob_sha1": "f31f061ab7e9922df840cf7b2c5e5ff18d386184",
+          "bytes": 12950,
+          "sha256": "e6676f86a21ccd1d8d96371555ce7774d4a0966fca1715dfe2648aaea4111389",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "interfaces/v32_ic02/UNIFIED_INTERFACE_CANDIDATE_R2.json",
+            "sha256": "e6676f86a21ccd1d8d96371555ce7774d4a0966fca1715dfe2648aaea4111389",
+            "git_blob_sha1": "f31f061ab7e9922df840cf7b2c5e5ff18d386184"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a06-integration",
+          "source_commit": "f7e25484c883e23b34aff9a78ae2fe2e1668beb0",
+          "source_path": "integration/v3-first/v32_ic02/V32_FINAL_DEPENDENCY_LOCK.json",
+          "git_blob_sha1": "0a02a6b2e61876969f118d3041c82e100fc83a2c",
+          "bytes": 8288,
+          "sha256": "a4e441cabfce34cfbfd90a00078518dfdb741e776d6f004c7c3f3df0de016f52",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "interfaces/v32_ic02/V32_FINAL_DEPENDENCY_LOCK.json",
+            "sha256": "a4e441cabfce34cfbfd90a00078518dfdb741e776d6f004c7c3f3df0de016f52",
+            "git_blob_sha1": "0a02a6b2e61876969f118d3041c82e100fc83a2c"
+          }
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "agy/v3-a06-integration",
+          "source_commit": "f7e25484c883e23b34aff9a78ae2fe2e1668beb0",
+          "source_path": "integration/v3-first/v32_ic02/PROJECT_SPLIT_MIGRATION_MATRIX.csv",
+          "git_blob_sha1": "53ea67f981f54ebf1cc498aeb63813f13ce6571d",
+          "bytes": 11068,
+          "sha256": "7ca5299fc2ba241f0289e8552b641c95d0700eebe79fd2c3d561f4cf0d580eac",
+          "verified_server_copy": {
+            "repository": "https://github.com/yfei7131-source/AI-",
+            "commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+            "path": "interfaces/v32_ic02/PROJECT_SPLIT_MIGRATION_MATRIX.csv",
+            "sha256": "7ca5299fc2ba241f0289e8552b641c95d0700eebe79fd2c3d561f4cf0d580eac",
+            "git_blob_sha1": "53ea67f981f54ebf1cc498aeb63813f13ce6571d"
+          }
+        }
+      ]
+    },
+    "omega-lpm-r2-checksum-fixture": {
+      "version": "R2 SHA256SUMS 27/27",
+      "accountable_project": "PROJECT Ω",
+      "origin_use": "cpu_p01 differential checksum prerequisite",
+      "mode": "READ_ONLY",
+      "state": "PINNED_REGRESSION_INPUT",
+      "files": [
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/REPRODUCE.md",
+          "sha256": "1c50f10d22ddb6db0e1257a05abd9c2f1ab66e5e9bf9c91542fe596a86ab88b5",
+          "git_blob_sha1": "3d7a8c796706a8d0950849e4b8f547ac08d71cc2"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/RESEARCH.md",
+          "sha256": "6705a25a8faede4236259e19e3198935a38b9ebab4f3f7fbd95873b9aa203af2",
+          "git_blob_sha1": "002b947027275574b7f71f9189cfa5d232e7db4f"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/STATE.md",
+          "sha256": "e284273b2cf6ae512cc1e3fa23ec24938f23dcecbf9480cf9e20b39d5e0d520f",
+          "git_blob_sha1": "a0a5c2bc96839a38514281acf822f11ed1c358c3"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/g1_locked_sources_verification.json",
+          "sha256": "6614f8a4ab6f34bf7a10fd106d960f040001d74d7a28e1bda44c8ba00e1126f2",
+          "git_blob_sha1": "3960eebe93d70b194b26224c9a74293bbdb5a987"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/gen21_r2_master_summary.json",
+          "sha256": "12827202ee9a3d4a4a615156c9113c500ccb10caddad879ec1124396c044e46d",
+          "git_blob_sha1": "8797564b5ba68fe4dd481ec79fc310b0c2179571"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/preregistration_r2.json",
+          "sha256": "709dc7f1af8bdfa76f736a0c5ce2536d0817d20d7813a0f4ae85dc02dd9c84b5",
+          "git_blob_sha1": "b358bc3e27acac381335e33e110f2cf78c43202b"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp01_budget_stress_and_subprocess.csv",
+          "sha256": "7110ec74d8207ab5976a9e539a48bfd938f3e4d5c71082c3b997020bd33bcfaf",
+          "git_blob_sha1": "eabd452d96c84493f107a84dbd37d95a2cca6748"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp01_r1_audit_reproduction.csv",
+          "sha256": "084619d29a99c10811a69a8b9b6a93b28c5b10775ae7d81110bef6530387d9be",
+          "git_blob_sha1": "5dee3cc239813587ff66a8475976c2fb73f3e61f"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp02_n3_root_cause_isolation.csv",
+          "sha256": "84f056377f431fdd740ece2d5b3cd20661770071995a549d388d668d4514c4a3",
+          "git_blob_sha1": "b5b17bd97b267ce665596c190da0ccf96ffa8061"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp03_corrupted_8macros_stress.csv",
+          "sha256": "1e87045232007e3155c80fdcb73cae191f3c157b9ec753926d4a6861982883ba",
+          "git_blob_sha1": "a7b428d56cc48cef22de098035ec9efa15d572c9"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp03_new_blind_holdout_by_cat.csv",
+          "sha256": "83f5b5e3663a46e06bc464683941aec7969c8a71d4a216b308906456faf050a4",
+          "git_blob_sha1": "14b997bdc906cff9af6c052e8be017aab3a8c64f"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp03_new_blind_holdout_summary.csv",
+          "sha256": "411e22fbedc20ce9fc924917950555268839da4d5895ad4b8073edcad02bd6e6",
+          "git_blob_sha1": "f4253dd33e5ed7441b53662c09064e58038cd9e9"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp03_pareto_frontier_e2e.csv",
+          "sha256": "75118529275224b57b9c2b52c54c6b73b1ca403131e025bd5f6868c5bca84136",
+          "git_blob_sha1": "042a43dfdf9c9b24ae6dccfd9243a3b585f639ba"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp03_r1_5seed_12ms_summary.csv",
+          "sha256": "e91401c253551fb37e998ac102eb15c7c699b1e9b8e8d17fe9f7b938a3e3467d",
+          "git_blob_sha1": "a9a9b8e82218158275e786931bf4199c13a83eaf"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/data/wp03_r1_audit_12ms_by_cat.csv",
+          "sha256": "6dd5de5aeabd62737aa9178a379992c92297e63a1826b4ba344faac708cb92a8",
+          "git_blob_sha1": "75b3919bd7c8e488f59f2c88d75faf092d706639"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/interface/OMEGA_H_INTERFACE_DELTA_R2.md",
+          "sha256": "e42a1174e5da6ad2570e5ce304b64dda70a1283a0ac6645f78d529f9db5a6b44",
+          "git_blob_sha1": "9009514fd9b03ec7abe9f500ca86579bfd06b127"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/logs/run_gen21_r2_experiments.log",
+          "sha256": "fc8b71e03ed0611b91c6c396b71fdf6b73aa323a009c982834ccdd39ab76296d",
+          "git_blob_sha1": "4eca9ef3249fc9f658ddccafdc0fbc2c12e969f5"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/logs/tests_gen21_r2.log",
+          "sha256": "a62de048cd4afcb5e3bd0630d744ef415f1f6ee1d72612ab33044cdf812aa21c",
+          "git_blob_sha1": "0823e81f83c6f4379be3c920ca5c4594a37e65f7"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/src/omega_lpm_r1.py",
+          "sha256": "cd517060caf29ea7e4f876f442355c587395b7a38e31e9d60b2c177a5c390a4d",
+          "git_blob_sha1": "286d6b930185a35f4a8784f163c7c01795803a2a"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/src/resource_guard_r1.py",
+          "sha256": "056cb8803c4b7aae71291490c45518d88bce29cee78f413566e69d52cba9fe64",
+          "git_blob_sha1": "935d22e847d46b3d8ed3fd2ce51272260824aa0d"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/src/run_gen21_r2_experiments.py",
+          "sha256": "ba17a394a0c949bde0574c61a76a8d65904a4b4a4a4d9ead103fcc887435f3cf",
+          "git_blob_sha1": "81520432acb51e7c5054a81e4aa1b5c1ddf214d7"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/tests/preregistered_suite_r1.py",
+          "sha256": "955042bfb24be07dfb0718d1169f09a94fa4328661677ce4bf9cc44cd7446dee",
+          "git_blob_sha1": "2a3f912d86e0e83fdecfd39105cdb74c97e42991"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/tests/preregistered_suite_r2.py",
+          "sha256": "af196b9edc69f00fa78bb6208d76ab4a8b8f7b50ab823223726454ec50e7e21b",
+          "git_blob_sha1": "385809d3caea9d9b229bace7384c725f447f1384"
+        },
+        {
+          "source_repository": "https://github.com/yfei7131-source/-",
+          "source_branch_for_provenance": "main",
+          "source_commit": "ce279d2560811275d3dceede29020d95a53fccff",
+          "source_path": "rounds/gen21-r2/tests/test_gen21_r2_suite.py",
+          "sha256": "935e87aac0245a429e8a8471e8b007d5376832b75fa135095e1f785289ce0060",
+          "git_blob_sha1": "c2ee280a275b6d03dcdc6cb8b43471948fd65028"
+        }
+      ]
+    }
+  },
+  "server_byte_exact_import_commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+  "inherited_ic02_commit": "f7e25484c883e23b34aff9a78ae2fe2e1668beb0"
+}

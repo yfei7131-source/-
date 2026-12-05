@@ -1,0 +1,2 @@
+window,branch,commit_sha,artifact_class,v32_delta,rel_path,bytes,sha256,local_git_blob,remote_git_blob,blob_match,disk_match,blind_hash_only
+A06,agy/v3-a06-integration,f7e25484c883e23b34aff9a78ae2fe2e1668beb0,OFFICIAL_ENGINEERING_FILE,false,integration/v3-first/START.md,1255,7b4ea63200a0733aa518112b6dc043a71085241ca0fb874df9a89327b08c2df9,2983497082d15f50090ff12296d367c9cae66258,2983497082d15f50090ff12296d367c9cae66258,MATCH,MATCH,false
