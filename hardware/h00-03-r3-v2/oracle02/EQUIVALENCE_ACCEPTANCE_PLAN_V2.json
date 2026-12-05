@@ -1,0 +1,190 @@
+{
+  "schema_version": "omega_equivalence_acceptance_plan_v2_candidate",
+  "plan_id": "H00-ORACLE-02-EQUIVALENCE-ACCEPTANCE-PLAN-V2",
+  "owner_window": "A04",
+  "target_consumer_windows": ["A05", "A06", "A03", "A02"],
+  "freeze_status": "JOINT_AUDIT_CANDIDATE_NOT_FROZEN",
+  "inherits_from": {
+    "oracle01_commit": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+    "reuse_matrix_path": "hardware/h00-03-r3-v2/oracle01/ENGINE_REUSE_MATRIX.csv",
+    "reuse_matrix_components": 27,
+    "eq_plan_v1_path": "hardware/h00-03-r3-v2/oracle01/EQUIVALENCE_ACCEPTANCE_PLAN.json",
+    "gen18_historical_evidence_reused_without_rerun": true
+  },
+  "governance_holds": {
+    "H01": "HOLD",
+    "G5": "HOLD",
+    "physical_energy": "UNMEASURED",
+    "formal_architecture_frozen": false,
+    "requires_gpt_independent_audit": true
+  },
+  "locked_dependencies": {
+    "a04_oracle01_commit": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+    "a05_abi_v0_commit": "b7180967b8f5fb022560109bff050d69041d5249",
+    "a05_abi_v0_sha256": "98ac07d708996f54a2dfb357a04cdac5e34b39ce06bd497a7a820faf9cc04bab",
+    "a02_metering_v1_1_commit": "3af4d9027465843081bcf205e14ac95c87e32b86",
+    "a02_metering_v1_1_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+    "a06_contract_commit": "7994c5777958af55c405fd904ca4a206ad605a8f",
+    "omega_lpm_r2_py_sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+    "resource_guard_r2_py_sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304",
+    "omega_lpm_r2_calibrated_library_sha256": "bc22081413f29614393945c4f59dd8e719391f3c725a4e6499950e17fe58e53f"
+  },
+  "oracle_modes": {
+    "RAW_ORACLE": {
+      "description": "Unmodified upstream `rounds/gen21-r2/src/omega_lpm_r2.py` executed verbatim.",
+      "is_raw_oracle_unmodified": true,
+      "time_cutoffs_active": "per_caller_config",
+      "depth3_bin_cap": "dynamic_from_remaining_effective_ms"
+    },
+    "E1_DETERMINISTIC_ORACLE": {
+      "description": "Read-only adapter wrapping unmodified R2 components with LogicalBudgetClock (no CPU/wall cutoffs, explicit fixed_depth3_bin_cap in {8,12,16}, canonical Sleep template sorting).",
+      "is_raw_oracle_unmodified": false,
+      "must_emit_semantic_diff_flags": true,
+      "forbidden_claim": "NEVER pass off E1 fixed-b_cap or untimed behavior as time-bounded RAW_ORACLE semantics."
+    },
+    "E2_REALTIME_BUDGET_MODE": {
+      "description": "Unmodified solver or compiled candidate under active CPU/wall/output/RLIMIT_AS budgets audited by A02 v1.1 external OS metering.",
+      "is_raw_oracle_unmodified": true,
+      "overrun_masking_allowed": false
+    }
+  },
+  "equivalence_tiers": {
+    "TIER1_UNCONDITIONAL_SEMANTIC_EQUIV": {
+      "scope": "Pure compute kernels & invariants independent of execution time or search budget.",
+      "covered_rules": [
+        "Binary integer ops (`add`, `sub`, `mul`, `max`, `xor`, `mod`) with `__int128` overflow guard and `|res| <= 100_000_000` clamp",
+        "Euclidean non-negative modulo (`0 <= r < p`, `p > 1`); negative `xor` rejection",
+        "Verified 6-op scalar `eval_knode_single` vs 5-op `_eval_binary_on_sigs`/`compile_macro_sig_fn` asymmetry (`mod` disallowed in sig-search & macro bytecode)",
+        "AST commutative canonicalization by exact `.pretty()` ASCII order (`'$' < '0'..'9' < 'v'`)",
+        "Dual dedup epsilon: `bank`/`elem_bank` `< prev - 1e-9` (`L1081/L1088`) vs `mod_banks[p]` strict `< prev` (`L1065`)",
+        "UTF-8 safe output byte-cap truncation (`enforce_output_byte_budget`)",
+        "CycleSafeBoundedATQR2 multi-hop, cycle detection, contradiction detection, and sliding-window eviction",
+        "FP64 `_r2_determination` (`abs_err <= 1e-12`, exact sign at VOC `-0.12` gate)"
+      ],
+      "tolerance": "ZERO_DIVERGENCE (except FP64 abs_err <= 1e-12)"
+    },
+    "TIER2_FIXED_LOGICAL_BUDGET_E1": {
+      "scope": "End-to-end episode & library-compression equivalence under E1 deterministic logical budgets (`max_synth_evals`, `fixed_depth3_bin_cap in {8, 12, 16}`, `online_feedback=false` or identical episode order).",
+      "required_exact_fields": [
+        "output",
+        "bytes_len",
+        "eos",
+        "truncated",
+        "outcome_kind",
+        "refusal_code",
+        "channel",
+        "mdl_gain_bits",
+        "confidence",
+        "winning_ast_size",
+        "used_macros",
+        "budget_exceeded",
+        "synth_stage_solved",
+        "synth_evals",
+        "synth_prim_ops",
+        "synth_dedup_hits",
+        "synth_mitm_hits",
+        "synth_voc_evals",
+        "synth_bank_size",
+        "synth_elem_bank_size"
+      ],
+      "determinism_requirement": "Bit-identical across repeated runs and across arbitrary PYTHONHASHSEED values.",
+      "tolerance": "ZERO_DIVERGENCE_ON_ALL_FIELDS_AND_COUNTERS"
+    },
+    "TIER3_REALTIME_BEHAVIORAL_COMPLIANCE_E2": {
+      "scope": "Real-time budget-constrained execution under active `max_cpu_ms`, `max_wall_ms`, `max_output_bytes`, `RLIMIT_AS=384 MiB`, and A02 v1.1 external metering.",
+      "does_not_require_identical_search_trajectory": true,
+      "required_invariants": [
+        "Every non-<ABSTAIN> output satisfies verified MDL threshold (`>= 4.5` OE_R2, `>= 6.0` SPAN_PROG) and Top-16 unique prediction.",
+        "Every <ABSTAIN> sets `bytes_len == 0` and maps to canonical `OmegaRefusalCode` + `OmegaTerminationReason`.",
+        "Output byte-cap safety (`output_bytes_len <= max_output_bytes` and valid UTF-8 when `enforce_output_cap=true`; unmasked `raw_output_bytes_len` reported orthogonally for M8).",
+        "Full-population combined CPU accounting (`combined_cpu_ns = direct_child + descendants + parent_monitor`) with zero masked overruns on `<ABSTAIN>` and `watchdog_headroom_ns == 0`."
+      ]
+    }
+  },
+  "acceptance_gates_eq0_to_eq7": [
+    {
+      "gate_id": "EQ0",
+      "name": "Hard SHA256 Baseline & Environment Lock",
+      "tier": "TIER1_UNCONDITIONAL_SEMANTIC_EQUIV",
+      "blocking": true,
+      "exit_code_on_violation": 2,
+      "verification_entrypoint": "hardware/h00-03-r3-v2/oracle02/src/deterministic_oracle_adapter.py --self-check",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT (T01 PASS: real lock OK, tampered copy blocked rc=2)"
+    },
+    {
+      "gate_id": "EQ1",
+      "name": "Tier-1 Pure Compute Kernel & Operator Asymmetry Parity",
+      "tier": "TIER1_UNCONDITIONAL_SEMANTIC_EQUIV",
+      "blocking": true,
+      "verification_entrypoint": "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py (T02, T03, T04)",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT (T02 23 cases + mod asymmetry, T03 canon/dual-eps, T04 UTF-8/ATQ PASS)"
+    },
+    {
+      "gate_id": "EQ2",
+      "name": "Tier-2 E1 Single-Episode & All-Channel Logical-Budget Parity",
+      "tier": "TIER2_FIXED_LOGICAL_BUDGET_E1",
+      "blocking": true,
+      "verification_entrypoint": "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py (T05)",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT (T05 PASS: 6 episodes across OE_R2/LIB_1/SPAN_PROG/ATQ/ABSTAIN + empirical b_cap & tight-RAW diff proof)"
+    },
+    {
+      "gate_id": "EQ3",
+      "name": "Tier-2 Sleep Compression & Counterfactual Calibration Determinism",
+      "tier": "TIER2_FIXED_LOGICAL_BUDGET_E1",
+      "blocking": true,
+      "verification_entrypoint": "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py (T06)",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT (T06 PASS: proved RAW PYTHONHASHSEED flip vs E1 8/8 seed invariance; calibration code vs docstring audited in SD13)"
+    },
+    {
+      "gate_id": "EQ4",
+      "name": "Stateful vs Read-Only Lifecycle & Checkpoint Roundtrip",
+      "tier": "TIER2_FIXED_LOGICAL_BUDGET_E1",
+      "blocking": true,
+      "verification_entrypoint": "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py (T05, T07)",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT (T07 PASS: online_feedback=False immutable, True mutated; calibrated checkpoint loaded & verified)"
+    },
+    {
+      "gate_id": "EQ5",
+      "name": "Structured First-Divergence Diagnostic Reporting",
+      "tier": "TIER2_FIXED_LOGICAL_BUDGET_E1",
+      "blocking": true,
+      "verification_entrypoint": "deterministic_oracle_adapter.compare_episode_results -> FirstDivergenceRecord",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT (T05 captured first divergence field synth_prim_ops & bank_size on b_cap=16 vs 8)"
+    },
+    {
+      "gate_id": "EQ6",
+      "name": "Tier-3 E2 Real-Time Behavioral Compliance & A02 v1.1 Unmasked Metering",
+      "tier": "TIER3_REALTIME_BEHAVIORAL_COMPLIANCE_E2",
+      "blocking": true,
+      "verification_entrypoint": "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py (T07) + A02 resource_meter_r3.py (for full OS cgroup v2 sweep in A03)",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT_IN_PROCESS (T07 PASS; full subprocess cgroup v2 sweep owned by A03)"
+    },
+    {
+      "gate_id": "EQ7",
+      "name": "Negative-Control Fault-Injection Sensitivity",
+      "tier": "TIER1_UNCONDITIONAL_SEMANTIC_EQUIV",
+      "blocking": true,
+      "verification_entrypoint": "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py (T08)",
+      "oracle02_status": "VERIFIED_LIGHTWEIGHT (T08 PASS: 4/4 injected defects caught — NC1 truncating %, NC2 disabled 1e8 clamp, NC3 unsafe UTF-8 cut, NC4 disabled ATQ cycle guard)"
+    }
+  ],
+  "compiled_cpu_acceptance_handoff_to_a05": {
+    "required_steps_when_a05_implements_compiled_engine": [
+      "Step 1: Pass EQ0 SHA256 lock and ABI version/feature handshake (`0.2-candidate` or approved joint ABI).",
+      "Step 2: Pass 100% Tier-1 kernel vector tests (`eval_binary_sig`, `eval_knode_single`, `eval_macro_sig`, Euclidean `%`, `__int128` clamp, `.pretty()` canonicalization, dual bank eps `1e-9` vs `0.0`, UTF-8 byte-cap, ATQ).",
+      "Step 3: Pass 100% Tier-2 E1 parity against `DeterministicOracleAdapter.solve_e1_deterministic(..., fixed_depth3_bin_cap=cap)` across `cap in {8, 12, 16}` with ZERO divergence on outputs and all 8 `SynthStatsR2` counters.",
+      "Step 4: Pass 100% EQ7 negative-control tests on the compiled harness (confirming fault injection triggers FAIL).",
+      "Step 5: Hand over to A02 v1.1 + A03 independent evaluation for Tier-3 E2 real-time budget & full-population performance audit under `heavy_bench.lock`."
+    ]
+  },
+  "oracle02_lightweight_run_evidence": {
+    "log_path": "hardware/h00-03-r3-v2/oracle02/logs/test_oracle02_equivalence.log",
+    "summary_json_path": "hardware/h00-03-r3-v2/oracle02/logs/test_oracle02_summary.json",
+    "total_tests": 8,
+    "passed_tests": 8,
+    "failed_tests": 0,
+    "total_wall_ms": 2989.96,
+    "heavy_benchmark_executed": false,
+    "a03_resource_interference": false
+  }
+}

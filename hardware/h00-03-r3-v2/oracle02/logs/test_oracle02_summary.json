@@ -1,0 +1,250 @@
+{
+  "suite": "H00-ORACLE-02 Lightweight Equivalence & Negative-Control Suite",
+  "adapter_version": "h00_oracle02_adapter_v0.1_candidate",
+  "python_version": "3.11.2",
+  "platform": "linux",
+  "verified_baselines": {
+    "omega_lpm_r2.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A04/rounds/gen21-r2/src/omega_lpm_r2.py",
+      "relpath": "rounds/gen21-r2/src/omega_lpm_r2.py",
+      "sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+      "status": "LOCKED_OK"
+    },
+    "resource_guard_r2.py": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A04/rounds/gen21-r2/src/resource_guard_r2.py",
+      "relpath": "rounds/gen21-r2/src/resource_guard_r2.py",
+      "sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304",
+      "status": "LOCKED_OK"
+    },
+    "omega_lpm_r2_calibrated_library.json": {
+      "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A04/rounds/gen21-r2/checkpoints/omega_lpm_r2_calibrated_library.json",
+      "relpath": "rounds/gen21-r2/checkpoints/omega_lpm_r2_calibrated_library.json",
+      "sha256": "bc22081413f29614393945c4f59dd8e719391f3c725a4e6499950e17fe58e53f",
+      "status": "LOCKED_OK"
+    }
+  },
+  "total_tests": 8,
+  "passed_tests": 8,
+  "failed_tests": 0,
+  "all_passed": true,
+  "total_wall_ms": 2989.96,
+  "results": [
+    {
+      "test_id": "T01_EQ0_SHA256_HARD_LOCK",
+      "passed": true,
+      "duration_ms": 225.31,
+      "details": {
+        "locked_files_verified": [
+          "omega_lpm_r2.py",
+          "omega_lpm_r2_calibrated_library.json",
+          "resource_guard_r2.py"
+        ],
+        "cli_ok_rc": 0,
+        "tamper_blocked_rc": 2,
+        "cli_tamper_rc": 2
+      },
+      "error": ""
+    },
+    {
+      "test_id": "T02_TIER1_INTEGER_SEMANTICS",
+      "passed": true,
+      "duration_ms": 0.83,
+      "details": {
+        "boundary_cases_checked": 23,
+        "asymmetric_mod_verified": 6,
+        "compile_macro_mod_returns_none": true,
+        "abs_val_limit": 100000000,
+        "huge_pylong_sub_output": "42\n",
+        "huge_pylong_channel": "OE_R2(sub(v0, v1))",
+        "neg_euclidean_mod_output": "8\n",
+        "neg_euclidean_mod_channel": "OE_R2(mod(v0, 11))"
+      },
+      "error": ""
+    },
+    {
+      "test_id": "T03_TIER1_AST_CANON_AND_DUAL_EPSILON",
+      "passed": true,
+      "duration_ms": 5.09,
+      "details": {
+        "comm_canon_add": "add(v0, v1)",
+        "comm_canon_const_var": "mul(2, v0)",
+        "noncomm_sub": "sub(v1, v0)",
+        "bank_eps_verified_lines": [
+          1065,
+          1081,
+          1088
+        ],
+        "bank_sub_eps_update": false,
+        "mod_bank_sub_eps_update": true
+      },
+      "error": ""
+    },
+    {
+      "test_id": "T04_TIER1_UTF8_AND_ATQ",
+      "passed": true,
+      "duration_ms": 0.13,
+      "details": {
+        "utf8_cases_checked": 7,
+        "atq_multihop": [
+          "B>C>D\n",
+          "ATQ_CYCLE_SAFE_EOS"
+        ],
+        "atq_cycle": "ATQ_CYCLE_DETECTED_ABSTAIN",
+        "atq_contradiction": "ATQ_AMBIGUOUS_CONTRADICTION",
+        "atq_window_evict": "NO_GRAPH_MATCH"
+      },
+      "error": ""
+    },
+    {
+      "test_id": "T05_TIER2_E1_DETERMINISM_AND_RAW_DIFF",
+      "passed": true,
+      "duration_ms": 432.42,
+      "details": {
+        "episodes_verified": 6,
+        "all_e1_repeat_equiv": true,
+        "all_unbounded_raw_vs_e1_bcap16_equiv": true,
+        "depth3_bcap_branch_queried": true,
+        "bcap16_vs_bcap8_diverged": true,
+        "bcap16_vs_bcap8_first_diff": {
+          "field": "synth_prim_ops",
+          "bcap16": 110960,
+          "bcap8": 106755,
+          "all_fields": [
+            "synth_prim_ops",
+            "synth_bank_size"
+          ]
+        },
+        "tight_raw_vs_e1_diverged": true,
+        "tight_raw_channel": "ABSTAIN_E2E_CPU_BUDGET_EXCEEDED",
+        "tight_raw_evals": 0,
+        "e1_bcap16_evals": 6000,
+        "parity_records": [
+          {
+            "episode_id": "linear_2var",
+            "output": "17\n",
+            "channel": "OE_R2(add(add(v0, v0), v1))",
+            "synth_evals": 6,
+            "e1_repeat_equiv": true,
+            "unbounded_raw_vs_e1_bcap16_equiv": true
+          },
+          {
+            "episode_id": "quadratic_1var",
+            "output": "65\n",
+            "channel": "OE_R2(add(1, mul(v0, v0)))",
+            "synth_evals": 6,
+            "e1_repeat_equiv": true,
+            "unbounded_raw_vs_e1_bcap16_equiv": true
+          },
+          {
+            "episode_id": "lib_composite_square",
+            "output": "100\n",
+            "channel": "OE_R2(mul(LIB_1(v0, v1), LIB_1(v0, v1)))",
+            "synth_evals": 126,
+            "e1_repeat_equiv": true,
+            "unbounded_raw_vs_e1_bcap16_equiv": true
+          },
+          {
+            "episode_id": "span_program",
+            "output": "tag: delta\n",
+            "channel": "SPAN_PROG(sep='\\n')",
+            "synth_evals": 0,
+            "e1_repeat_equiv": true,
+            "unbounded_raw_vs_e1_bcap16_equiv": true
+          },
+          {
+            "episode_id": "atq_cycle",
+            "output": "<ABSTAIN>",
+            "channel": "ATQ_CYCLE_DETECTED_ABSTAIN",
+            "synth_evals": 0,
+            "e1_repeat_equiv": true,
+            "unbounded_raw_vs_e1_bcap16_equiv": true
+          },
+          {
+            "episode_id": "unsolvable_low_mdl",
+            "output": "<ABSTAIN>",
+            "channel": "ABSTAIN_NO_MDL_WINNER",
+            "synth_evals": 1800,
+            "e1_repeat_equiv": true,
+            "unbounded_raw_vs_e1_bcap16_equiv": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "test_id": "T06_TIER2_SLEEP_HASHSEED_DETERMINISM",
+      "passed": true,
+      "duration_ms": 2118.82,
+      "details": {
+        "seeds_tested": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          19,
+          42,
+          99991
+        ],
+        "raw_picks_by_seed": {
+          "0": "mul($0, $0)",
+          "1": "add($0, $0)",
+          "2": "mul($0, $0)",
+          "3": "add($0, $0)",
+          "7": "mul($0, $0)",
+          "19": "mul($0, $0)",
+          "42": "mul($0, $0)",
+          "99991": "mul($0, $0)"
+        },
+        "raw_unique_winners": [
+          "add($0, $0)",
+          "mul($0, $0)"
+        ],
+        "raw_hashseed_nondeterminism_observed": true,
+        "e1_unique_winners": [
+          "add($0, $0)"
+        ],
+        "e1_seed_invariant": true,
+        "e1_tie_flag_seen": true
+      },
+      "error": ""
+    },
+    {
+      "test_id": "T07_TIER3_E2_COMPLIANCE_AND_STATEFULNESS",
+      "passed": true,
+      "duration_ms": 94.42,
+      "details": {
+        "e2_solvable_compliant": true,
+        "e2_tight_abstain_channel": "ABSTAIN_E2E_CPU_BUDGET_EXCEEDED",
+        "e2_tight_abstain_term_reason": "COOPERATIVE_BUDGET_ABSTAIN",
+        "e2_tight_abstain_ext_cpu_ns": 109357,
+        "e2_tight_abstain_strict_cpu_overrun": true,
+        "e2_truncation_verified": [
+          "17",
+          2,
+          false,
+          true
+        ],
+        "online_feedback_false_immutable": true,
+        "online_feedback_true_mutated": true
+      },
+      "error": ""
+    },
+    {
+      "test_id": "T08_NEGATIVE_CONTROL_FAULT_INJECTION",
+      "passed": true,
+      "duration_ms": 0.07,
+      "details": {
+        "total_injected": 4,
+        "total_caught": 4,
+        "per_control": {
+          "NC1_TRUNCATING_C_MOD": true,
+          "NC2_DISABLED_1E8_CLAMP": true,
+          "NC3_UNSAFE_UTF8_CUT": true,
+          "NC4_DISABLED_ATQ_CYCLE_GUARD": true
+        }
+      },
+      "error": ""
+    }
+  ]
+}

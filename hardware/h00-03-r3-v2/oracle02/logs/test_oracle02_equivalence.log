@@ -1,0 +1,15 @@
+=== H00-ORACLE-02 Lightweight Equivalence Test Suite (h00_oracle02_adapter_v0.1_candidate) ===
+repo_root=/mnt/d/ai新架构及算力硬件开发/OMEGA_A04
+python=3.11.2 platform=linux
+
+[PASS] T01_EQ0_SHA256_HARD_LOCK (225.31 ms)
+[PASS] T02_TIER1_INTEGER_SEMANTICS (0.83 ms)
+[PASS] T03_TIER1_AST_CANON_AND_DUAL_EPSILON (5.09 ms)
+[PASS] T04_TIER1_UTF8_AND_ATQ (0.13 ms)
+[PASS] T05_TIER2_E1_DETERMINISM_AND_RAW_DIFF (432.42 ms)
+[PASS] T06_TIER2_SLEEP_HASHSEED_DETERMINISM (2118.82 ms)
+[PASS] T07_TIER3_E2_COMPLIANCE_AND_STATEFULNESS (94.42 ms)
+[PASS] T08_NEGATIVE_CONTROL_FAULT_INJECTION (0.07 ms)
+
+SUMMARY: 8/8 PASSED in 2989.96 ms
+JSON_SUMMARY: /mnt/d/ai新架构及算力硬件开发/OMEGA_A04/hardware/h00-03-r3-v2/oracle02/logs/test_oracle02_summary.json

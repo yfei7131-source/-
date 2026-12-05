@@ -1,0 +1,329 @@
+{
+  "schema_version": "omega_abi_semantic_fields_v2_candidate",
+  "document_id": "H00-ORACLE-02-ABI-SEMANTIC-FIELDS",
+  "owner_window": "A04",
+  "target_consumer_windows": ["A05", "A06", "A02", "A03"],
+  "freeze_status": "JOINT_AUDIT_CANDIDATE_NOT_FROZEN",
+  "governance_holds": {
+    "H01": "HOLD",
+    "G5": "HOLD",
+    "physical_energy": "UNMEASURED",
+    "formal_architecture_frozen": false
+  },
+  "locked_inputs": {
+    "a04_base_commit": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+    "a05_abi_v0_commit": "b7180967b8f5fb022560109bff050d69041d5249",
+    "a05_abi_v0_path": "hardware/h00-lpm-r2-workload/pre02/include/omega_lpm_r2_cpu_abi_v0.h",
+    "a05_abi_v0_sha256": "98ac07d708996f54a2dfb357a04cdac5e34b39ce06bd497a7a820faf9cc04bab",
+    "a02_metering_v1_1_commit": "3af4d9027465843081bcf205e14ac95c87e32b86",
+    "a02_metering_v1_1_path": "rounds/gen21-r3/metering/src/resource_meter_r3.py",
+    "a02_metering_v1_1_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+    "a06_contract_commit": "7994c5777958af55c405fd904ca4a206ad605a8f",
+    "omega_lpm_r2_py_sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+    "resource_guard_r2_py_sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304"
+  },
+  "proposed_abi_version_target": {
+    "current_a05_header": "0.1",
+    "proposed_joint_candidate": "0.2-candidate",
+    "metering_alignment_delta": "Upgrade header reference from omega_metering_r3_v1.0 (L10/L210) to omega_metering_r3_v1.1 (3af4d902, IC01-C C01-C04)."
+  },
+  "canonical_enums": {
+    "OmegaStatus": {
+      "OMEGA_STATUS_OK": 0,
+      "OMEGA_STATUS_INVALID_ARG": 1,
+      "OMEGA_STATUS_OUT_OF_MEMORY": 2,
+      "OMEGA_STATUS_BUFFER_TOO_SMALL": 3,
+      "OMEGA_STATUS_UNSUPPORTED_OP": 4,
+      "OMEGA_STATUS_OVERFLOW_OR_DOMAIN_ERR": 5,
+      "OMEGA_STATUS_MACRO_CYCLE_ERROR": 6,
+      "OMEGA_STATUS_STATE_CONFLICT": 7,
+      "OMEGA_STATUS_BASELINE_MISMATCH": 8,
+      "OMEGA_STATUS_INTERNAL_ERROR": 9
+    },
+    "OmegaExecutionMode": {
+      "OMEGA_EXEC_RAW_ORACLE": 0,
+      "OMEGA_EXEC_E1_DETERMINISTIC_LOGICAL": 1,
+      "OMEGA_EXEC_E2_REALTIME_BUDGET": 2
+    },
+    "OmegaOutcomeKind": {
+      "OMEGA_OUTCOME_SOLVED": 0,
+      "OMEGA_OUTCOME_ABSTAIN": 1,
+      "OMEGA_OUTCOME_ERROR": 2
+    },
+    "OmegaRefusalCode": {
+      "OMEGA_REFUSAL_NONE": 0,
+      "OMEGA_REFUSAL_AMBIGUOUS_SEPARATOR": 1,
+      "OMEGA_REFUSAL_NO_MDL_WINNER": 2,
+      "OMEGA_REFUSAL_LOW_MDL_GAIN": 3,
+      "OMEGA_REFUSAL_AMBIGUOUS_ASTS": 4,
+      "OMEGA_REFUSAL_BUDGET_OR_NO_MATCH": 5,
+      "OMEGA_REFUSAL_E2E_CPU_BUDGET_EXCEEDED": 6,
+      "OMEGA_REFUSAL_E2E_WALL_BUDGET_EXCEEDED": 7,
+      "OMEGA_REFUSAL_ATQ_AMBIGUOUS_CONTRADICTION": 8,
+      "OMEGA_REFUSAL_ATQ_CYCLE_DETECTED": 9,
+      "OMEGA_REFUSAL_INTEGER_WIDTH_EXCEEDED": 10
+    },
+    "OmegaTerminationReason": {
+      "source_alignment": "A02 v1.1 resource_meter_r3.py + A06 IC01",
+      "OMEGA_TERM_NORMAL": 0,
+      "OMEGA_TERM_COOPERATIVE_BUDGET_ABSTAIN": 1,
+      "OMEGA_TERM_WATCHDOG_CPU_LIMIT": 2,
+      "OMEGA_TERM_WATCHDOG_WALL_LIMIT": 3,
+      "OMEGA_TERM_MEMORY_LIMIT": 4,
+      "OMEGA_TERM_RUNTIME_EXCEPTION": 5,
+      "OMEGA_TERM_SIGNAL_TERMINATED": 6
+    },
+    "OmegaOutcomeClassA02": {
+      "source_alignment": "3af4d902:rounds/gen21-r3/metering/src/resource_meter_r3.py:L55-L65",
+      "OMEGA_A02_CORRECT": 0,
+      "OMEGA_A02_WRONG": 1,
+      "OMEGA_A02_ABSTAIN_SOLVABLE": 2,
+      "OMEGA_A02_UNIDENTIFIABLE_ABSTAIN": 3,
+      "OMEGA_A02_UNIDENTIFIABLE_WRONG": 4,
+      "OMEGA_A02_RUNTIME_EXCEPTION": 5,
+      "OMEGA_A02_TIMEOUT_KILLED": 6,
+      "OMEGA_A02_SIGNAL_KILLED": 7,
+      "OMEGA_A02_PROBE_COMPLETED": 8
+    },
+    "OmegaValidityMaskBits": {
+      "source_alignment": "A04 ENGINE_SEMANTIC_CONTRACT_V2 + A06 IC01/IC01-B (MEASURED/DERIVED/UNMEASURED)",
+      "OMEGA_VALID_OS_CPU_MEASURED": "1ULL << 0",
+      "OMEGA_VALID_OS_WALL_MEASURED": "1ULL << 1",
+      "OMEGA_VALID_RSS_MEASURED": "1ULL << 2",
+      "OMEGA_VALID_CGROUP_V2_MEASURED": "1ULL << 3",
+      "OMEGA_VALID_COMBINED_CPU_CONSERVED": "1ULL << 4",
+      "OMEGA_VALID_LOGICAL_COUNTERS_EXACT": "1ULL << 5",
+      "OMEGA_VALID_AMORTIZATION_DERIVED": "1ULL << 6",
+      "OMEGA_VALID_PHYSICAL_ENERGY_MEASURED": "1ULL << 7 (MUST remain 0 / UNMEASURED until certified physical telemetry)"
+    },
+    "OmegaCpuMeasurementSource": {
+      "OMEGA_CPU_SRC_UNMEASURED": 0,
+      "OMEGA_CPU_SRC_CLOCK_PROCESS_CPUTIME_ID": 1,
+      "OMEGA_CPU_SRC_OS_WAIT4_RUSAGE_SUBREAPER": 2,
+      "OMEGA_CPU_SRC_OS_WAIT4_RUSAGE_CGROUP_V2_SUBREAPER": 3
+    },
+    "OmegaLiveControlBasis": {
+      "OMEGA_CTRL_BASIS_NONE_E1": 0,
+      "OMEGA_CTRL_BASIS_COMBINED_CPU_NS": 1,
+      "OMEGA_CTRL_BASIS_IN_PROCESS_SELF_CPU_NS": 2,
+      "OMEGA_CTRL_BASIS_CHILD_TREE_CPU_NS": 3
+    },
+    "OmegaUpsertResult": {
+      "OMEGA_UPSERT_PRUNED": 0,
+      "OMEGA_UPSERT_INSERTED_NEW": 1,
+      "OMEGA_UPSERT_IMPROVED_EXISTING": 2,
+      "OMEGA_UPSERT_TABLE_FULL": 3
+    }
+  },
+  "abi_field_audit": [
+    {
+      "section": "version_and_handshake",
+      "a05_symbol": "OMEGA_LPM_R2_ABI_VERSION_MAJOR / MINOR",
+      "a05_lines": "L26-L27",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "Bump MINOR to 2u in joint candidate + ADD `void omega_lpm_abi_version(uint32_t *major, uint32_t *minor, uint64_t *feature_flags)`",
+      "semantic_requirement": "Runtime ABI version and feature-bit handshake (E1 deterministic clock, A02 v1.1 metering struct, __int128 overflow guard, canonical pretty sort) prevents silent header/binary skew.",
+      "trace_anchor": "oracle01/ENGINE_SEMANTIC_CONTRACT.md Sec 4.7; A05 L26-L27"
+    },
+    {
+      "section": "constants",
+      "a05_symbol": "OMEGA_LPM_SIG_ABS_BOUND / MAX_FAST_LANES / MAX_MACRO_INSTRS / MAX_MODULI",
+      "a05_lines": "L30-L35",
+      "action": "KEEP",
+      "proposed_c_type_or_sig": "KEEP exact values (100000000LL, 64u, 32u, 8u); ADD `OMEGA_LPM_BANK_IMPROVE_EPS 1e-9` and `OMEGA_LPM_RLIMIT_AS_DEFAULT_BYTES 402653184ULL` (384 MiB binary)",
+      "semantic_requirement": "Matches `abs(res) > 100_000_000` (`omega_lpm_r2.py:L510,L587,L781`) and A02/A06 exact binary 384 MiB RLIMIT_AS (`384 * 1024 * 1024 = 402,653,184`).",
+      "trace_anchor": "omega_lpm_r2.py:L510; A02 resource_meter_r3.py:L53; A06 IC01"
+    },
+    {
+      "section": "enums_and_status",
+      "a05_symbol": "OmegaLpmPrimOp",
+      "a05_lines": "L41-L52",
+      "action": "KEEP",
+      "proposed_c_type_or_sig": "KEEP enum values 0..9; clarify semantic contract on OMEGA_OP_MOD",
+      "semantic_requirement": "OMEGA_OP_MOD MUST use Euclidean non-negative residue (`0 <= r < p` for `p > 1`, `r = a % p; if (r < 0) r += p;`). Per verified R2 asymmetry (SD06), OMEGA_OP_MOD is valid in scalar `eval_knode_single` and MITM `mod_banks[p]`, NOT in `_eval_binary_on_sigs` or macro bytecode under R2 parity.",
+      "trace_anchor": "omega_lpm_r2.py:L492-L509, L573-L586, L767-L780; T02"
+    },
+    {
+      "section": "enums_and_status",
+      "a05_symbol": "OmegaLpmMode",
+      "a05_lines": "L54-L59",
+      "action": "KEEP",
+      "proposed_c_type_or_sig": "KEEP 0..3 (A/B/C/D)",
+      "semantic_requirement": "Matches `OmegaLPMR2.mode` strings verbatim.",
+      "trace_anchor": "omega_lpm_r2.py:L1190-L1278"
+    },
+    {
+      "section": "sig_view_and_ops",
+      "a05_symbol": "OmegaLpmSig",
+      "a05_lines": "L62-L67",
+      "action": "KEEP",
+      "proposed_c_type_or_sig": "KEEP layout; document `hash64` non-normative for tie-breaking and `lanes` checked with `__int128` before `|v| <= 10^8`",
+      "semantic_requirement": "Eliminates Python tuple/PyLong overhead while forbidding raw int64 UB on mul/add/sub. If raw prompt contains `|x| > INT64_MAX`, C++ must return explicit `OMEGA_REFUSAL_INTEGER_WIDTH_EXCEEDED` or invoke bigint fallback — NEVER silently wrap.",
+      "trace_anchor": "omega_lpm_r2.py:L1780-L1788; T02"
+    },
+    {
+      "section": "sig_view_and_ops",
+      "a05_symbol": "omega_lpm_eval_binary_sig",
+      "a05_lines": "L70-L75",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "`OmegaStatus omega_lpm_eval_binary_sig(OmegaLpmPrimOp op, const OmegaLpmSig *a, const OmegaLpmSig *b, OmegaLpmSig *out, uint8_t allow_mod_op)` + ADD `OmegaStatus omega_lpm_eval_knode_single(...)` & `OmegaStatus omega_lpm_eval_macro_sig(...)`",
+      "semantic_requirement": "Returning `OmegaStatus` separates lane mismatch (`INVALID_ARG`), disallowed `mod` in R2 sig-search (`UNSUPPORTED_OP`), and negative `xor` / `p<=1` / `|res|>1e8` (`OVERFLOW_OR_DOMAIN_ERR`). Scalar `eval_knode_single` and `eval_macro_sig` are required for Tier-1 kernel equivalence.",
+      "trace_anchor": "omega_lpm_r2.py:L452-L512, L541-L592, L759-L783; T02"
+    },
+    {
+      "section": "sig_view_and_ops",
+      "a05_symbol": "omega_lpm_r2_determination",
+      "a05_lines": "L78-L81",
+      "action": "KEEP",
+      "proposed_c_type_or_sig": "KEEP signature (`double`); document exact `var_a < 1e-12 || var_b < 1e-12 -> 0.0` guard and IEEE-754 FP64 `|err| <= 1e-12` (exact sign on `delta_r2 >= -0.12` gate)",
+      "semantic_requirement": "Matches `_r2_determination` (`omega_lpm_r2.py:L724-L736`).",
+      "trace_anchor": "omega_lpm_r2.py:L724-L736, L1207"
+    },
+    {
+      "section": "ast_arena",
+      "a05_symbol": "OmegaLpmAstNode",
+      "a05_lines": "L88-L95",
+      "action": "KEEP",
+      "proposed_c_type_or_sig": "KEEP 16-byte struct; document `val` int32 range check (`|const| <= 10^8` fits comfortably in `int32_t`, reject prompt constants > `INT32_MAX` or widen constant pool if needed)",
+      "semantic_requirement": "`100_000_000 < 2,147,483,647` so all valid bounded R2 AST constants fit in `int32_t`, but raw prompt constants exceeding `INT32_MAX` must not silently truncate.",
+      "trace_anchor": "omega_lpm_r2.py:L296-L318; A05 L88-L95"
+    },
+    {
+      "section": "ast_arena",
+      "a05_symbol": "OmegaLpmAstArena.canon_hashes & omega_lpm_ast_materialize_canonical",
+      "a05_lines": "L97-L114",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "KEEP `canon_hashes` ONLY as dedup accelerator; ADD explicit contract + `OmegaStatus omega_lpm_ast_format_pretty_canonical(...)` that orders commutative children by exact `.pretty()` ASCII order (`'$' < '0'..'9' < 'v'`)",
+      "semantic_requirement": "Hash order != `.pretty()` ASCII order (SD10). Winning AST `channel` strings (`OE_R2(...)`) and Sleep template matching MUST obey exact `.pretty()` lexicographic order.",
+      "trace_anchor": "omega_lpm_r2.py:L310-L317, L362-L369; T03, T06"
+    },
+    {
+      "section": "bank_table",
+      "a05_symbol": "OmegaLpmBankSlot",
+      "a05_lines": "L120-L127",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "Replace `uint32_t _pad;` (L126) with `uint32_t insert_seq;` (ZERO struct-size growth!)",
+      "semantic_requirement": "Tracks exact insertion order matching Python 3.7+ `dict`, preserving stable Timsort frontier and solution tie-breaking (SD11).",
+      "trace_anchor": "omega_lpm_r2.py:L949, L1107, L1297, L1319"
+    },
+    {
+      "section": "bank_table",
+      "a05_symbol": "OmegaLpmBankTable",
+      "a05_lines": "L129-L138",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "ADD `uint32_t *order_slots;` (dense active slot indices in insertion order) and `uint32_t next_insert_seq;`",
+      "semantic_requirement": "Enables O(size) deterministic iteration in exact Python `dict` insertion order without scanning sparse hash buckets; critical for `_sorted_frontier` and `std::stable_sort` parity.",
+      "trace_anchor": "omega_lpm_r2.py:L1107-L1118; SD11"
+    },
+    {
+      "section": "bank_table",
+      "a05_symbol": "omega_lpm_bank_upsert_if_better",
+      "a05_lines": "L148-L153",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "`OmegaUpsertResult omega_lpm_bank_upsert_if_better(OmegaLpmBankTable *tbl, const OmegaLpmSig *sig, double cost_bits, uint32_t ast_id, double improve_eps)`",
+      "semantic_requirement": "Must accept explicit `improve_eps`: `1e-9` for `bank`/`elem_bank` (`L1081/L1088`), `0.0` (strict `<`) for `mod_banks[p]` (`L1065`). Returning `OmegaUpsertResult` cleanly distinguishes NEW vs IMPROVED vs PRUNED vs TABLE_FULL.",
+      "trace_anchor": "omega_lpm_r2.py:L1065, L1081, L1088; T03; SD05"
+    },
+    {
+      "section": "macro_and_library",
+      "a05_symbol": "OmegaLpmMacroCode",
+      "a05_lines": "L167-L180",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "ADD `char name[32]; uint32_t invocations; uint32_t wins; uint32_t marginal_val_wins; double mean_exec_us;` + acyclic DAG validation on load",
+      "semantic_requirement": "Required for JSON checkpoint interop with `omega_lpm_r2_calibrated_library.json` (L1860-L1898), `used_macros` output naming, `online_feedback` updates, and cycle-free macro compilation.",
+      "trace_anchor": "omega_lpm_r2.py:L343-L360, L1860-L1898; A05 L167-L180"
+    },
+    {
+      "section": "macro_and_library",
+      "a05_symbol": "Library checkpoint & offline Wake-Sleep/Calibration APIs",
+      "a05_lines": "MISSING in ABI v0",
+      "action": "ADD",
+      "proposed_c_type_or_sig": "ADD `omega_lpm_library_load_json(...)`, `omega_lpm_library_save_json(...)`, `omega_lpm_sleep_compress_deterministic(...)` (DEFER_CANDIDATE if offline Sleep stays in Python for Phase 1)",
+      "semantic_requirement": "Must enforce JSON interop with `omega_lpm_gen21_r2_library_v1`, canonical `(size, op_count, pretty)` Sleep tie-breaking (SD03), and executable calibration code (SD13: strict `lsz < bsz`, `1.5+1.15*w`, `1.5+0.55*f`).",
+      "trace_anchor": "omega_lpm_r2.py:L647-L701, L1621-L1694, L1860-L1898; T06"
+    },
+    {
+      "section": "synth_stats",
+      "a05_symbol": "OmegaLpmSynthStats",
+      "a05_lines": "L182-L195",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "ADD `uint64_t dedup_hits; uint64_t voc_evals; uint64_t mitm_hits; uint16_t trip_stage_id; uint8_t budget_exceeded; uint8_t _pad;` (replace `bool`); REPLACE `double decision_cpu_ms/search_cpu_ms` with `int64_t decision_cpu_ns; int64_t search_cpu_ns;` + ADD `uint64_t validity_mask;`",
+      "semantic_requirement": "Exact integer nanosecond accounting matches A02/A06 IC01 conservation law; C-ABI `uint8_t` avoids cross-compiler `bool` layout hazards; `dedup_hits`/`voc_evals`/`mitm_hits` required for Tier-2 E1 counter parity.",
+      "trace_anchor": "omega_lpm_r2.py:L709-L722; A06 IC01; T05"
+    },
+    {
+      "section": "budget_spec",
+      "a05_symbol": "OmegaLpmBudgetSpec",
+      "a05_lines": "L201-L208",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "ADD `uint8_t exec_mode;` (`OmegaExecutionMode`), `uint8_t fixed_depth3_bin_cap;` (`0`=E2 dynamic, `8/12/16`=E1 fixed), `uint8_t enforce_output_cap;` (`1`=solver truncates, `0`=emit raw for A02 M8 observation), `uint8_t _pad;`, `uint64_t rlimit_as_bytes;` (default `402653184`), `int64_t max_cpu_ns; int64_t max_wall_ns; int64_t cpu_tolerance_ns; int64_t wall_tolerance_ns; int64_t watchdog_headroom_ns;` (MUST be `0` per A06 IC01)",
+      "semantic_requirement": "Explicitly enforces the RAW / E1 / E2 three-mode boundary in the ABI itself; pins `watchdog_headroom_ns == 0` and exact binary 384 MiB RLIMIT_AS per A02 v1.1 & A06 IC01.",
+      "trace_anchor": "A02 resource_meter_r3.py:L48-L53; A06 IC01; SD01, SD02, SD15"
+    },
+    {
+      "section": "meter_record",
+      "a05_symbol": "OmegaLpmMeterRecord",
+      "a05_lines": "L211-L224",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "Upgrade from v1.0 subset to full A02 v1.1 (`omega_metering_r3_v1.1`) orthogonal integer-ns schema: KEEP `measured_cpu_ns`, `measured_wall_ns`, `peak_rss_bytes`, `output_bytes_len`; REPLACE `bool` flags with `uint8_t`; ADD `direct_child_cpu_ns`, `descendants_cpu_ns`, `parent_monitor_cpu_ns`, `combined_cpu_ns`, `cpu_overrun_ns`, `combined_cpu_overrun_ns`, `wall_overrun_ns`, `termination_latency_ns`, `raw_output_bytes_len`, `reaped_process_count`, `cgroup_cpu_stat_usage_ns`, `child_pre_cgroup_cpu_ns`, `cgroup_procs_remaining_after_cleanup`, `rlimit_as_bytes`, `exit_code`, `termination_signal`, `signal_sent_num`, `outcome_class` (`OmegaOutcomeClassA02`), `termination_reason` (`OmegaTerminationReason`), `cpu_measurement_source`, `live_control_basis`, `combined_strict_cpu_overrun`, `combined_tolerance_cpu_overrun`, `output_truncated`, `eos_reached`, `cgroup_v2_used`, `rlimit_as_applied`, `signal_sent`, `conservation_verified`, `validity_mask`",
+      "semantic_requirement": "Closes ALL A02 v1.1 (`3af4d902`, IC01-C C01-C04) & A06 (`IC01`/`IC01-B`) metering requirements: combined CPU attribution (`direct + descendants + parent_monitor`), zero hidden monitor CPU, exact integer ns conservation, unmasked overruns on `<ABSTAIN>`, and explicit `validity_mask` (`MEASURED`/`DERIVED`/`UNMEASURED`). Batch wrapper struct additionally carries `learn_calib_cpu_ns`, `n_all`, and `amortization_valid` (`n_all > 0`).",
+      "trace_anchor": "3af4d902:rounds/gen21-r3/metering/src/resource_meter_r3.py:L861-L964; A06 IC01-B"
+    },
+    {
+      "section": "engine_lifecycle_and_solve",
+      "a05_symbol": "omega_lpm_engine_create",
+      "a05_lines": "L229-L236",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "`OmegaStatus omega_lpm_engine_create(const OmegaLpmEngineConfig *cfg, OmegaLpmEngine **out_engine)`",
+      "semantic_requirement": "Separates structured `OmegaStatus` error code (OOM, cyclic macro DAG, invalid mode, invalid ABI version) from opaque handle output; replaces loose `bool` args with versioned config struct.",
+      "trace_anchor": "A05 L229-L236; oracle01/ENGINE_SEMANTIC_CONTRACT.md Sec 4.3"
+    },
+    {
+      "section": "engine_lifecycle_and_solve",
+      "a05_symbol": "omega_lpm_engine_destroy & omega_lpm_engine_reset_episode_state",
+      "a05_lines": "L238-L241",
+      "action": "KEEP",
+      "proposed_c_type_or_sig": "KEEP signatures; require `reset_episode_state` to clear AST arena, bank epochs, ATQ sliding window, and per-episode stats in O(1) while preserving loaded library macros",
+      "semantic_requirement": "Guarantees zero cross-episode state leakage when `online_feedback=false`.",
+      "trace_anchor": "A05 L238-L241; omega_lpm_r2.py:L1451, L1730"
+    },
+    {
+      "section": "engine_lifecycle_and_solve",
+      "a05_symbol": "omega_lpm_engine_solve_episode",
+      "a05_lines": "L244-L255",
+      "action": "MODIFY",
+      "proposed_c_type_or_sig": "`OmegaStatus omega_lpm_engine_solve_episode(OmegaLpmEngine *engine, const char *prompt_utf8, size_t prompt_bytes, const OmegaLpmBudgetSpec *budget, OmegaLpmSolveResult *out_result, OmegaLpmSynthStats *out_stats)` + ADD read-only `omega_lpm_engine_solve_episode_const(const OmegaLpmEngine *engine, ...)` (requires `online_feedback == 0`)",
+      "semantic_requirement": "Replaces untyped `int` return and free-form `channel_buf` with `OmegaLpmSolveResult` carrying: `out_buf`/`out_buf_cap`, `output_bytes_len`, `raw_output_bytes_len`, `eos_reached`, `output_truncated`, `outcome_kind`, `refusal_code`, `termination_reason`, `mdl_gain_bits`, `confidence`, `winning_ast_size`, `used_macros_mask`, `channel_buf`, `budget_exceeded`, `trip_stage_id`. Const variant enforces read-only thread safety for batch solves.",
+      "trace_anchor": "omega_lpm_r2.py:L1716-L1855; A05 L244-L255; SD14, SD15, SD16"
+    }
+  ],
+  "lifecycle_state_machine": {
+    "states": [
+      "UNINITIALIZED",
+      "READY_EMPTY",
+      "READY_LOADED",
+      "CALIBRATING_OFFLINE",
+      "SOLVING_READONLY",
+      "SOLVING_STATEFUL_ONLINE",
+      "FAULTED_OR_TERMINATED",
+      "DESTROYED"
+    ],
+    "transitions": [
+      {"from": "UNINITIALIZED", "event": "omega_lpm_engine_create(n_macros=0)", "to": "READY_EMPTY"},
+      {"from": "UNINITIALIZED", "event": "omega_lpm_engine_create(n_macros>0, acyclic)", "to": "READY_LOADED"},
+      {"from": "READY_EMPTY", "event": "library_load_json / sleep_compress", "to": "READY_LOADED"},
+      {"from": "READY_LOADED", "event": "calibrate_counterfactual_begin", "to": "CALIBRATING_OFFLINE"},
+      {"from": "CALIBRATING_OFFLINE", "event": "calibrate_counterfactual_end (records learn_calib_cpu_ns)", "to": "READY_LOADED"},
+      {"from": "READY_EMPTY | READY_LOADED", "event": "solve_episode_const (online_feedback=0)", "to": "SOLVING_READONLY"},
+      {"from": "SOLVING_READONLY", "event": "solve_complete + O(1) arena reset", "to": "READY_EMPTY | READY_LOADED"},
+      {"from": "READY_LOADED", "event": "solve_episode_stateful (online_feedback=1, exclusive lock)", "to": "SOLVING_STATEFUL_ONLINE"},
+      {"from": "SOLVING_STATEFUL_ONLINE", "event": "solve_complete + posterior update + O(1) arena reset", "to": "READY_LOADED"},
+      {"from": "ANY_ACTIVE", "event": "OS watchdog SIGKILL / RLIMIT_AS / fatal internal fault", "to": "FAULTED_OR_TERMINATED (requires fresh worker respawn; never reuse corrupted state)"},
+      {"from": "READY_EMPTY | READY_LOADED | FAULTED_OR_TERMINATED", "event": "omega_lpm_engine_destroy", "to": "DESTROYED"}
+    ],
+    "concurrency_contract": {
+      "online_feedback_false": "Engine library state is strictly immutable; multiple worker threads MAY solve concurrently using separate per-thread scratch arenas.",
+      "online_feedback_true": "Library Beta posteriors mutate in-place across episodes; caller MUST serialize calls (exclusive lock), and concurrent calls MUST return OMEGA_STATUS_STATE_CONFLICT."
+    }
+  }
+}
