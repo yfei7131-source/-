@@ -258,3 +258,53 @@ mkdir -p "${OUT}"
 ```
 
 Phase B formal execution commands remain locked in `rounds/gen21-r3/validation/g4_a03_01/PRE_REGISTRATION.md` §6 and are refused fail-closed until A02 candidate commit lock & GPT Phase B authorization are supplied.
+
+
+---
+
+## 10. G4-A03-01 / Phase B Reproduction (`BASE` / `R1a` / `R1b` 3-Arm Independent Verification)
+
+Reproduce the Phase B-00 preflight, Phase B-01 differential correctness, Phase B-02 single exclusive-lock timed batch, and pure offline statistical analysis (`PHASE_B_ADAPTER_COMMIT`: `dee3a007ae834a9fb16d6f65668d37d94a054e4b`):
+
+```bash
+set -euo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+
+REPO="/mnt/d/ai新架构及算力硬件开发/OMEGA_A03"
+PY="/home/zyd/miniforge3/envs/omega-rd/bin/python"
+PB="${REPO}/rounds/gen21-r3/validation/g4_a03_01/phase_b"
+LOCK="${PB}/PHASE_B_DEPENDENCY_LOCK.json"
+DEPS="/tmp/omega_v3_scratch/A03/g4_a03_01/deps"
+WORK="/tmp/omega_v3_scratch/A03/g4_a03_01/repro"
+mkdir -p "${DEPS}/BASE" "${DEPS}/R1a" "${DEPS}/R1b" "${WORK}/b01" "${WORK}/b02"
+
+# 1. Export read-only snapshots of locked BASE / R1a / R1b commits
+git -C "${REPO}" archive b08cccc315ffdb3f4d157460739ddc38012b980a rounds/gen21-r3/metering | tar -x -C "${DEPS}/BASE"
+git -C "${REPO}" archive e7d449116a2aaea987db4247e4f00a4f0220bba4 rounds/gen21-r3/metering | tar -x -C "${DEPS}/R1a"
+git -C "${REPO}" archive bec65b8b79b445bbbd04109f073ab7a986960478 rounds/gen21-r3/metering | tar -x -C "${DEPS}/R1b"
+
+# 2. Verify frozen Phase A & Phase B-00 adapter checksums
+(cd "${REPO}/rounds/gen21-r3/validation/g4_a03_01" && sha256sum -c PHASE_A_SHA256SUMS)
+(cd "${PB}" && sha256sum -c PHASE_B_ADAPTER_SHA256SUMS)
+
+# 3. Phase B-00 non-timed preflight (provenance + live-worker OS observer + unauth refusal)
+"${PY}" -B "${PB}/src/run_phase_b01_correctness.py" \
+  --lock-json "${LOCK}" --base-dir "${DEPS}/BASE" --r1a-dir "${DEPS}/R1a" --r1b-dir "${DEPS}/R1b" \
+  --out-dir "${WORK}/pre_b01" --preflight-only
+"${PY}" -B "${PB}/src/run_phase_b02_timed.py" \
+  --lock-json "${LOCK}" --base-dir "${DEPS}/BASE" --r1a-dir "${DEPS}/R1a" --r1b-dir "${DEPS}/R1b" \
+  --out-dir "${WORK}/pre_b02" --preflight-nontimed
+
+# 4. Phase B-01 non-timed differential correctness (37 frozen checks + 5 GPT supplemental checks)
+"${PY}" -B "${PB}/src/run_phase_b01_correctness.py" \
+  --lock-json "${LOCK}" --base-dir "${DEPS}/BASE" --r1a-dir "${DEPS}/R1a" --r1b-dir "${DEPS}/R1b" \
+  --out-dir "${WORK}/b01"
+
+# 5. Phase B-02 single exclusive-lock formal timed batch (acquires heavy_bench.lock internally via flock LOCK_EX|LOCK_NB)
+"${PY}" -B "${PB}/src/run_phase_b02_timed.py" \
+  --lock-json "${LOCK}" --base-dir "${DEPS}/BASE" --r1a-dir "${DEPS}/R1a" --r1b-dir "${DEPS}/R1b" \
+  --out-dir "${WORK}/b02" --phase-b-authorized
+
+# 6. Pure offline statistical recomputation (reads persisted phase_b/data/ only)
+"${PY}" -B "${PB}/src/analyze_phase_b_results.py"
+```

@@ -1,0 +1,9 @@
+[B01/37 BASE] passed=18/37 failed=['cwd025_direct_agg_broken_conservation', 'cwd025_direct_agg_bool_as_int', 'cwd025_direct_agg_negative_int', 'cwd025_direct_agg_cpu_is_estimated', 'rt_agg_neg_learn', 'rt_agg_bool_learn', 'rt_agg_nan_learn', 'rt_agg_inf_learn', 'rt_ledger_init_invalid_learn', 'rt_lc_bool_as_int', 'rt_lc_negative_int', 'rt_lc_float_value', 'rt_lc_str_coercion', 'rt_hardkill_zero_fill_rusage', 'rt_cold_and_warm_both_true', 'rt_lc_internal_sum_conservation', 'rt_unretired_worker_not_vacuously_conserved', 'rt_attributed_spawn_cannot_exceed_lifecycle_spawn', 'rt_ledger_rejects_duplicate_episode_id']
+[B01/37 R1a] passed=34/37 failed=['rt_hardkill_zero_fill_rusage', 'rt_cold_and_warm_both_true', 'rt_unretired_worker_not_vacuously_conserved']
+[B01/37 R1b] passed=34/37 failed=['rt_hardkill_zero_fill_rusage', 'rt_cold_and_warm_both_true', 'rt_unretired_worker_not_vacuously_conserved']
+[B01/DIFF R1a_vs_BASE] counts={'FIXED': 16, 'REGRESSION': 0, 'STILL_FAILING': 3, 'UNCHANGED_PASS': 18} zero_regressions=True
+[B01/DIFF R1b_vs_BASE] counts={'FIXED': 16, 'REGRESSION': 0, 'STILL_FAILING': 3, 'UNCHANGED_PASS': 18} zero_regressions=True
+[B01/DIFF R1b_vs_R1a] counts={'FIXED': 0, 'REGRESSION': 0, 'STILL_FAILING': 3, 'UNCHANGED_PASS': 34} zero_regressions=True
+[B01/SUPP5 BASE] SUPP-01=False SUPP-02=False SUPP-03=False SUPP-04=N/A SUPP-05_test02=False
+[B01/SUPP5 R1a] SUPP-01=False SUPP-02=False SUPP-03=False SUPP-04=N/A SUPP-05_test02=False
+[B01/SUPP5 R1b] SUPP-01=False SUPP-02=False SUPP-03=False SUPP-04=False SUPP-05_test02=False

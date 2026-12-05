@@ -1,0 +1,7 @@
+=== [PHASE B-02] Launching isolated arm worker: BASE ===
+=== [PHASE B-02] Completed arm BASE (78 in-worker + 6 cold + 3 supp = 87 records) ===
+=== [PHASE B-02] Launching isolated arm worker: R1a ===
+=== [PHASE B-02] Completed arm R1a (78 in-worker + 6 cold + 3 supp = 87 records) ===
+=== [PHASE B-02] Launching isolated arm worker: R1b ===
+=== [PHASE B-02] Completed arm R1b (78 in-worker + 6 cold + 3 supp = 87 records) ===
+[PHASE B-02 DONE] 3 arms completed in 36.8098s

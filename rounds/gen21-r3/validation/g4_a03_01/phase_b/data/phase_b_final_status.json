@@ -1,0 +1,131 @@
+{
+  "task_id": "G4-A03-01-Phase-B",
+  "window": "Antigravity A03",
+  "branch": "rd/omega-a03-validation",
+  "phase_b_adapter_commit": "dee3a007ae834a9fb16d6f65668d37d94a054e4b",
+  "locked_inputs": {
+    "BASE": "b08cccc315ffdb3f4d157460739ddc38012b980a",
+    "R1a": "e7d449116a2aaea987db4247e4f00a4f0220bba4",
+    "R1b": "bec65b8b79b445bbbd04109f073ab7a986960478",
+    "phase_a_frozen": "eb83233595ad536bdaf237f44dcbec688dd4ed42",
+    "gate_matrix_anchor": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+    "stage1_immutable_anchor": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c"
+  },
+  "gate_status": {
+    "G4": "FAIL",
+    "G1_to_G3": "PARTIAL",
+    "OMEGA_LPM_R2": "NOT_FROZEN",
+    "H01": "HOLD",
+    "RESOURCE_CONTROL_BLIND": "NOT_EVALUATED_BLIND",
+    "authority_note": "Final gate closure belongs solely to GPT and the user. A03 does not self-certify G4 PASS."
+  },
+  "phase_b00_adapter_remediation": {
+    "status": "PASS",
+    "provenance_all_verified": true,
+    "rt_p01_three_way_distinct": true,
+    "base_vs_r1a_v1_1_distinct": true,
+    "r1a_vs_r1b_v1_1_equal": true,
+    "outer_cgroup_path": "/sys/fs/cgroup/non-systemd",
+    "unauth_worker_refused_rc3": true,
+    "live_worker_os_observer_verified": true,
+    "adapter_checksums_unchanged_post_commit": true
+  },
+  "phase_b01_correctness": {
+    "frozen_37_checks": {
+      "BASE": {
+        "passed": 18,
+        "total": 37
+      },
+      "R1a": {
+        "passed": 34,
+        "total": 37,
+        "fixed_vs_base": 16,
+        "regressions_vs_base": 0,
+        "still_failing_ids": [
+          "rt_hardkill_zero_fill_rusage",
+          "rt_cold_and_warm_both_true",
+          "rt_unretired_worker_not_vacuously_conserved"
+        ]
+      },
+      "R1b": {
+        "passed": 34,
+        "total": 37,
+        "fixed_vs_base": 16,
+        "diff_vs_r1a": 0,
+        "still_failing_ids": [
+          "rt_hardkill_zero_fill_rusage",
+          "rt_cold_and_warm_both_true",
+          "rt_unretired_worker_not_vacuously_conserved"
+        ]
+      }
+    },
+    "gpt_supplemental_5_outside_37_denom": {
+      "SUPP-01_orphan_retire_without_spawn": {
+        "BASE": "STILL_FAILING",
+        "R1a": "STILL_FAILING",
+        "R1b": "STILL_FAILING"
+      },
+      "SUPP-02_under_accounting_1ns_vs_1000000ns": {
+        "BASE": "STILL_FAILING",
+        "R1a": "STILL_FAILING",
+        "R1b": "STILL_FAILING"
+      },
+      "SUPP-03_incomplete_ledger_mislabeled_full_lifecycle": {
+        "BASE": "STILL_FAILING",
+        "R1a": "STILL_FAILING",
+        "R1b": "STILL_FAILING",
+        "note": "R1a/R1b fixed runtime_lifecycle=None, but still mislabel omitted-episode and unretired-worker dicts as MEASURED / full_lifecycle_amortization_valid=True."
+      },
+      "SUPP-04_r1b_50us_remaining_clamped_to_100us": {
+        "BASE": "NOT_APPLICABLE",
+        "R1a": "NOT_APPLICABLE",
+        "R1b": "STILL_FAILING",
+        "measured_idle_timeout_us": 100.0,
+        "measured_busy_timeout_us": 100.0
+      },
+      "SUPP-05_test_02_same_env_3arm_control": {
+        "BASE": "VALIDATOR_SEMANTIC_CONFLICT",
+        "R1a": "VALIDATOR_SEMANTIC_CONFLICT",
+        "R1b": "VALIDATOR_SEMANTIC_CONFLICT",
+        "is_new_regression": false,
+        "historical_defect_id": "CWD-018"
+      }
+    }
+  },
+  "phase_b02_timed_experiments": {
+    "single_exclusive_lock_batch": true,
+    "retries": 0,
+    "lock_released_cleanly": true,
+    "planned_frozen_episodes": 252,
+    "executed_frozen_episodes": 252,
+    "unexecuted_frozen_episodes": 0,
+    "supplemental_delayed_burst_episodes_outside_252_denom": 9,
+    "grand_total_executed_episodes": 261,
+    "exact_ns_conserved_all": "261/261",
+    "residual_worker_cgroups_all": 0,
+    "separated_verdicts": {
+      "OS_ACCOUNTING": "PARTIAL",
+      "LIVE_CONTROL": "PARTIAL",
+      "FINAL_RESOURCE_CONTROL": "FAIL",
+      "PRODUCTION_BUDGET": {
+        "BASE_warm_28": "FAIL (23/28)",
+        "R1a_warm_28": "FAIL (24/28)",
+        "R1b_warm_28": "PASS_WARM_28_ONLY (28/28)",
+        "cold_B1_2_6": {
+          "BASE": "3/6",
+          "R1a": "4/6",
+          "R1b": "5/6"
+        }
+      },
+      "FULL_LIFECYCLE_COST": "MEASURED_WITH_SUBSTANTIAL_OVERHEAD_AND_LEDGER_DEFECTS"
+    },
+    "per_defect_adjudication": {
+      "CWD-014": "IMPROVED_WARM_ONLY_IN_R1b_STILL_FAILING_COLD_AND_R1a",
+      "CWD-015": "STILL_FAILING",
+      "CWD-016": "PARTIAL_MONITOR_AND_TRIGGER_IMPROVEMENT_STILL_FAILING_FINAL_WALL_AND_SUPP04",
+      "CWD-018": "VALIDATOR_SEMANTIC_CONFLICT",
+      "CWD-025": "FIXED_IN_V1_1_CANDIDATE_STILL_FAILING_IN_RT_P01_LEDGER",
+      "CWD-028": "RUNTIME_RECYCLE_VERIFIED_COLD_COST_HIGH_LEDGER_STILL_FAILING"
+    }
+  }
+}

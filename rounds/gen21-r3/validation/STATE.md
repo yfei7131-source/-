@@ -151,3 +151,21 @@
   - **`T03` (`src/run_g4_a03_01_phase_b.py` + `PRE_REGISTRATION.md` §4–§5 + `DEPENDENCY_LOCK_PHASE_A.json`)**: Minimal `84`-episode/arm Phase B matrix (`28` fixed warm production denom + cold `N=1`, `N=10` ladder, `CWD-015`/`CWD-016` tail/slice, adversarial `S3b/S3c/daemon`, `CWD-028` sleep-kill polling `R1b` delta, dirty-recycle canary, mixed `learn=64.8 ms` ledger) across `BASE` / `R1a` / optional `R1b` under unchanged `2/4/8/12/20 ms`, `0.20 ms` CPU tol, `headroom=0.0`, with outer independent OS observer & fail-closed `--phase-b-authorized` gate (`--static-self-check` PASS; `unauth_refused_rc=2`).
 - **Gates Unchanged**: **`G1–G3 PARTIAL`**, **`G4 FAIL`**, **`Ω-LPM-R2 NOT FROZEN`**, **`H01 HOLD`**, **`RESOURCE_CONTROL = NOT_EVALUATED_BLIND`**.
 - **Resume Condition**: Lock delivered A02 `R1a` (and optional `R1b`) commit SHA(s) + obtain explicit **GPT** Phase B authorization before acquiring `heavy_bench.lock`.
+
+
+---
+
+## 10. G4-A03-01 / Phase B Independent Verification Complete (`G4 = FAIL`)
+
+- **Branch**: `rd/omega-a03-validation`
+- **Phase B-00 Adapter Commit (Frozen Before Timed Runs)**: `dee3a007ae834a9fb16d6f65668d37d94a054e4b` (`PHASE_B_ADAPTER_SHA256SUMS`: 6/6 OK, 0 bytes changed post-commit; frozen Phase A `PHASE_A_SHA256SUMS`: 6/6 OK).
+- **Locked Tested Arms**: `BASE` (`b08cccc315ffdb3f4d157460739ddc38012b980a`), `R1a` (`e7d449116a2aaea987db4247e4f00a4f0220bba4`), `R1b` (`bec65b8b79b445bbbd04109f073ab7a986960478`) — 3-way distinct `RT-P01` Git Blobs/SHA256s verified (`all_three_arms_verified=True`, `rt_p01_three_way_distinct=True`).
+- **Phase B-01 Differential Correctness (Non-Timed)**:
+  - Frozen `37` checks: `BASE 18/37` -> `R1a 34/37` (`16 FIXED`, `0 REGRESSION`, `3 STILL_FAILING`: `rt_hardkill_zero_fill_rusage`, `rt_cold_and_warm_both_true`, `rt_unretired_worker_not_vacuously_conserved`) -> `R1b 34/37` (`0` diff vs `R1a`).
+  - `5` GPT supplemental counterexamples (outside `37` denom): `SUPP-01` (orphan retire), `SUPP-02` (`1 ns` vs `1,000,000 ns` under-accounting), `SUPP-03` (incomplete ledger mislabeled as full lifecycle), `SUPP-04` (`R1b` `50 μs` remaining clamped to `100.0 μs`) all **`STILL_FAILING`**; `SUPP-05` (`test_02:L120`) confirmed identical across `BASE`/`R1a`/`R1b` as historical `CWD-018` **`VALIDATOR_SEMANTIC_CONFLICT`** (NOT `NEW_REGRESSION`).
+- **Phase B-02 Single Exclusive-Lock Timed Batch (`36.81 s`, `0` retries, `heavy_bench.lock` released `HOLDER=IDLE`)**:
+  - Executed `252/252` frozen episodes (`84/arm`, fixed warm production denom `28/arm`) + `9/9` separately tracked `B_SUPP_DELAYED_BURST` (`3/arm`, outside `252` & `28` denoms) = `261` total; `261/261` exact `ns` conserved; `0` residual worker cgroups.
+  - Independent live-worker OS observer (`libc.clock_getcpuclockid(worker.pid)` + independent `cpu.stat` + post-`close()` `RUSAGE_CHILDREN`): `0.0 μs` median diff on live reused workers (`34/35/39` episodes where `RUSAGE_CHILDREN == 0`).
+  - Separated verdicts: `OS_ACCOUNTING = PARTIAL`, `LIVE_CONTROL = PARTIAL` (`R1b B2_1 11/12` trig ≤ `+0.20 ms` with 1 outlier `4.918 ms` at `polls=1`, `B3_1 6/6` trig ≤ `+0.50 ms` wall, `B_SUPP_DELAYED_BURST` max trig `6.659 ms`), `FINAL_RESOURCE_CONTROL = FAIL` (`0/12 B2_1`, `0/8 B2_2`, `0/6 B3_1`, `0/3 B_SUPP` across all 3 arms due to `1.18–1.90 ms` post-SIGKILL teardown tail), `PRODUCTION_BUDGET = PASS_WARM_28_ONLY_FOR_R1b` (`BASE 23/28`, `R1a 24/28`, `R1b 28/28`; cold `B1_2` `3/6`, `4/6`, `5/6`), `FULL_LIFECYCLE_COST = MEASURED_HIGH_OVERHEAD_LEDGER_INCOMPLETE` (`B1_2` `8.11–10.25 ms` lifecycle + `77–108 ms` imports; `B3_3` `15.69–16.45 ms/ep`).
+- **Primary Report**: `rounds/gen21-r3/validation/g4_a03_01/phase_b/PHASE_B_REPORT.md` & `phase_b/data/phase_b_final_status.json`.
+- **Gates Unchanged (STOPPED for GPT Gate Review)**: **`G4 = FAIL`**, **`G1–G3 = PARTIAL`**, **`Ω-LPM-R2 = NOT FROZEN`**, **`H01 = HOLD`**, **`RESOURCE_CONTROL = NOT_EVALUATED_BLIND`**.
