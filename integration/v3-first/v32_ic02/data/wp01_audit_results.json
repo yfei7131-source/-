@@ -1,0 +1,757 @@
+{
+  "schema_version": "omega_v32_ic02_wp01_audit_v1",
+  "audited_utc": "2026-12-05T08:52:33Z",
+  "baselines": {
+    "main": "ce279d2560811275d3dceede29020d95a53fccff",
+    "historical_archive": "d487f1d1a5e7c9c50b16d22563711aa1fb4defff",
+    "split_decision_commit": "56b43e469bd6a90128788da15010128c9bc524a2",
+    "omega_h_repo_main": "1e325bfad87facb5623cbe9198aa8f465bf3b8c3"
+  },
+  "windows": {
+    "A01": {
+      "branch": "agy/v3-a01-mechanism",
+      "actual_branch": "agy/v3-a01-mechanism",
+      "expected_sha": "7d87fdbf45b62a699da7ef2fefbba1e290d52f9f",
+      "local_head": "7d87fdbf45b62a699da7ef2fefbba1e290d52f9f",
+      "remote_head": "7d87fdbf45b62a699da7ef2fefbba1e290d52f9f",
+      "head_and_remote_match": true,
+      "prev_v31_sha": "eb46feccbac7dcef551060aa72bdd08a3b2da8d7",
+      "descends_from_main": true,
+      "descends_from_prev_v31": true,
+      "commits_ahead_of_main": 3,
+      "commit_chain": [
+        {
+          "sha": "7d87fdbf45b62a699da7ef2fefbba1e290d52f9f",
+          "parents": "eb46feccbac7dcef551060aa72bdd08a3b2da8d7",
+          "date": "2026-12-05 15:11:29 +0800",
+          "author": "Antigravity A01",
+          "subject": "Gen-22-P01 (A01): runnable M3 LM-EGBS prototype, 10/10 deterministic invariant tests, complexity & dev falsification -> PROTOTYPE_READY"
+        },
+        {
+          "sha": "eb46feccbac7dcef551060aa72bdd08a3b2da8d7",
+          "parents": "a0622302327d5a0b1a807554ff4d9e032c838bdd",
+          "date": "2026-12-04 23:30:55 +0800",
+          "author": "Antigravity A01",
+          "subject": "Gen-22-PRE01 (A01): first-principles mechanism study, T01 logic corrections, 24 prior-art audit, T04 falsification -> CANDIDATE_PROPOSED (M3 LM-EGBS)"
+        },
+        {
+          "sha": "a0622302327d5a0b1a807554ff4d9e032c838bdd",
+          "parents": "ce279d2560811275d3dceede29020d95a53fccff",
+          "date": "2026-12-04 17:49:53 +0800",
+          "author": "Antigravity A01",
+          "subject": "Gen-21-R3 (A01): mathematical mechanism proof, R2 defect/tie-breaking counterexamples, and Candidate E dev falsification stop"
+        }
+      ],
+      "non_ic02_dirty_count": 0,
+      "non_ic02_dirty_sample": [],
+      "diff_since_main_count": 38,
+      "v32_delta_file_count": 17,
+      "v32_delta_files": [
+        "rounds/gen21-r3/mechanism/gen22_p01/COMPLEXITY_AND_FALSIFICATION.md",
+        "rounds/gen21-r3/mechanism/gen22_p01/NEXT_EXPERIMENT_P01.json",
+        "rounds/gen21-r3/mechanism/gen22_p01/REPRODUCE.md",
+        "rounds/gen21-r3/mechanism/gen22_p01/SHA256SUMS",
+        "rounds/gen21-r3/mechanism/gen22_p01/STATE.md",
+        "rounds/gen21-r3/mechanism/gen22_p01/data/p01_dev_op_budget_curves.csv",
+        "rounds/gen21-r3/mechanism/gen22_p01/data/p01_dev_rev0_op_budget_curves.csv",
+        "rounds/gen21-r3/mechanism/gen22_p01/data/p01_dev_rev0_summary.json",
+        "rounds/gen21-r3/mechanism/gen22_p01/data/p01_dev_summary.json",
+        "rounds/gen21-r3/mechanism/gen22_p01/logs/run_p01_dev_verification.log",
+        "rounds/gen21-r3/mechanism/gen22_p01/logs/test_lm_egbs_invariants.log",
+        "rounds/gen21-r3/mechanism/gen22_p01/scripts/run_p01_dev_verification.py",
+        "rounds/gen21-r3/mechanism/gen22_p01/src/__init__.py",
+        "rounds/gen21-r3/mechanism/gen22_p01/src/arms_and_baselines.py",
+        "rounds/gen21-r3/mechanism/gen22_p01/src/egraph_sleep.py",
+        "rounds/gen21-r3/mechanism/gen22_p01/src/lm_egbs.py",
+        "rounds/gen21-r3/mechanism/gen22_p01/tests/test_lm_egbs_invariants_and_falsification.py"
+      ],
+      "oob_files": [],
+      "blob_match_count": 38,
+      "disk_match_count": 38,
+      "manifest_checks": [
+        {
+          "manifest": "rounds/gen21-r3/mechanism/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 12,
+          "total": 12,
+          "stderr": ""
+        },
+        {
+          "manifest": "rounds/gen21-r3/mechanism/gen22_p01/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 16,
+          "total": 16,
+          "stderr": ""
+        },
+        {
+          "manifest": "rounds/gen21-r3/mechanism/gen22_pre01/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 7,
+          "total": 7,
+          "stderr": ""
+        }
+      ],
+      "frozen_dirs_diff_vs_main": []
+    },
+    "A02": {
+      "branch": "agy/v3-a02-metering",
+      "actual_branch": "agy/v3-a02-metering",
+      "expected_sha": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+      "local_head": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+      "remote_head": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+      "head_and_remote_match": true,
+      "prev_v31_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+      "descends_from_main": true,
+      "descends_from_prev_v31": true,
+      "commits_ahead_of_main": 3,
+      "commit_chain": [
+        {
+          "sha": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+          "parents": "3af4d9027465843081bcf205e14ac95c87e32b86",
+          "date": "2026-12-05 15:01:13 +0800",
+          "author": "Antigravity A02 (PROJECT OMEGA)",
+          "subject": "RT-P01 (A02): low-overhead persistent cgroup-v2 worker runtime prototype, v1.2 draft contract, and preregistered dev bench"
+        },
+        {
+          "sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+          "parents": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+          "date": "2026-12-04 21:55:00 +0800",
+          "author": "Antigravity A02 (PROJECT OMEGA)",
+          "subject": "Gen-21-R3-IC01-C: A02 directed metering & real-time control remediation (C01-C04, v1.1)"
+        },
+        {
+          "sha": "eb5bf8b16d286205b0780a2752bdd71b647ca364",
+          "parents": "ce279d2560811275d3dceede29020d95a53fccff",
+          "date": "2026-12-04 17:26:21 +0800",
+          "author": "Antigravity A02 (PROJECT OMEGA)",
+          "subject": "Gen-21-R3 A02: implement full-population metering, OS wait4 process-group guard, WSL2 calibration, and locked regressions"
+        }
+      ],
+      "non_ic02_dirty_count": 0,
+      "non_ic02_dirty_sample": [],
+      "diff_since_main_count": 51,
+      "v32_delta_file_count": 16,
+      "v32_delta_files": [
+        "rounds/gen21-r3/metering/rt_p01/METERING_CONTRACT_DRAFT.md",
+        "rounds/gen21-r3/metering/rt_p01/PREREGISTRATION_RT_P01.json",
+        "rounds/gen21-r3/metering/rt_p01/REPRODUCE.md",
+        "rounds/gen21-r3/metering/rt_p01/RUNTIME_ARCHITECTURE.md",
+        "rounds/gen21-r3/metering/rt_p01/SHA256SUMS",
+        "rounds/gen21-r3/metering/rt_p01/STATE.md",
+        "rounds/gen21-r3/metering/rt_p01/data/dev_bench_execution_receipt.json",
+        "rounds/gen21-r3/metering/rt_p01/data/rt_p01_dev_bench_episodes_raw.jsonl",
+        "rounds/gen21-r3/metering/rt_p01/data/rt_p01_dev_bench_summary.json",
+        "rounds/gen21-r3/metering/rt_p01/data/rt_p01_dev_bench_trials.csv",
+        "rounds/gen21-r3/metering/rt_p01/logs/run_rt_p01_dev_bench.log",
+        "rounds/gen21-r3/metering/rt_p01/logs/test_rt_p01_functional.log",
+        "rounds/gen21-r3/metering/rt_p01/src/__init__.py",
+        "rounds/gen21-r3/metering/rt_p01/src/persistent_worker_runtime.py",
+        "rounds/gen21-r3/metering/rt_p01/tests/run_rt_p01_dev_bench.py",
+        "rounds/gen21-r3/metering/rt_p01/tests/test_rt_p01_functional.py"
+      ],
+      "oob_files": [],
+      "blob_match_count": 51,
+      "disk_match_count": 51,
+      "manifest_checks": [
+        {
+          "manifest": "rounds/gen21-r3/metering/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 34,
+          "total": 34,
+          "stderr": ""
+        },
+        {
+          "manifest": "rounds/gen21-r3/metering/rt_p01/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 15,
+          "total": 15,
+          "stderr": ""
+        }
+      ],
+      "frozen_dirs_diff_vs_main": []
+    },
+    "A03": {
+      "branch": "agy/v3-a03-validation",
+      "actual_branch": "agy/v3-a03-validation",
+      "expected_sha": "c2e3aeaa61abd353c0320789f9a4599e7e72d17c",
+      "local_head": "c2e3aeaa61abd353c0320789f9a4599e7e72d17c",
+      "remote_head": "c2e3aeaa61abd353c0320789f9a4599e7e72d17c",
+      "head_and_remote_match": true,
+      "prev_v31_sha": "3c967bc13f3d00d35163eed3142502be16b03d48",
+      "descends_from_main": true,
+      "descends_from_prev_v31": true,
+      "commits_ahead_of_main": 10,
+      "commit_chain": [
+        {
+          "sha": "c2e3aeaa61abd353c0320789f9a4599e7e72d17c",
+          "parents": "64b98b790916ed7c66b44490b1eb7cf67cdb7d03",
+          "date": "2026-12-05 14:49:42 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-D-R1 (A03): archive targeted D05.3 results, cost recomputation & final status (D_R1_RESULT_COMMIT)"
+        },
+        {
+          "sha": "64b98b790916ed7c66b44490b1eb7cf67cdb7d03",
+          "parents": "3c967bc13f3d00d35163eed3142502be16b03d48",
+          "date": "2026-12-05 14:39:56 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-D-R1 (A03): pre-execution pre-registration and incremental D05.3 validator (D_R1_PREREG_COMMIT)"
+        },
+        {
+          "sha": "3c967bc13f3d00d35163eed3142502be16b03d48",
+          "parents": "44751d838d2f309f46a77d04d3dc598447a9bac2",
+          "date": "2026-12-04 23:28:39 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-D (A03): archive v1.1 independent verification results, boundary audit & final status (D_RESULT_COMMIT)"
+        },
+        {
+          "sha": "44751d838d2f309f46a77d04d3dc598447a9bac2",
+          "parents": "e7c5d849f6d77ed5b4d90d97c5b0bce599556757",
+          "date": "2026-12-04 23:12:07 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-D (A03): pre-execution pre-registration, local dependency lock, and D01-D06 verification scripts"
+        },
+        {
+          "sha": "e7c5d849f6d77ed5b4d90d97c5b0bce599556757",
+          "parents": "7f2d09cc0a1e04ed7599be4f5d080d4d613d514c",
+          "date": "2026-12-04 20:52:38 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-B-R1 (A03): archive Smoke PASS and dual-track M1-M10 / S1-S4 results"
+        },
+        {
+          "sha": "7f2d09cc0a1e04ed7599be4f5d080d4d613d514c",
+          "parents": "6e4525f48c9ca938a4fccf6e0cf7c106861a0379",
+          "date": "2026-12-04 20:43:49 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-B-R1 (A03): pre-execution erratum and mode-scoped CPU conservation patch"
+        },
+        {
+          "sha": "6e4525f48c9ca938a4fccf6e0cf7c106861a0379",
+          "parents": "fab9bf61255bd17d5256a405611e44d5f07a29c4",
+          "date": "2026-12-04 20:05:51 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-B (A03 Commit 2): record Smoke ADAPTER_DEFECT stop evidence, BLOCKED three-track statuses, and SHA256SUMS"
+        },
+        {
+          "sha": "fab9bf61255bd17d5256a405611e44d5f07a29c4",
+          "parents": "b42cc3cb2c4e97e266965e1ae7229c3710daf7f6",
+          "date": "2026-12-04 20:02:32 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "Gen-21-R3-IC01-B (A03 Commit 1): lock non-blind PRE_REGISTRATION_SUPPLEMENT, lossless A02 compat adapter, and S1-S4 scripts"
+        },
+        {
+          "sha": "b42cc3cb2c4e97e266965e1ae7229c3710daf7f6",
+          "parents": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+          "date": "2026-12-04 17:14:19 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "A03 Stage 1 checkpoint: publish REPRODUCE.md, SHA256SUMS, and WAIT_FOR_A02 status"
+        },
+        {
+          "sha": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+          "parents": "ce279d2560811275d3dceede29020d95a53fccff",
+          "date": "2026-12-04 17:10:18 +0800",
+          "author": "OMEGA A03 Validation",
+          "subject": "A03 Stage 1: freeze blind Gen-21-R3 pre-registration protocol and adversarial metering audit probes"
+        }
+      ],
+      "non_ic02_dirty_count": 0,
+      "non_ic02_dirty_sample": [],
+      "diff_since_main_count": 73,
+      "v32_delta_file_count": 25,
+      "v32_delta_files": [
+        "rounds/gen21-r3/validation/REPRODUCE.md",
+        "rounds/gen21-r3/validation/SHA256SUMS",
+        "rounds/gen21-r3/validation/STATE.md",
+        "rounds/gen21-r3/validation/ic01_d/r1/DEPENDENCY_LOCK_R1.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/IC01_D_R1_REPORT.md",
+        "rounds/gen21-r3/validation/ic01_d/r1/PREREG_R1_SHA256SUMS",
+        "rounds/gen21-r3/validation/ic01_d/r1/PRE_REGISTRATION_IC01_D_R1.md",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/checkpoints/phase_a_inproc_summary.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/checkpoints/phase_b_runner_init.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/checkpoints/phase_b_subproc_summary.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/checkpoints/phase_c_empty_n0.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/checkpoints/phase_d_negative_controls.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_d05_3_cost_recomputation.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_d05_3_episodes.csv",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_d05_3_episodes_raw.jsonl",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_d05_3_summary.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_execution_receipt.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_final_status.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_outer_meta.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/data/ic01_d_r1_smoke.json",
+        "rounds/gen21-r3/validation/ic01_d/r1/logs/ic01_d_r1_d05_3.log",
+        "rounds/gen21-r3/validation/ic01_d/r1/logs/ic01_d_r1_smoke.log",
+        "rounds/gen21-r3/validation/ic01_d/r1/src/__init__.py",
+        "rounds/gen21-r3/validation/ic01_d/r1/src/d05_3_fix_reference.diff",
+        "rounds/gen21-r3/validation/ic01_d/r1/src/run_ic01_d_r1_d05_3.py"
+      ],
+      "oob_files": [],
+      "blob_match_count": 73,
+      "disk_match_count": 73,
+      "manifest_checks": [
+        {
+          "manifest": "rounds/gen21-r3/validation/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 72,
+          "total": 72,
+          "stderr": ""
+        },
+        {
+          "manifest": "rounds/gen21-r3/validation/ic01_d/PREREG_SHA256SUMS",
+          "exit_code": 0,
+          "ok": 8,
+          "total": 8,
+          "stderr": ""
+        },
+        {
+          "manifest": "rounds/gen21-r3/validation/ic01_d/r1/PREREG_R1_SHA256SUMS",
+          "exit_code": 0,
+          "ok": 5,
+          "total": 5,
+          "stderr": ""
+        }
+      ],
+      "frozen_dirs_diff_vs_main": []
+    },
+    "A04": {
+      "branch": "agy/v3-a04-oracle",
+      "actual_branch": "agy/v3-a04-oracle",
+      "expected_sha": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+      "local_head": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+      "remote_head": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+      "head_and_remote_match": true,
+      "prev_v31_sha": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+      "descends_from_main": true,
+      "descends_from_prev_v31": true,
+      "commits_ahead_of_main": 5,
+      "commit_chain": [
+        {
+          "sha": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+          "parents": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+          "date": "2026-12-05 15:02:53 +0800",
+          "author": "Antigravity A04",
+          "subject": "H00-ORACLE-02 (A04): semantic contract V2, deterministic Oracle adapter, ABI v0.2-candidate audit"
+        },
+        {
+          "sha": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+          "parents": "1f6c05cd3fc33e45e8ae8d4f2d3d36ad1a577b4c",
+          "date": "2026-12-04 23:28:15 +0800",
+          "author": "Antigravity A04",
+          "subject": "H00-ORACLE-01 (A04): Record PUSH_PENDING_AUTH_AND_TLS in STATE.md and refresh SHA256SUMS"
+        },
+        {
+          "sha": "1f6c05cd3fc33e45e8ae8d4f2d3d36ad1a577b4c",
+          "parents": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+          "date": "2026-12-04 23:23:48 +0800",
+          "author": "Antigravity A04",
+          "subject": "H00-ORACLE-01 (A04): Gen-18 engine reuse matrix, LPM-R2 semantic mapping, and engine contract"
+        },
+        {
+          "sha": "e38dfcbe48e7edb36e8de497900fd8751f248ca9",
+          "parents": "d6d9660c43c7da7358e34d018a079ab0ec3cff12",
+          "date": "2026-12-04 17:14:03 +0800",
+          "author": "Antigravity A04",
+          "subject": "H00-03-R3-V2 (A04): Record PUSH_PENDING_AUTH in STATE.md and refresh SHA256SUMS"
+        },
+        {
+          "sha": "d6d9660c43c7da7358e34d018a079ab0ec3cff12",
+          "parents": "ce279d2560811275d3dceede29020d95a53fccff",
+          "date": "2026-12-04 17:13:08 +0800",
+          "author": "Antigravity A04",
+          "subject": "H00-03-R3-V2 (A04): Live original Gen-18 Oracle parity and exclusive perf re-verification"
+        }
+      ],
+      "non_ic02_dirty_count": 0,
+      "non_ic02_dirty_sample": [],
+      "diff_since_main_count": 42,
+      "v32_delta_file_count": 10,
+      "v32_delta_files": [
+        "hardware/h00-03-r3-v2/oracle02/ABI_SEMANTIC_FIELDS.json",
+        "hardware/h00-03-r3-v2/oracle02/ENGINE_SEMANTIC_CONTRACT_V2.md",
+        "hardware/h00-03-r3-v2/oracle02/EQUIVALENCE_ACCEPTANCE_PLAN_V2.json",
+        "hardware/h00-03-r3-v2/oracle02/ORACLE_SEMANTIC_DIFF.csv",
+        "hardware/h00-03-r3-v2/oracle02/SHA256SUMS",
+        "hardware/h00-03-r3-v2/oracle02/STATE.md",
+        "hardware/h00-03-r3-v2/oracle02/logs/test_oracle02_equivalence.log",
+        "hardware/h00-03-r3-v2/oracle02/logs/test_oracle02_summary.json",
+        "hardware/h00-03-r3-v2/oracle02/src/deterministic_oracle_adapter.py",
+        "hardware/h00-03-r3-v2/oracle02/tests/test_oracle02_equivalence.py"
+      ],
+      "oob_files": [],
+      "blob_match_count": 42,
+      "disk_match_count": 42,
+      "manifest_checks": [
+        {
+          "manifest": "hardware/h00-03-r3-v2/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 25,
+          "total": 25,
+          "stderr": ""
+        },
+        {
+          "manifest": "hardware/h00-03-r3-v2/oracle01/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 5,
+          "total": 5,
+          "stderr": ""
+        },
+        {
+          "manifest": "hardware/h00-03-r3-v2/oracle02/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 9,
+          "total": 9,
+          "stderr": ""
+        }
+      ],
+      "frozen_dirs_diff_vs_main": []
+    },
+    "A05": {
+      "branch": "agy/v3-a05-workload",
+      "actual_branch": "agy/v3-a05-workload",
+      "expected_sha": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+      "local_head": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+      "remote_head": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+      "head_and_remote_match": true,
+      "prev_v31_sha": "b7180967b8f5fb022560109bff050d69041d5249",
+      "descends_from_main": true,
+      "descends_from_prev_v31": true,
+      "commits_ahead_of_main": 4,
+      "commit_chain": [
+        {
+          "sha": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+          "parents": "b7180967b8f5fb022560109bff050d69041d5249",
+          "date": "2026-12-05 15:03:17 +0800",
+          "author": "OMEGA A05 Workload",
+          "subject": "A05(H00-CPU-P01): Implement ABI v1 (metering v1.1), WP01/WP02 C++17/20 modules, diff tests, A04/A06 audit & traceability"
+        },
+        {
+          "sha": "b7180967b8f5fb022560109bff050d69041d5249",
+          "parents": "e986c67268ee62e1ea1143fc205fdc3fee3c7051",
+          "date": "2026-12-04 23:21:17 +0800",
+          "author": "OMEGA A05 Workload",
+          "subject": "A05(H00-LPM-R2-PRE02): Compute requirements model, opt-CPU WP01-06 plan, ABI skeleton & server traceability"
+        },
+        {
+          "sha": "e986c67268ee62e1ea1143fc205fdc3fee3c7051",
+          "parents": "36ab7033198a615d7cb0a5aeb8340ad2698833e1",
+          "date": "2026-12-04 17:29:22 +0800",
+          "author": "OMEGA A05 Workload",
+          "subject": "A05(H00): Mark PUSH_PENDING_AUTH in STATE.md and refresh SHA256SUMS"
+        },
+        {
+          "sha": "36ab7033198a615d7cb0a5aeb8340ad2698833e1",
+          "parents": "ce279d2560811275d3dceede29020d95a53fccff",
+          "date": "2026-12-04 17:28:26 +0800",
+          "author": "OMEGA A05 Workload",
+          "subject": "A05(H00): Omega-LPM-R2 three-channel workload profiling, IR v6 & opt-CPU plan"
+        }
+      ],
+      "non_ic02_dirty_count": 0,
+      "non_ic02_dirty_sample": [],
+      "diff_since_main_count": 55,
+      "v32_delta_file_count": 17,
+      "v32_delta_files": [
+        "hardware/h00-lpm-r2-workload/cpu_p01/ABI_FIELD_MAPPING.csv",
+        "hardware/h00-lpm-r2-workload/cpu_p01/COMPATIBILITY_AUDIT_A04_A06.md",
+        "hardware/h00-lpm-r2-workload/cpu_p01/IMPLEMENTATION_COVERAGE_MATRIX.csv",
+        "hardware/h00-lpm-r2-workload/cpu_p01/REPRODUCE.md",
+        "hardware/h00-lpm-r2-workload/cpu_p01/SERVER_REQUIREMENTS_TRACEABILITY_P01.csv",
+        "hardware/h00-lpm-r2-workload/cpu_p01/SHA256SUMS",
+        "hardware/h00-lpm-r2-workload/cpu_p01/STATE.md",
+        "hardware/h00-lpm-r2-workload/cpu_p01/include/omega_lpm_r2_cpu_abi_v1.h",
+        "hardware/h00-lpm-r2-workload/cpu_p01/logs/build_and_cpp_unit.log",
+        "hardware/h00-lpm-r2-workload/cpu_p01/logs/python_diff_verify.log",
+        "hardware/h00-lpm-r2-workload/cpu_p01/logs/step0_baselines_and_sha256.log",
+        "hardware/h00-lpm-r2-workload/cpu_p01/scripts/build_and_test.sh",
+        "hardware/h00-lpm-r2-workload/cpu_p01/src/lpm_r2_abi_common.cpp",
+        "hardware/h00-lpm-r2-workload/cpu_p01/src/lpm_r2_wp01_int_compute.cpp",
+        "hardware/h00-lpm-r2-workload/cpu_p01/src/lpm_r2_wp02_ast_canon.cpp",
+        "hardware/h00-lpm-r2-workload/cpu_p01/tests/test_wp01_wp02_unit.cpp",
+        "hardware/h00-lpm-r2-workload/cpu_p01/tests/verify_wp01_wp02_vs_python.py"
+      ],
+      "oob_files": [],
+      "blob_match_count": 55,
+      "disk_match_count": 55,
+      "manifest_checks": [
+        {
+          "manifest": "hardware/h00-lpm-r2-workload/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 27,
+          "total": 27,
+          "stderr": ""
+        },
+        {
+          "manifest": "hardware/h00-lpm-r2-workload/cpu_p01/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 16,
+          "total": 16,
+          "stderr": ""
+        },
+        {
+          "manifest": "hardware/h00-lpm-r2-workload/pre02/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 9,
+          "total": 9,
+          "stderr": ""
+        }
+      ],
+      "frozen_dirs_diff_vs_main": []
+    },
+    "A06": {
+      "branch": "agy/v3-a06-integration",
+      "actual_branch": "agy/v3-a06-integration",
+      "expected_sha": "4e6cda4af0e1e6074045d4b11a3e61d4a0e14da5",
+      "local_head": "4e6cda4af0e1e6074045d4b11a3e61d4a0e14da5",
+      "remote_head": "4e6cda4af0e1e6074045d4b11a3e61d4a0e14da5",
+      "head_and_remote_match": true,
+      "prev_v31_sha": "7994c5777958af55c405fd904ca4a206ad605a8f",
+      "descends_from_main": true,
+      "descends_from_prev_v31": true,
+      "commits_ahead_of_main": 4,
+      "commit_chain": [
+        {
+          "sha": "4e6cda4af0e1e6074045d4b11a3e61d4a0e14da5",
+          "parents": "7994c5777958af55c405fd904ca4a206ad605a8f",
+          "date": "2026-12-05 14:47:20 +0800",
+          "author": "A06 Integration Agent",
+          "subject": "A06: V3.2-IC01 six-window unified interface candidate, dependency lock, defect matrix, schedule, and central status update candidate"
+        },
+        {
+          "sha": "7994c5777958af55c405fd904ca4a206ad605a8f",
+          "parents": "5ee825a8e964ed4b438495e6d2d0f7d9594f63af",
+          "date": "2026-12-04 19:45:24 +0800",
+          "author": "A06 Integration Agent",
+          "subject": "Gen-21-R3-IC01-B (A06): publish Option C dual-track contract addendum and two-commit dependency lock"
+        },
+        {
+          "sha": "5ee825a8e964ed4b438495e6d2d0f7d9594f63af",
+          "parents": "ced982d99aa706cdbc30cd511463a32e2c222bfe",
+          "date": "2026-12-04 19:22:56 +0800",
+          "author": "A06 Integration Agent",
+          "subject": "Gen-21-R3-IC01 (A06): publish A02/A03 interface contract (BLOCKED on HC1/HC2) and dependency lock"
+        },
+        {
+          "sha": "ced982d99aa706cdbc30cd511463a32e2c222bfe",
+          "parents": "ce279d2560811275d3dceede29020d95a53fccff",
+          "date": "2026-12-04 17:09:47 +0800",
+          "author": "A06 Integration Agent",
+          "subject": "A06 Stage 1: publish WSL2 env admission, six-worktree audit, lock protocol, and coord state"
+        }
+      ],
+      "non_ic02_dirty_count": 0,
+      "non_ic02_dirty_sample": [],
+      "diff_since_main_count": 23,
+      "v32_delta_file_count": 8,
+      "v32_delta_files": [
+        "integration/v3-first/v32_ic01/CENTRAL_STATUS_UPDATE_CANDIDATE.md",
+        "integration/v3-first/v32_ic01/CROSS_WINDOW_DEFECT_MATRIX.csv",
+        "integration/v3-first/v32_ic01/RESOURCE_SCHEDULE.md",
+        "integration/v3-first/v32_ic01/SHA256SUMS",
+        "integration/v3-first/v32_ic01/STATE.md",
+        "integration/v3-first/v32_ic01/UNIFIED_INTERFACE_CANDIDATE.json",
+        "integration/v3-first/v32_ic01/V32_DEPENDENCY_LOCK.json",
+        "integration/v3-first/v32_ic01/V32_TASK_MATRIX.md"
+      ],
+      "oob_files": [],
+      "blob_match_count": 23,
+      "disk_match_count": 23,
+      "manifest_checks": [
+        {
+          "manifest": "integration/v3-first/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 15,
+          "total": 15,
+          "stderr": ""
+        },
+        {
+          "manifest": "integration/v3-first/v32_ic01/SHA256SUMS",
+          "exit_code": 0,
+          "ok": 7,
+          "total": 7,
+          "stderr": ""
+        }
+      ],
+      "frozen_dirs_diff_vs_main": []
+    }
+  },
+  "a03_frozen_4_check": {
+    "rounds/gen21-r3/validation/PRE_REGISTRATION.md": {
+      "expected_blob": "9a118d18c1beb60ded293e1ed62ea169bee83284",
+      "stage1_55dd9ad_blob": "9a118d18c1beb60ded293e1ed62ea169bee83284",
+      "current_c2e3aeaa_blob": "9a118d18c1beb60ded293e1ed62ea169bee83284",
+      "match": true,
+      "blind_content_unread": true
+    },
+    "rounds/gen21-r3/validation/src/audit_a02_metering.py": {
+      "expected_blob": "23d88a7105e8879b328e24b1eb27e5e7f800c8b5",
+      "stage1_55dd9ad_blob": "23d88a7105e8879b328e24b1eb27e5e7f800c8b5",
+      "current_c2e3aeaa_blob": "23d88a7105e8879b328e24b1eb27e5e7f800c8b5",
+      "match": true,
+      "blind_content_unread": true
+    },
+    "rounds/gen21-r3/validation/src/blind_suite_r3.py": {
+      "expected_blob": "e423787d23d37685110cfd5003c2a25e3cad6609",
+      "stage1_55dd9ad_blob": "e423787d23d37685110cfd5003c2a25e3cad6609",
+      "current_c2e3aeaa_blob": "e423787d23d37685110cfd5003c2a25e3cad6609",
+      "match": true,
+      "blind_content_unread": true
+    },
+    "rounds/gen21-r3/validation/src/analyze_r3_results.py": {
+      "expected_blob": "4cb23cb9370c681f8d8301a389fc927de4c12bc6",
+      "stage1_55dd9ad_blob": "4cb23cb9370c681f8d8301a389fc927de4c12bc6",
+      "current_c2e3aeaa_blob": "4cb23cb9370c681f8d8301a389fc927de4c12bc6",
+      "match": true,
+      "blind_content_unread": true
+    }
+  },
+  "frozen_sources_cross_window": {
+    "rounds/gen21-r2/src/omega_lpm_r2.py": {
+      "main_sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+      "main_git_blob": "bba8b6e365795264b4780903fa70dc46cb02e1a6",
+      "all_6_branches_and_disks_match_main": true,
+      "per_window": {
+        "A01": true,
+        "A02": true,
+        "A03": true,
+        "A04": true,
+        "A05": true,
+        "A06": true
+      }
+    },
+    "rounds/gen21-r2/src/resource_guard_r2.py": {
+      "main_sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304",
+      "main_git_blob": "c5f5458ce091b861b1261fd0e4364f4057a114e0",
+      "all_6_branches_and_disks_match_main": true,
+      "per_window": {
+        "A01": true,
+        "A02": true,
+        "A03": true,
+        "A04": true,
+        "A05": true,
+        "A06": true
+      }
+    },
+    "rounds/gen18/src/omega_uqm_gen18.py": {
+      "main_sha256": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+      "main_git_blob": "936073cf1aa7395f3039e5aa00ecf593fe5d5421",
+      "all_6_branches_and_disks_match_main": true,
+      "per_window": {
+        "A01": true,
+        "A02": true,
+        "A03": true,
+        "A04": true,
+        "A05": true,
+        "A06": true
+      }
+    },
+    "rounds/gen18/src/resource_guard_gen18.py": {
+      "main_sha256": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+      "main_git_blob": "9bfd15b9306e53215256e5001c65f0efb10f7e85",
+      "all_6_branches_and_disks_match_main": true,
+      "per_window": {
+        "A01": true,
+        "A02": true,
+        "A03": true,
+        "A04": true,
+        "A05": true,
+        "A06": true
+      }
+    }
+  },
+  "extra_coord_and_delivery_inventory": {
+    "coord_mirror_files_count": 42,
+    "coord_mirror_files": [
+      "_omega_v3_coord/A01_GEN22_P01_SYNC_RECEIPT.json",
+      "_omega_v3_coord/A01_STATUS.json",
+      "_omega_v3_coord/A03_IC01B_PREREG.json",
+      "_omega_v3_coord/A03_IC01B_R1_RESULT.json",
+      "_omega_v3_coord/A03_IC01B_RESULT.json",
+      "_omega_v3_coord/A03_IC01D_R1_RESULT.json",
+      "_omega_v3_coord/A03_IC01D_RESULT.json",
+      "_omega_v3_coord/A03_STATUS.json",
+      "_omega_v3_coord/A04_ORACLE02_CONTRACT.json",
+      "_omega_v3_coord/A06_IC01B_COMMIT.txt",
+      "_omega_v3_coord/A06_IC01_COMMIT.txt",
+      "_omega_v3_coord/A06_STAGE1_COMMIT.txt",
+      "_omega_v3_coord/DEPENDENCY_STATE.json",
+      "_omega_v3_coord/ENV_ADMISSION_AND_WORKTREE_AUDIT.md",
+      "_omega_v3_coord/IC01_B_CONTRACT_ADDENDUM.md",
+      "_omega_v3_coord/IC01_INTERFACE_CONTRACT.md",
+      "_omega_v3_coord/LOCK_PROTOCOL.md",
+      "_omega_v3_coord/REPRODUCE.md",
+      "_omega_v3_coord/SHA256SUMS",
+      "_omega_v3_coord/STATE.md",
+      "_omega_v3_coord/gen22_p01_sync/GIT_COMMIT_CHAIN_AND_FINGERPRINTS.json",
+      "_omega_v3_coord/gen22_p01_sync/SHA256SUMS",
+      "_omega_v3_coord/gen22_p01_sync/SYNC_RECEIPT.json",
+      "_omega_v3_coord/gen22_p01_sync/SYNC_REPORT.md",
+      "_omega_v3_coord/gen22_p01_sync/logs/post_sync_verification.log",
+      "_omega_v3_coord/gen22_p01_sync/logs/pre_sync_verification.log",
+      "_omega_v3_coord/gen22_p01_sync/logs/windows_gcm_sync.log",
+      "_omega_v3_coord/v31_pre_sync/GIT_BLOB_VERIFICATION.json",
+      "_omega_v3_coord/v31_pre_sync/REMOTE_HEADS.json",
+      "_omega_v3_coord/v31_pre_sync/SHA256SUMS",
+      "_omega_v3_coord/v31_pre_sync/SYNC_REPORT.md",
+      "_omega_v3_coord/v31_pre_sync/logs/git_push_windows_gcm.log",
+      "_omega_v3_coord/v31_pre_sync/logs/git_verification_wsl.log",
+      "_omega_v3_coord/v32_ic01/A06_V32_IC01_COMMIT.txt",
+      "_omega_v3_coord/v32_ic01/CENTRAL_STATUS_UPDATE_CANDIDATE.md",
+      "_omega_v3_coord/v32_ic01/CROSS_WINDOW_DEFECT_MATRIX.csv",
+      "_omega_v3_coord/v32_ic01/RESOURCE_SCHEDULE.md",
+      "_omega_v3_coord/v32_ic01/SHA256SUMS",
+      "_omega_v3_coord/v32_ic01/STATE.md",
+      "_omega_v3_coord/v32_ic01/UNIFIED_INTERFACE_CANDIDATE.json",
+      "_omega_v3_coord/v32_ic01/V32_DEPENDENCY_LOCK.json",
+      "_omega_v3_coord/v32_ic01/V32_TASK_MATRIX.md"
+    ],
+    "delivery_dir_files_count": 2,
+    "delivery_dir_files": [
+      "DELIVERY/PROJECT_OMEGA_GEN22_P01_SYNC_A01_7d87fdb_SYNC_PASS.zip",
+      "DELIVERY/PROJECT_OMEGA_GEN22_P01_SYNC_A01_7d87fdb_SYNC_PASS.zip.sha256"
+    ],
+    "root_historical_zips": [
+      "OMEGA_V3_A06_IC01B_DELIVERY_7994c57.zip",
+      "OMEGA_V3_A06_STAGE1_DELIVERY_ced982d.zip",
+      "PROJECT_OMEGA_A05_H00_LPM_R2_WORKLOAD_2026-12-04.zip",
+      "PROJECT_OMEGA_GEN21_R3_A01_MECHANISM_a062230.zip",
+      "PROJECT_OMEGA_GEN21_R3_A02_METERING_IC01C_3af4d90.zip",
+      "PROJECT_OMEGA_GEN21_R3_A02_METERING_eb5bf8b.zip",
+      "PROJECT_OMEGA_GEN21_R3_A03_VALIDATION_b42cc3c.zip",
+      "PROJECT_OMEGA_GEN21_R3_IC01B_R1_A03_e7c5d84.zip",
+      "PROJECT_OMEGA_GEN21_R3_IC01D_A03_3c967bc.zip",
+      "PROJECT_OMEGA_GEN22_P01_A01_7d87fdb.zip",
+      "PROJECT_OMEGA_GEN22_PRE01_A01_eb46fec.zip",
+      "PROJECT_OMEGA_H_H00_03_R3_V2_A04.zip",
+      "PROJECT_OMEGA_H_H00_CPU_P01_A05_e6fa285.zip",
+      "PROJECT_OMEGA_H_H00_LPM_R2_PRE02_A05_b718096.zip",
+      "PROJECT_OMEGA_H_H00_ORACLE01_A04_1e887d6.zip",
+      "PROJECT_OMEGA_H_H00_ORACLE02_A04_9a207cc.zip",
+      "PROJECT_OMEGA_IC01_D_R1_A03_c2e3aea.zip",
+      "PROJECT_OMEGA_RT_P01_A02_64ddfc6.zip",
+      "PROJECT_OMEGA_V31_PRE_GITHUB_SYNC.zip",
+      "PROJECT_OMEGA_V32_IC01_A06_4e6cda4.zip"
+    ]
+  },
+  "totals": {
+    "all_6_windows_head_and_remote_match": true,
+    "all_6_windows_zero_oob": true,
+    "all_frozen_sources_zero_drift": true,
+    "total_official_files_checked_across_6_branches": 282,
+    "total_remote_blob_matched": 282,
+    "total_sha256sums_entries_ok": 282,
+    "total_sha256sums_entries_all": 282,
+    "wp01_delivery_integrity_verdict": "PASS"
+  },
+  "gen21_r2_manifest_check": {
+    "exit_code": 0,
+    "ok": 27,
+    "total": 27
+  },
+  "split_decision_doc": {
+    "commit": "56b43e469bd6a90128788da15010128c9bc524a2",
+    "path": "management/PROJECT_SPLIT_DECISION_2026-12-05.md",
+    "exists": true,
+    "git_blob": "4b1dd746ca59350370cf702284c1e43ebb226544",
+    "bytes": 4339,
+    "sha256": "5dedf61d164ce013d82c4b1c80dabd17a95ae91d3b80e6a1836c8d19bfe363f1"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": "omega_v32_unified_interface_candidate_r2",
+  "status_overall": "CANDIDATE_CONVERGENCE_DRAFT_NOT_FROZEN",
+  "author_window": "A06",
+  "generated_utc": "2026-12-05T08:58:00Z",
+  "governance_notice": "Grounded strictly in verified V3.2 committed code & contracts across A01 (7d87fdb), A02 (64ddfc6), A03 (c2e3aea), A04 (9a207cc), and A05 (e6fa285). A06 DOES NOT modify A01-A05 source code and DOES NOT unilaterally freeze any interface; final freeze requires joint cross-project review & GPT/User approval.",
+  "maturity_taxonomy": {
+    "IMPLEMENTED": "Backed by executable code and passing deterministic verification in committed V3.2 branches.",
+    "INTERFACE_DEFINED_ONLY": "Declared in committed headers/contracts/JSON schemas, not yet backed by full executable implementation.",
+    "DEFERRED_STUB": "Explicitly stubbed in C ABI returning OMEGA_ERR_NOT_IMPLEMENTED_DEFERRED (-100) per WP03-WP06 scope boundary.",
+    "UNDECIDED_OR_BLOCKED": "Explicitly blocked (-101 OMEGA_ERR_BLOCKED_UNDECIDED_SEMANTICS) or awaiting upstream research/GPT/User adjudication."
+  },
+  "reconciled_surfaces": {
+    "1_workload_ir_v6": {
+      "maturity": "IMPLEMENTED",
+      "canonical_id": "omega_h_workload_ir_lpm_r2_v6",
+      "source_anchor": "A05@e6fa285:hardware/h00-lpm-r2-workload/data/omega_h_workload_ir_lpm_r2_v6.json (SHA256 e4047946dce4245aefdd928c516555451f9023fb0d5a068b5cf181d83bcf5619)",
+      "operators": ["OP_L1", "OP_L2", "OP_L3", "OP_L4", "OP_L5", "OP_L6", "OP_L7"],
+      "cross_repo_role": "Shared versioned workload contract owned jointly by PROJECT OMEGA (algorithm/oracle side) and PROJECT OMEGA-H Pro (hardware/compiler measurement side).",
+      "open_evolution_note": "IR v7 upgrade deferred until Omega architecture updates beyond locked R2 (A04 C24)."
+    },
+    "2_oracle_raw_e1_e2_semantics": {
+      "maturity": "IMPLEMENTED",
+      "source_anchor": "A04@9a207cc:hardware/h00-03-r3-v2/oracle02/{ENGINE_SEMANTIC_CONTRACT_V2.md,ORACLE_SEMANTIC_DIFF.csv,src/deterministic_oracle_adapter.py}",
+      "verification_evidence": "8/8 deterministic equivalence & negative-control tests PASS (2.99 s single-thread); SHA256 fail-closed exit code 2 on locked omega_lpm_r2.py.",
+      "three_modes": {
+        "RAW_ORACLE": "Unmodified rounds/gen21-r2/src/omega_lpm_r2.py; is_raw_oracle_unmodified=true; dynamic b_cap (L1219) and unordered Sleep Set[KNode] (L616/663).",
+        "E1_DETERMINISTIC_ORACLE": "Time cutoffs disabled, explicit fixed_depth3_bin_cap in {8,12,16}, canonical Sleep sort by (size, op_count, pretty); is_raw_oracle_unmodified=false + semantic_diff_flags; Tier 1 + Tier 2 exact 8-counter parity.",
+        "E2_REALTIME_BUDGET_MODE": "Active cooperative + external A02 OS watchdog (2/4/8/12/20 ms, 0.20/0.50 ms tol, 384 MiB RLIMIT_AS, headroom=0.0); evaluated on Tier 3 behavioral compliance envelope."
+      },
+      "critical_semantic_rules_confirmed": [
+        "SD05: bank/elem_bank improve_eps = 1e-9 (L1081,L1088) vs mod_banks[p] improve_eps = 0.0 (L1065)",
+        "SD06: 6-op vs 5-op mod asymmetry (eval_knode_single supports mod; _eval_binary_on_sigs & compile_macro_sig_fn return None for mod -> tracked as CWD-029 against A05 WP01)",
+        "SD07/08/09: __int128 overflow guard before |v|<=1e8 clamp, Euclidean non-negative mod (p>1), non-negative xor",
+        "SD10/11: exact .pretty() ASCII order ('$'<0..9<a..z) and insertion-ordered stable Timsort",
+        "SD13: executable counterfactual calibration code (strict lsz<bsz, 1-hop closure, 1.5+1.15*w / 1.5+0.55*f) overrides stale docstring L1626-1628"
+      ]
+    },
+    "3_abi_version_and_symbol_naming": {
+      "maturity": "INTERFACE_DEFINED_ONLY",
+      "defect_ref": "A05-COMPAT-01",
+      "current_committed_implementations": {
+        "A05_cpu_p01_implemented": {
+          "prefix": "omega_lpm_*",
+          "version": "1.1.0",
+          "handshake": "OmegaLpmStatus omega_lpm_abi_version(OmegaLpmAbiVersionInfo *out_info)",
+          "header": "A05@e6fa285:hardware/h00-lpm-r2-workload/cpu_p01/include/omega_lpm_r2_cpu_abi_v1.h (C11/C++17/C++20 warning-free)"
+        },
+        "A04_oracle02_proposed": {
+          "prefix": "omega_lpm_*",
+          "version": "0.2-candidate",
+          "handshake": "omega_lpm_abi_version(int32_t *major, int32_t *minor, uint64_t *feature_flags)"
+        },
+        "A06_ic01_proposed": {
+          "prefix": "omega_eng_*",
+          "version": "0.2",
+          "handshake": "omega_eng_abi_version(int32_t *major, int32_t *minor, uint64_t *feature_flags)"
+        }
+      },
+      "recommended_convergence_candidate": {
+        "canonical_prefix": "omega_lpm_* (for LPM-R2 engine modules; aligns both A04 V2 and A05 P01) with optional thin omega_eng_* compatibility alias only if generic cross-model engine wrapper is later ratified",
+        "canonical_handshake": "Adopt A05 struct-based `omega_lpm_abi_version(OmegaLpmAbiVersionInfo *out_info)` carrying major/minor/patch, struct_size guards, feature_flags, metering_contract_version, and workload_ir_ref",
+        "version_policy": "Stay 0.x (e.g., 0.2.0-candidate) until WP03-WP06 freeze OR explicitly document 1.1.0 as pre-freeze ABI candidate; requires joint A04/A05/GPT sign-off."
+      }
+    },
+    "4_feature_flags_and_bitmap": {
+      "maturity": "INTERFACE_DEFINED_ONLY",
+      "defect_ref": "A05-COMPAT-02",
+      "conflict": "A05 P01 assigns bits 0..11 to WP01-WP06 progressive milestones (0x3f active in P01); A06 IC01 assigned bits 0..6 to engine capabilities.",
+      "recommended_unified_64bit_layout": {
+        "bits_0_to_15_engine_capabilities": {
+          "bit_0": "CAP_INT128_EXACT_ARITH_AND_EUCLIDEAN_MOD (IMPLEMENTED in A05 P01)",
+          "bit_1": "CAP_FP64_R2_NO_FAST_MATH (IMPLEMENTED in A05 P01)",
+          "bit_2": "CAP_AST_ARENA_16B_EXACT_PRETTY_CANON (IMPLEMENTED in A05 P01)",
+          "bit_3": "CAP_MITM_5WAY_AND_GCD_MOD_BANKS (DEFERRED_STUB WP03)",
+          "bit_4": "CAP_BATCH_READONLY_MT (DEFERRED_STUB WP04/WP06)",
+          "bit_5": "CAP_WAKE_SLEEP_AND_COUNTERFACTUAL_CALIB (DEFERRED_STUB WP05)",
+          "bit_6": "CAP_OMGLPMCKP_V1_BINARY_AND_JSON_CKPT (DEFERRED_STUB WP05)",
+          "bit_7": "CAP_BIGINT_UNBOUNDED_AST (UNDECIDED_OR_BLOCKED A04 C23)",
+          "bit_8": "CAP_FAST_HASH_COMM_ORDER (UNDECIDED_OR_BLOCKED A04 SD10)"
+        },
+        "bits_16_to_31_metering_and_wp_readiness": {
+          "bit_16": "METER_V1_1_FIELDS_COMPLETE (IMPLEMENTED in A05 P01)",
+          "bit_17": "METER_V1_2_LIFECYCLE_EXTENSION (INTERFACE_DEFINED_ONLY in A02 RT-P01)",
+          "bit_18_to_23": "WP01..WP06 module completion flags (WP01=1, WP02=1, WP03..WP06=0)"
+        }
+      }
+    },
+    "5_data_types_struct_layout_and_validity_masks": {
+      "implemented_in_a05_p01": [
+        "OmegaLpmSig (len<=64, FNV-1a64 hash64, hash_valid, int64_t lanes[64])",
+        "OmegaLpmAstNode (static_assert sizeof == 16 bytes)",
+        "OmegaLpmAstArena (real allocated_bytes & peak_bytes, O(1) reset, zero heap leaks under ASan/UBSan)",
+        "OmegaLpmStatus (-1..-8 aligned with A04 + -9..-11 + -100 DEFERRED + -101 BLOCKED)",
+        "OmegaLpmMeterRecordV1_1 (18-bit validity_mask; HW_PMU bit 16 = 0, PHYSICAL_ENERGY bit 17 = 0)"
+      ],
+      "interface_defined_only_requiring_alignment": [
+        "OmegaLpmBankSlot: adopt A04 V2 zero-byte-growth proposal replacing _pad with uint32_t insert_seq + BankTable.order_slots[] + improve_eps parameter (WP03)",
+        "OmegaLpmMacroCode: add name[32], invocations, wins, marginal_val_wins, mean_exec_us before WP05 (A05-COMPAT-03)",
+        "Meter record C packing (A05-COMPAT-07): converge A05 explicit bools (18-bit mask) vs A02 OmegaMeterRecordV12 (uint8_t flags + 10-bit valid_fields_mask + lifecycle fields) vs A06 compact bitmask -> recommended canonical layout: fixed-width uint8_t flags + uint64_t valid_fields_mask + int64_t -1 sentinels + additive v1.2 lifecycle sub-struct"
+      ],
+      "deferred_stubs_in_a05_p01": [
+        "omega_lpm_bank_create_deferred / destroy_deferred (-100)",
+        "omega_lpm_engine_create_deferred / destroy_deferred / solve_episode_deferred (-100)",
+        "OMEGA_OP_MACRO inside omega_lpm_eval_ast_single (-100)"
+      ],
+      "undecided_or_blocked": [
+        "value_abs_bound == 0 BigInt AST (-101, A04 C23)",
+        "OMEGA_FEAT_FAST_HASH_COMM_ORDER (-101, A04 SD10)",
+        "R3 dynamic elem_cap / VOC rules (A04 C24)",
+        "CPython UCD Unicode regex parity (A04 C25 / CWD-024)",
+        "Multi-tenant online_feedback=1 concurrency (A04 C26 / -8 guard)"
+      ]
+    },
+    "6_int64_ns_budget_and_unbounded_sentinel": {
+      "maturity": "IMPLEMENTED",
+      "canonical_rules": {
+        "wire_unit": "Exact int64_t nanoseconds (lossless Python ms = ns / 1_000_000.0)",
+        "unbounded_sentinel": "OMEGA_LPM_BUDGET_UNBOUNDED = -1LL (maps 1:1 to Python None; 0 and <-1 rejected with OMEGA_ERR_INVALID_CONFIG)",
+        "frozen_thresholds_unchanged": {
+          "cpu_budgets_ns": [2000000, 4000000, 8000000, 12000000, 20000000],
+          "cpu_tolerance_ns": 200000,
+          "wall_tolerance_ns": 500000,
+          "rlimit_as_bytes": 402653184,
+          "max_output_bytes": 64,
+          "watchdog_headroom_ns": 0
+        }
+      }
+    },
+    "7_cpu_metering_lifecycle_and_conservation": {
+      "production_locked_v1_1": {
+        "maturity": "IMPLEMENTED",
+        "version": "omega_metering_r3_v1.1",
+        "commit": "3af4d9027465843081bcf205e14ac95c87e32b86 (preserved 0-byte drift in A02 64ddfc6)",
+        "conservation_invariants": [
+          "SUBPROCESS_ISOLATED: measured_cpu_ns == direct_child_cpu_ns + descendants_cpu_ns (exact 0 ns)",
+          "IN_PROCESS: direct_child_cpu_ns == 0 && parent_monitor_cpu_ns == 0",
+          "ALL: combined_cpu_ns == measured_cpu_ns + parent_monitor_cpu_ns",
+          "ALL: cpu_is_estimated == False (NEVER fabricated)",
+          "BATCH: amortized_cpu_ms_per_episode = (sum(combined_cpu_ns) + learn_calib_cpu_ns) / N_all; N_all==0 -> amortization_valid=False & None"
+        ],
+        "open_production_defects": [
+          "CWD-025: standalone aggregate_records() bypasses validate_record_conservation() on 4/4 malformed records (resource_meter_r3.py:2089-2126)",
+          "CWD-013: METERING_INTERFACE.md:222 doc drift vs resource_meter_r3.py:1302",
+          "CWD-014/015/016/017/018: 2 ms fork floor (45/50 FAIL), headroom=0.0 teardown tail (FINAL_RESOURCE_CONTROL FAIL), pin_same_cpu 4 ms slice starvation, M1-M10 7/10 FAIL"
+        ]
+      },
+      "prototype_rt_p01_v1_2_draft": {
+        "maturity": "IMPLEMENTED",
+        "governance_status": "ISOLATED_PROTOTYPE_NOT_PRODUCTION_AWAITING_A03_AUDIT",
+        "version": "omega_metering_r3_v1.2_draft",
+        "commit": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+        "additive_lifecycle_conservation": "episode_total_with_lifecycle_cpu_ns == combined_cpu_ns + attributed_spawn_cpu_ns + attributed_teardown_cpu_ns; batch amortizes runtime_init_cpu_ns + total_worker_spawn_cpu_ns + total_worker_teardown_cpu_ns + learn_calib_cpu_ns; backward-compatible record.to_v1_1_dict().",
+        "open_prototype_limits": "CWD-028 (cold N=1 7.87 ms/ep, post-kill tail 0.84-2.45 ms, high-recycle ~3.9 ms/respawn, covert C state isolation boundary)."
+      }
+    },
+    "8_utf8_output_and_external_audit_boundary": {
+      "maturity": "INTERFACE_DEFINED_ONLY",
+      "engine_side": "UTF-8-safe EOS (0x0A) + byte cap truncation when enforce_output_cap=true (verified in Python A04 T04/T07/T08:NC3; C++ WP06 deferred).",
+      "external_meter_side": "A02 runs enforce_output_cap=False for M8 overrun auditing, always recording raw_output_bytes_len, output_bytes_len, output_truncated, output_byte_overrun."
+    },
+    "9_unmeasured_pmu_physical_energy_and_invalid_fields": {
+      "maturity": "IMPLEMENTED",
+      "hard_anti_fabrication_rule": "Hardware LLC/branch PMU counters, DRAM bandwidth, and physical energy/power (energy_uj) are strictly UNMEASURED across all V3.2 commits. In Python/JSON they MUST be None/null; in C ABI their validity_mask bits (OMEGA_METER_VALID_HW_PMU=0, OMEGA_METER_VALID_PHYSICAL_ENERGY=0 / OMEGA_MV_ENERGY_UJ=0) MUST be 0 with -1 sentinel, NEVER silently zero-filled."
+    },
+    "10_lm_egbs_vs_omega_lpm_r2_isolation": {
+      "maturity": "IMPLEMENTED",
+      "verified_isolation": "A01 LM-EGBS lives exclusively in rounds/gen21-r3/mechanism/gen22_p01/ (7d87fdb); rounds/gen21-r2/ has 0-byte drift (27/27 OK); A04/A05 compiled R2 baseline does NOT import or depend on M3; LM-EGBS remains RESEARCH_CANDIDATE with FB1 (CWD-026) and quantum slack/log note (CWD-027) open."
+    },
+    "11_rt_p01_vs_production_v1_1_isolation": {
+      "maturity": "IMPLEMENTED",
+      "verified_isolation": "A02 RT-P01 lives exclusively in rounds/gen21-r3/metering/rt_p01/ (64ddfc6, version omega_metering_r3_v1.2_draft); locked v1.1 (3af4d90, 34/34 SHA256SUMS) has 0-byte drift; RT-P01 cannot replace v1.1 without independent A03 audit, GPT review, and User approval."
+    }
+  }
+}

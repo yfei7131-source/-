@@ -1,0 +1,13 @@
+[WP01] UTC=2026-12-05T08:52:33Z
+[WP01] VERDICT=PASS
+[WP01] 6_WINDOWS_MATCH=True ZERO_OOB=True FROZEN_ZERO_DRIFT=True
+[WP01] OFFICIAL_FILES=282/282 REMOTE_BLOB_MATCH
+[WP01] SHA256SUMS_MANIFESTS=282/282 OK
+[WP01] GEN21_R2_FROZEN=27/27 OK
+[WP01] COORD_FILES=42 DELIVERY_FILES=2
+  - A01 (agy/v3-a01-mechanism): HEAD=7d87fdb REMOTE=7d87fdb match=True commits=3 files=38/38 v32_delta=17 oob=0 dirty=0 manifests=[('rounds/gen21-r3/mechanism/SHA256SUMS', 12, 12), ('rounds/gen21-r3/mechanism/gen22_p01/SHA256SUMS', 16, 16), ('rounds/gen21-r3/mechanism/gen22_pre01/SHA256SUMS', 7, 7)]
+  - A02 (agy/v3-a02-metering): HEAD=64ddfc6 REMOTE=64ddfc6 match=True commits=3 files=51/51 v32_delta=16 oob=0 dirty=0 manifests=[('rounds/gen21-r3/metering/SHA256SUMS', 34, 34), ('rounds/gen21-r3/metering/rt_p01/SHA256SUMS', 15, 15)]
+  - A03 (agy/v3-a03-validation): HEAD=c2e3aea REMOTE=c2e3aea match=True commits=10 files=73/73 v32_delta=25 oob=0 dirty=0 manifests=[('rounds/gen21-r3/validation/SHA256SUMS', 72, 72), ('rounds/gen21-r3/validation/ic01_d/PREREG_SHA256SUMS', 8, 8), ('rounds/gen21-r3/validation/ic01_d/r1/PREREG_R1_SHA256SUMS', 5, 5)]
+  - A04 (agy/v3-a04-oracle): HEAD=9a207cc REMOTE=9a207cc match=True commits=5 files=42/42 v32_delta=10 oob=0 dirty=0 manifests=[('hardware/h00-03-r3-v2/SHA256SUMS', 25, 25), ('hardware/h00-03-r3-v2/oracle01/SHA256SUMS', 5, 5), ('hardware/h00-03-r3-v2/oracle02/SHA256SUMS', 9, 9)]
+  - A05 (agy/v3-a05-workload): HEAD=e6fa285 REMOTE=e6fa285 match=True commits=4 files=55/55 v32_delta=17 oob=0 dirty=0 manifests=[('hardware/h00-lpm-r2-workload/SHA256SUMS', 27, 27), ('hardware/h00-lpm-r2-workload/cpu_p01/SHA256SUMS', 16, 16), ('hardware/h00-lpm-r2-workload/pre02/SHA256SUMS', 9, 9)]
+  - A06 (agy/v3-a06-integration): HEAD=4e6cda4 REMOTE=4e6cda4 match=True commits=4 files=23/23 v32_delta=8 oob=0 dirty=0 manifests=[('integration/v3-first/SHA256SUMS', 15, 15), ('integration/v3-first/v32_ic01/SHA256SUMS', 7, 7)]

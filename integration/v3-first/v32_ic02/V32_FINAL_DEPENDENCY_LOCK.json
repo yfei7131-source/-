@@ -1,0 +1,197 @@
+{
+  "schema_version": "omega_v32_final_dependency_lock_v2_ic02",
+  "task_id": "V3.2-IC02",
+  "owner_window": "A06",
+  "branch": "agy/v3-a06-integration",
+  "write_directory": "integration/v3-first/v32_ic02/",
+  "generated_utc": "2026-12-05T08:58:00Z",
+  "repositories": {
+    "primary_omega_repo": {
+      "url": "https://github.com/yfei7131-source/-",
+      "main_locked_sha": "ce279d2560811275d3dceede29020d95a53fccff",
+      "historical_research_archive_sha": "d487f1d1a5e7c9c50b16d22563711aa1fb4defff",
+      "split_decision_branch": "management/omega-h-project-split",
+      "split_decision_commit_sha": "56b43e469bd6a90128788da15010128c9bc524a2",
+      "split_decision_doc": {
+        "path": "management/PROJECT_SPLIT_DECISION_2026-12-05.md",
+        "git_blob": "4b1dd746ca59350370cf702284c1e43ebb226544",
+        "sha256": "5dedf61d164ce013d82c4b1c80dabd17a95ae91d3b80e6a1836c8d19bfe363f1",
+        "bytes": 4339
+      }
+    },
+    "independent_omega_h_pro_repo": {
+      "url": "https://github.com/yfei7131-source/AI-",
+      "main_verified_sha": "1e325bfad87facb5623cbe9198aa8f465bf3b8c3",
+      "visibility_note": "Currently public per split decision; recommended private before cutover.",
+      "migration_executed_in_ic02": false
+    }
+  },
+  "six_window_final_locks": {
+    "A01": {
+      "role": "Gen-22-P01 M3 LM-EGBS Prototype & Falsification",
+      "branch": "agy/v3-a01-mechanism",
+      "owned_prefix": "rounds/gen21-r3/mechanism/",
+      "final_commit_sha": "7d87fdbf45b62a699da7ef2fefbba1e290d52f9f",
+      "parent_v31_sha": "eb46feccbac7dcef551060aa72bdd08a3b2da8d7",
+      "commits_ahead_of_main": 3,
+      "remote_head_exact_match": true,
+      "official_files_vs_main": 38,
+      "v32_delta_files": 17,
+      "remote_blob_parity": "38/38 MATCH",
+      "sha256sums_verified": "35/35 OK (12/12 + 7/7 + 16/16)",
+      "oob_files": 0,
+      "worktree_clean": true,
+      "status": "PROTOTYPE_READY_WITH_FB1_AND_QUANTUM_NOTE"
+    },
+    "A02": {
+      "role": "RT-P01 Persistent Cgroup-v2 Worker Runtime Prototype & v1.2 Draft",
+      "branch": "agy/v3-a02-metering",
+      "owned_prefix": "rounds/gen21-r3/metering/",
+      "final_commit_sha": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+      "parent_v31_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+      "commits_ahead_of_main": 3,
+      "remote_head_exact_match": true,
+      "official_files_vs_main": 51,
+      "v32_delta_files": 16,
+      "remote_blob_parity": "51/51 MATCH",
+      "sha256sums_verified": "49/49 OK (34/34 v1.1 untouched + 15/15 rt_p01)",
+      "oob_files": 0,
+      "worktree_clean": true,
+      "status": "RT_P01_PROTOTYPE_ISOLATED_V1_1_UNMODIFIED"
+    },
+    "A03": {
+      "role": "Gen-21-R3-IC01-D-R1 Targeted D05.3 Closure & Independent Validation",
+      "branch": "agy/v3-a03-validation",
+      "owned_prefix": "rounds/gen21-r3/validation/",
+      "final_commit_sha": "c2e3aeaa61abd353c0320789f9a4599e7e72d17c",
+      "prereg_r1_commit_sha": "64b98b790916ed7c66b44490b1eb7cf67cdb7d03",
+      "parent_v31_sha": "3c967bc13f3d00d35163eed3142502be16b03d48",
+      "stage1_frozen_4_anchor_sha": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+      "commits_ahead_of_main": 10,
+      "remote_head_exact_match": true,
+      "official_files_vs_main": 73,
+      "v32_delta_files": 25,
+      "remote_blob_parity": "73/73 MATCH",
+      "sha256sums_verified": "85/85 OK (72/72 root + 8/8 PREREG_IC01_D + 5/5 PREREG_R1)",
+      "prereg_r1_zero_diff_in_result_commit": true,
+      "stage1_frozen_4_blobs_zero_drift": true,
+      "blind_files_unread_hash_only": true,
+      "oob_files": 0,
+      "worktree_clean": true,
+      "status": "D05_3_PARTIAL_LEDGER_PASS_DIRECT_AGG_DEFECT_OPEN"
+    },
+    "A04": {
+      "role": "H00-ORACLE-02 Semantic Contract V2 & Deterministic Oracle Adapter",
+      "branch": "agy/v3-a04-oracle",
+      "owned_prefix": "hardware/h00-03-r3-v2/",
+      "final_commit_sha": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+      "parent_v31_sha": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+      "commits_ahead_of_main": 5,
+      "remote_head_exact_match": true,
+      "official_files_vs_main": 42,
+      "v32_delta_files": 10,
+      "remote_blob_parity": "42/42 MATCH",
+      "sha256sums_verified": "39/39 OK (25/25 + 5/5 oracle01 + 9/9 oracle02)",
+      "oob_files": 0,
+      "worktree_clean": true,
+      "status": "ORACLE02_DELIVERED_PENDING_ABI_CONVERGENCE"
+    },
+    "A05": {
+      "role": "H00-CPU-P01 ABI v1 & WP01/WP02 Deterministic C++17/20 Modules",
+      "branch": "agy/v3-a05-workload",
+      "owned_prefix": "hardware/h00-lpm-r2-workload/",
+      "final_commit_sha": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+      "parent_v31_sha": "b7180967b8f5fb022560109bff050d69041d5249",
+      "commits_ahead_of_main": 4,
+      "remote_head_exact_match": true,
+      "official_files_vs_main": 55,
+      "v32_delta_files": 17,
+      "remote_blob_parity": "55/55 MATCH",
+      "sha256sums_verified": "52/52 OK (27/27 + 9/9 pre02 + 16/16 cpu_p01)",
+      "oob_files": 0,
+      "worktree_clean": true,
+      "status": "WP01_WP02_VERIFIED_WP03_WP06_DEFERRED"
+    },
+    "A06": {
+      "role": "V3.2-IC01 & V3.2-IC02 Central Engineering Integration & Split Readiness",
+      "branch": "agy/v3-a06-integration",
+      "owned_prefix": "integration/v3-first/",
+      "starting_commit_sha": "4e6cda4af0e1e6074045d4b11a3e61d4a0e14da5",
+      "parent_v31_sha": "7994c5777958af55c405fd904ca4a206ad605a8f",
+      "commits_ahead_of_main_before_ic02": 4,
+      "remote_head_exact_match_before_ic02": true,
+      "official_files_vs_main_before_ic02": 23,
+      "sha256sums_verified_before_ic02": "22/22 OK (15/15 + 7/7 v32_ic01)",
+      "oob_files": 0,
+      "status": "V32_IC02_DELIVERED_STOPPED"
+    }
+  },
+  "historical_frozen_sources_zero_drift": {
+    "rounds/gen21-r2/SHA256SUMS": "27/27 OK",
+    "rounds/gen21-r2/src/omega_lpm_r2.py": {
+      "main_sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+      "main_git_blob": "bba8b6e365795264b4780903fa70dc46cb02e1a6",
+      "all_6_branches_zero_drift": true
+    },
+    "rounds/gen21-r2/src/resource_guard_r2.py": {
+      "main_sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304",
+      "main_git_blob": "c5f5458ce091b861b1261fd0e4364f4057a114e0",
+      "all_6_branches_zero_drift": true
+    },
+    "rounds/gen18/src/omega_uqm_gen18.py": {
+      "main_sha256": "78567c152ca47fce2e18bd35c2f2d43ab5fc3dc1fba1e26ca4b71cd0ed18f639",
+      "main_git_blob": "936073cf1aa7395f3039e5aa00ecf593fe5d5421",
+      "all_6_branches_zero_drift": true
+    },
+    "rounds/gen18/src/resource_guard_gen18.py": {
+      "main_sha256": "6e8a4d526b62ed364092d4a71ba6778ed78da22c420a298d073bc9d31a99b8db",
+      "main_git_blob": "9bfd15b9306e53215256e5001c65f0efb10f7e85",
+      "all_6_branches_zero_drift": true
+    }
+  },
+  "wp01_totals": {
+    "official_files_checked": 282,
+    "remote_git_blob_matched": 282,
+    "sha256sums_entries_ok": 282,
+    "sha256sums_entries_total": 282,
+    "extra_coord_files_inventoried": 42,
+    "local_delivery_files_inventoried": 2,
+    "delivery_integrity_verdict": "PASS"
+  },
+  "four_separated_verdicts": {
+    "delivery_integrity": "PASS",
+    "cross_window_interface_audit": "PARTIAL",
+    "scientific_gates": "UNCHANGED_FAIL_HOLD",
+    "project_split_migration_readiness": "READY_FOR_GPT_REVIEW_CUTOVER_DEFERRED"
+  },
+  "preserved_technical_gates_strictly_unchanged": {
+    "omega_ai": {
+      "G1": "PARTIAL",
+      "G2": "PARTIAL",
+      "G3": "PARTIAL",
+      "G4": "FAIL",
+      "omega_lpm_r2_status": "NOT_FROZEN",
+      "lm_egbs_status": "RESEARCH_CANDIDATE",
+      "cpu_budgets_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+      "cpu_tolerance_ms": 0.20,
+      "neg_transfer_threshold_pp": 2.5
+    },
+    "omega_h_pro": {
+      "G1": "PARTIAL",
+      "G2": "PARTIAL",
+      "G3": "PASS_SCOPED",
+      "G4": "PARTIAL",
+      "G5": "HOLD",
+      "H01": "HOLD",
+      "physical_energy_and_pmu": "UNMEASURED",
+      "product_direction": "OMEGA_H_PRO_ENTERPRISE_RACKMOUNT_MODULAR_SERVER_SPECS_NOT_FROZEN"
+    },
+    "omega_agent": "INDEPENDENT_PROJECT_NOT_MIGRATED",
+    "omega_q": "PAUSED_HISTORICAL_EVIDENCE_PRESERVED",
+    "historical_maturity_reference_unchanged_by_split": {
+      "omega_pct": 25,
+      "omega_h_pct": 5,
+      "legacy_combined_pct": 15
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[WP02] UTC=2026-12-05T08:54:37Z
+[WP02] A01 T08 lam=0.20: theory=1.250000 emp=1.258000 excess=+0.008000 (+0.64%)
+[WP02] A01 T08 lam=0.35: theory=1.538462 emp=1.552500 excess=+0.014038 (+0.91%)
+[WP02] A02 RT-P01 raw records=96 conserved=96/96
+[WP02] A03 D05.3 prereg_zero_diff=True raw=12 inproc_amort=11.947347 subproc_amort_comb=14.872052
+[WP02] A04 oracle02 tests=None/None A05 coverage_rows=19

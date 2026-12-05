@@ -1,0 +1,1813 @@
+{
+  "audited_utc": "2026-12-05T08:54:37Z",
+  "a01_lm_egbs_audit": {
+    "commit": "7d87fdbf45b62a699da7ef2fefbba1e290d52f9f",
+    "t08_log_full": [
+      "[OK] T01_egraph_equivalence: PASS (enodes=14, eclasses=9, extracted=add(mul(3, v0), v1))",
+      "[OK] T02_sleep_wake_affine_gate: PASS (wake_solved=10/10, unary=['mul($0, $0)'], ro=[(3, 1, 0)], rejected_affine=['mul($0, 3)'])",
+      "[OK] T03_track0_completeness: PASS (k2_add2_v1:307ops, k2_add3_v1:313ops, k3_add3_v2:926ops, k4_add3_v3:1732ops)",
+      "[OK] T04_variable_permutation_invariance: PASS (36 cross-permutation exact invariants verified across 4 arms for k=2,3,5)",
+      "[OK] T05_colliding_var_unidentifiability: PASS (colliding-column query divergence cleanly abstains symmetrically)",
+      "[OK] T06_monotone_search_order: PASS (strictly increasing quantized cost levels: [20, 25, 68, 73, 78, 116, 121])",
+      "[OK] T07_abstention_and_external_stop: PASS (few/arity/noise/low-MDL=ABSTAIN_LOW_MDL_GAIN/external-stop@14ticks)",
+      "[OK] T08_dual_track_100_corrupted_macros: PASS (M3_Full_lam020:work_ratio=1.2580<=1.2500(bank0=208==208); M3_Full_lam035:work_ratio=1.5525<=1.5385(bank0=208==208))",
+      "[OK] T09_ro_macro_mitm_zero_bank_writes: PASS (k5: A1=ABSTAIN@1800, M3_RO_Only=56ops, M3_lam035=63ops; mod17=34ops; ro_in_bank=0)",
+      "[OK] T10_honest_failure_boundaries: PASS (FB1 cliff verified at W=27738; FB2=ABSTAIN_OP_BUDGET_EXHAUSTED; FB3=ABSTAIN_OP_BUDGET_EXHAUSTED)",
+      "",
+      "=== ALL 10/10 DETERMINISTIC LM-EGBS INVARIANT & NEGATIVE TESTS PASSED ==="
+    ],
+    "t08_source_hits": [
+      {
+        "line": 13,
+        "text": "T08: Dual-track physical isolation & work-weighted Theorem M3-1 bound under 100 adversarial corrupted macros"
+      },
+      {
+        "line": 45,
+        "text": "build_corrupted_knowledge_state,"
+      },
+      {
+        "line": 244,
+        "text": "def test_08_dual_track_isolation_and_100_corrupted_macros(ks: KnowledgeState) -> str:"
+      },
+      {
+        "line": 245,
+        "text": "ks_bad = build_corrupted_knowledge_state(ks, n_corrupted_unary=50, n_corrupted_ro_binary=50)"
+      },
+      {
+        "line": 260,
+        "text": "assert r_bad.status == \"SOLVED\" and r_bad.prediction == exp, f\"{arm} failed under 100 corrupted macros: {r_bad}\""
+      },
+      {
+        "line": 266,
+        "text": "work_ratio = r_bad.total_work_units / w0_star"
+      },
+      {
+        "line": 268,
+        "text": "assert work_ratio <= theo_ratio + 0.05, ("
+      },
+      {
+        "line": 269,
+        "text": "f\"{arm} violated work-weighted Theorem M3-1 under 100 corrupted macros: \""
+      },
+      {
+        "line": 270,
+        "text": "f\"ratio={work_ratio:.4f} > bound={theo_ratio:.4f}\""
+      },
+      {
+        "line": 272,
+        "text": "details.append(f\"{arm}:work_ratio={work_ratio:.4f}<={theo_ratio:.4f}(bank0={r_bad.bank0_size}=={r_base.bank0_size})\")"
+      },
+      {
+        "line": 310,
+        "text": "# FB1: Borderline work-budget cliff — pure Track 0 solves at W_0*, static lambda=0.35 times out at 1.25*W_0*!"
+      },
+      {
+        "line": 315,
+        "text": "w_border = int(r_base.total_work_units * 1.25)  # Track 0 needs 1.00*W0, lam=0.35 needs ~1.54*W0!"
+      },
+      {
+        "line": 345,
+        "text": "results.append((\"T08_dual_track_100_corrupted_macros\", test_08_dual_track_isolation_and_100_corrupted_macros(ks)))"
+      }
+    ],
+    "scheduler_source_hits": [
+      {
+        "line": 141,
+        "text": "def work_units(self) -> int:"
+      },
+      {
+        "line": 174,
+        "text": "ro_probe_chunk: int = 4,"
+      },
+      {
+        "line": 193,
+        "text": "self.ro_probe_chunk = max(1, ro_probe_chunk)"
+      },
+      {
+        "line": 221,
+        "text": "def solved_ok(self) -> bool:"
+      },
+      {
+        "line": 347,
+        "text": "\"\"\"Read-Only Partial-Inverse Macro-MITM yielding every `ro_probe_chunk` macros."
+      },
+      {
+        "line": 430,
+        "text": "if checked_in_chunk >= self.ro_probe_chunk:"
+      },
+      {
+        "line": 652,
+        "text": "total_work_units: int"
+      },
+      {
+        "line": 653,
+        "text": "track0_work_units: int"
+      },
+      {
+        "line": 654,
+        "text": "trackL_work_units: int"
+      },
+      {
+        "line": 752,
+        "text": "total_work_units=c0.work_units + cL.work_units,"
+      },
+      {
+        "line": 753,
+        "text": "track0_work_units=c0.work_units,"
+      },
+      {
+        "line": 754,
+        "text": "trackL_work_units=cL.work_units,"
+      },
+      {
+        "line": 796,
+        "text": "def solve("
+      },
+      {
+        "line": 811,
+        "text": "mod_probes=0, sched_ticks=0, total_work_units=0, track0_work_units=0,"
+      },
+      {
+        "line": 812,
+        "text": "trackL_work_units=0, bank0_size=0, bankL_size=0,"
+      },
+      {
+        "line": 822,
+        "text": "mod_probes=0, sched_ticks=0, total_work_units=0, track0_work_units=0,"
+      },
+      {
+        "line": 823,
+        "text": "trackL_work_units=0, bank0_size=0, bankL_size=0,"
+      },
+      {
+        "line": 834,
+        "text": "mod_probes=0, sched_ticks=0, total_work_units=0, track0_work_units=0,"
+      },
+      {
+        "line": 835,
+        "text": "trackL_work_units=0, bank0_size=0, bankL_size=0,"
+      },
+      {
+        "line": 883,
+        "text": "total_work = track0.counters.work_units + (trackL.counters.work_units if trackL is not None else 0)"
+      },
+      {
+        "line": 903,
+        "text": "w0 = track0.counters.work_units"
+      },
+      {
+        "line": 904,
+        "text": "wL = trackL.counters.work_units"
+      },
+      {
+        "line": 905,
+        "text": "if wL * (1.0 - self.lam) < w0 * self.lam:"
+      }
+    ],
+    "workload_bound_recomputation": {
+      "lam_020": {
+        "theory_1_over_1_minus_lam": 1.25,
+        "empirical_reported": 1.258,
+        "abs_excess": 0.008,
+        "rel_excess_pct": 0.64
+      },
+      "lam_035": {
+        "theory_1_over_1_minus_lam": 1.538462,
+        "empirical_reported": 1.5525,
+        "abs_excess": 0.014038,
+        "rel_excess_pct": 0.9125
+      }
+    },
+    "dev_summary_keys": [
+      "schema",
+      "dev_revision",
+      "metering_disclaimer",
+      "wake_library",
+      "wake_solved_asts",
+      "s3_negative_transfer_and_corrupt100_op_budget_check",
+      "s3_matched_work_budget_and_corrupt100_check",
+      "overall_dev_79eps_at_op_budget_1800",
+      "amortization_work_units_at_1800"
+    ],
+    "fb1_curve_sample_count": 78,
+    "fb1_curve_samples": [
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "300",
+        "arm": "A0_NoLib_R2",
+        "correct": "11",
+        "solved_total": "11",
+        "wrong_predictions": "0",
+        "abstain": "4",
+        "exact_acc_pct": "73.33",
+        "trackL_wins": "0",
+        "mean_evals": "70.2",
+        "mean_work_units": "2648.3",
+        "mean_prim_arith_ops": "1940.0",
+        "mean_hash_lookups": "283.7",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "70.2",
+        "mean_bank0_size": "26.8",
+        "mean_bankL_size": "46.9"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "300",
+        "arm": "D_Omega_LPM_R2",
+        "correct": "13",
+        "solved_total": "13",
+        "wrong_predictions": "0",
+        "abstain": "2",
+        "exact_acc_pct": "86.67",
+        "trackL_wins": "0",
+        "mean_evals": "91.2",
+        "mean_work_units": "4478.3",
+        "mean_prim_arith_ops": "3385.6",
+        "mean_hash_lookups": "447.3",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "91.2",
+        "mean_bank0_size": "26.8",
+        "mean_bankL_size": "66.1"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "300",
+        "arm": "A1_Bee_Pi0",
+        "correct": "11",
+        "solved_total": "11",
+        "wrong_predictions": "0",
+        "abstain": "4",
+        "exact_acc_pct": "73.33",
+        "trackL_wins": "0",
+        "mean_evals": "120.5",
+        "mean_work_units": "6681.3",
+        "mean_prim_arith_ops": "4656.8",
+        "mean_hash_lookups": "693.5",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "126.1",
+        "mean_sched_ticks": "120.5",
+        "mean_bank0_size": "86.4",
+        "mean_bankL_size": "0.0"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "300",
+        "arm": "M3_RO_Only",
+        "correct": "11",
+        "solved_total": "11",
+        "wrong_predictions": "0",
+        "abstain": "4",
+        "exact_acc_pct": "73.33",
+        "trackL_wins": "0",
+        "mean_evals": "119.9",
+        "mean_work_units": "10321.2",
+        "mean_prim_arith_ops": "7973.2",
+        "mean_hash_lookups": "889.4",
+        "mean_ro_macro_probes": "357.2",
+        "mean_mod_probes": "311.6",
+        "mean_sched_ticks": "119.9",
+        "mean_bank0_size": "85.9",
+        "mean_bankL_size": "0.0"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "300",
+        "arm": "M3_Full_lam020",
+        "correct": "11",
+        "solved_total": "11",
+        "wrong_predictions": "0",
+        "abstain": "4",
+        "exact_acc_pct": "73.33",
+        "trackL_wins": "1",
+        "mean_evals": "126.3",
+        "mean_work_units": "7573.7",
+        "mean_prim_arith_ops": "5399.6",
+        "mean_hash_lookups": "761.7",
+        "mean_ro_macro_probes": "54.5",
+        "mean_mod_probes": "153.5",
+        "mean_sched_ticks": "126.3",
+        "mean_bank0_size": "78.9",
+        "mean_bankL_size": "13.0"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "300",
+        "arm": "M3_Full_lam035",
+        "correct": "10",
+        "solved_total": "10",
+        "wrong_predictions": "0",
+        "abstain": "5",
+        "exact_acc_pct": "66.67",
+        "trackL_wins": "2",
+        "mean_evals": "131.9",
+        "mean_work_units": "8544.9",
+        "mean_prim_arith_ops": "6190.4",
+        "mean_hash_lookups": "837.5",
+        "mean_ro_macro_probes": "105.3",
+        "mean_mod_probes": "183.3",
+        "mean_sched_ticks": "131.9",
+        "mean_bank0_size": "73.1",
+        "mean_bankL_size": "25.1"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "3000",
+        "arm": "A0_NoLib_R2",
+        "correct": "12",
+        "solved_total": "12",
+        "wrong_predictions": "0",
+        "abstain": "3",
+        "exact_acc_pct": "80.0",
+        "trackL_wins": "0",
+        "mean_evals": "73.9",
+        "mean_work_units": "2787.7",
+        "mean_prim_arith_ops": "2042.4",
+        "mean_hash_lookups": "298.1",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "73.9",
+        "mean_bank0_size": "26.8",
+        "mean_bankL_size": "49.7"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "3000",
+        "arm": "D_Omega_LPM_R2",
+        "correct": "13",
+        "solved_total": "13",
+        "wrong_predictions": "0",
+        "abstain": "2",
+        "exact_acc_pct": "86.67",
+        "trackL_wins": "0",
+        "mean_evals": "105.3",
+        "mean_work_units": "5613.6",
+        "mean_prim_arith_ops": "4270.0",
+        "mean_hash_lookups": "553.0",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "105.3",
+        "mean_bank0_size": "26.8",
+        "mean_bankL_size": "79.2"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "3000",
+        "arm": "A1_Bee_Pi0",
+        "correct": "12",
+        "solved_total": "12",
+        "wrong_predictions": "0",
+        "abstain": "3",
+        "exact_acc_pct": "80.0",
+        "trackL_wins": "0",
+        "mean_evals": "670.6",
+        "mean_work_units": "33608.3",
+        "mean_prim_arith_ops": "23092.8",
+        "mean_hash_lookups": "3427.9",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "834.1",
+        "mean_sched_ticks": "670.6",
+        "mean_bank0_size": "387.7",
+        "mean_bankL_size": "0.0"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "3000",
+        "arm": "M3_RO_Only",
+        "correct": "12",
+        "solved_total": "12",
+        "wrong_predictions": "0",
+        "abstain": "3",
+        "exact_acc_pct": "80.0",
+        "trackL_wins": "0",
+        "mean_evals": "670.0",
+        "mean_work_units": "59783.9",
+        "mean_prim_arith_ops": "46022.8",
+        "mean_hash_lookups": "5117.3",
+        "mean_ro_macro_probes": "2132.7",
+        "mean_mod_probes": "2370.8",
+        "mean_sched_ticks": "670.0",
+        "mean_bank0_size": "387.1",
+        "mean_bankL_size": "0.0"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "3000",
+        "arm": "M3_Full_lam020",
+        "correct": "12",
+        "solved_total": "12",
+        "wrong_predictions": "0",
+        "abstain": "3",
+        "exact_acc_pct": "80.0",
+        "trackL_wins": "1",
+        "mean_evals": "680.9",
+        "mean_work_units": "38481.1",
+        "mean_prim_arith_ops": "27116.0",
+        "mean_hash_lookups": "3802.5",
+        "mean_ro_macro_probes": "289.2",
+        "mean_mod_probes": "1060.9",
+        "mean_sched_ticks": "680.9",
+        "mean_bank0_size": "357.7",
+        "mean_bankL_size": "41.9"
+      },
+      {
+        "split": "val_seed_9001",
+        "n_episodes": "15",
+        "op_budget_evals": "3000",
+        "arm": "M3_Full_lam035",
+        "correct": "12",
+        "solved_total": "12",
+        "wrong_predictions": "0",
+        "abstain": "3",
+        "exact_acc_pct": "80.0",
+        "trackL_wins": "3",
+        "mean_evals": "683.3",
+        "mean_work_units": "42184.3",
+        "mean_prim_arith_ops": "30242.8",
+        "mean_hash_lookups": "4071.1",
+        "mean_ro_macro_probes": "540.3",
+        "mean_mod_probes": "1247.7",
+        "mean_sched_ticks": "683.3",
+        "mean_bank0_size": "313.7",
+        "mean_bankL_size": "90.9"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "300",
+        "arm": "A0_NoLib_R2",
+        "correct": "0",
+        "solved_total": "0",
+        "wrong_predictions": "0",
+        "abstain": "12",
+        "exact_acc_pct": "0.0",
+        "trackL_wins": "0",
+        "mean_evals": "300.0",
+        "mean_work_units": "10623.8",
+        "mean_prim_arith_ops": "7799.0",
+        "mean_hash_lookups": "1092.9",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "300.0",
+        "mean_bank0_size": "141.6",
+        "mean_bankL_size": "213.0"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "300",
+        "arm": "D_Omega_LPM_R2",
+        "correct": "4",
+        "solved_total": "4",
+        "wrong_predictions": "0",
+        "abstain": "8",
+        "exact_acc_pct": "33.33",
+        "trackL_wins": "0",
+        "mean_evals": "291.0",
+        "mean_work_units": "11953.5",
+        "mean_prim_arith_ops": "9006.0",
+        "mean_hash_lookups": "1158.5",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "291.0",
+        "mean_bank0_size": "141.6",
+        "mean_bankL_size": "210.2"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "300",
+        "arm": "A1_Bee_Pi0",
+        "correct": "0",
+        "solved_total": "0",
+        "wrong_predictions": "0",
+        "abstain": "12",
+        "exact_acc_pct": "0.0",
+        "trackL_wins": "0",
+        "mean_evals": "300.0",
+        "mean_work_units": "11856.5",
+        "mean_prim_arith_ops": "8712.0",
+        "mean_hash_lookups": "1200.5",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "300.0",
+        "mean_bank0_size": "247.8",
+        "mean_bankL_size": "0.0"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "300",
+        "arm": "M3_RO_Only",
+        "correct": "8",
+        "solved_total": "8",
+        "wrong_predictions": "0",
+        "abstain": "4",
+        "exact_acc_pct": "66.67",
+        "trackL_wins": "0",
+        "mean_evals": "133.2",
+        "mean_work_units": "7798.5",
+        "mean_prim_arith_ops": "6101.5",
+        "mean_hash_lookups": "674.8",
+        "mean_ro_macro_probes": "231.7",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "133.2",
+        "mean_bank0_size": "115.8",
+        "mean_bankL_size": "0.0"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "300",
+        "arm": "M3_Full_lam020",
+        "correct": "5",
+        "solved_total": "5",
+        "wrong_predictions": "0",
+        "abstain": "7",
+        "exact_acc_pct": "41.67",
+        "trackL_wins": "5",
+        "mean_evals": "257.1",
+        "mean_work_units": "11252.2",
+        "mean_prim_arith_ops": "8362.5",
+        "mean_hash_lookups": "1110.5",
+        "mean_ro_macro_probes": "68.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "257.1",
+        "mean_bank0_size": "188.9",
+        "mean_bankL_size": "34.0"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "300",
+        "arm": "M3_Full_lam035",
+        "correct": "8",
+        "solved_total": "8",
+        "wrong_predictions": "0",
+        "abstain": "4",
+        "exact_acc_pct": "66.67",
+        "trackL_wins": "8",
+        "mean_evals": "181.9",
+        "mean_work_units": "8730.0",
+        "mean_prim_arith_ops": "6539.5",
+        "mean_hash_lookups": "846.5",
+        "mean_ro_macro_probes": "91.7",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "181.9",
+        "mean_bank0_size": "120.0",
+        "mean_bankL_size": "45.8"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "1200",
+        "arm": "A1_Bee_Pi0",
+        "correct": "3",
+        "solved_total": "3",
+        "wrong_predictions": "0",
+        "abstain": "9",
+        "exact_acc_pct": "25.0",
+        "trackL_wins": "0",
+        "mean_evals": "1143.8",
+        "mean_work_units": "40849.3",
+        "mean_prim_arith_ops": "30085.5",
+        "mean_hash_lookups": "4147.2",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "1143.8",
+        "mean_bank0_size": "823.2",
+        "mean_bankL_size": "0.0"
+      },
+      {
+        "split": "S1_HighArity_4_5_Comp",
+        "n_episodes": "12",
+        "op_budget_evals": "3000",
+        "arm": "A0_NoLib_R2",
+        "correct": "4",
+        "solved_total": "4",
+        "wrong_predictions": "0",
+        "abstain": "8",
+        "exact_acc_pct": "33.33",
+        "trackL_wins": "0",
+        "mean_evals": "2318.0",
+        "mean_work_units": "83518.8",
+        "mean_prim_arith_ops": "61509.0",
+        "mean_hash_lookups": "8470.0",
+        "mean_ro_macro_probes": "0.0",
+        "mean_mod_probes": "0.0",
+        "mean_sched_ticks": "2318.0",
+        "mean_bank0_size": "141.6",
+        "mean_bankL_size": "1689.9"
+      }
+    ]
+  },
+  "a02_rt_p01_and_v1_1_audit": {
+    "commit": "64ddfc6ac5c76053573ad8b34ebca071222f3c40",
+    "v1_1_cwd013_doc_hits": [
+      {
+        "line": 222,
+        "text": "- `live_control_basis: str` (`\"COMBINED_CPU_NS\"` | `\"IN_PROCESS_SELF_CPU_NS\"` | `\"CHILD_TREE_CPU_NS\"`)"
+      }
+    ],
+    "v1_1_cwd013_and_agg_code_hits": [
+      {
+        "line": 1302,
+        "text": "live_control_basis=\"IN_PROCESS_EXTERNAL_CLOCK\","
+      },
+      {
+        "line": 2089,
+        "text": "def aggregate_records(records: Sequence[MeteredEpisodeRecord], *, learn_calib_cpu_ms: float = 0.0) -> Dict[str, Any]:"
+      }
+    ],
+    "rt_p01_raw_episode_count": 96,
+    "rt_p01_raw_conserved_exact": "96/96",
+    "rt_p01_summary_top_keys": [
+      "task_id",
+      "interface_version",
+      "runtime_architecture",
+      "start_utc",
+      "end_utc",
+      "wall_seconds",
+      "host",
+      "total_logged_episodes",
+      "zero_host_orphan_children",
+      "part_a_cold_warm_amortization",
+      "part_b_pareto_production",
+      "part_c_adversarial_and_recycle",
+      "part_d_mixed_amortization"
+    ],
+    "rt_p01_summary_snapshot": {
+      "task_id": "RT-P01",
+      "interface_version": "omega_metering_r3_v1.2_draft",
+      "runtime_architecture": "PERSISTENT_CGROUP_WORKER_RT_P01",
+      "start_utc": "2026-12-05T06:58:18Z",
+      "end_utc": "2026-12-05T06:58:18Z",
+      "wall_seconds": 0.474,
+      "host": {
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+        "kernel": "6.18.58.1-microsoft-standard-WSL2",
+        "python": "3.11.2",
+        "numpy_loaded_by_runtime": false,
+        "env_threads": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "total_logged_episodes": 96,
+      "zero_host_orphan_children": true,
+      "part_a_cold_warm_amortization": {
+        "total_episodes": 50,
+        "cold_episode_0": {
+          "direct_measured_cpu_ms": 1.204,
+          "direct_parent_monitor_ms": 0.2977,
+          "direct_combined_cpu_ms": 1.5017,
+          "attributed_spawn_cpu_ms": 3.5878,
+          "attributed_spawn_wall_ms": 3.7545,
+          "episode_total_with_lifecycle_cpu_ms": 5.0895,
+          "direct_comb_tol_overrun": false
+        },
+        "warm_episodes_1_to_49": {
+          "count": 49,
+          "measured_cpu_ms": {
+            "n": 49,
+            "min": 0.293,
+            "median": 0.437,
+            "p95": 0.631,
+            "max": 0.771
+          },
+          "parent_monitor_cpu_ms": {
+            "n": 49,
+            "min": 0.0742,
+            "median": 0.1151,
+            "p95": 0.1964,
+            "max": 0.2569
+          },
+          "combined_cpu_ms": {
+            "n": 49,
+            "min": 0.3732,
+            "median": 0.5475,
+            "p95": 0.828,
+            "max": 0.9764
+          },
+          "measured_wall_ms": {
+            "n": 49,
+            "min": 0.386,
+            "median": 0.5877,
+            "p95": 0.8572,
+            "max": 1.0106
+          },
+          "ipc_send_cpu_ms": {
+            "n": 49,
+            "min": 0.0081,
+            "median": 0.0135,
+            "p95": 0.027,
+            "max": 0.0334
+          },
+          "combined_strict_cpu_overruns": 0,
+          "combined_tolerance_cpu_overruns": 0,
+          "tolerance_wall_overruns": 0
+        },
+        "amortization_curve_including_init_spawn_teardown": {
+          "N1": {
+            "episodes": 1,
+            "episode_combined_sum_ms": 1.5017,
+            "lifecycle_overhead_ms": 6.3687,
+            "amortized_full_lifecycle_ms_per_ep": 7.8704,
+            "amortized_episode_only_ms_per_ep": 1.5017
+          },
+          "N10": {
+            "episodes": 10,
+            "episode_combined_sum_ms": 7.4856,
+            "lifecycle_overhead_ms": 6.3687,
+            "amortized_full_lifecycle_ms_per_ep": 1.3854,
+            "amortized_episode_only_ms_per_ep": 0.7486
+          },
+          "N50": {
+            "episodes": 50,
+            "episode_combined_sum_ms": 29.2,
+            "lifecycle_overhead_ms": 6.3687,
+            "amortized_full_lifecycle_ms_per_ep": 0.7114,
+            "amortized_episode_only_ms_per_ep": 0.584
+          }
+        },
+        "runtime_lifecycle": {
+          "delegation_method": "SYSTEMD_USER_DBUS_ZERO_FORK",
+          "runtime_init_cpu_ms": 1.8227,
+          "runtime_init_wall_ms": 15.7405,
+          "runtime_init_rusage_children_delta_ns": 0,
+          "worker_spawns_count": 1,
+          "worker_retires_count": 1,
+          "total_worker_spawn_cpu_ms": 3.5878,
+          "total_worker_teardown_cpu_ms": 0.9583,
+          "total_worker_lifecycle_cpu_ms": 6.3687,
+          "worker_lifetime_conservation_all_ok": true,
+          "max_abs_lifetime_cg_vs_wait4_diff_ns": 21987
+        },
+        "conserved": true
+      },
+      "part_b_pareto_production": {
+        "total_trials": 24,
+        "explicit_warm_start_spawn_cpu_ms": 3.384,
+        "combined_strict_cpu_overruns": 0,
+        "combined_tolerance_cpu_overruns": 0,
+        "tolerance_wall_overruns": 0,
+        "output_byte_overruns": 0,
+        "zero_production_overruns": true,
+        "amortized_episode_only_ms_per_ep": 2.2437,
+        "amortized_full_lifecycle_ms_per_ep": 2.431,
+        "conserved": true,
+        "per_config": {
+          "prod_warm_fast_c2_w8": {
+            "budget_cpu_ms": 2.0,
+            "budget_wall_ms": 8.0,
+            "combined_ms_samples": [
+              1.5042,
+              0.7208,
+              0.6814
+            ],
+            "pmon_ms_samples": [
+              0.2592,
+              0.1478,
+              0.1174
+            ],
+            "wall_ms_samples": [
+              1.5563,
+              0.7463,
+              0.7053
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          },
+          "prod_warm_burn05_c2_w8": {
+            "budget_cpu_ms": 2.0,
+            "budget_wall_ms": 8.0,
+            "combined_ms_samples": [
+              1.6425,
+              1.4141,
+              1.4534
+            ],
+            "pmon_ms_samples": [
+              0.2415,
+              0.2131,
+              0.2074
+            ],
+            "wall_ms_samples": [
+              1.7009,
+              1.4624,
+              1.5042
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          },
+          "prod_warm_burn10_c2_w8": {
+            "budget_cpu_ms": 2.0,
+            "budget_wall_ms": 8.0,
+            "combined_ms_samples": [
+              1.9361,
+              1.92,
+              1.9294
+            ],
+            "pmon_ms_samples": [
+              0.2171,
+              0.174,
+              0.2794
+            ],
+            "wall_ms_samples": [
+              2.004,
+              2.0403,
+              1.9967
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          },
+          "prod_warm_burn20_c4_w12": {
+            "budget_cpu_ms": 4.0,
+            "budget_wall_ms": 12.0,
+            "combined_ms_samples": [
+              2.9395,
+              2.9906,
+              3.0987
+            ],
+            "pmon_ms_samples": [
+              0.2555,
+              0.2406,
+              0.3207
+            ],
+            "wall_ms_samples": [
+              3.0419,
+              3.0938,
+              3.2067
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          },
+          "prod_warm_burn40_c8_w20": {
+            "budget_cpu_ms": 8.0,
+            "budget_wall_ms": 20.0,
+            "combined_ms_samples": [
+              5.2219,
+              5.0894,
+              4.9425
+            ],
+            "pmon_ms_samples": [
+              0.3469,
+              0.2554,
+              0.2325
+            ],
+            "wall_ms_samples": [
+              5.5049,
+              5.2655,
+              5.131
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          },
+          "prod_warm_sleep10_burn2_c12_w28": {
+            "budget_cpu_ms": 12.0,
+            "budget_wall_ms": 28.0,
+            "combined_ms_samples": [
+              3.1183,
+              3.1318,
+              3.2019
+            ],
+            "pmon_ms_samples": [
+              0.3113,
+              0.2748,
+              0.3289
+            ],
+            "wall_ms_samples": [
+              13.2138,
+              13.4119,
+              13.3707
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          },
+          "prod_warm_sleep12_c20_w44": {
+            "budget_cpu_ms": 20.0,
+            "budget_wall_ms": 44.0,
+            "combined_ms_samples": [
+              1.3598,
+              1.2383,
+              1.2909
+            ],
+            "pmon_ms_samples": [
+              0.3068,
+              0.3463,
+              0.3819
+            ],
+            "wall_ms_samples": [
+              13.531,
+              13.2355,
+              13.3452
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          },
+          "prod_warm_abstain_b7_c4_w12": {
+            "budget_cpu_ms": 4.0,
+            "budget_wall_ms": 12.0,
+            "combined_ms_samples": [
+              1.2391,
+              0.9864,
+              0.7981
+            ],
+            "pmon_ms_samples": [
+              0.1761,
+              0.1584,
+              0.1201
+            ],
+            "wall_ms_samples": [
+              1.2824,
+              1.0215,
+              0.8267
+            ],
+            "comb_tol_overruns": 0,
+            "wall_tol_overruns": 0,
+            "output_overruns": 0
+          }
+        }
+      },
+      "part_c_adversarial_and_recycle": {
+        "total_trials": 16,
+        "hard_kills": 14,
+        "worker_spawns": 16,
+        "worker_kills": 14,
+        "total_lifecycle_cpu_ms": 62.8005,
+        "max_abs_lifetime_cg_vs_wait4_diff_ns": 55387,
+        "conserved": true,
+        "zero_remaining_procs": true,
+        "per_config": {
+          "diag_s3b_4x2ms_c4_w40": {
+            "budget_cpu_ms": 4.0,
+            "budget_wall_ms": 40.0,
+            "termination_reasons": [
+              "WATCHDOG_CPU_LIMIT",
+              "WATCHDOG_CPU_LIMIT"
+            ],
+            "measured_cpu_ms": [
+              5.265,
+              5.865
+            ],
+            "pmon_ms": [
+              0.93,
+              0.5235
+            ],
+            "combined_ms": [
+              6.195,
+              6.3885
+            ],
+            "trigger_combined_ms": [
+              4.8263,
+              5.5005
+            ],
+            "termination_latency_ms": [
+              1.2924,
+              0.8446
+            ],
+            "attributed_spawn_ms": [
+              3.8822,
+              2.6596
+            ],
+            "attributed_teardown_ms": [
+              0.0,
+              0.0
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          },
+          "diag_s3c1_setsid_c4_w20": {
+            "budget_cpu_ms": 4.0,
+            "budget_wall_ms": 20.0,
+            "termination_reasons": [
+              "WATCHDOG_CPU_LIMIT",
+              "WATCHDOG_CPU_LIMIT"
+            ],
+            "measured_cpu_ms": [
+              6.269,
+              5.004
+            ],
+            "pmon_ms": [
+              1.1825,
+              0.7123
+            ],
+            "combined_ms": [
+              7.4515,
+              5.7163
+            ],
+            "trigger_combined_ms": [
+              5.0808,
+              4.3249
+            ],
+            "termination_latency_ms": [
+              2.4517,
+              1.2891
+            ],
+            "attributed_spawn_ms": [
+              2.6802,
+              2.8191
+            ],
+            "attributed_teardown_ms": [
+              0.0,
+              0.0
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          },
+          "diag_s3c2_doublefork_setsid_c4_w20": {
+            "budget_cpu_ms": 4.0,
+            "budget_wall_ms": 20.0,
+            "termination_reasons": [
+              "WATCHDOG_CPU_LIMIT",
+              "WATCHDOG_CPU_LIMIT"
+            ],
+            "measured_cpu_ms": [
+              5.083,
+              4.831
+            ],
+            "pmon_ms": [
+              0.6434,
+              1.1149
+            ],
+            "combined_ms": [
+              5.7264,
+              5.9459
+            ],
+            "trigger_combined_ms": [
+              4.4189,
+              4.4954
+            ],
+            "termination_latency_ms": [
+              1.2403,
+              1.2487
+            ],
+            "attributed_spawn_ms": [
+              2.7403,
+              2.9919
+            ],
+            "attributed_teardown_ms": [
+              0.0,
+              0.0
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          },
+          "diag_escaped_bg_daemon_c12_w28": {
+            "budget_cpu_ms": 12.0,
+            "budget_wall_ms": 28.0,
+            "termination_reasons": [
+              "ESCAPED_DESCENDANT_PROC",
+              "ESCAPED_DESCENDANT_PROC"
+            ],
+            "measured_cpu_ms": [
+              6.231,
+              4.807
+            ],
+            "pmon_ms": [
+              0.7337,
+              0.6236
+            ],
+            "combined_ms": [
+              6.9647,
+              5.4306
+            ],
+            "trigger_combined_ms": [
+              5.56,
+              4.3197
+            ],
+            "termination_latency_ms": [
+              1.3974,
+              1.1595
+            ],
+            "attributed_spawn_ms": [
+              3.2204,
+              3.0246
+            ],
+            "attributed_teardown_ms": [
+              0.0,
+              0.0
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          },
+          "diag_spin_c2_w60": {
+            "budget_cpu_ms": 2.0,
+            "budget_wall_ms": 60.0,
+            "termination_reasons": [
+              "WATCHDOG_CPU_LIMIT",
+              "WATCHDOG_CPU_LIMIT"
+            ],
+            "measured_cpu_ms": [
+              3.075,
+              5.069
+            ],
+            "pmon_ms": [
+              0.8581,
+              0.6115
+            ],
+            "combined_ms": [
+              3.9331,
+              5.6805
+            ],
+            "trigger_combined_ms": [
+              2.8063,
+              4.6057
+            ],
+            "termination_latency_ms": [
+              0.9561,
+              0.9029
+            ],
+            "attributed_spawn_ms": [
+              2.6946,
+              4.0135
+            ],
+            "attributed_teardown_ms": [
+              0.0,
+              0.0
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          },
+          "diag_spin_c4_w60": {
+            "budget_cpu_ms": 4.0,
+            "budget_wall_ms": 60.0,
+            "termination_reasons": [
+              "WATCHDOG_CPU_LIMIT",
+              "WATCHDOG_CPU_LIMIT"
+            ],
+            "measured_cpu_ms": [
+              4.782,
+              5.411
+            ],
+            "pmon_ms": [
+              0.9663,
+              1.1334
+            ],
+            "combined_ms": [
+              5.7483,
+              6.5444
+            ],
+            "trigger_combined_ms": [
+              4.5551,
+              4.7244
+            ],
+            "termination_latency_ms": [
+              1.1356,
+              1.6272
+            ],
+            "attributed_spawn_ms": [
+              3.3705,
+              4.0487
+            ],
+            "attributed_teardown_ms": [
+              0.0,
+              0.0
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          },
+          "diag_sleep_kill_c5_w25": {
+            "budget_cpu_ms": 5.0,
+            "budget_wall_ms": 25.0,
+            "termination_reasons": [
+              "WATCHDOG_WALL_LIMIT",
+              "WATCHDOG_WALL_LIMIT"
+            ],
+            "measured_cpu_ms": [
+              1.874,
+              1.839
+            ],
+            "pmon_ms": [
+              2.642,
+              2.6441
+            ],
+            "combined_ms": [
+              4.516,
+              4.4831
+            ],
+            "trigger_combined_ms": [
+              3.0326,
+              2.7118
+            ],
+            "termination_latency_ms": [
+              1.2708,
+              1.671
+            ],
+            "attributed_spawn_ms": [
+              3.9135,
+              4.3072
+            ],
+            "attributed_teardown_ms": [
+              0.0,
+              0.0
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          },
+          "diag_dirty_pollute_recycle_c8_w20": {
+            "budget_cpu_ms": 8.0,
+            "budget_wall_ms": 20.0,
+            "termination_reasons": [
+              "NORMAL",
+              "NORMAL"
+            ],
+            "measured_cpu_ms": [
+              4.907,
+              2.496
+            ],
+            "pmon_ms": [
+              0.6926,
+              1.9768
+            ],
+            "combined_ms": [
+              5.5996,
+              4.4728
+            ],
+            "trigger_combined_ms": [
+              null,
+              null
+            ],
+            "termination_latency_ms": [
+              0.0,
+              0.0
+            ],
+            "attributed_spawn_ms": [
+              4.4495,
+              8.878
+            ],
+            "attributed_teardown_ms": [
+              1.7561,
+              1.3508
+            ],
+            "cgroup_procs_remaining": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "part_d_mixed_amortization": {
+        "total_episodes": 6,
+        "total_measured_cpu_ns": 15981000,
+        "total_parent_monitor_cpu_ns": 3889514,
+        "total_combined_cpu_ns": 19870514,
+        "total_worker_lifecycle_cpu_ns": 8659009,
+        "learn_calib_cpu_ns": 64800000,
+        "amortized_full_lifecycle_cpu_ms_per_episode": 15.5549,
+        "amortized_episode_combined_only_ms_per_episode": 14.1118,
+        "amortized_child_only_cpu_ms_per_episode": 13.4635,
+        "conserved": true,
+        "worker_lifetime_conserved": true,
+        "max_abs_lifetime_cg_vs_wait4_diff_ns": 1074
+      }
+    }
+  },
+  "a03_ic01_d_r1_audit": {
+    "prereg_commit": "64b98b790916ed7c66b44490b1eb7cf67cdb7d03",
+    "result_commit": "c2e3aeaa61abd353c0320789f9a4599e7e72d17c",
+    "prereg_files_zero_diff_in_result_commit": true,
+    "raw_episodes_count": 12,
+    "independent_recomputation": {
+      "inproc_n": 6,
+      "inproc_combined_ms": 6.884084,
+      "inproc_amortized_ms_per_ep": 11.947347,
+      "subproc_n": 6,
+      "subproc_measured_ms": 11.6,
+      "subproc_pmon_ms": 12.832313,
+      "subproc_combined_ms": 24.432313,
+      "subproc_conservation_exact": true,
+      "subproc_amortized_combined_ms_per_ep": 14.872052,
+      "subproc_amortized_child_only_ms_per_ep": 12.733333
+    },
+    "a03_final_status_keys": [
+      "task_id",
+      "agent",
+      "branch",
+      "starting_head_sha",
+      "d_r1_prereg_commit_sha",
+      "ic01_d_prereg_commit_sha",
+      "a02_target_commit_sha",
+      "a02_resource_meter_sha256",
+      "a02_interface_version",
+      "immutability_verified",
+      "scope_compliance",
+      "d05_3_r1_status",
+      "preserved_historical_ic01_d_verdicts_unchanged",
+      "inherited_gates_unchanged",
+      "d05_3_quantitative_cost_summary",
+      "attributions",
+      "lock_receipt",
+      "current_state"
+    ],
+    "phase_d_negative_controls": {
+      "controls": {
+        "agg_neg_learn": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "learn_calib_cpu_ms must be finite >= 0.0, got -1.0"
+        },
+        "agg_bool_learn": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "learn_calib_cpu_ms must be finite >= 0.0, got True"
+        },
+        "agg_nan_learn": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "learn_calib_cpu_ms must be finite >= 0.0, got nan"
+        },
+        "agg_inf_learn": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "learn_calib_cpu_ms must be finite >= 0.0, got inf"
+        },
+        "ledger_reject_bool_as_int": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "Field measured_cpu_ns must be exact non-negative int, got True (bool)"
+        },
+        "ledger_reject_negative_int": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "Field measured_cpu_ns must be exact non-negative int, got -5 (int)"
+        },
+        "ledger_reject_broken_conservation": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "Combined CPU conservation violated on d05_ledger_inproc_s42_D05_Solvable_000_ok: 3166 != 3165 + 0"
+        },
+        "ledger_reject_cpu_is_estimated": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "cpu_is_estimated must be False, got True on d05_ledger_inproc_s42_D05_Solvable_000_ok"
+        },
+        "ledger_reject_bad_mode": {
+          "raised": true,
+          "exception_type": "ValueError",
+          "message": "Invalid execution_mode: 'INVALID_MODE'"
+        },
+        "ledger_reject_missing_fields": {
+          "raised": true,
+          "exception_type": "AttributeError",
+          "message": "'_MissingFieldObj' object has no attribute 'cpu_is_estimated'"
+        },
+        "direct_agg_on_missing_fields": {
+          "raised": true,
+          "exception_type": "AttributeError",
+          "message": "'_MissingFieldObj' object has no attribute 'measured_cpu_ns'"
+        },
+        "direct_agg_on_broken_conservation": {
+          "raised": false,
+          "exception_type": null,
+          "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': 3165, 'total_measured_cpu_ms': 0.0032, 'mean_measured_cpu_ms': 0.0032, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3166, 'total_combined_cpu_m"
+        },
+        "direct_agg_on_bool_as_int": {
+          "raised": false,
+          "exception_type": null,
+          "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': 1, 'total_measured_cpu_ms': 0.0, 'mean_measured_cpu_ms': 0.0, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3165, 'total_combined_cpu_ms': 0.003"
+        },
+        "direct_agg_on_negative_int": {
+          "raised": false,
+          "exception_type": null,
+          "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': -5, 'total_measured_cpu_ms': -0.0, 'mean_measured_cpu_ms': -0.0, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3165, 'total_combined_cpu_ms': 0."
+        },
+        "direct_agg_on_cpu_is_estimated": {
+          "raised": false,
+          "exception_type": null,
+          "returned_preview": "{'total_episodes': 1, 'total_measured_cpu_ns': 3165, 'total_measured_cpu_ms': 0.0032, 'mean_measured_cpu_ms': 0.0032, 'total_parent_monitor_cpu_ns': 0, 'total_parent_monitor_cpu_ms': 0.0, 'total_combined_cpu_ns': 3165, 'total_combined_cpu_m"
+        }
+      },
+      "ledger_contract_controls_passed_count": 11,
+      "ledger_contract_controls_total": 11,
+      "ledger_negative_controls_all_rejected": true,
+      "direct_agg_boundary_rejected_count": 0,
+      "direct_agg_boundary_total": 4,
+      "direct_aggregate_records_validates_record_invariants": false
+    }
+  },
+  "a04_a05_cross_audit": {
+    "a04_commit": "9a207cc89ce61ab82d77eed5d0424c7f20958036",
+    "a05_commit": "e6fa285d1791b3968c87aafd30a13d98049502a5",
+    "a04_test_summary": {
+      "suite": "H00-ORACLE-02 Lightweight Equivalence & Negative-Control Suite",
+      "adapter_version": "h00_oracle02_adapter_v0.1_candidate",
+      "python_version": "3.11.2",
+      "platform": "linux",
+      "verified_baselines": {
+        "omega_lpm_r2.py": {
+          "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A04/rounds/gen21-r2/src/omega_lpm_r2.py",
+          "relpath": "rounds/gen21-r2/src/omega_lpm_r2.py",
+          "sha256": "3aee2c725da18ee15fd92df1d23eba7ce5e85aac7b54d8a3778b320b7145e193",
+          "status": "LOCKED_OK"
+        },
+        "resource_guard_r2.py": {
+          "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A04/rounds/gen21-r2/src/resource_guard_r2.py",
+          "relpath": "rounds/gen21-r2/src/resource_guard_r2.py",
+          "sha256": "9c3a2a1ade020cb272034465e5cb9f8ad6e10820aa8dfa68bd37aea72162e304",
+          "status": "LOCKED_OK"
+        },
+        "omega_lpm_r2_calibrated_library.json": {
+          "path": "/mnt/d/ai新架构及算力硬件开发/OMEGA_A04/rounds/gen21-r2/checkpoints/omega_lpm_r2_calibrated_library.json",
+          "relpath": "rounds/gen21-r2/checkpoints/omega_lpm_r2_calibrated_library.json",
+          "sha256": "bc22081413f29614393945c4f59dd8e719391f3c725a4e6499950e17fe58e53f",
+          "status": "LOCKED_OK"
+        }
+      },
+      "total_tests": 8,
+      "passed_tests": 8,
+      "failed_tests": 0,
+      "all_passed": true,
+      "total_wall_ms": 2989.96,
+      "results": [
+        {
+          "test_id": "T01_EQ0_SHA256_HARD_LOCK",
+          "passed": true,
+          "duration_ms": 225.31,
+          "details": {
+            "locked_files_verified": [
+              "omega_lpm_r2.py",
+              "omega_lpm_r2_calibrated_library.json",
+              "resource_guard_r2.py"
+            ],
+            "cli_ok_rc": 0,
+            "tamper_blocked_rc": 2,
+            "cli_tamper_rc": 2
+          },
+          "error": ""
+        },
+        {
+          "test_id": "T02_TIER1_INTEGER_SEMANTICS",
+          "passed": true,
+          "duration_ms": 0.83,
+          "details": {
+            "boundary_cases_checked": 23,
+            "asymmetric_mod_verified": 6,
+            "compile_macro_mod_returns_none": true,
+            "abs_val_limit": 100000000,
+            "huge_pylong_sub_output": "42\n",
+            "huge_pylong_channel": "OE_R2(sub(v0, v1))",
+            "neg_euclidean_mod_output": "8\n",
+            "neg_euclidean_mod_channel": "OE_R2(mod(v0, 11))"
+          },
+          "error": ""
+        },
+        {
+          "test_id": "T03_TIER1_AST_CANON_AND_DUAL_EPSILON",
+          "passed": true,
+          "duration_ms": 5.09,
+          "details": {
+            "comm_canon_add": "add(v0, v1)",
+            "comm_canon_const_var": "mul(2, v0)",
+            "noncomm_sub": "sub(v1, v0)",
+            "bank_eps_verified_lines": [
+              1065,
+              1081,
+              1088
+            ],
+            "bank_sub_eps_update": false,
+            "mod_bank_sub_eps_update": true
+          },
+          "error": ""
+        },
+        {
+          "test_id": "T04_TIER1_UTF8_AND_ATQ",
+          "passed": true,
+          "duration_ms": 0.13,
+          "details": {
+            "utf8_cases_checked": 7,
+            "atq_multihop": [
+              "B>C>D\n",
+              "ATQ_CYCLE_SAFE_EOS"
+            ],
+            "atq_cycle": "ATQ_CYCLE_DETECTED_ABSTAIN",
+            "atq_contradiction": "ATQ_AMBIGUOUS_CONTRADICTION",
+            "atq_window_evict": "NO_GRAPH_MATCH"
+          },
+          "error": ""
+        },
+        {
+          "test_id": "T05_TIER2_E1_DETERMINISM_AND_RAW_DIFF",
+          "passed": true,
+          "duration_ms": 432.42,
+          "details": {
+            "episodes_verified": 6,
+            "all_e1_repeat_equiv": true,
+            "all_unbounded_raw_vs_e1_bcap16_equiv": true,
+            "depth3_bcap_branch_queried": true,
+            "bcap16_vs_bcap8_diverged": true,
+            "bcap16_vs_bcap8_first_diff": {
+              "field": "synth_prim_ops",
+              "bcap16": 110960,
+              "bcap8": 106755,
+              "all_fields": [
+                "synth_prim_ops",
+                "synth_bank_size"
+              ]
+            },
+            "tight_raw_vs_e1_diverged": true,
+            "tight_raw_channel": "ABSTAIN_E2E_CPU_BUDGET_EXCEEDED",
+            "tight_raw_evals": 0,
+            "e1_bcap16_evals": 6000,
+            "parity_records": [
+              {
+                "episode_id": "linear_2var",
+                "output": "17\n",
+                "channel": "OE_R2(add(add(v0, v0), v1))",
+                "synth_evals": 6,
+                "e1_repeat_equiv": true,
+                "unbounded_raw_vs_e1_bcap16_equiv": true
+              },
+              {
+                "episode_id": "quadratic_1var",
+                "output": "65\n",
+                "channel": "OE_R2(add(1, mul(v0, v0)))",
+                "synth_evals": 6,
+                "e1_repeat_equiv": true,
+                "unbounded_raw_vs_e1_bcap16_equiv": true
+              },
+              {
+                "episode_id": "lib_composite_square",
+                "output": "100\n",
+                "channel": "OE_R2(mul(LIB_1(v0, v1), LIB_1(v0, v1)))",
+                "synth_evals": 126,
+                "e1_repeat_equiv": true,
+                "unbounded_raw_vs_e1_bcap16_equiv": true
+              },
+              {
+                "episode_id": "span_program",
+                "output": "tag: delta\n",
+                "channel": "SPAN_PROG(sep='\\n')",
+                "synth_evals": 0,
+                "e1_repeat_equiv": true,
+                "unbounded_raw_vs_e1_bcap16_equiv": true
+              },
+              {
+                "episode_id": "atq_cycle",
+                "output": "<ABSTAIN>",
+                "channel": "ATQ_CYCLE_DETECTED_ABSTAIN",
+                "synth_evals": 0,
+                "e1_repeat_equiv": true,
+                "unbounded_raw_vs_e1_bcap16_equiv": true
+              },
+              {
+                "episode_id": "unsolvable_low_mdl",
+                "output": "<ABSTAIN>",
+                "channel": "ABSTAIN_NO_MDL_WINNER",
+                "synth_evals": 1800,
+                "e1_repeat_equiv": true,
+                "unbounded_raw_vs_e1_bcap16_equiv": true
+              }
+            ]
+          },
+          "error": ""
+        },
+        {
+          "test_id": "T06_TIER2_SLEEP_HASHSEED_DETERMINISM",
+          "passed": true,
+          "duration_ms": 2118.82,
+          "details": {
+            "seeds_tested": [
+              0,
+              1,
+              2,
+              3,
+              7,
+              19,
+              42,
+              99991
+            ],
+            "raw_picks_by_seed": {
+              "0": "mul($0, $0)",
+              "1": "add($0, $0)",
+              "2": "mul($0, $0)",
+              "3": "add($0, $0)",
+              "7": "mul($0, $0)",
+              "19": "mul($0, $0)",
+              "42": "mul($0, $0)",
+              "99991": "mul($0, $0)"
+            },
+            "raw_unique_winners": [
+              "add($0, $0)",
+              "mul($0, $0)"
+            ],
+            "raw_hashseed_nondeterminism_observed": true,
+            "e1_unique_winners": [
+              "add($0, $0)"
+            ],
+            "e1_seed_invariant": true,
+            "e1_tie_flag_seen": true
+          },
+          "error": ""
+        },
+        {
+          "test_id": "T07_TIER3_E2_COMPLIANCE_AND_STATEFULNESS",
+          "passed": true,
+          "duration_ms": 94.42,
+          "details": {
+            "e2_solvable_compliant": true,
+            "e2_tight_abstain_channel": "ABSTAIN_E2E_CPU_BUDGET_EXCEEDED",
+            "e2_tight_abstain_term_reason": "COOPERATIVE_BUDGET_ABSTAIN",
+            "e2_tight_abstain_ext_cpu_ns": 109357,
+            "e2_tight_abstain_strict_cpu_overrun": true,
+            "e2_truncation_verified": [
+              "17",
+              2,
+              false,
+              true
+            ],
+            "online_feedback_false_immutable": true,
+            "online_feedback_true_mutated": true
+          },
+          "error": ""
+        },
+        {
+          "test_id": "T08_NEGATIVE_CONTROL_FAULT_INJECTION",
+          "passed": true,
+          "duration_ms": 0.07,
+          "details": {
+            "total_injected": 4,
+            "total_caught": 4,
+            "per_control": {
+              "NC1_TRUNCATING_C_MOD": true,
+              "NC2_DISABLED_1E8_CLAMP": true,
+              "NC3_UNSAFE_UTF8_CUT": true,
+              "NC4_DISABLED_ATQ_CYCLE_GUARD": true
+            }
+          },
+          "error": ""
+        }
+      ]
+    },
+    "a04_v2_metering_ref_hits": [
+      {
+        "line": 17,
+        "text": "| A02 计量协议 v1.1 (IC01-C) | A02 | `3af4d9027465843081bcf205e14ac95c87e32b86` (`rounds/gen21-r3/metering/src/resource_meter_r3.py`) | `769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5` |"
+      },
+      {
+        "line": 151,
+        "text": "| `OmegaLpmMeterRecord` (`L211-L224`) | `MODIFY` | 从 A02 v1.0 子集升级至完整 **A02 v1.1 (`3af4d902`)** 正交纳秒结构（见第 6 节） |"
+      },
+      {
+        "line": 158,
+        "text": "1. **A02 v1.1 (`omega_metering_r3_v1.1`, `3af4d902`) 正交计量对齐**："
+      }
+    ],
+    "a04_abi_fields_top_keys": [
+      "schema_version",
+      "document_id",
+      "owner_window",
+      "target_consumer_windows",
+      "freeze_status",
+      "governance_holds",
+      "locked_inputs",
+      "proposed_abi_version_target",
+      "canonical_enums",
+      "abi_field_audit",
+      "lifecycle_state_machine"
+    ],
+    "a05_abi_header_key_hits": [
+      {
+        "line": 9,
+        "text": "* 2. Adds explicit ABI version & capability handshake (`omega_lpm_abi_version`),"
+      },
+      {
+        "line": 44,
+        "text": "#define OMEGA_LPM_METERING_CONTRACT_STR \"omega_metering_r3_v1.1\""
+      },
+      {
+        "line": 51,
+        "text": "#define OMEGA_LPM_BUDGET_UNBOUNDED        (-1LL)"
+      },
+      {
+        "line": 62,
+        "text": "/* Capability / feature bitmask reported by `omega_lpm_abi_version` */"
+      },
+      {
+        "line": 187,
+        "text": "OmegaLpmStatus omega_lpm_abi_version(OmegaLpmAbiVersionInfo *out_info);"
+      },
+      {
+        "line": 219,
+        "text": "/* A02 v1.1 + A04/A06 CWD-001/002/003 exact int64 ns budget fields (-1 == OMEGA_LPM_BUDGET_UNBOUNDED) */"
+      },
+      {
+        "line": 235,
+        "text": "#define OMEGA_METER_VALID_BUDGET_CPU            (UINT64_C(1) << 0)"
+      },
+      {
+        "line": 236,
+        "text": "#define OMEGA_METER_VALID_BUDGET_WALL           (UINT64_C(1) << 1)"
+      },
+      {
+        "line": 237,
+        "text": "#define OMEGA_METER_VALID_TRIGGER_THRESHOLDS    (UINT64_C(1) << 2)"
+      },
+      {
+        "line": 238,
+        "text": "#define OMEGA_METER_VALID_CHILD_CPU_SPLIT       (UINT64_C(1) << 3) /* utime/stime/direct/descendants */"
+      },
+      {
+        "line": 239,
+        "text": "#define OMEGA_METER_VALID_CHILD_PRE_TASK_CPU    (UINT64_C(1) << 4)"
+      },
+      {
+        "line": 240,
+        "text": "#define OMEGA_METER_VALID_CHILD_SELF_CLOCK_CPU  (UINT64_C(1) << 5)"
+      },
+      {
+        "line": 241,
+        "text": "#define OMEGA_METER_VALID_WATCHDOG_LAST_CPU     (UINT64_C(1) << 6)"
+      },
+      {
+        "line": 242,
+        "text": "#define OMEGA_METER_VALID_SIGNAL_SENT_NUM       (UINT64_C(1) << 7)"
+      },
+      {
+        "line": 243,
+        "text": "#define OMEGA_METER_VALID_RLIMIT_AS             (UINT64_C(1) << 8)"
+      },
+      {
+        "line": 244,
+        "text": "#define OMEGA_METER_VALID_EXIT_CODE             (UINT64_C(1) << 9)"
+      },
+      {
+        "line": 245,
+        "text": "#define OMEGA_METER_VALID_TERM_SIGNAL           (UINT64_C(1) << 10)"
+      },
+      {
+        "line": 246,
+        "text": "#define OMEGA_METER_VALID_INTERNAL_SELF_REPORT  (UINT64_C(1) << 11)"
+      },
+      {
+        "line": 247,
+        "text": "#define OMEGA_METER_VALID_CGROUP_CPU_STAT       (UINT64_C(1) << 12) /* v1.1 C01 */"
+      },
+      {
+        "line": 248,
+        "text": "#define OMEGA_METER_VALID_CHILD_PRE_CGROUP_CPU  (UINT64_C(1) << 13) /* v1.1 C01 */"
+      }
+    ],
+    "a05_wp01_mod_hits": [
+      {
+        "line": 55,
+        "text": "case OMEGA_OP_MOD:   return \"mod\";"
+      },
+      {
+        "line": 143,
+        "text": "case OMEGA_OP_MOD:"
+      },
+      {
+        "line": 144,
+        "text": "/* omega_lpm_r2.py:L504-507 & A04 Sec 3: Python Euclidean non-negative mod, divisor > 1 */"
+      },
+      {
+        "line": 167,
+        "text": "OmegaLpmStatus omega_lpm_eval_binary_sig("
+      },
+      {
+        "line": 190,
+        "text": "op != OMEGA_OP_MAX && op != OMEGA_OP_XOR && op != OMEGA_OP_MOD) {"
+      }
+    ],
+    "a05_coverage_row_count": 19,
+    "a05_coverage_status_counts": {
+      "UNKNOWN": 19
+    }
+  }
+}
