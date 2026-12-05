@@ -1,0 +1,84 @@
+{
+  "all_three_arms_verified": true,
+  "rt_p01_three_way_distinct": true,
+  "base_vs_r1a_v1_1_distinct": true,
+  "r1a_vs_r1b_v1_1_equal": true,
+  "r1b_has_compute_poll_timeout": true,
+  "arms": {
+    "BASE": {
+      "arm": "BASE",
+      "commit_sha": "b08cccc315ffdb3f4d157460739ddc38012b980a",
+      "arm_root": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/BASE",
+      "v1_1": {
+        "abs_path": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/BASE/rounds/gen21-r3/metering/src/resource_meter_r3.py",
+        "module_file": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/BASE/rounds/gen21-r3/metering/src/resource_meter_r3.py",
+        "module_name": "g4_pb_BASE_v11_preflight_70942",
+        "git_blob": "ddd229156d7fce77f7068f4e27856634daf8adad",
+        "sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+        "interface_version": "omega_metering_r3_v1.1"
+      },
+      "rt_p01": {
+        "abs_path": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/BASE/rounds/gen21-r3/metering/rt_p01/src/persistent_worker_runtime.py",
+        "module_file": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/BASE/rounds/gen21-r3/metering/rt_p01/src/persistent_worker_runtime.py",
+        "module_name": "g4_pb_BASE_rtp01_preflight_70942",
+        "git_blob": "ddd751c020e01e6ac5e8e8d730c92b101e6dc1a4",
+        "sha256": "2c099319d9c6a44865f2a0dc33756fbdc5c0b93608ecef5628cc758eab89e847",
+        "interface_version": "omega_metering_r3_v1.2_draft",
+        "has_r1b_compute_poll_timeout": false
+      },
+      "newly_loaded_module_count": 45,
+      "suspicious_dependencies": [],
+      "provenance_verified": true
+    },
+    "R1a": {
+      "arm": "R1a",
+      "commit_sha": "e7d449116a2aaea987db4247e4f00a4f0220bba4",
+      "arm_root": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1a",
+      "v1_1": {
+        "abs_path": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+        "module_file": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+        "module_name": "g4_pb_R1a_v11_preflight_70942",
+        "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+        "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+        "interface_version": "omega_metering_r3_v1.1"
+      },
+      "rt_p01": {
+        "abs_path": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1a/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+        "module_file": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1a/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+        "module_name": "g4_pb_R1a_rtp01_preflight_70942",
+        "git_blob": "3780a4b315660ad90b1527d87ca8c65c825add2c",
+        "sha256": "4d423b53fef259b1000920c698d26dcd888938bec07a8ac199eddcb46936184d",
+        "interface_version": "omega_metering_r3_v1.2_draft",
+        "has_r1b_compute_poll_timeout": false
+      },
+      "newly_loaded_module_count": 2,
+      "suspicious_dependencies": [],
+      "provenance_verified": true
+    },
+    "R1b": {
+      "arm": "R1b",
+      "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+      "arm_root": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1b",
+      "v1_1": {
+        "abs_path": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+        "module_file": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+        "module_name": "g4_pb_R1b_v11_preflight_70942",
+        "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+        "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+        "interface_version": "omega_metering_r3_v1.1"
+      },
+      "rt_p01": {
+        "abs_path": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+        "module_file": "/tmp/omega_v3_scratch/A03/g4_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+        "module_name": "g4_pb_R1b_rtp01_preflight_70942",
+        "git_blob": "9976797cc26eea6d6d0191bd0e1e5bec578c1b33",
+        "sha256": "c56111f620453d566f0c2db6c3290000bc02777e33d4a04ee87acdd77efb1160",
+        "interface_version": "omega_metering_r3_v1.2_draft",
+        "has_r1b_compute_poll_timeout": true
+      },
+      "newly_loaded_module_count": 2,
+      "suspicious_dependencies": [],
+      "provenance_verified": true
+    }
+  }
+}

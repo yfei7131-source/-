@@ -1,0 +1,53 @@
+{
+  "task_id": "G4-A03-01",
+  "phase": "PHASE_B_LOCKED",
+  "agent": "A03",
+  "branch": "rd/omega-a03-validation",
+  "phase_a_frozen_commit_sha": "eb83233595ad536bdaf237f44dcbec688dd4ed42",
+  "governance_anchor_sha": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+  "stage1_frozen_4blobs_anchor": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+  "arms": {
+    "BASE": {
+      "commit_sha": "b08cccc315ffdb3f4d157460739ddc38012b980a",
+      "v1_1_relpath": "rounds/gen21-r3/metering/src/resource_meter_r3.py",
+      "v1_1_git_blob": "ddd229156d7fce77f7068f4e27856634daf8adad",
+      "v1_1_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+      "rt_p01_relpath": "rounds/gen21-r3/metering/rt_p01/src/persistent_worker_runtime.py",
+      "rt_p01_git_blob": "ddd751c020e01e6ac5e8e8d730c92b101e6dc1a4",
+      "rt_p01_sha256": "2c099319d9c6a44865f2a0dc33756fbdc5c0b93608ecef5628cc758eab89e847"
+    },
+    "R1a": {
+      "commit_sha": "e7d449116a2aaea987db4247e4f00a4f0220bba4",
+      "v1_1_relpath": "rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+      "v1_1_git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+      "v1_1_sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+      "rt_p01_relpath": "rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+      "rt_p01_git_blob": "3780a4b315660ad90b1527d87ca8c65c825add2c",
+      "rt_p01_sha256": "4d423b53fef259b1000920c698d26dcd888938bec07a8ac199eddcb46936184d"
+    },
+    "R1b": {
+      "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+      "v1_1_relpath": "rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+      "v1_1_git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+      "v1_1_sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+      "rt_p01_relpath": "rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+      "rt_p01_git_blob": "9976797cc26eea6d6d0191bd0e1e5bec578c1b33",
+      "rt_p01_sha256": "c56111f620453d566f0c2db6c3290000bc02777e33d4a04ee87acdd77efb1160"
+    }
+  },
+  "cross_arm_uniqueness_invariants": {
+    "base_vs_r1a_v1_1_distinct": true,
+    "r1a_vs_r1b_v1_1_identical_permitted": true,
+    "base_vs_r1a_rt_p01_distinct": true,
+    "r1a_vs_r1b_rt_p01_distinct": true,
+    "base_vs_r1b_rt_p01_distinct": true
+  },
+  "phase_a_frozen_files_sha256": {
+    "CANDIDATE_AUDIT_PROTOCOL_V2.diff": "0e766c13620a4a39b13b68e382d51722c60418cceef4ac89f0a087b8e243ab35",
+    "DEPENDENCY_LOCK_PHASE_A.json": "79df0d88a070c8f0f9f35afaafc14859ff23212f8b8b5dc3206cec3c51b65c68",
+    "PRE_REGISTRATION.md": "95df2089df9922eff5e363e07f7b2e180c45098f9da08a0541f40cbe8f4922b8",
+    "src/__init__.py": "4f6c8460a1a9efcb991639887396447ec468cd92f3f87b0966e8f641fb3fa130",
+    "src/run_g4_a03_01_phase_b.py": "1eb2e46a4871e335045678209d67523754bac0902ae79b66e6c9106c52c82524",
+    "src/verify_g4_a03_01_correctness.py": "415df2cd3559076ea02787feb2baee2280d698532aae106433696ff9e1ed9326"
+  }
+}

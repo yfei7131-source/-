@@ -1,0 +1,31 @@
+{
+  "live_observer_sanity_passed": true,
+  "provenance_rt_sha256": "4d423b53fef259b1000920c698d26dcd888938bec07a8ac199eddcb46936184d",
+  "a02_measured_cpu_ns": 3606000,
+  "obs": {
+    "pre_worker_pid": 70957,
+    "post_worker_pid": 70957,
+    "same_live_worker": true,
+    "live_worker_unreaped": true,
+    "indep_self_cpu_ns": 657446,
+    "indep_reaped_children_rusage_ns": 0,
+    "indep_live_pid_clock_delta_ns": 3606937,
+    "indep_cgroup_stat_delta_ns": 3606000,
+    "per_ep_indep_worker_cpu_ns": 3606000,
+    "per_ep_indep_worker_source": "INDEP_CGROUP_CPU_STAT_AND_PID_CLOCK",
+    "indep_wall_ns": 4234667
+  },
+  "block_reconciliation": {
+    "indep_block_children_rusage_ns": 7580000,
+    "indep_block_self_cpu_ns": 7662940,
+    "indep_block_total_cpu_ns": 15242940,
+    "indep_block_wall_ns": 30276620,
+    "a02_ep_combined_cpu_ns": 3994432,
+    "a02_lifecycle_cpu_ns": 9427683,
+    "a02_total_accounted_cpu_ns": 13422115,
+    "observer_plus_unaccounted_gap_ns": 1820825,
+    "observer_plus_unaccounted_gap_ms": 1.8208,
+    "a02_to_indep_ratio": 0.8805,
+    "residual_worker_cgroups": []
+  }
+}
