@@ -1,0 +1,93 @@
+{
+  "schema_version": "project_omega_gen22_p01_next_experiment_v2",
+  "supersedes": "../gen22_pre01/NEXT_EXPERIMENT.json",
+  "status": "PREREGISTERED_BLOCKED_ON_A02_G4_AND_RUNTIME_ACCEPTANCE",
+  "window": "A01",
+  "round": "Gen-22-P01",
+  "prototype_verdict": "PROTOTYPE_READY",
+  "prototype_revision_used": "1_of_1 (rev1 frozen; zero further dev revisions allowed before independent timing test)",
+  "critical_blocking_notices": {
+    "a02_v1_1_g4_passed": false,
+    "new_runtime_accepted": false,
+    "op_counts_are_NOT_real_cpu_time": true,
+    "statement": "A02 v1.1 has NOT yet passed G4 and the new runtime has NOT yet been accepted. All Gen-22-P01 results are strictly deterministic op-count / work-unit dev verifications and MUST NOT be interpreted as or substituted for real 2/4/8/12/20ms CPU/wall-clock performance."
+  },
+  "locked_baselines": {
+    "repo_url": "https://github.com/yfei7131-source/-",
+    "branch": "agy/v3-a01-mechanism",
+    "pre01_commit": "eb46feccbac7dcef551060aa72bdd08a3b2da8d7",
+    "omega_lpm_r2_source_unmodified": true,
+    "candidate_e_m1_m2_revisited": false
+  },
+  "frozen_scientific_thresholds_unchanged": {
+    "gates": "G1-G4 unchanged; no threshold softening permitted",
+    "cpu_budget_protocol_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+    "g4_cpu_jitter_tolerance_ms": 0.2,
+    "negative_transfer_max_drop_pp": 2.5,
+    "transformer_superiority_claimed": false
+  },
+  "runnable_prototype_interface": {
+    "module_path": "rounds/gen21-r3/mechanism/gen22_p01/src/arms_and_baselines.py",
+    "entrypoint": "run_arm_episode(arm_id, samples, query_inputs, op_budget=..., work_budget=..., should_stop=..., library=...)",
+    "wake_learner": "learn_wake_knowledge_state(wake_tasks) -> (KnowledgeState, solved_pretty)",
+    "cooperative_deadline_hook": "should_stop: Callable[[], bool] checked every scheduler tick (verified <=1 tick latency in T07)",
+    "preregistered_arms": [
+      "A0_NoLib_R2",
+      "D_Omega_LPM_R2",
+      "A1_Bee_Pi0",
+      "M3_RO_Only",
+      "M3_Full_lam020",
+      "M3_Full_lam035"
+    ]
+  },
+  "prerequisites_before_real_timing_execution": [
+    "A02 v1.1 independently passes G4 (0% budget overruns > budget + 0.2 ms across full stress/subprocess suite).",
+    "New runtime / metering harness is formally accepted by A03 / central governance.",
+    "Shared heavy_bench.lock is acquired cleanly with zero peer window contention.",
+    "A03 independent validation window owns and executes blind evaluation; A01 remains strictly barred from reading blind labels."
+  ],
+  "equal_actual_cost_metering_requirements": {
+    "primary_metric": "process_plus_child_cpu_time_ms via accepted A02 harness (post-G4)",
+    "secondary_metrics": [
+      "wall_clock_ms",
+      "candidate_evals",
+      "total_work_units (prim_arith + 2*hash_lookups + 3*hash_inserts)",
+      "peak_VmRSS_kb",
+      "offline_sleep_cpu_ms_amortized_over_N_episodes"
+    ],
+    "full_population_accounting": {
+      "include_B7_H6_unidentifiable": true,
+      "include_abstentions_timeouts_exceptions": true,
+      "post_hoc_filtering_forbidden": true
+    }
+  },
+  "primary_falsification_risks_from_p01_dev": [
+    {
+      "risk_id": "RISK_FB1_2MS_CLIFF",
+      "severity": "HIGH",
+      "description": "P01 dev op-budget sweep exposed a severe tight-budget cliff on S3 at op_budget=300 (A0=50%, A1=25%, M3=0%) and work_budget=25,000 (A1=25%, M3_lam020=6.25%, M3_lam035=0%) caused by (a) exact cost-bucket C=116 preceding C=121 and (b) static (1-lambda) work splitting. If real 2 ms CPU time maps below ~40,000 work units, M3 WILL fail FP2 (>2.5 pp N3 drop vs A0) and must be immediately rejected."
+    },
+    {
+      "risk_id": "RISK_WORK_UNIT_OVERHEAD",
+      "severity": "MEDIUM",
+      "description": "At op_budget=1800, M3_Full mean work_units (~35k) exceeds frozen A0 (~21k) and D (~19k), partially due to fixing A0's D1 premature sub-MDL exit and partially due to exact bucket traversal + modular probes. Real CPU profiling under accepted A02 must confirm net wall/CPU Pareto advantage."
+    },
+    {
+      "risk_id": "RISK_CORRUPT100_BORDERLINE_QUANTUM",
+      "severity": "LOW_TO_MEDIUM",
+      "description": "At work_budget >= 40,000, 100 corrupted macros produce 0.0 pp drift on S3; however right on the borderline W=25,000 cliff, a single scheduling quantum caused -6.25 pp (1/16 ep) shift on lam020. Real timing stress tests MUST include 100 corrupted macros at all 5 CPU budgets."
+    }
+  ],
+  "falsifiable_pass_fail_criteria": {
+    "FP1_A1_no_regression_on_N3": "A1_Bee_Pi0 N3 solve rate >= A0_NoLib_R2 - 1.0 pp at EVERY real CPU budget in {2, 4, 8, 12, 20} ms AND strictly improves on k>=3 (var,const) tasks.",
+    "FP2_M3_negative_transfer_hard_gate": "At least one preregistered lambda in {0.20, 0.35} achieves M3_Full N3 solve rate >= A0_NoLib_R2 - 2.5 pp at EVERY real CPU budget in {2, 4, 8, 12, 20} ms.",
+    "FP3_M3_net_positive_transfer_gain": "Passing lambda arm achieves >= +15.0 pp over A0_NoLib_R2 on shared tasks (B2/B5/H2/N1) at 4 ms and 8 ms AND >= +20.0 pp over D_Omega_LPM_R2 on high-arity k in {4,5}.",
+    "FP4_corrupted_library_invariance": "Under 100 corrupted macros (50 unary + 50 RO binary), M3_Full N3 solve rate changes by <= 1.0 pp at every real CPU budget >= 4 ms (and bounded <= 2.5 pp at 2 ms).",
+    "FP5_G4_metering_and_net_amortized_cpu": "0% G4 budget overrun (> budget + 0.2 ms) across 100% of episodes AND total amortized CPU time (C_learn_cpu/N + E[T_solve_cpu]) < E[T_solve_cpu(A0)] at matched or higher solve rate."
+  },
+  "hard_stop_rules": [
+    "No post-hoc budget or threshold changes; no dropping B7/H6/abstentions; no blind-test tuning.",
+    "Since Gen-22-P01 already consumed 1/1 dev revision, if M3 fails FP1-FP5 in real post-G4 timing evaluation without a formally authorized new round, immediately mark M3 FALSIFIED.",
+    "Never claim general superiority over Transformers."
+  ]
+}

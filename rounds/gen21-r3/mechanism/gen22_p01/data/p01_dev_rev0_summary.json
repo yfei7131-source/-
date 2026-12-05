@@ -1,0 +1,226 @@
+{
+  "schema": "project_omega_gen22_p01_dev_summary_v1",
+  "metering_disclaimer": "STRICTLY DETERMINISTIC OP-BUDGET / WORK-UNIT DEV VERIFICATION ONLY. NOT real wall/CPU-time performance. A02 v1.1 has NOT passed G4 and new runtime has NOT been accepted.",
+  "wake_library": {
+    "unary_macros": [
+      {
+        "name": "EG_U0",
+        "body": "mul($0, $0)",
+        "cost_tenths": 18,
+        "gain_bits": 8.0
+      },
+      {
+        "name": "EG_U1",
+        "body": "mul($0, 3)",
+        "cost_tenths": 18,
+        "gain_bits": 3.0
+      }
+    ],
+    "ro_binary_macros": [
+      {
+        "name": "EG_RO0",
+        "body": "add($1, mul($0, 3))",
+        "linear_form": "3*u1 + 1*u2 + 0",
+        "cost_tenths": 22,
+        "gain_bits": 7.5
+      }
+    ],
+    "enable_variadic_sum": true,
+    "sleep_stats": {
+      "corpus_size": 10,
+      "enodes_added": 44,
+      "unions": 17,
+      "rebuilds": 2,
+      "rewrite_matches": 17,
+      "eclasses_final": 27,
+      "enodes_final": 41,
+      "candidates_generated": 13,
+      "rejected_affine_redundant": [],
+      "rejected_non_invertible_binary": [
+        "add($1, mul($0, $0))"
+      ],
+      "sleep_eval_ops": 898
+    }
+  },
+  "wake_solved_asts": [
+    "add(mul(v0, v0), 1)",
+    "sub(mul(v1, v1), 1)",
+    "add(mul(v0, v0), v1)",
+    "add(mul(v1, v1), v0)",
+    "add(add(v0, 1), add(v0, v0))",
+    "add(sub(v1, 1), add(v1, v1))",
+    "add(add(v0, v1), add(v0, v0))",
+    "add(add(v1, v0), add(v1, v1))",
+    "add(add(v1, v0), v0)",
+    "add(mul(v0, v0), 2)"
+  ],
+  "s3_negative_transfer_and_corrupt100_check": [
+    {
+      "op_budget": 300,
+      "A0_pct": 50.0,
+      "D_pct": 18.75,
+      "A1_pct": 6.25,
+      "M3_lam020_pct": 0.0,
+      "M3_lam035_pct": 0.0,
+      "M3_lam020_vs_A0_pp": -50.0,
+      "M3_lam035_vs_A0_pp": -50.0,
+      "M3_lam020_corrupt100_drift_pp": 6.25,
+      "M3_lam035_corrupt100_drift_pp": 0.0
+    },
+    {
+      "op_budget": 600,
+      "A0_pct": 50.0,
+      "D_pct": 50.0,
+      "A1_pct": 50.0,
+      "M3_lam020_pct": 50.0,
+      "M3_lam035_pct": 50.0,
+      "M3_lam020_vs_A0_pp": 0.0,
+      "M3_lam035_vs_A0_pp": 0.0,
+      "M3_lam020_corrupt100_drift_pp": 0.0,
+      "M3_lam035_corrupt100_drift_pp": 0.0
+    },
+    {
+      "op_budget": 1200,
+      "A0_pct": 50.0,
+      "D_pct": 50.0,
+      "A1_pct": 50.0,
+      "M3_lam020_pct": 50.0,
+      "M3_lam035_pct": 50.0,
+      "M3_lam020_vs_A0_pp": 0.0,
+      "M3_lam035_vs_A0_pp": 0.0,
+      "M3_lam020_corrupt100_drift_pp": 0.0,
+      "M3_lam035_corrupt100_drift_pp": 0.0
+    },
+    {
+      "op_budget": 1800,
+      "A0_pct": 50.0,
+      "D_pct": 50.0,
+      "A1_pct": 50.0,
+      "M3_lam020_pct": 50.0,
+      "M3_lam035_pct": 50.0,
+      "M3_lam020_vs_A0_pp": 0.0,
+      "M3_lam035_vs_A0_pp": 0.0,
+      "M3_lam020_corrupt100_drift_pp": 0.0,
+      "M3_lam035_corrupt100_drift_pp": 0.0
+    },
+    {
+      "op_budget": 3000,
+      "A0_pct": 50.0,
+      "D_pct": 50.0,
+      "A1_pct": 50.0,
+      "M3_lam020_pct": 50.0,
+      "M3_lam035_pct": 50.0,
+      "M3_lam020_vs_A0_pp": 0.0,
+      "M3_lam035_vs_A0_pp": 0.0,
+      "M3_lam020_corrupt100_drift_pp": 0.0,
+      "M3_lam035_corrupt100_drift_pp": 0.0
+    }
+  ],
+  "overall_dev_79eps_at_op_budget_1800": {
+    "A0_NoLib_R2": {
+      "total_dev_episodes": 79,
+      "correct": 44,
+      "wrong_predictions": 0,
+      "exact_acc_pct": 55.7,
+      "mean_evals": 580.3,
+      "mean_work_units": 20790.6,
+      "by_split_acc_pct": {
+        "val_seed_9001": 80.0,
+        "S1_HighArity_4_5_Comp": 33.33,
+        "S2_ComposedUnary_Shifted": 66.67,
+        "S3_NonShared_BitwiseMax_SmallOut": 50.0,
+        "S4_DeepMod_SubMDL_Risk": 0.0,
+        "S5_TightBudget_Mixed": 100.0
+      }
+    },
+    "D_Omega_LPM_R2": {
+      "total_dev_episodes": 79,
+      "correct": 65,
+      "wrong_predictions": 0,
+      "exact_acc_pct": 82.28,
+      "mean_evals": 451.7,
+      "mean_work_units": 18905.6,
+      "by_split_acc_pct": {
+        "val_seed_9001": 86.67,
+        "S1_HighArity_4_5_Comp": 75.0,
+        "S2_ComposedUnary_Shifted": 100.0,
+        "S3_NonShared_BitwiseMax_SmallOut": 50.0,
+        "S4_DeepMod_SubMDL_Risk": 91.67,
+        "S5_TightBudget_Mixed": 100.0
+      }
+    },
+    "A1_Bee_Pi0": {
+      "total_dev_episodes": 79,
+      "correct": 45,
+      "wrong_predictions": 0,
+      "exact_acc_pct": 56.96,
+      "mean_evals": 1081.8,
+      "mean_work_units": 48159.9,
+      "by_split_acc_pct": {
+        "val_seed_9001": 80.0,
+        "S1_HighArity_4_5_Comp": 41.67,
+        "S2_ComposedUnary_Shifted": 66.67,
+        "S3_NonShared_BitwiseMax_SmallOut": 50.0,
+        "S4_DeepMod_SubMDL_Risk": 0.0,
+        "S5_TightBudget_Mixed": 100.0
+      }
+    },
+    "M3_RO_Only": {
+      "total_dev_episodes": 79,
+      "correct": 56,
+      "wrong_predictions": 0,
+      "exact_acc_pct": 70.89,
+      "mean_evals": 796.5,
+      "mean_work_units": 63775.9,
+      "by_split_acc_pct": {
+        "val_seed_9001": 80.0,
+        "S1_HighArity_4_5_Comp": 100.0,
+        "S2_ComposedUnary_Shifted": 66.67,
+        "S3_NonShared_BitwiseMax_SmallOut": 50.0,
+        "S4_DeepMod_SubMDL_Risk": 33.33,
+        "S5_TightBudget_Mixed": 100.0
+      }
+    },
+    "M3_Full_lam020": {
+      "total_dev_episodes": 79,
+      "correct": 62,
+      "wrong_predictions": 0,
+      "exact_acc_pct": 78.48,
+      "mean_evals": 736.3,
+      "mean_work_units": 37831.8,
+      "by_split_acc_pct": {
+        "val_seed_9001": 80.0,
+        "S1_HighArity_4_5_Comp": 91.67,
+        "S2_ComposedUnary_Shifted": 100.0,
+        "S3_NonShared_BitwiseMax_SmallOut": 50.0,
+        "S4_DeepMod_SubMDL_Risk": 58.33,
+        "S5_TightBudget_Mixed": 100.0
+      }
+    },
+    "M3_Full_lam035": {
+      "total_dev_episodes": 79,
+      "correct": 66,
+      "wrong_predictions": 0,
+      "exact_acc_pct": 83.54,
+      "mean_evals": 640.9,
+      "mean_work_units": 38060.2,
+      "by_split_acc_pct": {
+        "val_seed_9001": 80.0,
+        "S1_HighArity_4_5_Comp": 91.67,
+        "S2_ComposedUnary_Shifted": 100.0,
+        "S3_NonShared_BitwiseMax_SmallOut": 50.0,
+        "S4_DeepMod_SubMDL_Risk": 91.67,
+        "S5_TightBudget_Mixed": 100.0
+      }
+    }
+  },
+  "amortization_work_units_at_1800": {
+    "offline_sleep_eval_ops": 898,
+    "amortized_sleep_ops_per_dev_ep_N79": 11.37,
+    "A1_mean_work_units": 48159.9,
+    "M3_lam020_mean_work_units_plus_amortized_sleep": 37843.1,
+    "M3_lam035_mean_work_units_plus_amortized_sleep": 38071.6,
+    "net_work_reduction_lam020_pct": 21.42,
+    "net_work_reduction_lam035_pct": 20.95
+  }
+}

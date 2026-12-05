@@ -1,0 +1,12 @@
+[OK] T01_egraph_equivalence: PASS (enodes=14, eclasses=9, extracted=add(mul(3, v0), v1))
+[OK] T02_sleep_wake_affine_gate: PASS (wake_solved=10/10, unary=['mul($0, $0)'], ro=[(3, 1, 0)], rejected_affine=['mul($0, 3)'])
+[OK] T03_track0_completeness: PASS (k2_add2_v1:307ops, k2_add3_v1:313ops, k3_add3_v2:926ops, k4_add3_v3:1732ops)
+[OK] T04_variable_permutation_invariance: PASS (36 cross-permutation exact invariants verified across 4 arms for k=2,3,5)
+[OK] T05_colliding_var_unidentifiability: PASS (colliding-column query divergence cleanly abstains symmetrically)
+[OK] T06_monotone_search_order: PASS (strictly increasing quantized cost levels: [20, 25, 68, 73, 78, 116, 121])
+[OK] T07_abstention_and_external_stop: PASS (few/arity/noise/low-MDL=ABSTAIN_LOW_MDL_GAIN/external-stop@14ticks)
+[OK] T08_dual_track_100_corrupted_macros: PASS (M3_Full_lam020:work_ratio=1.2580<=1.2500(bank0=208==208); M3_Full_lam035:work_ratio=1.5525<=1.5385(bank0=208==208))
+[OK] T09_ro_macro_mitm_zero_bank_writes: PASS (k5: A1=ABSTAIN@1800, M3_RO_Only=56ops, M3_lam035=63ops; mod17=34ops; ro_in_bank=0)
+[OK] T10_honest_failure_boundaries: PASS (FB1 cliff verified at W=27738; FB2=ABSTAIN_OP_BUDGET_EXHAUSTED; FB3=ABSTAIN_OP_BUDGET_EXHAUSTED)
+
+=== ALL 10/10 DETERMINISTIC LM-EGBS INVARIANT & NEGATIVE TESTS PASSED ===
