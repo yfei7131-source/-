@@ -1,0 +1,57 @@
+{
+  "task_id": "Gen-21-R3-IC01-D-R1",
+  "agent": "A03",
+  "branch": "agy/v3-a03-validation",
+  "starting_head_sha": "3c967bc13f3d00d35163eed3142502be16b03d48",
+  "ic01_d_prereg_commit_sha": "44751d838d2f309f46a77d04d3dc598447a9bac2",
+  "a02_target_commit_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+  "a02_resource_meter_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+  "a02_interface_version": "omega_metering_r3_v1.1",
+  "stage1_frozen_4blobs_anchor": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+  "stage1_frozen_4blobs_sha256": {
+    "PRE_REGISTRATION.md": "a75d98abdb4fa3aba3b4c8a6e8b8d28fb05fbf22bcbe8d6158593176b65cb2fa",
+    "src/audit_a02_metering.py": "d39625a7e684623fcf95a5cb19357aadeea3aee876f026d9d007e7a0e8f14460",
+    "src/blind_suite_r3.py": "16ed4e4481a0054aeb40d9a1205098a7b77a65bd6adce777d000dd00fe963104",
+    "src/analyze_r3_results.py": "32f03c1d11f446defeccf69a06e8f2249a104921820e3d0f0a8ea907cdad7d9e"
+  },
+  "frozen_ic01_d_src_sha256": {
+    "ic01_d/src/run_ic01_d_suite.py": "a6d3fbdeafe15aff35cd372a7d227979a259ec21b8c11298a16d8e497d1a6981",
+    "ic01_d/src/ic01_d_a02_compat_adapter.py": "e4d0b717946134f5bd1834eff02061506b59c492041af4b9848244b22e3b81de",
+    "ic01_d/src/ic01_d_os_observer.py": "3965a99f8bb1b62238e58371c0ed0a30e612767c500ed39eee9d1995dac0726d"
+  },
+  "r1_pre_execution_src_sha256": {
+    "ic01_d/r1/src/__init__.py": "bc6750fc02b1441afd8b80bab10f79626ed6a4cb0ee80088f51e03d51c249295",
+    "ic01_d/r1/src/run_ic01_d_r1_d05_3.py": "792f7f59a12465f1f908cf5a103a52e1dda7b312c4f5a75c6577781152952ecb",
+    "ic01_d/r1/src/d05_3_fix_reference.diff": "375c3f7455af47e0c64cdf6683f567e249f7ea84f6a4d108b0f812af66c26eb1"
+  },
+  "a06_historical_locks_untouched": [
+    "5ee825a8e964ed4b438495e6d2d0f7d9594f63af",
+    "7994c5777958af55c405fd904ca4a206ad605a8f"
+  ],
+  "environment_locked": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "conda_env": "omega-rd",
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "single_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "scope_only": "D05.3",
+  "re_runs_prohibited": [
+    "historical_87_d03_d04_trials",
+    "D05.1",
+    "D05.2",
+    "D06_M1_M10",
+    "A01_M3",
+    "A02_new_runtime",
+    "formal_ABCD_blind"
+  ]
+}
