@@ -1,0 +1,4 @@
+[PASS] test_01_cwd013_doc_code_alignment (orig doc FAIL verified, R1a doc PASS, runtime semantics unchanged)
+[PASS] test_02_cwd025_v11_aggregate_records_validation (4/4 orig FAIL -> 4/4 R1a PASS + learn/ledger hardened)
+[PASS] test_03_rt_p01_r1a_learn_and_lifecycle_validation (all counterexamples, zero/unknown/missing & N=0 verified)
+=== ALL G4-A02-01 R1a CORRECTNESS & COUNTEREXAMPLE TESTS PASSED ===

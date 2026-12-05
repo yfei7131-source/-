@@ -1,0 +1,11 @@
+--- a/rounds/gen21-r3/metering/METERING_INTERFACE.md
++++ b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/METERING_INTERFACE.md
+@@ -219,7 +219,7 @@
+ - Additive `PlatformTimingCapabilities` fields: `cgroup_v2_mounted: bool`, `cgroup_v2_delegation_available: bool`, `cgroup_v2_self_path: Optional[str]`, `live_control_default_basis: str`.
+ - Additive `MeteredEpisodeRecord` fields (default-initialized for backward compatibility):
+   - `combined_cpu_overrun_ns: int`, `combined_cpu_overrun_ms: float`
+-  - `live_control_basis: str` (`"COMBINED_CPU_NS"` | `"IN_PROCESS_SELF_CPU_NS"` | `"CHILD_TREE_CPU_NS"`)
++  - `live_control_basis: str` (`"COMBINED_CPU_NS"` | `"IN_PROCESS_EXTERNAL_CLOCK"` | `"CHILD_TREE_CPU_NS"`)
+   - `cgroup_v2_used: bool`, `cgroup_cpu_stat_usage_ns: Optional[int]`, `child_pre_cgroup_cpu_ns: Optional[int]`, `cgroup_procs_remaining_after_cleanup: int`
+   - `trigger_observed_child_cpu_ns: Optional[int]`, `trigger_observed_parent_cpu_ns: Optional[int]`, `trigger_observed_combined_cpu_ns: Optional[int]`, `trigger_observed_wall_ns: Optional[int]`
+ 

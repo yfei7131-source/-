@@ -1,0 +1,43 @@
+--- a/rounds/gen21-r3/metering/src/resource_meter_r3.py
++++ b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py
+@@ -2086,16 +2086,28 @@
+ )
+ 
+ 
++def _validate_learn_calib_cpu_ms(val: Any) -> float:
++    """Strictly validate learn_calib_cpu_ms: reject bool, non-number, NaN, Inf, and negative values."""
++    if isinstance(val, bool) or not isinstance(val, (int, float)):
++        raise ValueError(f"learn_calib_cpu_ms must be finite non-negative int/float (not bool), got {val!r} ({type(val).__name__})")
++    fval = float(val)
++    if not math.isfinite(fval) or fval < 0.0:
++        raise ValueError(f"learn_calib_cpu_ms must be finite >= 0.0, got {val!r}")
++    return fval
++
++
+ def aggregate_records(records: Sequence[MeteredEpisodeRecord], *, learn_calib_cpu_ms: float = 0.0) -> Dict[str, Any]:
+     """Compute exact integer-conserved aggregate statistics over a sequence of episode records.
+ 
+-    v1.1 (C04):
++    v1.1 (C04) + G4-R1a (CWD-025):
++    - Enforces `validate_record_conservation(r)` on every input record (fail-closed on direct calls).
+     - `amortized_cpu_ms_per_episode` uses full combined CPU: `(Σcombined_cpu_ns + learn_calib_cpu_ns) / N_all`.
+     - `amortized_child_only_cpu_ms_per_episode` preserves the child-only diagnostic value explicitly.
+     - Empty batches (`N_all == 0`) explicitly report `amortization_valid = False` and `None` means/amortized rates.
+     """
+-    if isinstance(learn_calib_cpu_ms, bool) or not math.isfinite(learn_calib_cpu_ms) or learn_calib_cpu_ms < 0.0:
+-        raise ValueError(f"learn_calib_cpu_ms must be finite >= 0.0, got {learn_calib_cpu_ms!r}")
++    learn_calib_cpu_ms = _validate_learn_calib_cpu_ms(learn_calib_cpu_ms)
++    for r in records:
++        validate_record_conservation(r)
+ 
+     n = len(records)
+     tot_cpu_ns = sum(r.measured_cpu_ns for r in records)
+@@ -2221,7 +2233,7 @@
+ 
+     def __init__(self, *, run_label: str = "", learn_calib_cpu_ms: float = 0.0) -> None:
+         self.run_label = run_label
+-        self.learn_calib_cpu_ms = float(learn_calib_cpu_ms)
++        self.learn_calib_cpu_ms = _validate_learn_calib_cpu_ms(learn_calib_cpu_ms)
+         self.records: List[MeteredEpisodeRecord] = []
+         self.platform_capabilities = asdict(probe_platform_timing_capabilities())
+ 
