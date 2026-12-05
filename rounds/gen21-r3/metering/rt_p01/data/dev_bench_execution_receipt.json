@@ -1,0 +1,22 @@
+{
+  "task_id": "RT-P01",
+  "batch_start_utc": "2026-12-05T06:58:17Z",
+  "batch_end_utc": "2026-12-05T06:58:18Z",
+  "python_executable": "/home/zyd/miniforge3/envs/omega-rd/bin/python",
+  "python_version": "3.11.2",
+  "kernel": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "flock_path": "/tmp/omega_v3_shared/heavy_bench.lock",
+  "ext4_work_dir": "/tmp/omega_v3_scratch/A02/rt_p01/work",
+  "suites": {
+    "test_rt_p01_functional": {
+      "start_utc": "2026-12-05T06:58:17Z",
+      "end_utc": "2026-12-05T06:58:18Z",
+      "exit_code": 0
+    },
+    "run_rt_p01_dev_bench": {
+      "start_utc": "2026-12-05T06:58:18Z",
+      "end_utc": "2026-12-05T06:58:18Z",
+      "exit_code": 0
+    }
+  }
+}

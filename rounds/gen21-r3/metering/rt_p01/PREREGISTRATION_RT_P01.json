@@ -1,0 +1,88 @@
+{
+  "task_id": "RT-P01",
+  "title": "Low-Overhead Cumulative Resource Control Alternative Runtime Prototype — Preregistered Dev Performance Protocol",
+  "preregistered_utc": "2026-12-05T06:56:31Z",
+  "window": "A02",
+  "branch": "agy/v3-a02-metering",
+  "starting_head_sha": "3af4d9027465843081bcf205e14ac95c87e32b86",
+  "a03_ic01_d_readonly_anchor": "3c967bc13f3d00d35163eed3142502be16b03d48",
+  "selected_priority_architecture": "PERSISTENT_CGROUP_WORKER_RT_P01",
+  "interface_version": "omega_metering_r3_v1.2_draft",
+  "production_v1_1_zero_drift_guarantee": {
+    "rounds/gen21-r3/metering/src/resource_meter_r3.py": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5"
+  },
+  "locked_pre_execution_sha256": {
+    "rounds/gen21-r3/metering/rt_p01/src/persistent_worker_runtime.py": "2c099319d9c6a44865f2a0dc33756fbdc5c0b93608ecef5628cc758eab89e847",
+    "rounds/gen21-r3/metering/rt_p01/src/__init__.py": "1170b727d738d17039357e35ca23fff82150a0c15be407bf2e873042b165a777",
+    "rounds/gen21-r3/metering/rt_p01/tests/test_rt_p01_functional.py": "4219155037a28ad853020e1ccc01fdaa9ebd649599bba1c4c2cfe6f82ddd288f",
+    "rounds/gen21-r3/metering/rt_p01/tests/run_rt_p01_dev_bench.py": "3ed91ca6d9a7ce87532819f481a2636d1c59e62ee445f946e72b6d840f4f671a"
+  },
+  "execution_constraints": {
+    "max_timed_dev_runs": 1,
+    "post_lock_source_or_threshold_edits_allowed": false,
+    "retry_on_fail_allowed": false,
+    "blind_tests_allowed": false,
+    "replaces_production_v1_1": false,
+    "alters_g4_fail": false,
+    "lock_file": "/tmp/omega_v3_shared/heavy_bench.lock",
+    "lock_mode": "non_blocking_exclusive_flock_n_a03_priority",
+    "if_lock_busy": "EXIT_IMMEDIATELY_REPORT_BLOCKED_NO_WAIT",
+    "ext4_work_dir": "/tmp/omega_v3_scratch/A02/rt_p01/work",
+    "single_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "preserved_protocol_thresholds": {
+    "pareto_cpu_budgets_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+    "wall_formula": "2 * B + 4 ms",
+    "cpu_tolerance_ms": 0.20,
+    "wall_tolerance_ms": 0.50,
+    "rlimit_as_mb": 384,
+    "max_output_bytes": 64,
+    "watchdog_headroom_ms": 0.0,
+    "live_control_basis": "COMBINED_CPU_NS",
+    "two_ms_budget_lowered": false
+  },
+  "frozen_dev_bench_matrix": {
+    "part_a_cold_warm_amortization": {
+      "episodes": 50,
+      "workload": "FAST_OK",
+      "budget_cpu_ms": 2.0,
+      "budget_wall_ms": 8.0,
+      "metrics": ["cold_ep0_direct_vs_spawn", "warm_ep1_to_49_min_med_p95_max", "full_lifecycle_amortization_N1_N10_N50", "lifetime_cg_vs_wait4_conservation"]
+    },
+    "part_b_pareto_production": {
+      "episodes": 24,
+      "configs": 8,
+      "trials_per_config": 3,
+      "budgets_ms": ["2/8", "4/12", "8/20", "12/28", "20/44"],
+      "explicit_warm_start_spawn_booked_in_lifecycle": true,
+      "zero_overrun_check": "combined_tolerance_cpu_overruns == 0 and tolerance_wall_overruns == 0 and output_byte_overruns == 0"
+    },
+    "part_c_adversarial_and_recycle": {
+      "episodes": 16,
+      "configs": 8,
+      "trials_per_config": 2,
+      "cases": [
+        "diag_s3b_4x2ms_c4_w40",
+        "diag_s3c1_setsid_c4_w20",
+        "diag_s3c2_doublefork_setsid_c4_w20",
+        "diag_escaped_bg_daemon_c12_w28",
+        "diag_spin_c2_w60",
+        "diag_spin_c4_w60",
+        "diag_sleep_kill_c5_w25",
+        "diag_dirty_pollute_recycle_c8_w20"
+      ]
+    },
+    "part_d_mixed_amortization": {
+      "episodes": 6,
+      "learn_calib_cpu_ms": 64.8,
+      "verifies": "exact 0ns conservation across episodes + runtime_init + spawns + teardowns + learn_calib"
+    }
+  }
+}

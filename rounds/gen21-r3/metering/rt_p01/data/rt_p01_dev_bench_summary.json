@@ -1,0 +1,649 @@
+{
+  "task_id": "RT-P01",
+  "interface_version": "omega_metering_r3_v1.2_draft",
+  "runtime_architecture": "PERSISTENT_CGROUP_WORKER_RT_P01",
+  "start_utc": "2026-12-05T06:58:18Z",
+  "end_utc": "2026-12-05T06:58:18Z",
+  "wall_seconds": 0.474,
+  "host": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python": "3.11.2",
+    "numpy_loaded_by_runtime": false,
+    "env_threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "total_logged_episodes": 96,
+  "zero_host_orphan_children": true,
+  "part_a_cold_warm_amortization": {
+    "total_episodes": 50,
+    "cold_episode_0": {
+      "direct_measured_cpu_ms": 1.204,
+      "direct_parent_monitor_ms": 0.2977,
+      "direct_combined_cpu_ms": 1.5017,
+      "attributed_spawn_cpu_ms": 3.5878,
+      "attributed_spawn_wall_ms": 3.7545,
+      "episode_total_with_lifecycle_cpu_ms": 5.0895,
+      "direct_comb_tol_overrun": false
+    },
+    "warm_episodes_1_to_49": {
+      "count": 49,
+      "measured_cpu_ms": {
+        "n": 49,
+        "min": 0.293,
+        "median": 0.437,
+        "p95": 0.631,
+        "max": 0.771
+      },
+      "parent_monitor_cpu_ms": {
+        "n": 49,
+        "min": 0.0742,
+        "median": 0.1151,
+        "p95": 0.1964,
+        "max": 0.2569
+      },
+      "combined_cpu_ms": {
+        "n": 49,
+        "min": 0.3732,
+        "median": 0.5475,
+        "p95": 0.828,
+        "max": 0.9764
+      },
+      "measured_wall_ms": {
+        "n": 49,
+        "min": 0.386,
+        "median": 0.5877,
+        "p95": 0.8572,
+        "max": 1.0106
+      },
+      "ipc_send_cpu_ms": {
+        "n": 49,
+        "min": 0.0081,
+        "median": 0.0135,
+        "p95": 0.027,
+        "max": 0.0334
+      },
+      "combined_strict_cpu_overruns": 0,
+      "combined_tolerance_cpu_overruns": 0,
+      "tolerance_wall_overruns": 0
+    },
+    "amortization_curve_including_init_spawn_teardown": {
+      "N1": {
+        "episodes": 1,
+        "episode_combined_sum_ms": 1.5017,
+        "lifecycle_overhead_ms": 6.3687,
+        "amortized_full_lifecycle_ms_per_ep": 7.8704,
+        "amortized_episode_only_ms_per_ep": 1.5017
+      },
+      "N10": {
+        "episodes": 10,
+        "episode_combined_sum_ms": 7.4856,
+        "lifecycle_overhead_ms": 6.3687,
+        "amortized_full_lifecycle_ms_per_ep": 1.3854,
+        "amortized_episode_only_ms_per_ep": 0.7486
+      },
+      "N50": {
+        "episodes": 50,
+        "episode_combined_sum_ms": 29.2,
+        "lifecycle_overhead_ms": 6.3687,
+        "amortized_full_lifecycle_ms_per_ep": 0.7114,
+        "amortized_episode_only_ms_per_ep": 0.584
+      }
+    },
+    "runtime_lifecycle": {
+      "delegation_method": "SYSTEMD_USER_DBUS_ZERO_FORK",
+      "runtime_init_cpu_ms": 1.8227,
+      "runtime_init_wall_ms": 15.7405,
+      "runtime_init_rusage_children_delta_ns": 0,
+      "worker_spawns_count": 1,
+      "worker_retires_count": 1,
+      "total_worker_spawn_cpu_ms": 3.5878,
+      "total_worker_teardown_cpu_ms": 0.9583,
+      "total_worker_lifecycle_cpu_ms": 6.3687,
+      "worker_lifetime_conservation_all_ok": true,
+      "max_abs_lifetime_cg_vs_wait4_diff_ns": 21987
+    },
+    "conserved": true
+  },
+  "part_b_pareto_production": {
+    "total_trials": 24,
+    "explicit_warm_start_spawn_cpu_ms": 3.384,
+    "combined_strict_cpu_overruns": 0,
+    "combined_tolerance_cpu_overruns": 0,
+    "tolerance_wall_overruns": 0,
+    "output_byte_overruns": 0,
+    "zero_production_overruns": true,
+    "amortized_episode_only_ms_per_ep": 2.2437,
+    "amortized_full_lifecycle_ms_per_ep": 2.431,
+    "conserved": true,
+    "per_config": {
+      "prod_warm_fast_c2_w8": {
+        "budget_cpu_ms": 2.0,
+        "budget_wall_ms": 8.0,
+        "combined_ms_samples": [
+          1.5042,
+          0.7208,
+          0.6814
+        ],
+        "pmon_ms_samples": [
+          0.2592,
+          0.1478,
+          0.1174
+        ],
+        "wall_ms_samples": [
+          1.5563,
+          0.7463,
+          0.7053
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      },
+      "prod_warm_burn05_c2_w8": {
+        "budget_cpu_ms": 2.0,
+        "budget_wall_ms": 8.0,
+        "combined_ms_samples": [
+          1.6425,
+          1.4141,
+          1.4534
+        ],
+        "pmon_ms_samples": [
+          0.2415,
+          0.2131,
+          0.2074
+        ],
+        "wall_ms_samples": [
+          1.7009,
+          1.4624,
+          1.5042
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      },
+      "prod_warm_burn10_c2_w8": {
+        "budget_cpu_ms": 2.0,
+        "budget_wall_ms": 8.0,
+        "combined_ms_samples": [
+          1.9361,
+          1.92,
+          1.9294
+        ],
+        "pmon_ms_samples": [
+          0.2171,
+          0.174,
+          0.2794
+        ],
+        "wall_ms_samples": [
+          2.004,
+          2.0403,
+          1.9967
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      },
+      "prod_warm_burn20_c4_w12": {
+        "budget_cpu_ms": 4.0,
+        "budget_wall_ms": 12.0,
+        "combined_ms_samples": [
+          2.9395,
+          2.9906,
+          3.0987
+        ],
+        "pmon_ms_samples": [
+          0.2555,
+          0.2406,
+          0.3207
+        ],
+        "wall_ms_samples": [
+          3.0419,
+          3.0938,
+          3.2067
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      },
+      "prod_warm_burn40_c8_w20": {
+        "budget_cpu_ms": 8.0,
+        "budget_wall_ms": 20.0,
+        "combined_ms_samples": [
+          5.2219,
+          5.0894,
+          4.9425
+        ],
+        "pmon_ms_samples": [
+          0.3469,
+          0.2554,
+          0.2325
+        ],
+        "wall_ms_samples": [
+          5.5049,
+          5.2655,
+          5.131
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      },
+      "prod_warm_sleep10_burn2_c12_w28": {
+        "budget_cpu_ms": 12.0,
+        "budget_wall_ms": 28.0,
+        "combined_ms_samples": [
+          3.1183,
+          3.1318,
+          3.2019
+        ],
+        "pmon_ms_samples": [
+          0.3113,
+          0.2748,
+          0.3289
+        ],
+        "wall_ms_samples": [
+          13.2138,
+          13.4119,
+          13.3707
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      },
+      "prod_warm_sleep12_c20_w44": {
+        "budget_cpu_ms": 20.0,
+        "budget_wall_ms": 44.0,
+        "combined_ms_samples": [
+          1.3598,
+          1.2383,
+          1.2909
+        ],
+        "pmon_ms_samples": [
+          0.3068,
+          0.3463,
+          0.3819
+        ],
+        "wall_ms_samples": [
+          13.531,
+          13.2355,
+          13.3452
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      },
+      "prod_warm_abstain_b7_c4_w12": {
+        "budget_cpu_ms": 4.0,
+        "budget_wall_ms": 12.0,
+        "combined_ms_samples": [
+          1.2391,
+          0.9864,
+          0.7981
+        ],
+        "pmon_ms_samples": [
+          0.1761,
+          0.1584,
+          0.1201
+        ],
+        "wall_ms_samples": [
+          1.2824,
+          1.0215,
+          0.8267
+        ],
+        "comb_tol_overruns": 0,
+        "wall_tol_overruns": 0,
+        "output_overruns": 0
+      }
+    }
+  },
+  "part_c_adversarial_and_recycle": {
+    "total_trials": 16,
+    "hard_kills": 14,
+    "worker_spawns": 16,
+    "worker_kills": 14,
+    "total_lifecycle_cpu_ms": 62.8005,
+    "max_abs_lifetime_cg_vs_wait4_diff_ns": 55387,
+    "conserved": true,
+    "zero_remaining_procs": true,
+    "per_config": {
+      "diag_s3b_4x2ms_c4_w40": {
+        "budget_cpu_ms": 4.0,
+        "budget_wall_ms": 40.0,
+        "termination_reasons": [
+          "WATCHDOG_CPU_LIMIT",
+          "WATCHDOG_CPU_LIMIT"
+        ],
+        "measured_cpu_ms": [
+          5.265,
+          5.865
+        ],
+        "pmon_ms": [
+          0.93,
+          0.5235
+        ],
+        "combined_ms": [
+          6.195,
+          6.3885
+        ],
+        "trigger_combined_ms": [
+          4.8263,
+          5.5005
+        ],
+        "termination_latency_ms": [
+          1.2924,
+          0.8446
+        ],
+        "attributed_spawn_ms": [
+          3.8822,
+          2.6596
+        ],
+        "attributed_teardown_ms": [
+          0.0,
+          0.0
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      },
+      "diag_s3c1_setsid_c4_w20": {
+        "budget_cpu_ms": 4.0,
+        "budget_wall_ms": 20.0,
+        "termination_reasons": [
+          "WATCHDOG_CPU_LIMIT",
+          "WATCHDOG_CPU_LIMIT"
+        ],
+        "measured_cpu_ms": [
+          6.269,
+          5.004
+        ],
+        "pmon_ms": [
+          1.1825,
+          0.7123
+        ],
+        "combined_ms": [
+          7.4515,
+          5.7163
+        ],
+        "trigger_combined_ms": [
+          5.0808,
+          4.3249
+        ],
+        "termination_latency_ms": [
+          2.4517,
+          1.2891
+        ],
+        "attributed_spawn_ms": [
+          2.6802,
+          2.8191
+        ],
+        "attributed_teardown_ms": [
+          0.0,
+          0.0
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      },
+      "diag_s3c2_doublefork_setsid_c4_w20": {
+        "budget_cpu_ms": 4.0,
+        "budget_wall_ms": 20.0,
+        "termination_reasons": [
+          "WATCHDOG_CPU_LIMIT",
+          "WATCHDOG_CPU_LIMIT"
+        ],
+        "measured_cpu_ms": [
+          5.083,
+          4.831
+        ],
+        "pmon_ms": [
+          0.6434,
+          1.1149
+        ],
+        "combined_ms": [
+          5.7264,
+          5.9459
+        ],
+        "trigger_combined_ms": [
+          4.4189,
+          4.4954
+        ],
+        "termination_latency_ms": [
+          1.2403,
+          1.2487
+        ],
+        "attributed_spawn_ms": [
+          2.7403,
+          2.9919
+        ],
+        "attributed_teardown_ms": [
+          0.0,
+          0.0
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      },
+      "diag_escaped_bg_daemon_c12_w28": {
+        "budget_cpu_ms": 12.0,
+        "budget_wall_ms": 28.0,
+        "termination_reasons": [
+          "ESCAPED_DESCENDANT_PROC",
+          "ESCAPED_DESCENDANT_PROC"
+        ],
+        "measured_cpu_ms": [
+          6.231,
+          4.807
+        ],
+        "pmon_ms": [
+          0.7337,
+          0.6236
+        ],
+        "combined_ms": [
+          6.9647,
+          5.4306
+        ],
+        "trigger_combined_ms": [
+          5.56,
+          4.3197
+        ],
+        "termination_latency_ms": [
+          1.3974,
+          1.1595
+        ],
+        "attributed_spawn_ms": [
+          3.2204,
+          3.0246
+        ],
+        "attributed_teardown_ms": [
+          0.0,
+          0.0
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      },
+      "diag_spin_c2_w60": {
+        "budget_cpu_ms": 2.0,
+        "budget_wall_ms": 60.0,
+        "termination_reasons": [
+          "WATCHDOG_CPU_LIMIT",
+          "WATCHDOG_CPU_LIMIT"
+        ],
+        "measured_cpu_ms": [
+          3.075,
+          5.069
+        ],
+        "pmon_ms": [
+          0.8581,
+          0.6115
+        ],
+        "combined_ms": [
+          3.9331,
+          5.6805
+        ],
+        "trigger_combined_ms": [
+          2.8063,
+          4.6057
+        ],
+        "termination_latency_ms": [
+          0.9561,
+          0.9029
+        ],
+        "attributed_spawn_ms": [
+          2.6946,
+          4.0135
+        ],
+        "attributed_teardown_ms": [
+          0.0,
+          0.0
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      },
+      "diag_spin_c4_w60": {
+        "budget_cpu_ms": 4.0,
+        "budget_wall_ms": 60.0,
+        "termination_reasons": [
+          "WATCHDOG_CPU_LIMIT",
+          "WATCHDOG_CPU_LIMIT"
+        ],
+        "measured_cpu_ms": [
+          4.782,
+          5.411
+        ],
+        "pmon_ms": [
+          0.9663,
+          1.1334
+        ],
+        "combined_ms": [
+          5.7483,
+          6.5444
+        ],
+        "trigger_combined_ms": [
+          4.5551,
+          4.7244
+        ],
+        "termination_latency_ms": [
+          1.1356,
+          1.6272
+        ],
+        "attributed_spawn_ms": [
+          3.3705,
+          4.0487
+        ],
+        "attributed_teardown_ms": [
+          0.0,
+          0.0
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      },
+      "diag_sleep_kill_c5_w25": {
+        "budget_cpu_ms": 5.0,
+        "budget_wall_ms": 25.0,
+        "termination_reasons": [
+          "WATCHDOG_WALL_LIMIT",
+          "WATCHDOG_WALL_LIMIT"
+        ],
+        "measured_cpu_ms": [
+          1.874,
+          1.839
+        ],
+        "pmon_ms": [
+          2.642,
+          2.6441
+        ],
+        "combined_ms": [
+          4.516,
+          4.4831
+        ],
+        "trigger_combined_ms": [
+          3.0326,
+          2.7118
+        ],
+        "termination_latency_ms": [
+          1.2708,
+          1.671
+        ],
+        "attributed_spawn_ms": [
+          3.9135,
+          4.3072
+        ],
+        "attributed_teardown_ms": [
+          0.0,
+          0.0
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      },
+      "diag_dirty_pollute_recycle_c8_w20": {
+        "budget_cpu_ms": 8.0,
+        "budget_wall_ms": 20.0,
+        "termination_reasons": [
+          "NORMAL",
+          "NORMAL"
+        ],
+        "measured_cpu_ms": [
+          4.907,
+          2.496
+        ],
+        "pmon_ms": [
+          0.6926,
+          1.9768
+        ],
+        "combined_ms": [
+          5.5996,
+          4.4728
+        ],
+        "trigger_combined_ms": [
+          null,
+          null
+        ],
+        "termination_latency_ms": [
+          0.0,
+          0.0
+        ],
+        "attributed_spawn_ms": [
+          4.4495,
+          8.878
+        ],
+        "attributed_teardown_ms": [
+          1.7561,
+          1.3508
+        ],
+        "cgroup_procs_remaining": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "part_d_mixed_amortization": {
+    "total_episodes": 6,
+    "total_measured_cpu_ns": 15981000,
+    "total_parent_monitor_cpu_ns": 3889514,
+    "total_combined_cpu_ns": 19870514,
+    "total_worker_lifecycle_cpu_ns": 8659009,
+    "learn_calib_cpu_ns": 64800000,
+    "amortized_full_lifecycle_cpu_ms_per_episode": 15.5549,
+    "amortized_episode_combined_only_ms_per_episode": 14.1118,
+    "amortized_child_only_cpu_ms_per_episode": 13.4635,
+    "conserved": true,
+    "worker_lifetime_conserved": true,
+    "max_abs_lifetime_cg_vs_wait4_diff_ns": 1074
+  }
+}

@@ -1,0 +1,8 @@
+[PASS] test_01_fail_closed_and_zero_fork_delegation (method=SYSTEMD_USER_DBUS_ZERO_FORK)
+[PASS] test_02_warm_reuse_and_lifetime_conservation (spawns=1, warm_eps=2, lifetime_cg_vs_w4_diff=736ns)
+[PASS] test_03_state_pollution_detection_and_auto_recycle (8/8 vectors isolated & auto-recycled)
+[PASS] test_04_descendant_differential_and_escape_containment (S3a/S3b/S3c1/S3c2/EscapedDaemon all contained, 0 orphans)
+[PASS] test_05_non_zero_fill_and_v1_1_compatibility
+[PASS] test_06_empty_and_full_lifecycle_ledger_conservation (full_amort=13.806ms, ep_only_amort=12.7477ms, 0ns drift)
+[PASS] test_07_unmodified_omega_lpm_r2_callable_invariance (3/3 byte-identical, conserved=True)
+=== ALL 7 RT-P01 DETERMINISTIC FUNCTIONAL & ISOLATION TESTS PASSED ===

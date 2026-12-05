@@ -1,0 +1,31 @@
+=== [RT-P01 DEV BENCH 1/4] PART A: COLD vs WARM & N=1/10/50 AMORTIZATION (2/8 ms) ===
+  Cold #0: direct_comb=1.5017ms + spawn=3.5878ms = 5.0895ms
+  Warm #1..49 (n=49): child_med=0.437ms pmon_med=0.1151ms comb_med=0.5475ms (max=0.9764ms) | comb_tol_over=0/49
+  Full-lifecycle amort (incl init+spawn+teardown): N1=7.8704ms, N10=1.3854ms, N50=0.7114ms
+
+=== [RT-P01 DEV BENCH 2/4] PART B: FORMAL PARETO WARM PRODUCTION BUDGETS (2/4/8/12/20 ms, n=24) ===
+  Total=24 | comb_strict=0 comb_tol=0 wall_tol=0 out_over=0 | zero_prod_overruns=True | conserved=True
+    prod_warm_fast_c2_w8               ( 2.0/ 8.0ms) | comb=[1.5042, 0.7208, 0.6814] pmon=[0.2592, 0.1478, 0.1174] over=0/3
+    prod_warm_burn05_c2_w8             ( 2.0/ 8.0ms) | comb=[1.6425, 1.4141, 1.4534] pmon=[0.2415, 0.2131, 0.2074] over=0/3
+    prod_warm_burn10_c2_w8             ( 2.0/ 8.0ms) | comb=[1.9361, 1.92, 1.9294] pmon=[0.2171, 0.174, 0.2794] over=0/3
+    prod_warm_burn20_c4_w12            ( 4.0/12.0ms) | comb=[2.9395, 2.9906, 3.0987] pmon=[0.2555, 0.2406, 0.3207] over=0/3
+    prod_warm_burn40_c8_w20            ( 8.0/20.0ms) | comb=[5.2219, 5.0894, 4.9425] pmon=[0.3469, 0.2554, 0.2325] over=0/3
+    prod_warm_sleep10_burn2_c12_w28    (12.0/28.0ms) | comb=[3.1183, 3.1318, 3.2019] pmon=[0.3113, 0.2748, 0.3289] over=0/3
+    prod_warm_sleep12_c20_w44          (20.0/44.0ms) | comb=[1.3598, 1.2383, 1.2909] pmon=[0.3068, 0.3463, 0.3819] over=0/3
+    prod_warm_abstain_b7_c4_w12        ( 4.0/12.0ms) | comb=[1.2391, 0.9864, 0.7981] pmon=[0.1761, 0.1584, 0.1201] over=0/3
+
+=== [RT-P01 DEV BENCH 3/4] PART C: ADVERSARIAL DESCENDANTS, SLEEP PMON & RECYCLE (n=16) ===
+  Total=16 kills=14 spawns=16 zero_procs=True conserved=True max_w4_diff=55387ns
+    diag_s3b_4x2ms_c4_w40              | term=['WATCHDOG_CPU_LIMIT', 'WATCHDOG_CPU_LIMIT'] comb=[6.195, 6.3885] pmon=[0.93, 0.5235] trig=[4.8263, 5.5005] lat=[1.2924, 0.8446]
+    diag_s3c1_setsid_c4_w20            | term=['WATCHDOG_CPU_LIMIT', 'WATCHDOG_CPU_LIMIT'] comb=[7.4515, 5.7163] pmon=[1.1825, 0.7123] trig=[5.0808, 4.3249] lat=[2.4517, 1.2891]
+    diag_s3c2_doublefork_setsid_c4_w20 | term=['WATCHDOG_CPU_LIMIT', 'WATCHDOG_CPU_LIMIT'] comb=[5.7264, 5.9459] pmon=[0.6434, 1.1149] trig=[4.4189, 4.4954] lat=[1.2403, 1.2487]
+    diag_escaped_bg_daemon_c12_w28     | term=['ESCAPED_DESCENDANT_PROC', 'ESCAPED_DESCENDANT_PROC'] comb=[6.9647, 5.4306] pmon=[0.7337, 0.6236] trig=[5.56, 4.3197] lat=[1.3974, 1.1595]
+    diag_spin_c2_w60                   | term=['WATCHDOG_CPU_LIMIT', 'WATCHDOG_CPU_LIMIT'] comb=[3.9331, 5.6805] pmon=[0.8581, 0.6115] trig=[2.8063, 4.6057] lat=[0.9561, 0.9029]
+    diag_spin_c4_w60                   | term=['WATCHDOG_CPU_LIMIT', 'WATCHDOG_CPU_LIMIT'] comb=[5.7483, 6.5444] pmon=[0.9663, 1.1334] trig=[4.5551, 4.7244] lat=[1.1356, 1.6272]
+    diag_sleep_kill_c5_w25             | term=['WATCHDOG_WALL_LIMIT', 'WATCHDOG_WALL_LIMIT'] comb=[4.516, 4.4831] pmon=[2.642, 2.6441] trig=[3.0326, 2.7118] lat=[1.2708, 1.671]
+    diag_dirty_pollute_recycle_c8_w20  | term=['NORMAL', 'NORMAL'] comb=[5.5996, 4.4728] pmon=[0.6926, 1.9768] trig=[None, None] lat=[0.0, 0.0]
+
+=== [RT-P01 DEV BENCH 4/4] PART D: MIXED FULL-LIFECYCLE AMORTIZATION (N=6, learn=64.8ms) ===
+  N=6 | full_amort=15.5549ms ep_only_amort=14.1118ms child_only=13.4635ms | conserved=True
+
+=== RT-P01 DEV BENCH COMPLETE IN 0.47s (n=96, zero_orphans=True) ===
