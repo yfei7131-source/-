@@ -1,0 +1,10 @@
+[PASS] test_01_timeout_policy_deterministic_math (sim 25ms sleep wakeups: old=13 -> r1b=9)
+  [DIAG-INFO non-gating] sleep_c5_w25: polls=9 (bound<=12) pmon=1.7777ms wall=26.4286ms
+  [DIAG-INFO non-gating] sleep_c20_w6: polls=3 (bound<=6) pmon=0.967ms wall=7.2356ms
+  [DIAG-INFO non-gating] sleep_c20_w40: polls=5 (bound<=10) pmon=1.1841ms wall=41.229ms
+[PASS] test_02_sleep_kill_wall_deadline_and_poll_count
+  [DIAG-INFO non-gating] delayed_burst: term=WATCHDOG_CPU_LIMIT polls=5 trig_comb=6.230ms final_comb=7.0902ms wall=15.0509ms
+[PASS] test_03_delayed_cpu_burst_after_sleep_still_caught
+[PASS] test_04_cpu_overrun_descendants_and_cleanup_unharmed (7/7 adversarial & descendant checks clean)
+[PASS] test_05_unpinned_multi_cpu_fallback_safety
+=== ALL 5 G4-A02-01 R1b SLEEP_KILL POLLING SAFETY TESTS PASSED ===

@@ -1398,6 +1398,55 @@ class _ActiveWorker:
     alive: bool = True
 
 
+def _compute_poll_timeout_s(
+    *,
+    trig_cpu_ns: Optional[int],
+    trig_wall_ns: Optional[int],
+    cpu_metric_ns: int,
+    live_wall_ns: int,
+    worker_idle_this_interval: bool,
+    single_cpu_pinned: bool,
+    poll_sleep_fine_s: float,
+    poll_sleep_coarse_s: float,
+) -> float:
+    """Compute next IPC wait timeout without changing headroom=0.0, budgets, or tolerances.
+
+    G4-A02-01 (R1b) sleep_kill pre-deadline polling candidate:
+    - On a single pinned CPU (`single_cpu_pinned=True`, inherited by worker and all descendants),
+      combined CPU growth rate is physically bounded by <= 1.0 s/s.
+    - When the worker consumed 0 child-tree CPU over the prior poll interval (`worker_idle_this_interval=True`):
+      * If wall deadline is strictly closer than or equal to remaining CPU headroom (`rem_wall_s <= rem_cpu_s`),
+        even an immediate 100% CPU burst cannot reach `trig_cpu_ns` before `trig_wall_ns`; sleep directly up to
+        `min(poll_sleep_coarse_s, rem_wall_s)` via microsecond-precision `select.select()`.
+      * Otherwise (`rem_cpu_s < rem_wall_s`), use idle backoff `0.80 * rem_cpu_s` clamped to leave
+        >= 0.30 ms margin before `trig_cpu_ns`.
+    - As soon as any CPU activity is observed (`worker_idle_this_interval=False`), or on unpinned/multi-CPU
+      hosts (`single_cpu_pinned=False`), strictly use conservative active backoff (`0.45 * rem_s` -> `poll_sleep_fine_s`).
+    """
+    rem_cpu_s = max(0.0, (trig_cpu_ns - cpu_metric_ns) / 1e9) if trig_cpu_ns is not None else None
+    rem_wall_s = max(0.0, (trig_wall_ns - live_wall_ns) / 1e9) if trig_wall_ns is not None else None
+
+    if rem_cpu_s is None and rem_wall_s is None:
+        return poll_sleep_coarse_s
+
+    if single_cpu_pinned and worker_idle_this_interval:
+        if rem_wall_s is not None and (rem_cpu_s is None or rem_wall_s <= rem_cpu_s):
+            # Wall-bound while sleeping on 1 pinned CPU: avoid redundant pre-wall-deadline wakeups
+            return min(poll_sleep_coarse_s, max(poll_sleep_fine_s, rem_wall_s))
+        if rem_cpu_s is not None:
+            # CPU-headroom-bound while sleeping on 1 pinned CPU: wake before CPU budget could ever saturate
+            safe_idle_s = min(rem_cpu_s * 0.80, max(poll_sleep_fine_s, rem_cpu_s - 0.0003))
+            if rem_wall_s is not None:
+                safe_idle_s = min(safe_idle_s, rem_wall_s)
+            return min(poll_sleep_coarse_s, max(poll_sleep_fine_s, safe_idle_s))
+
+    rem_candidates = [x for x in (rem_cpu_s, rem_wall_s) if x is not None]
+    rem_s = min(rem_candidates)
+    if rem_s <= 0.0008:
+        return poll_sleep_fine_s
+    return min(poll_sleep_coarse_s, max(poll_sleep_fine_s, rem_s * 0.45))
+
+
 class PersistentCgroupWorkerRuntime:
     """Priority RT-P01 prototype: persistent isolated cgroup v2 worker with fail-closed recycle."""
 
@@ -1444,18 +1493,21 @@ class PersistentCgroupWorkerRuntime:
 
         # Pin same CPU if requested (flushes Linux 6.18 update_curr() on watchdog wakeup)
         self._prev_affinity: Optional[Set[int]] = None
+        self._single_cpu_pinned: bool = False
         if self.pin_same_cpu and hasattr(os, "sched_getaffinity") and hasattr(os, "sched_setaffinity"):
             try:
                 cur_aff = set(os.sched_getaffinity(0))
                 if len(cur_aff) > 1:
                     self._prev_affinity = cur_aff
                     os.sched_setaffinity(0, {min(cur_aff)})
+                self._single_cpu_pinned = (len(os.sched_getaffinity(0)) == 1)
             except OSError:
-                pass
+                self._single_cpu_pinned = False
 
         self._worker_seq = 0
         self._worker: Optional[_ActiveWorker] = None
         self.lifecycle_events: List[WorkerLifecycleEvent] = []
+        self.last_episode_poll_iterations: int = 0
         self._closed = False
 
     def __enter__(self) -> "PersistentCgroupWorkerRuntime":
@@ -1837,7 +1889,11 @@ class PersistentCgroupWorkerRuntime:
         last_obs_child_ns: Optional[int] = None
         ipc_roundtrip_wall_ns: Optional[int] = None
 
-        # 3. Watchdog + select.poll event loop
+        # 3. Watchdog + microsecond select.select() event loop (R1b sleep_kill polling candidate)
+        prev_live_child_ns: Optional[int] = None
+        poll_iters = 0
+        sock_fd = worker.sock.fileno()
+        use_select_wait = (0 <= sock_fd < 1024)
         while True:
             frame = reader.drain_available()
             if frame is not None:
@@ -1882,22 +1938,24 @@ class PersistentCgroupWorkerRuntime:
                 trig_obs_wall = live_wall_ns
                 break
 
-            # Adaptive poll timeout: instant wakeup on IPC reply, exponential backoff while waiting
-            rem_candidates: List[float] = []
-            if trig_cpu_ns is not None:
-                rem_candidates.append(max(0.0, (trig_cpu_ns - cpu_metric_ns) / 1e9))
-            if trig_wall_ns is not None:
-                rem_candidates.append(max(0.0, (trig_wall_ns - live_wall_ns) / 1e9))
-            if rem_candidates:
-                rem_s = min(rem_candidates)
-                if rem_s <= 0.0008:
-                    timeout_s = self.poll_sleep_fine_s
-                else:
-                    timeout_s = min(self.poll_sleep_coarse_s, max(self.poll_sleep_fine_s, rem_s * 0.45))
+            worker_idle = (prev_live_child_ns is not None and live_child_ns == prev_live_child_ns)
+            prev_live_child_ns = live_child_ns
+            timeout_s = _compute_poll_timeout_s(
+                trig_cpu_ns=trig_cpu_ns,
+                trig_wall_ns=trig_wall_ns,
+                cpu_metric_ns=cpu_metric_ns,
+                live_wall_ns=live_wall_ns,
+                worker_idle_this_interval=worker_idle,
+                single_cpu_pinned=self._single_cpu_pinned,
+                poll_sleep_fine_s=self.poll_sleep_fine_s,
+                poll_sleep_coarse_s=self.poll_sleep_coarse_s,
+            )
+            poll_iters += 1
+            if use_select_wait:
+                select.select([worker.sock], [], [], timeout_s)
             else:
-                timeout_s = self.poll_sleep_coarse_s
-
-            worker.poller.poll(timeout_s * 1000.0)
+                worker.poller.poll(max(1.0, timeout_s * 1000.0))
+        self.last_episode_poll_iterations = poll_iters
 
         # 4. Post-reply escaped-daemon security check (catches background setsid daemons on normal return!)
         escaped_daemon_detected = False
