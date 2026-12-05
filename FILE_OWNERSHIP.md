@@ -1,10 +1,15 @@
-# 文件所有权 / 分支隔离
-| 窗口 | 唯一写入范围 | 分支（建议） |
-|---|---|---|
-| A01 | rounds/gen21-r3/mechanism/ | agy/v3-a01-mechanism |
-| A02 | rounds/gen21-r3/metering/ | agy/v3-a02-metering |
-| A03 | rounds/gen21-r3/validation/ | agy/v3-a03-validation |
-| A04 | hardware/h00-03-r3-v2/ | agy/v3-a04-oracle |
-| A05 | hardware/h00-lpm-r2-workload/ | agy/v3-a05-workload |
-| A06 | integration/v3-first/；在独立集成分支合并已提交的A01–A05 | agy/v3-a06-integration |
-各目录含独立 STATE.md、REPRODUCE.md、SHA256SUMS 和必要证据；不得生成空目录或空报告。A06仅可处理明确的接口适配与复现，不改写其他角色科研数据。公共文件仅由GPT更新，main由批准者合入。禁止将全量历史仓库复制提交；scratch放在工作树外或忽略目录；历史路径保持字节不变。跨分支交付使用精确commit与必要文件，不用未经批准的远端最新版本。A06不得把未审查分支直接合并main。
+# PROJECT Ω 文件所有权
+
+候选路径在独立验收后启用。
+
+| 窗口 | 责任 | 工作路径 |
+| --- | --- | --- |
+| A01 | 核心架构研究 | `rounds/gen21-r3/mechanism/` |
+| A02 | 自主运行时 | `rounds/gen21-r3/metering/` |
+| A03 | 独立科研验证 | `rounds/gen21-r3/validation/` |
+
+A01 管理基础架构机制，A02 管理计量与自主运行时，A03 独占独立验证工作区。Gen-18、Gen-20、Gen-21、硬件历史归档、Ω-Q 和审计原件以原提交只读留存。A03 冻结盲测隔离于 A03 目录。
+
+治理文件由 A06 编制候选，GPT 和用户负责最终准入。共享接口分别登记原始生产者和审核方。
+
+共享接口的变更提案同时登记影响、版本和回滚方式。双方对照同一缺陷 ID 联签，GPT 独立复核，用户批准后发布固定版本。

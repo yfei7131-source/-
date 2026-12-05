@@ -1,0 +1,69 @@
+{
+  "status": "CANDIDATE_PENDING_GPT_ACCEPTANCE",
+  "contract_version": "IC02 draft",
+  "git_release_created": false,
+  "draft_location": "f7e25484c883e23b34aff9a78ae2fe2e1668beb0:integration/v3-first/v32_ic02/CROSS_REPO_INTERFACE_CONTRACT_DRAFT.md",
+  "planned_authoritative_paths": {
+    "PROJECT Ω": "integration/v3-first/",
+    "PROJECT Ω-H Pro": "interfaces/v32_ic02/",
+    "omega-lpm-r2-oracle server pin": "shared-pins/omega-lpm-r2/",
+    "metering-v1.1 server spec": "interfaces/metering/"
+  },
+  "groups": {
+    "omega-lpm-r2-oracle": {
+      "version": "locked-pre-freeze",
+      "anchors": 4
+    },
+    "gen18-oracle": {
+      "version": "historical",
+      "anchors": 3
+    },
+    "metering-v1.1": {
+      "version": "omega_metering_r3_v1.1",
+      "anchors": 3
+    },
+    "metering-v1.2": {
+      "version": "v1.2_draft",
+      "anchors": 1
+    },
+    "oracle02": {
+      "version": "Oracle02",
+      "anchors": 4
+    },
+    "raw-e1-e2": {
+      "version": "V2",
+      "anchors": 3
+    },
+    "workload-ir": {
+      "version": "V6",
+      "anchors": 3
+    },
+    "abi": {
+      "version": "cpu_p01 ABI v1",
+      "anchors": 2
+    },
+    "workload-correctness": {
+      "version": "WP01/WP02",
+      "anchors": 4
+    },
+    "shared-contract": {
+      "version": "IC02 draft",
+      "anchors": 4
+    },
+    "omega-lpm-r2-checksum-fixture": {
+      "version": "R2 SHA256SUMS 27/27",
+      "anchors": 24
+    }
+  },
+  "open_joint_defects": [
+    "A05-COMPAT-01",
+    "A05-COMPAT-02",
+    "A05-COMPAT-04",
+    "A05-COMPAT-07",
+    "CWD-029"
+  ],
+  "architecture_candidate_path": "integration/v3-first/interfaces/v32_ic02",
+  "server_candidate_path": "interfaces/v32_ic02",
+  "server_byte_exact_import_commit": "eed4663ea5b32d7788f4fb795968d6449a6625f5",
+  "dependency_lock": "CROSS_REPO_DEPENDENCY_LOCK.json"
+}

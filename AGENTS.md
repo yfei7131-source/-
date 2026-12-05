@@ -1,10 +1,8 @@
-# PROJECT Ω — Multi-Agent execution rules V3.0
-技术路线 V2.0 不变。当前科研基线 d487f1d1a5e7c9c50b16d22563711aa1fb4defff。本工作流发布提交由任务分配者锁定；所有窗口从同一发布提交起步。阅读 PROJECT_STATUS.md、ROADMAP.md、TASK_MATRIX.md、FILE_OWNERSHIP.md、GATE_MATRIX.md 和指定任务书。
-- 用户最终决策，GPT独立复现、审查和门禁批准；Antigravity仅执行。工作流 V3.0 不是 AI 架构版本。
-- 每窗口独立 Git worktree、分支及输出目录。只修改分配路径；历史 rounds/gen21-r2、hardware/h00-03-r3、hardware/h00-03-r3-v1、原始 Gen18/20 与 audits 不得改写。复现若会覆盖历史输出，先复制到独立 scratch（不提交），保留相对目录布局。
-- 禁止直接 push main、force push、修改历史证据、伪造运行、把失败写成 PASS、扩大任务范围、重复已验收研究。分支提交并推送，提供 PR 或精确 commit；GPT 批准后才合入 main。
-- 先核对源码 SHA256、运行环境及 git HEAD，后执行。原始源码不符则 BLOCKED，不重写 oracle。原始指纹见 research-support/LOCKED_SOURCES.md 及对应审核。历史报告引用的语料须使用其锁定快照，不能拿持续更新的 README/STATUS 代替。
-- Windows 主机建议 WSL2 Linux（若已有），原生 Windows 未验证的 POSIX fork/resource/so/ASan 不得假装可用。实际记录 OS、Python、NumPy、编译器、CPU、线程数、依赖、命令、退出码；不自动安装系统组件、不变更安全权限、不上传凭据。
-- 计算限额须含全部样本、拒绝、错误、父子进程 CPU、墙钟、内存及输出；测量不可能时标记未测。性能测试串行、固定线程及负载，禁止并行重载污染计时。无能耗实测不声称优势。
-- 不预设新算法有收益；保留负结果、全样本统计、原始日志、检查点、复现命令、SHA256。提交前核对 diff、git status 及验收。达到任务预注册上限即停止，输出最小反例。
-- Ω-LPM-R2 未冻结，AI G1–G3 PARTIAL/G4 FAIL；Ω-H G1/G2/G4 PARTIAL、G3受测范围PASS、G5 HOLD、H01 HOLD；不重启Ω-Q、不启动产品Agent、RTL/FPGA/PCB/ASIC/采购。不得由执行Agent自行改变这些裁决。
+# PROJECT Ω 工程执行规则
+
+- 用户最终裁决。GPT 独立复现和批准门禁。A06 负责本次集成。工作窗口按 `FILE_OWNERSHIP.md` 管理路径与分支。
+- 开工先读 `PROJECT_STATUS.md`、`ROADMAP.md`、`TASK_MATRIX.md`、`GATE_MATRIX.md`、`DEFECT_MATRIX.csv` 和 `DEPENDENCY_LOCK.json`，核对任务、Git HEAD、源码指纹和运行环境。
+- 锁定历史只读保存。迁移原件按 Git Blob 与 SHA256 双核验。路径兼容用独立适配器，在临时目录运行会产生输出的检查。
+- 正式 Git 变更使用候选分支与 PR。保持 main 受保护，保留全部原历史和分支。现有 worktree 切换须经 GPT 最终迁移验收。
+- 共享接口按完整 Commit、路径及 SHA256 锁定。缺件或不匹配即失败。共享接口的变更提案同时登记影响、版本和回滚方式。双方对照同一缺陷 ID 联签，GPT 独立复核，用户批准后发布固定版本。
+- 共享排他锁为 `/tmp/omega_v3_shared/heavy_bench.lock`。保留失败、拒绝、错误与原始日志。遵守各项目技术门禁和本轮回归范围。
