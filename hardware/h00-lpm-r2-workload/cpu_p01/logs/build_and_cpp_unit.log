@@ -1,0 +1,22 @@
+=== H00-CPU-P01 LIGHTWEIGHT STRICT BUILD & C++ UNIT TESTS ===
+2026-12-05T06:57:46Z
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+--- [1/4] C11, C++17 & C++20 Header Syntax Check (-Wall -Wextra -Werror) ---
+HEADER_SYNTAX_OK (C11+C++17+C++20)
+--- [2/4] Build Shared Library (-std=c++17 primary + -std=c++20 syntax verify, strict -O2 -fno-fast-math -Wall -Wextra -Werror, single-thread) ---
+BUILT_SO=/tmp/omega_v3_scratch/A05/cpu_p01_build/libomega_lpm_r2_p01.so (C++17+C++20_PORTABLE)
+--- [3/4] Build & Run C++ Deterministic Unit Tests (Standard -std=c++17) ---
+[PASS] test_1_abi_version_config_and_meter_v1_1
+[PASS] test_2_wp01_scalar_arith_overflow_and_euclidean_mod
+[PASS] test_3_wp01_sig_gcd_prime_and_r2
+[PASS] test_4_wp02_ast_arena_canon_and_eval
+[PASS] test_5_deferred_wp03_wp06_stubs
+=== ALL 5/5 H00-CPU-P01 C++ UNIT TESTS PASSED ===
+--- [4/4] Build & Run C++ Unit Tests with ASan + UBSan (-std=c++17) ---
+[PASS] test_1_abi_version_config_and_meter_v1_1
+[PASS] test_2_wp01_scalar_arith_overflow_and_euclidean_mod
+[PASS] test_3_wp01_sig_gcd_prime_and_r2
+[PASS] test_4_wp02_ast_arena_canon_and_eval
+[PASS] test_5_deferred_wp03_wp06_stubs
+=== ALL 5/5 H00-CPU-P01 C++ UNIT TESTS PASSED ===

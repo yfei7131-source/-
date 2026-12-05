@@ -1,0 +1,80 @@
+a02_v1_1_source_struct,a02_v1_1_field,a02_v1_1_python_type,pre02_abi_v0_status,cpu_p01_abi_v1_struct,cpu_p01_abi_v1_field,cpu_p01_c_type,validity_mask_bit,a04_contract_alignment,notes
+INTERFACE_VERSION,INTERFACE_VERSION,"str ('omega_metering_r3_v1.1')",DEFECT_OUTDATED_V1_0_COMMENT,OmegaLpmAbiVersionInfo,metering_contract_version,const char *,ALWAYS_VALID,A04 Sec 2.1 version handshake,Fixes pre02 ABI v0 stale v1.0 comment via runtime query omega_lpm_abi_version()
+EpisodeBudgetSpec,max_cpu_ms,Optional[float],MAPPED (double <=0),OmegaLpmEngineConfig,default_max_cpu_ns,int64_t,OMEGA_METER_VALID_BUDGET_CPU,A04/A06 CWD-001/002 int64 ns (-1 unbounded),Reconciled to exact int64 ns; -1 maps 1:1 to Python None; 0 and <-1 rejected
+EpisodeBudgetSpec,max_wall_ms,Optional[float],MAPPED (double <=0),OmegaLpmEngineConfig,default_max_wall_ns,int64_t,OMEGA_METER_VALID_BUDGET_WALL,A04/A06 CWD-001/002 int64 ns (-1 unbounded),Reconciled to exact int64 ns; -1 maps 1:1 to Python None; 0 and <-1 rejected
+EpisodeBudgetSpec,max_output_bytes,int,MAPPED (uint32_t),OmegaLpmEngineConfig,max_output_bytes,uint32_t,ALWAYS_VALID,A04 Sec 2.1 & 6.3,Default 64 B
+EpisodeBudgetSpec,cpu_tolerance_ms,float,MAPPED (double),OmegaLpmEngineConfig,cpu_tolerance_ns,int64_t,ALWAYS_VALID,A02/A06 CWD-001 frozen 200000 ns (0.20 ms),Validated >= 0 exact int64 ns
+EpisodeBudgetSpec,wall_tolerance_ms,float,MAPPED (double),OmegaLpmEngineConfig,wall_tolerance_ns,int64_t,ALWAYS_VALID,A02/A06 CWD-001 frozen 500000 ns (0.50 ms),Validated >= 0 exact int64 ns
+EpisodeBudgetSpec,rlimit_as_mb,Optional[int],MISSING_IN_V0,OmegaLpmEngineConfig,rlimit_as_bytes,uint64_t,OMEGA_METER_VALID_RLIMIT_AS,A02/A06 CWD-003 default 402653184 (384 MiB),0 disables RLIMIT_AS
+EpisodeBudgetSpec,watchdog_headroom_ms,float,MISSING_IN_V0,OmegaLpmEngineConfig,watchdog_headroom_ns,int64_t,ALWAYS_VALID,A06 CWD-003/IC01-B default 0 ns,Validated >=0 and strictly < bounded max_cpu_ns/max_wall_ns
+MeteredEpisodeRecord,seed,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,seed,int64_t,OMEGA_METER_VALID_SEED,A04 EQ_1..EQ_7 reproducibility,Bit cleared when seed is None
+MeteredEpisodeRecord,execution_mode,str (IN_PROCESS|SUBPROCESS_ISOLATED),MISSING_IN_V0,OmegaLpmMeterRecordV1_1,execution_mode,OmegaLpmExecutionMode,ALWAYS_VALID,A02/A06 dual-track isolation,Enum eliminates string typo errors
+MeteredEpisodeRecord,task_domain,str (SOLVABLE|UNIDENTIFIABLE|SYNTHETIC_PROBE),MISSING_IN_V0,OmegaLpmMeterRecordV1_1,task_domain,OmegaLpmTaskDomain,ALWAYS_VALID,A02 full-population partition,Prevents B7/H6 omission
+MeteredEpisodeRecord,is_unidentifiable,bool,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,is_unidentifiable,bool,ALWAYS_VALID,A02/A04 B7/H6 mandatory tracking,Explicit boolean mirror
+MeteredEpisodeRecord,outcome_class,str (9-value OutcomeClass),MISSING_IN_V0,OmegaLpmMeterRecordV1_1,outcome_class,OmegaLpmMeterOutcomeClass,ALWAYS_VALID,A02 exhaustive partition enum,Maps all 9 A02 outcome classes + UNKNOWN sentinel
+MeteredEpisodeRecord,budget_cpu_ms,Optional[float],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,budget_cpu_ms,double,OMEGA_METER_VALID_BUDGET_CPU,A02/A04 Mode E1 vs E2,Guarded by validity bit
+MeteredEpisodeRecord,budget_wall_ms,Optional[float],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,budget_wall_ms,double,OMEGA_METER_VALID_BUDGET_WALL,A02/A04 Mode E1 vs E2,Guarded by validity bit
+MeteredEpisodeRecord,budget_output_bytes,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,budget_output_bytes,uint32_t,ALWAYS_VALID,A02/A04 Sec 6.3,Exact byte cap
+MeteredEpisodeRecord,cpu_tolerance_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,cpu_tolerance_ms,double,ALWAYS_VALID,A02 frozen 0.20 ms,Recorded per episode
+MeteredEpisodeRecord,wall_tolerance_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,wall_tolerance_ms,double,ALWAYS_VALID,A02 frozen 0.50 ms,Recorded per episode
+MeteredEpisodeRecord,trigger_threshold_cpu_ms,Optional[float],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,trigger_threshold_cpu_ms,double,OMEGA_METER_VALID_TRIGGER_THRESHOLDS,A02 v1.1 nominal trigger,max_cpu_ms - watchdog_headroom_ms
+MeteredEpisodeRecord,trigger_threshold_wall_ms,Optional[float],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,trigger_threshold_wall_ms,double,OMEGA_METER_VALID_TRIGGER_THRESHOLDS,A02 v1.1 nominal trigger,max_wall_ms - watchdog_headroom_ms
+MeteredEpisodeRecord,measured_cpu_ns,int,MAPPED (int64_t),OmegaLpmMeterRecordV1_1,measured_cpu_ns,int64_t,ALWAYS_VALID,A02 exact OS CPU ns,Primary child/in-process OS CPU ns
+MeteredEpisodeRecord,measured_cpu_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,measured_cpu_ms,double,ALWAYS_VALID,A02 derived ms,measured_cpu_ns / 1e6
+MeteredEpisodeRecord,child_utime_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,child_utime_ns,int64_t,OMEGA_METER_VALID_CHILD_CPU_SPLIT,A02 wait4 rusage user CPU,Valid in SUBPROCESS_ISOLATED
+MeteredEpisodeRecord,child_stime_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,child_stime_ns,int64_t,OMEGA_METER_VALID_CHILD_CPU_SPLIT,A02 wait4 rusage sys CPU,Valid in SUBPROCESS_ISOLATED
+MeteredEpisodeRecord,direct_child_cpu_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,direct_child_cpu_ns,int64_t,OMEGA_METER_VALID_CHILD_CPU_SPLIT,A02 S3 direct child accounting,Valid in SUBPROCESS_ISOLATED
+MeteredEpisodeRecord,descendants_cpu_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,descendants_cpu_ns,int64_t,OMEGA_METER_VALID_CHILD_CPU_SPLIT,A02 S3 subreaper grandchildren,Valid in SUBPROCESS_ISOLATED
+MeteredEpisodeRecord,reaped_process_count,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,reaped_process_count,uint32_t,OMEGA_METER_VALID_CHILD_CPU_SPLIT,A02/A06 zero orphan verify,Count of wait4-reaped processes
+MeteredEpisodeRecord,child_pre_task_cpu_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,child_pre_task_cpu_ns,int64_t,OMEGA_METER_VALID_CHILD_PRE_TASK_CPU,A02 fork baseline split,Guarded by validity bit
+MeteredEpisodeRecord,child_self_clock_cpu_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,child_self_clock_cpu_ns,int64_t,OMEGA_METER_VALID_CHILD_SELF_CLOCK_CPU,A02 child self-clock audit,Guarded by validity bit
+MeteredEpisodeRecord,parent_monitor_cpu_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,parent_monitor_cpu_ns,int64_t,ALWAYS_VALID,A06 IC01-B forbids hiding parent_monitor,0 in IN_PROCESS; full bracket in SUBPROCESS
+MeteredEpisodeRecord,parent_monitor_cpu_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,parent_monitor_cpu_ms,double,ALWAYS_VALID,A02/A06 transparent reporting,parent_monitor_cpu_ns / 1e6
+MeteredEpisodeRecord,combined_cpu_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,combined_cpu_ns,int64_t,ALWAYS_VALID,A02 v1.1 primary combined conservation,measured_cpu_ns + parent_monitor_cpu_ns
+MeteredEpisodeRecord,combined_cpu_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,combined_cpu_ms,double,ALWAYS_VALID,A02/A06 combined ms,combined_cpu_ns / 1e6
+MeteredEpisodeRecord,cpu_is_estimated,bool,MAPPED (bool),OmegaLpmMeterRecordV1_1,cpu_is_estimated,bool,ALWAYS_VALID,A02/A06 fail-closed invariant,MUST always be false (0)
+MeteredEpisodeRecord,measured_wall_ns,int,MAPPED (int64_t),OmegaLpmMeterRecordV1_1,measured_wall_ns,int64_t,ALWAYS_VALID,A02 CLOCK_MONOTONIC ns,Exact wall duration
+MeteredEpisodeRecord,measured_wall_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,measured_wall_ms,double,ALWAYS_VALID,A02 derived ms,measured_wall_ns / 1e6
+MeteredEpisodeRecord,signal_sent,bool,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,signal_sent,bool,ALWAYS_VALID,A02 watchdog kill trace,True if SIGKILL/signal issued
+MeteredEpisodeRecord,signal_sent_num,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,signal_sent_num,int32_t,OMEGA_METER_VALID_SIGNAL_SENT_NUM,A02 POSIX signal number,Guarded by validity bit
+MeteredEpisodeRecord,termination_latency_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,termination_latency_ns,int64_t,ALWAYS_VALID,A02 kill-to-reap latency,Exact ns from signal to reap
+MeteredEpisodeRecord,termination_latency_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,termination_latency_ms,double,ALWAYS_VALID,A02 derived ms,termination_latency_ns / 1e6
+MeteredEpisodeRecord,last_observed_watchdog_cpu_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,last_observed_watchdog_cpu_ns,int64_t,OMEGA_METER_VALID_WATCHDOG_LAST_CPU,A02 watchdog trace,Guarded by validity bit
+MeteredEpisodeRecord,peak_rss_bytes,int,MAPPED (uint64_t),OmegaLpmMeterRecordV1_1,peak_rss_bytes,uint64_t,ALWAYS_VALID,A02/A05 OS memory HWM,Max peak RSS bytes
+MeteredEpisodeRecord,vm_rss_before_bytes,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,vm_rss_before_bytes,uint64_t,ALWAYS_VALID,A02 /proc/self/statm fast read,Pre-episode RSS bytes
+MeteredEpisodeRecord,vm_rss_after_bytes,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,vm_rss_after_bytes,uint64_t,ALWAYS_VALID,A02 /proc/self/statm fast read,Post-episode RSS bytes
+MeteredEpisodeRecord,vm_hwm_after_bytes,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,vm_hwm_after_bytes,uint64_t,ALWAYS_VALID,A02 VmHWM audit,Post-episode HWM bytes
+MeteredEpisodeRecord,rlimit_as_bytes,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,rlimit_as_bytes,uint64_t,OMEGA_METER_VALID_RLIMIT_AS,A02 memory cap audit,Guarded by validity bit
+MeteredEpisodeRecord,rlimit_as_applied,bool,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,rlimit_as_applied,bool,ALWAYS_VALID,A02 RLIMIT_AS status,True iff setrlimit succeeded
+MeteredEpisodeRecord,output_bytes_len,int,MAPPED (uint32_t),OmegaLpmMeterRecordV1_1,output_bytes_len,uint32_t,ALWAYS_VALID,A02/A04 UTF-8 output bytes,Final UTF-8 byte length
+MeteredEpisodeRecord,raw_output_bytes_len,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,raw_output_bytes_len,uint32_t,ALWAYS_VALID,A06 M8 anti-masking raw bytes,Pre-truncation byte length
+MeteredEpisodeRecord,output_truncated,bool,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,output_truncated,bool,ALWAYS_VALID,A04 Sec 6.3 truncation flag,Matches enforce_output_byte_budget
+MeteredEpisodeRecord,output_byte_overrun,bool,MAPPED (bool),OmegaLpmMeterRecordV1_1,output_byte_overrun,bool,ALWAYS_VALID,A02/A06 M8 overrun flag,raw_output_bytes_len > budget_output_bytes
+MeteredEpisodeRecord,exit_code,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,exit_code,int32_t,OMEGA_METER_VALID_EXIT_CODE,A02 child exit status,Guarded by validity bit
+MeteredEpisodeRecord,termination_signal,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,termination_signal,int32_t,OMEGA_METER_VALID_TERM_SIGNAL,A02 WTERMSIG audit,Guarded by validity bit
+MeteredEpisodeRecord,hard_killed,bool,MAPPED (bool),OmegaLpmMeterRecordV1_1,hard_killed,bool,ALWAYS_VALID,A02/A04 watchdog termination,True if killed by watchdog
+MeteredEpisodeRecord,strict_cpu_overrun,bool,MAPPED (bool),OmegaLpmMeterRecordV1_1,strict_cpu_overrun,bool,ALWAYS_VALID,A02 child/in-proc strict overrun,Never masked on ABSTAIN
+MeteredEpisodeRecord,tolerance_cpu_overrun,bool,MAPPED (bool),OmegaLpmMeterRecordV1_1,tolerance_cpu_overrun,bool,ALWAYS_VALID,A02 child/in-proc tol overrun,Never masked on ABSTAIN
+MeteredEpisodeRecord,cpu_overrun_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,cpu_overrun_ns,int64_t,ALWAYS_VALID,A02 exact overrun ns,"max(0, measured_cpu_ns - budget_cpu_ns)"
+MeteredEpisodeRecord,cpu_overrun_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,cpu_overrun_ms,double,ALWAYS_VALID,A02 derived ms,cpu_overrun_ns / 1e6
+MeteredEpisodeRecord,combined_strict_cpu_overrun,bool,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,combined_strict_cpu_overrun,bool,ALWAYS_VALID,A02/A06 combined strict overrun,combined_cpu_ns > budget_cpu_ns
+MeteredEpisodeRecord,combined_tolerance_cpu_overrun,bool,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,combined_tolerance_cpu_overrun,bool,ALWAYS_VALID,A02/A06 combined tol overrun,combined_cpu_ns > budget_cpu_ns + tol_ns
+MeteredEpisodeRecord,strict_wall_overrun,bool,MAPPED (bool),OmegaLpmMeterRecordV1_1,strict_wall_overrun,bool,ALWAYS_VALID,A02 wall strict overrun,measured_wall_ns > budget_wall_ns
+MeteredEpisodeRecord,tolerance_wall_overrun,bool,MAPPED (bool),OmegaLpmMeterRecordV1_1,tolerance_wall_overrun,bool,ALWAYS_VALID,A02 wall tol overrun,measured_wall_ns > budget_wall_ns + tol_ns
+MeteredEpisodeRecord,wall_overrun_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,wall_overrun_ns,int64_t,ALWAYS_VALID,A02 exact wall overrun ns,"max(0, measured_wall_ns - budget_wall_ns)"
+MeteredEpisodeRecord,wall_overrun_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,wall_overrun_ms,double,ALWAYS_VALID,A02 derived ms,wall_overrun_ns / 1e6
+MeteredEpisodeRecord,internal_reported_cpu_ms,Optional[float],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,internal_reported_cpu_ms,double,OMEGA_METER_VALID_INTERNAL_SELF_REPORT,A02 audit reference only,Never trusted over OS clock
+MeteredEpisodeRecord,internal_reported_wall_ms,Optional[float],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,internal_reported_wall_ms,double,OMEGA_METER_VALID_INTERNAL_SELF_REPORT,A02 audit reference only,Never trusted over OS clock
+MeteredEpisodeRecord (v1.1),combined_cpu_overrun_ns,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,combined_cpu_overrun_ns,int64_t,ALWAYS_VALID,A02 IC01-C v1.1 C03,"max(0, combined_cpu_ns - budget_cpu_ns)"
+MeteredEpisodeRecord (v1.1),combined_cpu_overrun_ms,float,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,combined_cpu_overrun_ms,double,ALWAYS_VALID,A02 IC01-C v1.1 C03,combined_cpu_overrun_ns / 1e6
+MeteredEpisodeRecord (v1.1),live_control_basis,str (COMBINED_CPU_NS),MISSING_IN_V0,OmegaLpmMeterRecordV1_1,live_control_basis,OmegaLpmLiveControlBasis,ALWAYS_VALID,A02 IC01-C v1.1 C03 & A06 CWD-013,Maps COMBINED_CPU_NS/CHILD_TREE_CPU_NS/IN_PROCESS_EXTERNAL_CLOCK (note A02 doc vs code drift CWD-013)
+MeteredEpisodeRecord (v1.1),cgroup_v2_used,bool,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,cgroup_v2_used,bool,ALWAYS_VALID,A02 IC01-C v1.1 C01,True iff delegated cgroup v2 active
+MeteredEpisodeRecord (v1.1),cgroup_cpu_stat_usage_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,cgroup_cpu_stat_usage_ns,int64_t,OMEGA_METER_VALID_CGROUP_CPU_STAT,A02 IC01-C v1.1 C01,Real cgroup v2 cpu.stat usage_usec * 1000
+MeteredEpisodeRecord (v1.1),child_pre_cgroup_cpu_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,child_pre_cgroup_cpu_ns,int64_t,OMEGA_METER_VALID_CHILD_PRE_CGROUP_CPU,A02 IC01-C v1.1 C01,Pre-cgroup migration child CPU ns
+MeteredEpisodeRecord (v1.1),cgroup_procs_remaining_after_cleanup,int,MISSING_IN_V0,OmegaLpmMeterRecordV1_1,cgroup_procs_remaining_after_cleanup,uint32_t,ALWAYS_VALID,A02 IC01-C v1.1 C01,Must be 0 after cleanup
+MeteredEpisodeRecord (v1.1),trigger_observed_child_cpu_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,trigger_observed_child_cpu_ns,int64_t,OMEGA_METER_VALID_TRIGGER_OBSERVED_NS,A02 IC01-C v1.1 C03,Snapshot at watchdog trigger
+MeteredEpisodeRecord (v1.1),trigger_observed_parent_cpu_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,trigger_observed_parent_cpu_ns,int64_t,OMEGA_METER_VALID_TRIGGER_OBSERVED_NS,A02 IC01-C v1.1 C03,Snapshot at watchdog trigger
+MeteredEpisodeRecord (v1.1),trigger_observed_combined_cpu_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,trigger_observed_combined_cpu_ns,int64_t,OMEGA_METER_VALID_TRIGGER_OBSERVED_NS,A02 IC01-C v1.1 C03,Snapshot at watchdog trigger
+MeteredEpisodeRecord (v1.1),trigger_observed_wall_ns,Optional[int],MISSING_IN_V0,OmegaLpmMeterRecordV1_1,trigger_observed_wall_ns,int64_t,OMEGA_METER_VALID_TRIGGER_OBSERVED_NS,A02 IC01-C v1.1 C03,Snapshot at watchdog trigger
+MeteredEpisodeRecord (Strings),episode_id/category/output/channel/cpu_measurement_source/termination_reason/exception_type/exception_message,str / Optional[str],MISSING_IN_V0,HOST_SIDE_PYTHON_LEDGER,Owned by host FullPopulationLedger / UTF-8 sidecar buffers,UTF-8 buffers (host),HOST_OWNED_STRINGS,A02 FullPopulationLedger + A04 Sec 2.2,Kept out of fixed-size numeric C struct to avoid variable-length truncation/heap ownership across C ABI
+Future_Telemetry_Guard,hw_pmu_cache_dram / physical_energy_mj,N/A (UNMEASURED in WSL2),MISSING_IN_V0,OmegaLpmMeterRecordV1_1,validity_mask bits 16 & 17,uint64_t bitmask,OMEGA_METER_VALID_HW_PMU / OMEGA_METER_VALID_PHYSICAL_ENERGY,G5 HOLD / A04 Sec 1.2 anti-dead-field,Explicitly 0 (UNMEASURED) until bare-metal PMU + RAPL measurements exist

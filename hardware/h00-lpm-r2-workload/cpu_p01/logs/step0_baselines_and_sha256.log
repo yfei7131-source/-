@@ -1,0 +1,79 @@
+=== STEP 0 BASELINE & CHECKSUM VERIFICATION ===
+2026-12-05T06:49:04Z
+pwd=/mnt/d/ai新架构及算力硬件开发/OMEGA_A05
+branch=agy/v3-a05-workload
+HEAD=b7180967b8f5fb022560109bff050d69041d5249
+main=ce279d2560811275d3dceede29020d95a53fccff
+A04_1e887d6=1e887d6067ce15e8c1e779c22e7234fdf363579f
+A02_3af4d90=3af4d9027465843081bcf205e14ac95c87e32b86
+gcc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python=Python 3.11.2
+--- Check rounds/gen21-r2/SHA256SUMS ---
+REPRODUCE.md: OK
+RESEARCH.md: OK
+STATE.md: OK
+checkpoints/omega_lpm_r2_calibrated_library.json: OK
+data/g1_locked_sources_verification.json: OK
+data/gen21_r2_master_summary.json: OK
+data/preregistration_r2.json: OK
+data/wp01_budget_stress_and_subprocess.csv: OK
+data/wp01_r1_audit_reproduction.csv: OK
+data/wp02_n3_root_cause_isolation.csv: OK
+data/wp03_corrupted_8macros_stress.csv: OK
+data/wp03_new_blind_holdout_by_cat.csv: OK
+data/wp03_new_blind_holdout_summary.csv: OK
+data/wp03_pareto_frontier_e2e.csv: OK
+data/wp03_r1_5seed_12ms_summary.csv: OK
+data/wp03_r1_audit_12ms_by_cat.csv: OK
+interface/OMEGA_H_INTERFACE_DELTA_R2.md: OK
+logs/run_gen21_r2_experiments.log: OK
+logs/tests_gen21_r2.log: OK
+src/omega_lpm_r1.py: OK
+src/omega_lpm_r2.py: OK
+src/resource_guard_r1.py: OK
+src/resource_guard_r2.py: OK
+src/run_gen21_r2_experiments.py: OK
+tests/preregistered_suite_r1.py: OK
+tests/preregistered_suite_r2.py: OK
+tests/test_gen21_r2_suite.py: OK
+--- Check hardware/h00-lpm-r2-workload/SHA256SUMS ---
+OPT_CPU_BASELINE_PLAN.md: OK
+REPRODUCE.md: OK
+STATE.md: OK
+WORKLOAD_IR_LPM_R2_SPEC.md: OK
+data/channel_a_deterministic_counts.csv: OK
+data/channel_a_deterministic_counts.json: OK
+data/channel_a_static_ast_inventory.json: OK
+data/channel_b_memory_footprint.csv: OK
+data/channel_b_memory_footprint.json: OK
+data/channel_c_python_vs_intrinsic.csv: OK
+data/channel_c_timing_full.json: OK
+data/channel_c_timing_raw.csv: OK
+data/channel_c_timing_summary.csv: OK
+data/omega_h_workload_ir_lpm_r2_v6.json: OK
+data/prototype_matrix.json: OK
+logs/channel_a_run.log: OK
+logs/channel_b_run.log: OK
+logs/channel_c_run.log: OK
+logs/self_test.log: OK
+logs/step0_env_and_sha256.log: OK
+src/build_workload_ir.py: OK
+src/channel_a_profiler.py: OK
+src/channel_b_memory.py: OK
+src/channel_c_timing.py: OK
+src/prototypes.py: OK
+src/run_all_channels.sh: OK
+tests/test_a05_workload_suite.py: OK
+--- Check hardware/h00-lpm-r2-workload/pre02/SHA256SUMS ---
+COMPUTE_REQUIREMENTS.json: OK
+H01_PREREQUISITES.md: OK
+OPT_CPU_IMPLEMENTATION_MATRIX.csv: OK
+SERVER_REQUIREMENTS_TRACEABILITY.csv: OK
+STATE.md: OK
+include/omega_lpm_r2_cpu_abi_v0.h: OK
+specs/OPT_CPU_TEST_SPEC_V0.md: OK
+src/build_pre02_artifacts.py: OK
+tests/test_pre02_integrity.py: OK
+--- Current untracked/modified status ---
+?? hardware/h00-lpm-r2-workload/cpu_p01/

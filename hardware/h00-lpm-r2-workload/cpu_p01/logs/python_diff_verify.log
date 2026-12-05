@@ -1,0 +1,7 @@
+[PASS] 1_locked_manifests_verified (R2=27/27, A05=27/27, pre02=9/9)
+[PASS] 2_abi_v1_handshake (v1.1.0, omega_metering_r3_v1.1, flags=0x3f)
+[PASS] 3_wp01_eval_binary_sig_diff (500/500 exact, prim_ops=2875)
+[PASS] 4_wp01_r2_gcd_prime_diff (200 R^2 max_err=0.000e+00 <= 1e-12, 100 GCD, 506 primes)
+[PASS] 5_wp02_ast_canon_and_eval_diff (123 ASTs 100% exact, 244 eval_knode_single checks)
+[PASS] 6_negative_control_and_boundary_probes (Euclidean mod, 1e8 bound, BLOCKED BigInt, DEFERRED macro)
+=== ALL 6/6 PYTHON DIFFERENTIAL VERIFICATION SUITES PASSED (ZERO TIMING BENCHMARKS) ===
