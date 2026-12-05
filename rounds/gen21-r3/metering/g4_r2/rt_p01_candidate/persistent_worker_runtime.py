@@ -1452,20 +1452,28 @@ def _compute_poll_timeout_s(
     single_cpu_pinned: bool,
     poll_sleep_fine_s: float,
     poll_sleep_coarse_s: float,
+    is_first_poll: bool = False,
 ) -> float:
     """Compute next IPC wait timeout without changing headroom=0.0, budgets, or tolerances.
 
-    G4-A02-01 (R1b) sleep_kill pre-deadline polling candidate:
-    - On a single pinned CPU (`single_cpu_pinned=True`, inherited by worker and all descendants),
-      combined CPU growth rate is physically bounded by <= 1.0 s/s.
-    - When the worker consumed 0 child-tree CPU over the prior poll interval (`worker_idle_this_interval=True`):
-      * If wall deadline is strictly closer than or equal to remaining CPU headroom (`rem_wall_s <= rem_cpu_s`),
-        even an immediate 100% CPU burst cannot reach `trig_cpu_ns` before `trig_wall_ns`; sleep directly up to
-        `min(poll_sleep_coarse_s, rem_wall_s)` via microsecond-precision `select.select()`.
-      * Otherwise (`rem_cpu_s < rem_wall_s`), use idle backoff `0.80 * rem_cpu_s` clamped to leave
-        >= 0.30 ms margin before `trig_cpu_ns`.
-    - As soon as any CPU activity is observed (`worker_idle_this_interval=False`), or on unpinned/multi-CPU
-      hosts (`single_cpu_pinned=False`), strictly use conservative active backoff (`0.45 * rem_s` -> `poll_sleep_fine_s`).
+    G4-R2 (R2b-T02) polling revision over R1b:
+    1. Fixes SUPP-04 (50 us remaining budget overslept to 100 us fine floor):
+       EVERY branch is strictly upper-bounded by `rem_min_s = min(rem_cpu_s, rem_wall_s)` (and >= 0.0).
+       `poll_sleep_fine_s` is NEVER allowed to override a smaller remaining CPU or wall budget.
+    2. Mitigates delayed-burst-after-sleep oversleep (B_SUPP_DELAYED_BURST):
+       When `worker_idle_this_interval=True` and CPU-bound (`rem_cpu_s < rem_wall_s`), reduces
+       idle backoff from R1b's 0.80 * rem_cpu_s (unbounded up to 8 ms) to
+       `min(rem_cpu_s * 0.50, max(0.0, rem_cpu_s - 0.0004), 0.0015)`, capped by `rem_min_s`.
+       When wall-bound while idle on 1 pinned CPU (`rem_wall_s <= rem_cpu_s`), even an immediate
+       100% burst cannot hit `trig_cpu_ns` before `trig_wall_ns`, so wall-direct sleep
+       `min(poll_sleep_coarse_s, rem_wall_s)` is preserved without floor overshoot.
+    3. Mitigates first-poll blind sleep (`polls=1` scheduling tail):
+       When `is_first_poll=True`, caps initial wait to `min(rem_min_s, poll_sleep_fine_s * 2.5, rem_min_s * 0.25)`
+       so active CPU tasks enter observation early rather than committing to a ~1 ms blind first sleep.
+    4. Explicit limitation (no false guarantee):
+       Bounding the requested `select()` timeout fixes software timeout-computation overshoot only;
+       it does NOT bound OS scheduler preemption/wakeup jitter or post-SIGKILL teardown cost on
+       non-RT Linux/WSL2.
     """
     rem_cpu_s = max(0.0, (trig_cpu_ns - cpu_metric_ns) / 1e9) if trig_cpu_ns is not None else None
     rem_wall_s = max(0.0, (trig_wall_ns - live_wall_ns) / 1e9) if trig_wall_ns is not None else None
@@ -1473,22 +1481,30 @@ def _compute_poll_timeout_s(
     if rem_cpu_s is None and rem_wall_s is None:
         return poll_sleep_coarse_s
 
+    rem_candidates = [x for x in (rem_cpu_s, rem_wall_s) if x is not None]
+    rem_min_s = min(rem_candidates)
+    if rem_min_s <= 0.0:
+        return 0.0
+
+    # Strict upper bound: NEVER request a timeout larger than remaining CPU or wall budget (SUPP-04).
+    fine_cap_s = min(poll_sleep_fine_s, rem_min_s)
+    coarse_cap_s = min(poll_sleep_coarse_s, rem_min_s)
+
+    if is_first_poll:
+        return min(coarse_cap_s, max(fine_cap_s, min(poll_sleep_fine_s * 2.5, rem_min_s * 0.25)))
+
     if single_cpu_pinned and worker_idle_this_interval:
         if rem_wall_s is not None and (rem_cpu_s is None or rem_wall_s <= rem_cpu_s):
             # Wall-bound while sleeping on 1 pinned CPU: avoid redundant pre-wall-deadline wakeups
-            return min(poll_sleep_coarse_s, max(poll_sleep_fine_s, rem_wall_s))
+            return min(coarse_cap_s, rem_wall_s)
         if rem_cpu_s is not None:
-            # CPU-headroom-bound while sleeping on 1 pinned CPU: wake before CPU budget could ever saturate
-            safe_idle_s = min(rem_cpu_s * 0.80, max(poll_sleep_fine_s, rem_cpu_s - 0.0003))
-            if rem_wall_s is not None:
-                safe_idle_s = min(safe_idle_s, rem_wall_s)
-            return min(poll_sleep_coarse_s, max(poll_sleep_fine_s, safe_idle_s))
+            # CPU-headroom-bound while sleeping on 1 pinned CPU: bounded backoff to catch delayed bursts
+            idle_cap_s = min(rem_cpu_s * 0.50, max(0.0, rem_cpu_s - 0.0004), 0.0015)
+            return min(coarse_cap_s, max(fine_cap_s, idle_cap_s))
 
-    rem_candidates = [x for x in (rem_cpu_s, rem_wall_s) if x is not None]
-    rem_s = min(rem_candidates)
-    if rem_s <= 0.0008:
-        return poll_sleep_fine_s
-    return min(poll_sleep_coarse_s, max(poll_sleep_fine_s, rem_s * 0.45))
+    if rem_min_s <= 0.0008:
+        return fine_cap_s
+    return min(coarse_cap_s, max(fine_cap_s, rem_min_s * 0.45))
 
 
 class PersistentCgroupWorkerRuntime:
@@ -1993,12 +2009,13 @@ class PersistentCgroupWorkerRuntime:
                 single_cpu_pinned=self._single_cpu_pinned,
                 poll_sleep_fine_s=self.poll_sleep_fine_s,
                 poll_sleep_coarse_s=self.poll_sleep_coarse_s,
+                is_first_poll=(poll_iters == 0),
             )
             poll_iters += 1
             if use_select_wait:
                 select.select([worker.sock], [], [], timeout_s)
             else:
-                worker.poller.poll(max(1.0, timeout_s * 1000.0))
+                worker.poller.poll(timeout_s * 1000.0)
         self.last_episode_poll_iterations = poll_iters
 
         # 4. Post-reply escaped-daemon security check (catches background setsid daemons on normal return!)

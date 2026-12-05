@@ -1,0 +1,4 @@
+[PASS] test_01_supp04_differential: {"r1b_idle_us": 100.0, "r1b_busy_us": 100.0, "t02_idle_us": 50.0, "t02_busy_us": 50.0, "t02_first_us": 50.0, "supp04_passed": true}
+[PASS] test_02_exhaustive_timeout_upper_bound_and_mitigations: {"grid_cases_checked": 1352, "delayed_burst_idle_us": {"r1b": 3040.0, "t02": 1500.0}, "first_poll_2ms_us": {"r1b": 864.0, "t02": 250.0}, "wall_bound_idle_us": 6000.0}
+[PASS] test_03_live_nontimed_functional_safety (headroom=0.0 unchanged, SLEEP_STALL/delayed_burst/S3c2/EscapedDaemon/unpinned all safe, 0 orphans, conserved=True)
+=== ALL G4-R2 R2b-T02 POLLING REVISION TESTS PASSED ===
