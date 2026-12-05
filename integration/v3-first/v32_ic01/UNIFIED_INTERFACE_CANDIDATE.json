@@ -1,0 +1,313 @@
+{
+  "schema_version": "omega_v32_unified_interface_candidate_v0_1",
+  "status_overall": "CANDIDATE_DRAFT_NOT_FROZEN",
+  "author_window": "A06",
+  "generated_utc": "2026-12-05T06:40:00Z",
+  "governance_notice": "Machine-readable cross-window reconciliation candidate aligning A04 semantic contract (1e887d6), A05 CPU ABI v0 (b718096), and A02 metering v1.1 (3af4d90), plus A01/A03 touchpoints. A06 DOES NOT unilaterally freeze this interface; final freeze requires A04/A05/A02 convergence, GPT scientific review, and User approval.",
+  "status_taxonomy": {
+    "CONFIRMED": "Already consistent across locked V3.1-PRE artifacts or frozen protocol constants.",
+    "PROPOSED": "A06 concrete reconciliation candidate to close a verified cross-window field/type/unit/lifecycle conflict; awaits owner confirmation.",
+    "BLOCKED": "Blocked by a verified production defect, platform boundary, upstream adapter failure, or missing V3.2 window input.",
+    "PENDING_REVIEW": "Requires explicit GPT scientific review and/or User architectural decision before freezing."
+  },
+  "input_contract_anchors": {
+    "A04_semantic_contract": {
+      "commit": "1e887d6067ce15e8c1e779c22e7234fdf363579f",
+      "path": "hardware/h00-03-r3-v2/oracle01/ENGINE_SEMANTIC_CONTRACT.md",
+      "sha256": "f71cefc4729896ffef803354b9ca1e2ba5f10fa0b772e9e2f6fb45b3fa16f5a4"
+    },
+    "A05_cpu_abi_v0": {
+      "commit": "b7180967b8f5fb022560109bff050d69041d5249",
+      "path": "hardware/h00-lpm-r2-workload/pre02/include/omega_lpm_r2_cpu_abi_v0.h",
+      "sha256": "98ac07d708996f54a2dfb357a04cdac5e34b39ce06bd497a7a820faf9cc04bab"
+    },
+    "A02_metering_v1_1": {
+      "commit": "3af4d9027465843081bcf205e14ac95c87e32b86",
+      "path": "rounds/gen21-r3/metering/src/resource_meter_r3.py",
+      "sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5"
+    }
+  },
+  "sections": {
+    "1_versioning_and_toolchain": {
+      "abi_version_handshake": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-006",
+        "canonical_symbol": "void omega_eng_abi_version(int32_t *major, int32_t *minor, uint64_t *feature_flags)",
+        "candidate_version": {
+          "major": 0,
+          "minor": 2
+        },
+        "feature_flag_bits": {
+          "BIT_0_MITM_5WAY": "0x01",
+          "BIT_1_GCD_MOD_BANKS": "0x02",
+          "BIT_2_BATCH_READONLY_MT": "0x04",
+          "BIT_3_WAKE_SLEEP_CALIB": "0x08",
+          "BIT_4_OMGLPMCKP_V1": "0x10",
+          "BIT_5_BIGINT_AST_EXT": "0x20",
+          "BIT_6_M3_PROTOTYPE_ISOLATED_FORBIDDEN_IN_R2": "0x40"
+        },
+        "reconciles": "Adopts A04 handshake (ENGINE_SEMANTIC_CONTRACT.md:L22) and bumps A05 macro-only 0.1 (abi_v0.h:L26-27) to runtime-queryable 0.2 candidate."
+      },
+      "metering_contract_version_reference": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-008,CWD-009",
+        "canonical_production_reference": {
+          "version": "omega_metering_r3_v1.1",
+          "commit": "3af4d9027465843081bcf205e14ac95c87e32b86",
+          "sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5"
+        },
+        "reconciles": "Replaces stale `omega_metering_r3_v1.0` label in A05 (abi_v0.h:L10,L210; OPT_CPU_TEST_SPEC_V0.md:L7,L53) and `[PRE-A02-GUARD]` placeholders in A04 (ENGINE_SEMANTIC_CONTRACT.md:L5,L141)."
+      },
+      "cpp_language_standard": {
+        "status": "PENDING_REVIEW",
+        "defect_ref": "CWD-007",
+        "conflict": "A04 inherits GCC 13.3.0 `-std=c++17 -Wall -Wextra -Werror` (ENGINE_REUSE_MATRIX.csv C06); A05 specifies `-std=c++20` (OPT_CPU_TEST_SPEC_V0.md:L15).",
+        "candidate_resolution": "Keep public header strictly C11/C++17-compatible `extern \"C\"` (`#include <stdint.h> <stddef.h> <stdbool.h>`); standardize core C++ compilation on `-std=c++17` (preferred for Gen-18 harness reuse) unless A05 justifies a concrete C++20 requirement in GPT review."
+      }
+    },
+    "2_core_math_and_representation": {
+      "signature_vector_and_overflow": {
+        "status": "CONFIRMED",
+        "canonical_spec": {
+          "lane_type": "int64_t",
+          "abs_value_bound": 100000000,
+          "overflow_guard": "__int128 or __builtin_{add,sub,mul}_overflow BEFORE clamp (zero signed int64 UB)",
+          "mod_semantics": "Euclidean non-negative ((a % p) + p) % p for p >= 2; p <= 1 -> INVALID_SIG",
+          "xor_semantics": "a >= 0 && b >= 0 required; negative -> INVALID_SIG",
+          "exact_div_mitm": "s != 0 && (t % s == 0) && !(t == INT64_MIN && s == -1)",
+          "fp_scoring_type": "IEEE-754 double (FP64), -ffast-math FORBIDDEN, R^2 abs_err <= 1e-12"
+        },
+        "sources": [
+          "A04 ENGINE_SEMANTIC_CONTRACT.md:L66-74",
+          "A05 omega_lpm_r2_cpu_abi_v0.h:L30,L62-81"
+        ]
+      },
+      "ast_canonicalization_and_sleep_determinism": {
+        "status": "PENDING_REVIEW",
+        "defect_ref": "CWD-020",
+        "canonical_spec": {
+          "hot_path_node": "Compact 16B OmegaLpmAstNode + cached tree_size + deferred post-dedup materialization (A05 WP02)",
+          "commutative_tie_break_requirement": "Must prove structural hash ordering preserves exact equivalence classes AND apply O(|AST|) .pretty() lexicographic normalization to winning AST for Python Oracle parity (A04 §5.2)",
+          "sleep_set_determinism_fix": "Replace omega_lpm_r2.py:L616,L663 set[KNode] iteration order with canonical deterministic sort key before MDL template selection; record tie boundary against PYTHONHASHSEED=0 oracle"
+        }
+      },
+      "unicode_tokenization_ucd_scope": {
+        "status": "PENDING_REVIEW",
+        "defect_ref": "CWD-024",
+        "conflict": "omega_lpm_r2.py:L48,L56-80 uses CPython UCD `re.UNICODE \\w+` & `isalnum()`, which C++ std::regex does not faithfully match.",
+        "candidate_resolution": "Define exact UTF-8/CJK golden parity test vectors (N5 + bilingual) and adjudicate embedded minimal UCD table vs ICU dependency prior to WP06 compilation."
+      }
+    },
+    "3_budget_spec_reconciliation": {
+      "frozen_protocol_constants": {
+        "status": "CONFIRMED",
+        "pareto_cpu_budgets_ns": [2000000, 4000000, 8000000, 12000000, 20000000],
+        "cpu_tolerance_ns": 200000,
+        "wall_tolerance_ns": 500000,
+        "default_max_output_bytes": 64,
+        "default_rlimit_as_bytes": 402653184,
+        "default_watchdog_headroom_ns": 0
+      },
+      "canonical_struct_OmegaUnifiedBudgetSpec": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-001,CWD-002,CWD-003",
+        "unit_policy": "Exact integer int64_t nanoseconds across C ABI and JSON logs; lossless float64 ms conversion (`ms = ns / 1_000_000.0`) strictly at Python/A02 adapter edge.",
+        "unbounded_sentinel_policy": "Canonical C ABI unbounded sentinel = -1 (`OMEGA_BUDGET_UNBOUNDED = -1LL`). `0` or `<-1` MUST be rejected with `OMEGA_ERR_INVALID_CONFIG (-2)` (`NaN` impossible in int64). Maps 1:1 to Python `None` in A02 `EpisodeBudgetSpec`.",
+        "fields": [
+          {"name": "max_cpu_ns", "c_type": "int64_t", "sentinel": "-1 = unbounded (None in A02)", "status": "PROPOSED", "reconciles": "A04 int64 ns vs A05/A02 double ms"},
+          {"name": "max_wall_ns", "c_type": "int64_t", "sentinel": "-1 = unbounded (None in A02)", "status": "PROPOSED", "reconciles": "A04 int64 ns vs A05/A02 double ms"},
+          {"name": "max_evals", "c_type": "uint64_t", "default": 1800, "note": "Engine logical budget (Regime A/Mode E1=1800; Regime B=500000); not enforced by A02 OS meter", "status": "CONFIRMED"},
+          {"name": "max_output_bytes", "c_type": "uint32_t", "default": 64, "status": "CONFIRMED"},
+          {"name": "cpu_tolerance_ns", "c_type": "int64_t", "default": 200000, "note": "Frozen 0.20 ms", "status": "CONFIRMED"},
+          {"name": "wall_tolerance_ns", "c_type": "int64_t", "default": 500000, "note": "Frozen 0.50 ms", "status": "CONFIRMED"},
+          {"name": "rlimit_as_bytes", "c_type": "uint64_t", "default": 402653184, "sentinel": "0 = disabled (None in A02)", "status": "PROPOSED", "reconciles": "Missing in A05 OmegaLpmBudgetSpec; aligns A02 rlimit_as_mb=384 and A04 max_memory_bytes"},
+          {"name": "watchdog_headroom_ns", "c_type": "int64_t", "default": 0, "note": "Locked 0 under current IC01 contract; changing to >0 requires GPT/User decision (CWD-015)", "status": "PENDING_REVIEW"},
+          {"name": "budget_mode", "c_type": "uint8_t (OmegaBudgetMode)", "values": ["OMEGA_BUDGET_MODE_E1_LOGICAL = 0", "OMEGA_BUDGET_MODE_E2_REALTIME = 1"], "status": "PROPOSED", "reconciles": "Missing in A05; required by A04 §1.3 & §5.1"},
+          {"name": "fixed_depth3_bin_cap", "c_type": "uint16_t", "values": [0, 8, 12, 16], "note": "Mandatory explicit cap in Mode E1 (eliminates time-dependent b_cap at omega_lpm_r2.py:L1219-1220); 0 = Mode E2 R2 dynamic rule", "status": "PROPOSED", "reconciles": "CWD-003, CWD-020"}
+        ]
+      }
+    },
+    "4_episode_io_error_and_stats": {
+      "solve_episode_signature": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-004",
+        "canonical_symbol": "OmegaStatus omega_eng_solve_episode(OmegaEngine *eng, const uint8_t *prompt_utf8, size_t prompt_len, const OmegaUnifiedBudgetSpec *budget, uint32_t solve_flags, uint8_t *out_buf, size_t out_cap, size_t *out_len, OmegaEpisodeResult *out_res, OmegaUnifiedSynthStats *out_stats, OmegaAstTrace *out_trace)",
+        "reconciles": "Replaces A05 bare `int` + `char*` + free-form `channel_buf` (abi_v0.h:L244-255) with A04 binary-safe `uint8_t*` + `OmegaStatus` + structured `OmegaEpisodeResult` (ENGINE_SEMANTIC_CONTRACT.md:L28-43)."
+      },
+      "abi_status_codes_OmegaStatus": {
+        "status": "CONFIRMED",
+        "values": {
+          "OMEGA_OK": 0,
+          "OMEGA_ERR_NULL_ARG": -1,
+          "OMEGA_ERR_INVALID_CONFIG": -2,
+          "OMEGA_ERR_MEM_LIMIT": -3,
+          "OMEGA_ERR_IO": -4,
+          "OMEGA_ERR_CORRUPT_CKPT": -5,
+          "OMEGA_ERR_OUTPUT_BUF_TOO_SMALL": -6,
+          "OMEGA_ERR_INVALID_UTF8": -7,
+          "OMEGA_ERR_INTERNAL_CONCURRENCY": -8
+        },
+        "note": "Strictly separated from algorithmic refusal (`OMEGA_OK` + `OUTCOME_ABSTAIN` + `OmegaRefusalCode`)."
+      },
+      "episode_result_struct_OmegaEpisodeResult": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-004",
+        "fields": [
+          {"name": "outcome", "c_type": "uint8_t (OmegaOutcomeKind)", "values": ["OUTCOME_SOLVED=0", "OUTCOME_ABSTAIN=1"]},
+          {"name": "channel", "c_type": "uint8_t (OmegaChannelId)", "values": ["CH_NONE=0", "CH_SPAN_PROG=1", "CH_OE_SYNTH=2", "CH_ATQ_GRAPH=3"]},
+          {"name": "refusal_code", "c_type": "uint16_t (OmegaRefusalCode)", "values": ["REFUSE_NONE=0", "REFUSE_CPU_BUDGET_EXCEEDED=1", "REFUSE_WALL_BUDGET_EXCEEDED=2", "REFUSE_EVAL_BUDGET_EXCEEDED=3", "REFUSE_WORKER_MEM_LIMIT=4", "REFUSE_HARD_SUBPROCESS_KILLED=5", "REFUSE_NO_PARSE=10", "REFUSE_AMBIGUOUS_SEPARATOR=11", "REFUSE_FEW_SAMPLES=12", "REFUSE_ARITY_MISMATCH=13", "REFUSE_NO_MATCH=14", "REFUSE_LOW_MDL_GAIN=15", "REFUSE_AMBIGUOUS_ASTS=16", "REFUSE_ATQ_AMBIGUOUS_CONTRADICTION=17", "REFUSE_ATQ_CYCLE_DETECTED=18", "REFUSE_NO_MDL_WINNER=19"]},
+          {"name": "winning_ast_size", "c_type": "uint32_t"},
+          {"name": "trip_stage_id", "c_type": "uint32_t"},
+          {"name": "eos_reached", "c_type": "uint8_t"},
+          {"name": "output_truncated", "c_type": "uint8_t"},
+          {"name": "budget_exceeded", "c_type": "uint8_t"},
+          {"name": "mdl_gain_bits", "c_type": "double"},
+          {"name": "confidence", "c_type": "double"}
+        ]
+      },
+      "output_truncation_responsibility_split": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-012",
+        "in_engine_layer": "Engine performs UTF-8-safe EOS & byte truncation (`out_len <= max_output_bytes`) and sets `output_truncated=1` (A04 §6.3, matching `enforce_output_byte_budget`).",
+        "external_a02_meter_layer": "A02 external meter runs with `enforce_output_cap=False` (IC01 M8 rule), audits raw engine output bytes (`raw_output_bytes_len`, `output_bytes_len`), and raises `output_byte_overrun=True` if engine violated the cap."
+      },
+      "synth_stats_struct_OmegaUnifiedSynthStats": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-005",
+        "no_dead_fields_rule": "Every optional timing/diagnostic field MUST have a corresponding bit in `validity_mask`; unmeasured fields MUST have bit=0 and sentinel `-1` (int64) or `NaN` (fp64) — never silent `0.0` (A04 §1.2).",
+        "fields": [
+          {"name": "validity_mask", "c_type": "uint64_t", "note": "Bitmask declaring which optional sub-timing/diagnostic fields are populated"},
+          {"name": "evals", "c_type": "uint64_t"},
+          {"name": "prim_ops", "c_type": "uint64_t"},
+          {"name": "mitm_lookups", "c_type": "uint64_t"},
+          {"name": "canon_pruned", "c_type": "uint64_t"},
+          {"name": "bank_size", "c_type": "uint32_t"},
+          {"name": "elem_bank_size", "c_type": "uint32_t"},
+          {"name": "macros_invoked", "c_type": "uint32_t"},
+          {"name": "stage_solved", "c_type": "uint32_t"},
+          {"name": "budget_exceeded", "c_type": "uint8_t"},
+          {"name": "delta_r2_bin", "c_type": "double"},
+          {"name": "e2e_cpu_ns", "c_type": "int64_t", "note": "Internal self-reported CPU ns; NEVER overrides external A02 OS measurement"},
+          {"name": "e2e_wall_ns", "c_type": "int64_t", "note": "Internal self-reported wall ns"},
+          {"name": "decision_cpu_ns", "c_type": "int64_t", "note": "Optional (valid iff validity_mask bit set); replaces A05 double ms"},
+          {"name": "search_cpu_ns", "c_type": "int64_t", "note": "Optional (valid iff validity_mask bit set); replaces A05 double ms"},
+          {"name": "arena_allocated_bytes", "c_type": "uint64_t", "note": "Real arena/container bytes (replaces Gen-18 heuristic estimate_mem_bytes)"},
+          {"name": "arena_peak_bytes", "c_type": "uint64_t"}
+        ]
+      }
+    },
+    "5_metering_record_v1_1_reconciliation": {
+      "canonical_struct_OmegaLpmMeterRecordV1_1": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-009,CWD-010",
+        "reconciles": "Replaces A05's truncated 12-field child-only `OmegaLpmMeterRecord` (abi_v0.h:L211-224) with full lossless projection of A02 `omega_metering_r3_v1.1` `MeteredEpisodeRecord` (3af4d90).",
+        "conservation_invariants_mandatory": [
+          "SUBPROCESS_ISOLATED: measured_cpu_ns == direct_child_cpu_ns + descendants_cpu_ns",
+          "IN_PROCESS: direct_child_cpu_ns == 0 && parent_monitor_cpu_ns == 0",
+          "BOTH: combined_cpu_ns == measured_cpu_ns + parent_monitor_cpu_ns",
+          "BOTH: cpu_is_estimated == false (ALWAYS)"
+        ],
+        "fields": [
+          {"name": "measured_cpu_ns", "c_type": "int64_t", "status": "CONFIRMED"},
+          {"name": "direct_child_cpu_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "descendants_cpu_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "parent_monitor_cpu_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true, "critical_anti_masking": true},
+          {"name": "combined_cpu_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true, "critical_anti_masking": true},
+          {"name": "measured_wall_ns", "c_type": "int64_t", "status": "CONFIRMED"},
+          {"name": "termination_latency_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "cpu_overrun_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "combined_cpu_overrun_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "wall_overrun_ns", "c_type": "int64_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "cgroup_cpu_stat_usage_ns", "c_type": "int64_t", "sentinel": "-1 = N/A", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "child_pre_cgroup_cpu_ns", "c_type": "int64_t", "sentinel": "-1 = N/A", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "trigger_observed_child_cpu_ns", "c_type": "int64_t", "sentinel": "-1 = not triggered", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "trigger_observed_parent_cpu_ns", "c_type": "int64_t", "sentinel": "-1 = not triggered", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "trigger_observed_combined_cpu_ns", "c_type": "int64_t", "sentinel": "-1 = not triggered", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "trigger_observed_wall_ns", "c_type": "int64_t", "sentinel": "-1 = not triggered", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "peak_rss_bytes", "c_type": "uint64_t", "status": "CONFIRMED"},
+          {"name": "rlimit_as_bytes", "c_type": "uint64_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "reaped_process_count", "c_type": "uint32_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "cgroup_procs_remaining_after_cleanup", "c_type": "uint32_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "output_bytes_len", "c_type": "uint32_t", "status": "CONFIRMED"},
+          {"name": "raw_output_bytes_len", "c_type": "uint32_t", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "exit_code", "c_type": "int32_t", "sentinel": "INT32_MIN = None", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "termination_signal", "c_type": "int32_t", "sentinel": "0 = None", "status": "PROPOSED", "missing_in_a05": true},
+          {"name": "execution_mode", "c_type": "uint8_t (OmegaExecMode)", "values": ["EXEC_IN_PROCESS=0", "EXEC_SUBPROCESS_ISOLATED=1"], "status": "PROPOSED"},
+          {"name": "outcome_class", "c_type": "uint8_t (OmegaMeterOutcomeClass)", "values": ["CORRECT=0", "WRONG=1", "ABSTAIN_SOLVABLE=2", "UNIDENTIFIABLE_ABSTAIN=3", "UNIDENTIFIABLE_WRONG=4", "RUNTIME_EXCEPTION=5", "TIMEOUT_KILLED=6", "SIGNAL_KILLED=7", "PROBE_COMPLETED=8"], "status": "PROPOSED"},
+          {"name": "live_control_basis", "c_type": "uint8_t (OmegaLiveControlBasis)", "values": ["BASIS_COMBINED_CPU_NS=0", "BASIS_CHILD_TREE_CPU_NS=1", "BASIS_IN_PROCESS_EXTERNAL_CLOCK=2"], "status": "PROPOSED", "defect_ref": "CWD-013"},
+          {"name": "flags_bitmask", "c_type": "uint32_t", "bits": ["strict_cpu_overrun", "tolerance_cpu_overrun", "combined_strict_cpu_overrun", "combined_tolerance_cpu_overrun", "strict_wall_overrun", "tolerance_wall_overrun", "output_byte_overrun", "output_truncated", "cpu_is_estimated", "budget_exceeded", "hard_killed", "cgroup_v2_used", "rlimit_as_applied"], "status": "PROPOSED"}
+        ]
+      },
+      "live_control_basis_doc_vs_code_drift": {
+        "status": "BLOCKED",
+        "defect_ref": "CWD-013",
+        "evidence": "A02 METERING_INTERFACE.md:222 lists `IN_PROCESS_SELF_CPU_NS` while resource_meter_r3.py:1302 emits `IN_PROCESS_EXTERNAL_CLOCK`.",
+        "resolution_needed": "A02 aligns doc string to code (or versioned enum) in next revision; A03/A05 adapters must not fail on literal mismatch."
+      },
+      "subprocess_2ms_floor_and_kill_tail": {
+        "status": "BLOCKED",
+        "defect_ref": "CWD-011,CWD-014,CWD-015,CWD-016,CWD-017,CWD-018,CWD-019",
+        "evidence": "A03 IC01-D (3c967bc): PRODUCTION_BUDGET=FAIL (45/50; 2 ms warm subproc floor 2.177-4.370 ms), FINAL_RESOURCE_CONTROL=FAIL (+0.68-1.05 ms post-kill tail under headroom=0.0; pin_same_cpu 4 ms slice starvation up to +4.92 ms), ORIGINAL_M1_M10=7/10 FAIL, D05.3 BLOCKED by A03 adapter bug.",
+        "note": "Blocks G4 and production runtime freeze; does NOT prevent A04/A05 static ABI alignment or A03 D05.3 closure."
+      }
+    },
+    "6_lifecycle_concurrency_and_checkpoints": {
+      "engine_creation_and_config": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-006",
+        "canonical_symbols": [
+          "OmegaStatus omega_eng_default_config(OmegaEngineConfig *cfg)",
+          "OmegaStatus omega_eng_create(const OmegaEngineConfig *cfg, OmegaEngine **out_eng)",
+          "void omega_eng_destroy(OmegaEngine *eng)"
+        ],
+        "required_config_fields": [
+          "mode (OmegaLpmMode)",
+          "macros + n_macros",
+          "use_mitm",
+          "use_gcd_mod",
+          "online_feedback",
+          "max_synth_evals",
+          "max_output_bytes",
+          "max_memory_bytes",
+          "atq_max_window (default 512)",
+          "atq_max_edges (default 256)",
+          "value_abs_bound (default 100000000)"
+        ],
+        "reconciles": "Upgrades A05 raw-pointer `omega_lpm_engine_create(...)` (abi_v0.h:L229-236) to A04 range-checked `OmegaStatus` lifecycle (ENGINE_SEMANTIC_CONTRACT.md:L23-26)."
+      },
+      "episode_reset_and_thread_safety": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-006",
+        "rules": [
+          "Every `omega_eng_solve_episode` call MUST logically reset episode scratch arenas automatically (O(1) epoch bump permitted, zero cross-episode leak); explicit `omega_eng_reset_episode_state(eng)` remains optional helper for pool reuse.",
+          "Batch parallelism MUST use `omega_eng_solve_batch_readonly(const OmegaEngine *base_eng, ...)` with per-thread scratch arenas; requires `online_feedback == 0`, producing bit-exact parity with single-thread execution.",
+          "Concurrent invocation on an engine with `online_feedback == 1` MUST fail closed with `OMEGA_ERR_INTERNAL_CONCURRENCY (-8)`."
+        ]
+      },
+      "missing_lifecycle_and_macro_fields": {
+        "status": "PROPOSED",
+        "defect_ref": "CWD-006",
+        "required_additions_to_a05_abi": [
+          "omega_eng_synthesize_numeric(...) for isolated OP_L1-OP_L5 differential oracle testing",
+          "omega_eng_wake_sleep_compress(...) and omega_eng_calibrate_counterfactual(...)",
+          "omega_eng_save_checkpoint / omega_eng_load_checkpoint supporting OMGLPMCKP v1 (FNV-1a64 + DAG acyclicity + finite FP64 + exact byte consumption) and JSON `omega_lpm_gen21_r2_library_v1`",
+          "Add `uint64_t invocations`, `uint64_t wins`, `int64_t marginal_val_wins` to `OmegaLpmMacroCode` (missing in abi_v0.h:L167-180; required by A04 §4.1)"
+        ]
+      }
+    },
+    "7_v32_isolation_extension_hooks": {
+      "a01_m3_prototype_boundary": {
+        "status": "PENDING_REVIEW",
+        "defect_ref": "CWD-022",
+        "input_status": "PENDING_INPUT (A01 committed HEAD still eb46fec; gen22_p01 uncommitted WIP not consumed)",
+        "required_adapter_interface": "Python `solve_episode(prompt: str, max_output_bytes: int = 64) -> dict` with at minimum `output`, `channel`, `budget_exceeded`, `truncated`, strictly isolated under `rounds/gen21-r3/mechanism/gen22_p01/` without modifying `rounds/gen21-r2/`."
+      },
+      "a02_alternative_runtime_boundary": {
+        "status": "PENDING_REVIEW",
+        "defect_ref": "CWD-011,CWD-023",
+        "input_status": "PENDING_INPUT (A02 committed HEAD still 3af4d90; rt_p01 uncommitted WIP not consumed)",
+        "version_isolation_rule": "Any persistent isolated worker pool or alternative runtime MUST live under an isolated version tag (e.g., `omega_metering_alt_runtime_v0_draft` in `rounds/gen21-r3/metering/rt_p01/`), MUST NOT mutate `omega_metering_r3_v1.1` (`3af4d90`), MUST account 100% of worker pool setup/IPC/teardown CPU into `combined_cpu_ns`, and MUST pass independent A03 verification + GPT approval before replacing v1.1."
+      }
+    }
+  }
+}
