@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "rt_sha256": "3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0",
+  "a02_measured_cpu_ns": 4473000,
+  "obs": {
+    "pre_worker_pid": 85385,
+    "post_worker_pid": 85385,
+    "same_live_worker": true,
+    "live_worker_unreaped": true,
+    "indep_self_cpu_ns": 927006,
+    "indep_reaped_children_rusage_ns": 0,
+    "indep_live_pid_clock_delta_ns": 4472857,
+    "indep_cgroup_stat_delta_ns": 4473000,
+    "per_ep_indep_worker_cpu_ns": 4473000,
+    "per_ep_indep_worker_source": "INDEP_CGROUP_CPU_STAT_AND_PID_CLOCK",
+    "indep_wall_ns": 5397557,
+    "poll_trace_count": 2,
+    "poll_timeout_expiry_count": 1,
+    "poll_max_wakeup_overshoot_ns": 1432974,
+    "poll_events": [
+      {
+        "api": "select.select",
+        "requested_ns": 250000,
+        "actual_ns": 1682974,
+        "woke_by_io": false,
+        "wakeup_overshoot_ns": 1432974
+      },
+      {
+        "api": "select.select",
+        "requested_ns": 8000000,
+        "actual_ns": 2857499,
+        "woke_by_io": true,
+        "wakeup_overshoot_ns": null
+      }
+    ]
+  },
+  "reconciliation": {
+    "indep_block_children_rusage_ns": 8098000,
+    "indep_block_self_cpu_ns": 7763420,
+    "indep_block_total_cpu_ns": 15861420,
+    "indep_block_wall_ns": 40510908,
+    "a02_ep_combined_cpu_ns": 5012213,
+    "a02_lifecycle_cpu_ns": 8979053,
+    "a02_total_accounted_cpu_ns": 13991266,
+    "raw_observer_plus_unaccounted_gap_ns": 1870154,
+    "between_ep_harness_self_cpu_ns": 0,
+    "a02_to_indep_raw_ratio": 0.8821,
+    "residual_worker_cgroups": []
+  }
+}

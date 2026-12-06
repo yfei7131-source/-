@@ -1,0 +1,71 @@
+{
+  "task_id": "G4-R2-A03-01-V2.0",
+  "owner": "Antigravity A03",
+  "branch": "rd/omega-a03-validation",
+  "repository": "https://github.com/yfei7131-source/-",
+  "governance_anchor": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+  "stage1_immutable_anchor": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c",
+  "a03_phase_b_history_anchor": "0213ec07bd6630798fe1cce12bcf9d762b8fd75c",
+  "r2b_t02_incremental_anchor": "34b336071ba5ca336eac5fa0be888d32557a2497",
+  "policy_constants_frozen": {
+    "formal_cpu_budgets_ms": [2.0, 4.0, 8.0, 12.0, 20.0],
+    "cpu_tolerance_ns": 200000,
+    "wall_tolerance_ns": 500000,
+    "watchdog_headroom_ms": 0.0,
+    "max_memory_mb": 384,
+    "max_output_bytes": 64,
+    "judging_unit": "RAW_INTEGER_NANOSECONDS"
+  },
+  "forbidden_base_v1_1_sha256": "769624ed000b5d186306278bc4d749488d13c09f2e75eee36c275983b25a3cf5",
+  "arms": {
+    "R1b": {
+      "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+      "role": "Historical control (R1b sleep_kill polling candidate)",
+      "v1_1": {
+        "rel_path": "rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+        "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+        "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23"
+      },
+      "rt_p01": {
+        "rel_path": "rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+        "git_blob": "9976797cc26eea6d6d0191bd0e1e5bec578c1b33",
+        "sha256": "c56111f620453d566f0c2db6c3290000bc02777e33d4a04ee87acdd77efb1160"
+      }
+    },
+    "R2a": {
+      "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+      "role": "Deterministic fix isolation (F01-F06, pre-T02 polling)",
+      "v1_1": {
+        "rel_path": "rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+        "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+        "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23"
+      },
+      "rt_p01": {
+        "rel_path": "rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+        "git_blob": "6840f3c7c55649fa47c2d855d2b96e8ca122ce7e",
+        "sha256": "34e55f9409e4b00972cac6f74f6997924709b0383a26d158ca57a4830e5c3892"
+      }
+    },
+    "R2": {
+      "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+      "role": "Final R2 candidate (R2a + R2b-T02 polling + T03 bounded-quantum prototype)",
+      "v1_1": {
+        "rel_path": "rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+        "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+        "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23"
+      },
+      "rt_p01": {
+        "rel_path": "rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+        "git_blob": "a3b78f3f58da88338aa94940e60c57bec4b25a62",
+        "sha256": "3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0"
+      },
+      "bqc": {
+        "rel_path": "rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
+        "git_blob": "489d653b0c41144aba2afd489e3a3bcdf3dd27a7",
+        "sha256": "c21637b115a09ead741a60138cd093141f982784f432feef78c80460cb277748"
+      },
+      "delivery_sha256sums_rel_path": "rounds/gen21-r3/metering/g4_r2/SHA256SUMS",
+      "delivery_sha256sums_expected_count": 18
+    }
+  }
+}
