@@ -1,0 +1,59 @@
+{
+  "a02_headline_cross_check": {
+    "total_records_match_31": true,
+    "completed_outputs_match_18_of_18": true,
+    "checkpoints_match_9_of_9": true,
+    "warm_n1_slices_match_17_of_17": true,
+    "warm_n1_upper_bound_check_17_of_17": true,
+    "n0_pressure_final_control_0_of_4": true,
+    "worker_lifecycles_match_11_of_11": true,
+    "unassigned_delta_exact_90010_ns": true,
+    "a02_asymmetric_ratios_reproduced_exactly": true
+  },
+  "r3_01_erratum_reaudit_match": true,
+  "chains_comparison": [
+    {
+      "chain_id": "CHAIN_2ms_s101",
+      "excl_ratio": 1.3571,
+      "a02_asym_ratio": 1.6319,
+      "a03_fair_same_boundary_ratio": 1.5469
+    },
+    {
+      "chain_id": "CHAIN_2ms_s102",
+      "excl_ratio": 1.1705,
+      "a02_asym_ratio": 1.3688,
+      "a03_fair_same_boundary_ratio": 1.3042
+    },
+    {
+      "chain_id": "CHAIN_4ms_s101",
+      "excl_ratio": 1.1203,
+      "a02_asym_ratio": 1.2303,
+      "a03_fair_same_boundary_ratio": 1.1662
+    },
+    {
+      "chain_id": "CHAIN_4ms_s102",
+      "excl_ratio": 1.0681,
+      "a02_asym_ratio": 1.1672,
+      "a03_fair_same_boundary_ratio": 1.1121
+    }
+  ],
+  "aud02_historical_9_gap_min_max_ns": [
+    90562,
+    491688
+  ],
+  "non_v05_27_ctrl_diff_stats_ns": {
+    "n": 27,
+    "min": -3076,
+    "median": 1381,
+    "max": 24364,
+    "sum": 74298
+  },
+  "v05_cold_4_ctrl_diff_after_lc_stats_ns": {
+    "n": 4,
+    "min": 1990,
+    "median": 2826,
+    "max": 3513,
+    "sum": 11156
+  }
+}
+Wrote full Phase A T03 independent audit to /mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/g4_r3_a03_01/data/phase_a_t03_independent_audit.json

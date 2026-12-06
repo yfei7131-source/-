@@ -1,0 +1,18 @@
+rc=0
+elapsed_ms=1163.74
+=== STDOUT ===
+
+=== STDERR ===
+test_00_lcg_fast_oracle_matches_iterative_and_r3a_unchanged (test_r3_02_deterministic.TestG4R3A0202Deterministic.test_00_lcg_fast_oracle_matches_iterative_and_r3a_unchanged) ... ok
+test_01_live_reproduce_r3_aud_01_and_04_on_readonly_r3 (test_r3_02_deterministic.TestG4R3A0202Deterministic.test_01_live_reproduce_r3_aud_01_and_04_on_readonly_r3)
+Reproduce BOTH R3-AUD-01 (semantic checkpoint tamper) and R3-AUD-04 (`-1` wrap-around) live on read-only R3. ... ok
+test_02_t01_all_7_checkpoint_counterexamples_plus_valid_multi_and_cross_process (test_r3_02_deterministic.TestG4R3A0202Deterministic.test_02_t01_all_7_checkpoint_counterexamples_plus_valid_multi_and_cross_process) ... ok
+test_03_t03_strict_parameter_validation_and_formal_mode (test_r3_02_deterministic.TestG4R3A0202Deterministic.test_03_t03_strict_parameter_validation_and_formal_mode) ... ok
+test_04_t02_complete_accounting_vouchers_and_ledger_conservation (test_r3_02_deterministic.TestG4R3A0202Deterministic.test_04_t02_complete_accounting_vouchers_and_ledger_conservation) ... ok
+test_05_b_class_containment_and_null_unobservables (test_r3_02_deterministic.TestG4R3A0202Deterministic.test_05_b_class_containment_and_null_unobservables) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.113s
+
+OK
+

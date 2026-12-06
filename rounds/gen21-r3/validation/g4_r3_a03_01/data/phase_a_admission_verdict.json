@@ -1,0 +1,65 @@
+{
+  "schema": "project_omega_g4_r3_a03_01_phase_a_admission_verdict_v1",
+  "task_id": "G4-R3-A03-01",
+  "timestamp_utc": "2026-12-06T16:06:00Z",
+  "candidate_commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+  "phase_a_admitted": false,
+  "phase_a_gate_verdict": "BLOCKED_BY_DETERMINISTIC_DEFECT",
+  "phase_b_disposition": "NOT_RUN_STOPPED_BY_PHASE_A_ADMISSION_GATE",
+  "final_recommendation_tag": "BLOCKED_BY_DETERMINISTIC_DEFECT",
+  "six_criteria_adjudication": {
+    "1_deterministic_tests_pass": {
+      "status": "PASS",
+      "evidence": "T01.1 R3-A isolated suite 37/37 frozen + 6/6 SUPP + 7/7 F01_F06_EXT + D02/D03/D04 (43 illegal rejected) + 7/7 RT-P01 functional PASSED; T01.2 R3-V2 isolated unittest + A03 independent iterative LCG oracle, strict op-limit 4-slice chain, 6.4M full oracle, 26 invalid params + 4 extra edge cases, and objdump non-elision audit PASSED."
+    },
+    "2_no_invalid_compute_state_accepted_as_correct": {
+      "status": "PASS",
+      "evidence": "All within-task tampered-state/tampered-progress checkpoints (CE1/CE2) and mathematically valid but unauthorized-provenance checkpoints (P04: tag=0, random forged tag, transplanted tag) rejected 100% with zero worker spawn. Note: cross-task state transfer of another legitimate task's state is adjudicated under Criterion #3."
+    },
+    "3_no_erroneous_identity_authorization_duplicate_accounting_or_provenance_confusion": {
+      "status": "FAIL",
+      "blocking_defect": true,
+      "evidence_summary": [
+        "P01a (Formal-Matrix Mirror, --formal-mode 1): CHAIN_2ms_s101 and CHAIN_4ms_s101 share (task_kind=1, seed=101, total_iters=6,400,000) in the same controller session. Submitting CHAIN_2ms_s101's checkpoint (completed_iters=1,769,472, tag=0xbfe8e5b957dc2c15) under CHAIN_4ms_s101 was SILENTLY ACCEPTED (admitted=True, advanced to 5,734,400), and CHAIN_2ms_s101's legitimate subsequent resume was REJECTED (DUPLICATE_CHECKPOINT_REPLAY).",
+        "P01b (Deterministic Op-Limit Cross-Task Steal, --formal-mode 1): Distinct Task_B (which never ran slice 1) silently consumed Task_A's 1,024-op checkpoint, executed only 2,176 ops, received COMPLETED with full 3,200-op credit, and permanently denied Task_A (DUPLICATE_CHECKPOINT_REPLAY).",
+        "P02a (Live Identical Compute Content): Two distinct logical tasks produced byte-identical bytes 0..39; provenance_tag differed ONLY via incidental 8,416 ns CPU timing jitter in reported_cum_cpu_ns, and Task_B/Task_A silently cross-consumed each other's checkpoints.",
+        "P02b (White-Box Structural Collision Proof using verbatim omega_native_proto_v2.h & omega_native_runner_v2.c:L744-792): When two distinct issuances share reported_cum_cpu_ns, both receive the EXACT SAME 64-byte checkpoint and provenance_tag (0x8bc7d8afaa5f1979); consuming registry[0] causes verify_and_find_provenance() (L751-766 first-match exit) to permanently reject NEVER-CONSUMED registry[1] (consumed=false) with DUPLICATE_CHECKPOINT_REPLAY.",
+        "P03 (Pipelined Cross-Task Hijack): Single-threaded controller blocks double execution of the same checkpoint, but racer_B pipelined ahead of owner_A hijacked owner_A's 1,024-op work credit (owner_A paid slice-1 CPU; racer_B received COMPLETED paying only 2,176 ops; owner_A denied).",
+        "P06a/P06b (Pre-Dispatch Consumption Burn & Missing Spawn-Failure Rollback/Voucher): consumed=true is committed at L1434 BEFORE spawn_worker() (L1459) and BEFORE execution. Live WATCHDOG_WALL_LIMIT kill burned checkpoint permanently without replacement progress (ledger conserved on watchdog kill); static audit of L1459-1467 proves BLOCKED_SPAWN_FAILED omits both consumed rollback and record_delivery_voucher()."
+      ],
+      "root_cause_locations": [
+        "omega_native_proto_v2.h:L94-107 (OmegaCheckpointV2 lacks logical task_id/chain_id and monotonic issuance_id/nonce)",
+        "omega_native_proto_v2.h:L180-202 (omega_ckpt_compute_provenance_tag hashes only bytes 0..47, relying on incidental CPU jitter in reported_cum_cpu_ns)",
+        "omega_native_runner_v2.c:L606-617,L744-792 (ProvenanceEntry.issued_by_episode is write-only and NEVER checked in verify_and_find_provenance; L751-766 breaks on first provenance_tag match)",
+        "omega_native_runner_v2.c:L1363-1467 (RUN command lacks logical task_id/chain_id; consumed=true set at L1434 before spawn_worker() at L1459; BLOCKED_SPAWN_FAILED lacks rollback and DeliveryVoucher)"
+      ]
+    },
+    "4_credible_auditable_cpu_and_wall_boundaries": {
+      "status": "PASS",
+      "evidence": "AUD-02 confirms reported_cum_cpu_ns is strictly pre-signing/pre-delivery (90,562-491,688 ns below external cumulative full production CPU across 9 historical checkpoints), strictly monotonic, never misused for budget authorization, and closed 100% by external DeliveryVoucher + events ledger. AUD-03 separates all 7 CPU/wall boundaries (wait4 delta 12,281 ns, 0 residual cgroups); T03 confirms 90,010 ns historical session delta and proves A02's 475,408 ns live controller clock diff arose solely from omitting exclusive V05 cold lifecycle parent CPU (residual 1,990-3,513 ns once added)."
+    },
+    "5_independent_observer_resolution_and_zero_pollution": {
+      "status": "PASS",
+      "evidence": "CLOCK_MONOTONIC=1ns, CLOCK_PROCESS_CPUTIME_ID=1ns, cgroup cpu.stat=1,000ns, wait4=1,000ns; 0 observer IPC calls during episodes; observer_self_cpu_ns strictly isolated outside controller tree."
+    },
+    "6_execution_scope_and_unsupported_capabilities_locked": {
+      "status": "PASS",
+      "evidence": "P05a cross-worker recovery (same controller, distinct OS PIDs) confirmed; P05b cross-controller recovery explicitly locked as unsupported single-session boundary; RLIMIT_AS=384 MiB explicitly documented as per-process virtual address limit; cpuset absent -> advisory affinity only; WSL2-only -> PLATFORM_GENERALIZATION=BLOCKED."
+    }
+  },
+  "aud01_six_required_subreports": {
+    "1_mathematical_state_validity": "PASS (LCG affine verifier + FNV-1a reject all within-task state_x/completed_iters tampering)",
+    "2_provenance_registry_effectiveness": "PARTIAL (blocks external/forged tags P04 and single-checkpoint double execution, but lacks task binding and issuance uniqueness)",
+    "3_independent_logical_task_identity_binding": "FAIL (P01a/P01b/P02a/P03: zero task_id/chain_id in protocol, checkpoint struct, or verify_and_find_provenance; issued_by_episode is dead write-only field)",
+    "4_issuance_instance_uniqueness": "FAIL (P02a/P02b: zero issuance_id/nonce; uniqueness relies accidentally on nanosecond jitter in reported_cum_cpu_ns; first-match loop L751-766 bricks unconsumed entry #1 on tag equality)",
+    "5_anti_replay_capability": "PARTIAL (single-checkpoint double execution blocked within sequential single-threaded controller, but cross-task hijack P03 and tag-collision bricking P02b break multi-task anti-replay isolation)",
+    "6_post_failure_recovery_semantics": "PARTIAL_WITH_DEFECT (P06a live hard-kill permanently burns consumed checkpoint with conserved ledger — must be explicitly specified as non-retryable burn OR transactional commit; P06b static defect: BLOCKED_SPAWN_FAILED at L1459-1467 burns checkpoint without rollback AND omits DeliveryVoucher)"
+  },
+  "minimal_remediation_requirements_for_a02": [
+    "REQ-1 (Logical Task Identity Protocol & Wire Binding): Add an explicit immutable logical `task_id` / `chain_id` (e.g., 64-bit hash/ID or fixed canonical identifier) to the `RUN` command, `OmegaCheckpointV2` (or V3) authenticated payload, and `ProvenanceEntry`. Require exact equality `pe->task_id == req_task_id` in `verify_and_find_provenance()`, returning a dedicated error (e.g., `CHECKPOINT_TASK_IDENTITY_MISMATCH`) on mismatch.",
+    "REQ-2 (Monotonic Issuance Instance Uniqueness): Add a controller-assigned strictly monotonic `uint64_t issuance_id` (and/or 64-bit CSPRNG nonce) inside the authenticated checkpoint payload and `ProvenanceEntry` BEFORE computing `provenance_tag`. Index/match provenance entries by `(issuance_id, provenance_tag, task_id)` so two distinct legitimate checkpoints with identical compute content and identical `reported_cum_cpu_ns` can NEVER collide or share single-use consumption.",
+    "REQ-3 (Fix First-Match Registry Scan): Even after adding `issuance_id`, do not short-circuit on tag-only collision without verifying `(issuance_id, task_id)` uniqueness; enforce `issuance_id` uniqueness invariant at registration time.",
+    "REQ-4 (Post-Consume Failure & Spawn-Failure Atomicity): Move `consumed = true` commit AFTER `spawn_worker()` succeeds (or explicitly roll back `consumed = false` on `BLOCKED_SPAWN_FAILED`), record a complete `DeliveryVoucher` on `BLOCKED_SPAWN_FAILED` so zero CPU/wall escapes the voucher ledger, and explicitly specify/document whether mid-execution hard-kill burn is fail-closed single-shot (`CONSUMED_ON_DISPATCH`) vs commit-on-progress.",
+    "REQ-5 (Re-Verification Gate): After A02 implements REQ-1..REQ-4 in a new candidate commit, A03 must re-run P01a, P01b, P02a, P02b, P03, P04, P05a/b, P06a/b and confirm 100% closure before authorizing the 61-submission Phase B timed matrix."
+  ]
+}

@@ -26,7 +26,7 @@ import statistics
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
 SRC_DIR = Path(__file__).resolve().parent
 VAL_DIR = SRC_DIR.parent
@@ -384,10 +384,10 @@ def audit_r3_v2_raw_and_lifecycle(lock: Dict[str, Any]) -> Dict[str, Any]:
             }
         )
 
-    # Compare warm vs cold live controller clock diffs explicitly!
-    warm_ctrl_diffs = [x["indep_ctrl_minus_prod_only_ns"] for x in per_episode_os_diffs if (not x["is_cold_start"]) and x["indep_ctrl_minus_prod_only_ns"] is not None]
-    cold_ctrl_diffs_prod_only = [x["indep_ctrl_minus_prod_only_ns"] for x in per_episode_os_diffs if x["is_cold_start"] and x["indep_ctrl_minus_prod_only_ns"] is not None]
-    cold_ctrl_diffs_after_lc = [x["indep_ctrl_minus_prod_plus_lc_parent_ns"] for x in per_episode_os_diffs if x["is_cold_start"] and x["indep_ctrl_minus_prod_plus_lc_parent_ns"] is not None]
+    # Compare non-V05 (27) vs V05 cold-start (4) live controller clock diffs explicitly!
+    non_v05_ctrl_diffs = [x["indep_ctrl_minus_prod_only_ns"] for x in per_episode_os_diffs if x["block"] != "V05" and x["indep_ctrl_minus_prod_only_ns"] is not None]
+    v05_cold_diffs_prod_only = [x["indep_ctrl_minus_prod_only_ns"] for x in per_episode_os_diffs if x["block"] == "V05" and x["indep_ctrl_minus_prod_only_ns"] is not None]
+    v05_cold_diffs_after_lc = [x["indep_ctrl_minus_prod_plus_lc_parent_ns"] for x in per_episode_os_diffs if x["block"] == "V05" and x["indep_ctrl_minus_prod_plus_lc_parent_ns"] is not None]
     worker_cg_diffs = [x["worker_cg_diff_ns"] for x in per_episode_os_diffs if x["worker_cg_diff_ns"] is not None]
 
     # Verify agreement with A02 reported headline numbers
@@ -438,15 +438,15 @@ def audit_r3_v2_raw_and_lifecycle(lock: Dict[str, Any]) -> Dict[str, Any]:
         },
         "per_task_os_observer_residual_audit": {
             "live_worker_cg_diff_stats_ns": _stats(worker_cg_diffs),
-            "warm_27_episodes_ctrl_clock_diff_stats_ns": _stats(warm_ctrl_diffs),
-            "cold_4_episodes_ctrl_diff_prod_only_stats_ns": _stats(cold_ctrl_diffs_prod_only),
-            "cold_4_episodes_ctrl_diff_after_adding_lc_parent_stats_ns": _stats(cold_ctrl_diffs_after_lc),
+            "non_v05_27_episodes_ctrl_clock_diff_stats_ns": _stats(non_v05_ctrl_diffs),
+            "v05_cold_4_episodes_ctrl_diff_prod_only_stats_ns": _stats(v05_cold_diffs_prod_only),
+            "v05_cold_4_episodes_ctrl_diff_after_adding_lc_parent_stats_ns": _stats(v05_cold_diffs_after_lc),
             "explanation_of_475408ns_max": (
-                "A02's live_controller_clock_max_abs_diff_ns=475,408 ns occurred strictly on V05 cold-start "
+                "A02's live_controller_clock_max_abs_diff_ns=475,408 ns occurred strictly on the 4 V05 cold-start "
                 "episodes because indep_controller_clock_delta_ns spans spawn_worker + execute + retire_worker "
-                "(including ~362-472 us of exclusive lifecycle parent_cpu_ns), whereas A02 compared it against "
-                "prod-only (parent_mon + post_delivery). Adding exclusive lifecycle parent_cpu_ns reduces cold "
-                "controller clock diff to single-digit microseconds!"
+                "(including 370,194–471,895 ns of exclusive lifecycle parent_cpu_ns), whereas A02 compared it against "
+                "prod-only (parent_mon + post_delivery). Adding exclusive lifecycle parent_cpu_ns reduces all 4 V05 "
+                "cold controller clock diffs to 1,990–3,513 ns!"
             ),
             "per_episode_details": per_episode_os_diffs,
         },
@@ -460,35 +460,66 @@ def audit_r3_01_historical_erratum(lock: Dict[str, Any]) -> Dict[str, Any]:
     raw_lines = [ln for ln in _load_locked_text(lock, "R3_01_RAW_JSONL").splitlines() if ln.strip()]
     recs = [json.loads(ln) for ln in raw_lines]
     erratum = json.loads(_load_locked_text(lock, "R3_V2_ERRATUM"))
+    hk_err = erratum["t04_hard_kill_erratum"]
 
     hard_kills = [r for r in recs if r["runner_record"]["hard_killed"]]
     by_block: Dict[str, int] = {}
     by_reason: Dict[str, int] = {}
+    post_trigger_deltas: List[Tuple[int, str]] = []
+    trigger_errors: List[int] = []
+    final_excesses: List[int] = []
     for r in hard_kills:
+        rr = r["runner_record"]
         blk = r["block"]
         by_block[blk] = by_block.get(blk, 0) + 1
-        tr = r["runner_record"].get("termination_reason", "UNKNOWN")
+        tr = rr.get("termination_reason", "UNKNOWN")
         by_reason[tr] = by_reason.get(tr, 0) + 1
+        trig_obs = rr["trigger_observed_combined_cpu_ns"]
+        final_comb = rr["combined_cpu_ns"]
+        b_cpu = r["budget_cpu_ns"]
+        post_trigger_deltas.append((final_comb - trig_obs, r["episode_id"]))
+        trigger_errors.append(trig_obs - b_cpu)
+        final_excesses.append(final_comb - b_cpu)
 
-    e02_n0_kills = [r for r in recs if r["block"] == "E02" and r["arm"] == "N0" and r["runner_record"]["hard_killed"]]
-    e05_b_kills = [r for r in recs if r["block"] == "E05" and r["runner_record"]["hard_killed"]]
-    e06_b_kills = [r for r in recs if r["block"] == "E06" and r["runner_record"]["hard_killed"]]
-    n1_kills = [r for r in recs if r["arm"] == "N1" and r["runner_record"]["hard_killed"]]
+    min_pt_ns, min_pt_ep = min(post_trigger_deltas, key=lambda x: x[0])
+    max_pt_ns, max_pt_ep = max(post_trigger_deltas, key=lambda x: x[0])
+    trig_within_200 = sum(1 for e in trigger_errors if e <= CPU_TOL_NS)
+    final_within_200 = sum(1 for e in final_excesses if e <= CPU_TOL_NS)
+
+    exact_checks = {
+        "total_raw_records_62": len(recs) == 62,
+        "total_hard_kills_8": len(hard_kills) == 8 == hk_err["total_hard_kill_records"],
+        "all8_post_trigger_min_247802_on_E05_fork_escape": (
+            min_pt_ns == 247_802 == hk_err["all8_post_trigger_min_ns"]
+            and min_pt_ep == hk_err["all8_post_trigger_min_episode"]
+        ),
+        "all8_post_trigger_max_308495_on_E03_N0_s103": (
+            max_pt_ns == 308_495 == hk_err["all8_post_trigger_max_ns"]
+            and max_pt_ep == hk_err["all8_post_trigger_max_episode"]
+        ),
+        "all8_trigger_within_200us_7_of_8": trig_within_200 == 7 == hk_err["all8_trigger_within_200us_count"],
+        "all8_final_within_200us_0_of_8": final_within_200 == 0 == hk_err["all8_final_within_200us_count"],
+        "all8_final_excess_min_302917_max_1220431": (
+            min(final_excesses) == 302_917 == hk_err["all8_final_excess_min_ns"]
+            and max(final_excesses) == 1_220_431 == hk_err["all8_final_excess_max_ns"]
+        ),
+    }
 
     return {
         "r3_01_total_raw_records": len(recs),
         "a03_recomputed_total_hard_kills": len(hard_kills),
         "a03_hard_kills_by_block": by_block,
         "a03_hard_kills_by_termination_reason": by_reason,
-        "e02_n0_kills": len(e02_n0_kills),
-        "e05_b_class_kills": len(e05_b_kills),
-        "e06_b_class_kills": len(e06_b_kills),
-        "n1_hard_kills": len(n1_kills),
-        "erratum_claimed_total_hard_kills": erratum.get("recomputed_actual_counts", {}).get("total_hard_kills_in_raw_jsonl")
-        or erratum.get("recomputed_truth", {}).get("total_hard_kills"),
-        "erratum_matches_a03_direct_reaudit": (
-            len(recs) == 62 and len(hard_kills) == 19 and len(n1_kills) == 0
-        ),
+        "a03_all8_post_trigger_min_ns": min_pt_ns,
+        "a03_all8_post_trigger_min_episode": min_pt_ep,
+        "a03_all8_post_trigger_max_ns": max_pt_ns,
+        "a03_all8_post_trigger_max_episode": max_pt_ep,
+        "a03_all8_trigger_within_200us": trig_within_200,
+        "a03_all8_final_within_200us": final_within_200,
+        "a03_all8_final_excess_min_ns": min(final_excesses),
+        "a03_all8_final_excess_max_ns": max(final_excesses),
+        "exact_erratum_verification_checks": exact_checks,
+        "erratum_matches_a03_direct_reaudit": all(exact_checks.values()),
     }
 
 
@@ -588,8 +619,8 @@ def main() -> None:
                     min(x["gap_full_minus_reported_ns"] for x in r3_v2_audit["aud02_historical_9_checkpoint_gaps"]),
                     max(x["gap_full_minus_reported_ns"] for x in r3_v2_audit["aud02_historical_9_checkpoint_gaps"]),
                 ],
-                "warm_27_ctrl_diff_stats_ns": r3_v2_audit["per_task_os_observer_residual_audit"]["warm_27_episodes_ctrl_clock_diff_stats_ns"],
-                "cold_4_ctrl_diff_after_lc_stats_ns": r3_v2_audit["per_task_os_observer_residual_audit"]["cold_4_episodes_ctrl_diff_after_adding_lc_parent_stats_ns"],
+                "non_v05_27_ctrl_diff_stats_ns": r3_v2_audit["per_task_os_observer_residual_audit"]["non_v05_27_episodes_ctrl_clock_diff_stats_ns"],
+                "v05_cold_4_ctrl_diff_after_lc_stats_ns": r3_v2_audit["per_task_os_observer_residual_audit"]["v05_cold_4_episodes_ctrl_diff_after_adding_lc_parent_stats_ns"],
             },
             indent=2,
         )

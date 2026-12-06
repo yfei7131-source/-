@@ -85,7 +85,17 @@ def _sparse_checkout_metering(commit_sha: str, target_dir: Path) -> Path:
         text=True,
     )
     subprocess.run(
-        ["git", "-C", str(target_dir), "sparse-checkout", "set", "rounds/gen21-r3/metering"],
+        [
+            "git",
+            "-C",
+            str(target_dir),
+            "sparse-checkout",
+            "set",
+            "rounds/gen21-r3/metering",
+            "rounds/gen21-r2/src",
+            "rounds/gen21-r2/checkpoints",
+            "rounds/gen21-r2/tests",
+        ],
         check=True,
         capture_output=True,
         text=True,
@@ -254,7 +264,7 @@ def run_t01_r3v2_isolated_and_a03_independent(
             )
             slices_ops.append(rec["ops_executed_this_slice"])
             if idx < 4:
-                assert rec["status"] == "PAUSED_COOP_OP_LIMIT", rec
+                assert rec["status"] == "OP_LIMIT_PAUSED", rec
                 assert rec["ops_executed_this_slice"] == 1024, rec
                 dec = a03_decode_ckpt_v2(rec["checkpoint_hex"])
                 assert dec["completed_iters"] == idx * 1024
@@ -376,41 +386,46 @@ typedef struct {
 } ProvenanceEntry;
 
 typedef struct {
-    uint64_t session_key;
+    uint64_t session_key[2];
     ProvenanceEntry ckpt_registry[16];
     size_t ckpt_registry_count;
 } MiniState;
 
 /* Verbatim verify_and_find_provenance() from omega_native_runner_v2.c:L744-768 */
-static int verify_and_find_provenance(const MiniState *st, const OmegaCheckpointV2 *ck, size_t *out_idx) {
+static int verify_and_find_provenance(
+    MiniState *st,
+    const OmegaCheckpointV2 *ck,
+    size_t *out_idx
+) {
+    if (ck->provenance_tag == 0ULL) return OMEGA_CKPT_ERR_UNTRUSTED_PROV;
     uint64_t expected_tag = omega_ckpt_compute_provenance_tag(st->session_key, ck);
-    if (ck->provenance_tag == 0ULL || ck->provenance_tag != expected_tag) {
-        return OMEGA_CKPT_ERR_PROVENANCE_UNTRUSTED;
-    }
     for (size_t i = 0; i < st->ckpt_registry_count; ++i) {
         const ProvenanceEntry *pe = &st->ckpt_registry[i];
         if (pe->provenance_tag == ck->provenance_tag) {
+            if (ck->reported_cum_cpu_ns != pe->trusted_cum_cpu_ns) return OMEGA_CKPT_ERR_FORGED_CUM_CPU;
+            if (expected_tag != ck->provenance_tag) return OMEGA_CKPT_ERR_UNTRUSTED_PROV;
             if (pe->task_kind != ck->task_kind || pe->seed != ck->seed ||
                 pe->total_iters != ck->total_iters || pe->completed_iters != ck->completed_iters ||
-                pe->state_x != ck->state_x || pe->slice_index != ck->slice_index ||
-                pe->trusted_cum_cpu_ns != ck->reported_cum_cpu_ns) {
-                return OMEGA_CKPT_ERR_PROVENANCE_UNTRUSTED;
+                pe->state_x != ck->state_x || pe->slice_index != ck->slice_index) {
+                return OMEGA_CKPT_ERR_UNTRUSTED_PROV;
             }
-            if (pe->consumed) {
-                return OMEGA_CKPT_ERR_DUPLICATE_REPLAY;
-            }
+            if (pe->consumed) return OMEGA_CKPT_ERR_DUPLICATE_REPLAY;
             *out_idx = i;
             return OMEGA_CKPT_OK;
         }
     }
-    return OMEGA_CKPT_ERR_PROVENANCE_UNTRUSTED;
+    return OMEGA_CKPT_ERR_UNTRUSTED_PROV;
 }
 
 /* Verbatim register_issued_checkpoint() from omega_native_runner_v2.c:L770-792 */
-static bool register_issued_checkpoint(MiniState *st, OmegaCheckpointV2 *ck, const char *episode_id) {
+static bool register_issued_checkpoint(
+    MiniState *st,
+    OmegaCheckpointV2 *ck,
+    const char *episode_id
+) {
     if (st->ckpt_registry_count >= 16) return false;
     ck->provenance_tag = omega_ckpt_compute_provenance_tag(st->session_key, ck);
-    ck->fnv1a_checksum = omega_ckpt_compute_checksum(ck);
+    ck->fnv1a_checksum = omega_ckpt_v2_checksum(ck);
     ProvenanceEntry *pe = &st->ckpt_registry[st->ckpt_registry_count++];
     memset(pe, 0, sizeof(*pe));
     pe->provenance_tag = ck->provenance_tag;
@@ -426,10 +441,19 @@ static bool register_issued_checkpoint(MiniState *st, OmegaCheckpointV2 *ck, con
     return true;
 }
 
+static const char *err_name(int rc) {
+    if (rc == OMEGA_CKPT_OK) return "OK";
+    if (rc == OMEGA_CKPT_ERR_DUPLICATE_REPLAY) return "DUPLICATE_CHECKPOINT_REPLAY";
+    if (rc == OMEGA_CKPT_ERR_UNTRUSTED_PROV) return "UNTRUSTED_CHECKPOINT_PROVENANCE";
+    if (rc == OMEGA_CKPT_ERR_FORGED_CUM_CPU) return "FORGED_CHECKPOINT_CUMULATIVE_CPU";
+    return "OTHER_ERR";
+}
+
 int main(void) {
     MiniState st;
     memset(&st, 0, sizeof(st));
-    st.session_key = 0xCAFEBABE12345678ULL;
+    st.session_key[0] = 0xCAFEBABE12345678ULL;
+    st.session_key[1] = 0x87654321DEADBEEFULL;
 
     OmegaCheckpointV2 ckA, ckB;
     memset(&ckA, 0, sizeof(ckA));
@@ -440,9 +464,9 @@ int main(void) {
     ckA.seed = 101;
     ckA.total_iters = 3200;
     ckA.completed_iters = 1024;
-    ckA.state_x = omega_lcg_advance_exact(101, 1024);
+    ckA.state_x = omega_lcg_fast_forward_verify(101, 1024);
     ckA.slice_index = 1;
-    ckA.reported_cum_cpu_ns = 90000ULL; /* Identical coarse-clock or matching-ns reading */
+    ckA.reported_cum_cpu_ns = 90000ULL;
 
     ckB = ckA;
 
@@ -452,12 +476,10 @@ int main(void) {
     int same_tag = (ckA.provenance_tag == ckB.provenance_tag) ? 1 : 0;
     int same_bytes = (memcmp(&ckA, &ckB, sizeof(ckA)) == 0) ? 1 : 0;
 
-    /* Consume Task A legitimately */
     size_t idxA = 999;
     int rcA = verify_and_find_provenance(&st, &ckA, &idxA);
     if (rcA == OMEGA_CKPT_OK) st.ckpt_registry[idxA].consumed = true;
 
-    /* Now attempt to resume Task B's NEVER-CONSUMED legitimate checkpoint (registry[1].consumed == false!) */
     size_t idxB = 999;
     int rcB = verify_and_find_provenance(&st, &ckB, &idxB);
 
@@ -474,7 +496,7 @@ int main(void) {
         rcA, idxA,
         st.ckpt_registry[0].consumed ? "true" : "false",
         st.ckpt_registry[1].consumed ? "true" : "false",
-        rcB, omega_ckpt_err_str(rcB)
+        rcB, err_name(rcB)
     );
     return 0;
 }
@@ -628,7 +650,7 @@ def run_t02_aud01_p01_to_p06(bin_v2: Path, v2_source_dir: Path) -> Dict[str, Any
             coop_reserve_cpu_ns=500_000,
             coop_reserve_wall_ns=1_500_000,
         )
-        assert task_a_s1["status"] == "PAUSED_COOP_OP_LIMIT" and task_a_s1["has_checkpoint"]
+        assert task_a_s1["status"] == "OP_LIMIT_PAUSED" and task_a_s1["has_checkpoint"]
         ck_a = task_a_s1["checkpoint_hex"]
 
         # Distinct Task B (which NEVER ran slice 1!) steals Task A's checkpoint and finishes!
@@ -991,7 +1013,7 @@ def run_t02_aud01_p01_to_p06(bin_v2: Path, v2_source_dir: Path) -> Dict[str, Any
     # P06a: Post-Consume Execution Hard-Kill -> Permanent Burn & Ledger Consistency
     # P06b: Static Source Audit of L1434 vs L1459-1466 (BLOCKED_SPAWN_FAILED)
     # ------------------------------------------------------------------
-    with A03NativeRunnerSession(bin_path=bin_v2, formal_mode=True) as sess:
+    with A03NativeRunnerSession(bin_path=bin_v2, pin_cpu=False, formal_mode=True) as sess:
         sess.warm_start("P06_FAIL_AFTER_CONSUME")
         p6_s1, _ = sess.run_episode(
             episode_id="p06_issue_s1",
@@ -1009,18 +1031,19 @@ def run_t02_aud01_p01_to_p06(bin_v2: Path, v2_source_dir: Path) -> Dict[str, Any
         )
         ck_p6 = p6_s1["checkpoint_hex"]
 
-        # Resume with tiny 100 us CPU budget & coop_reserve=0 so watchdog hard-kills mid-flight!
+        # Resume with max check_stride (1,048,576 ops ~ 1.1 ms) & tiny 200 us CPU / 500 us wall budget
+        # (pin_cpu=False, coop_reserve=0) so OS watchdog runs concurrently & hard-kills BEFORE first check!
         p6_killed, _ = sess.run_episode(
             episode_id="p06_resume_hard_killed",
             mode=MODE_N1_BOUNDED,
             task_kind=TASK_LCG_V1,
             seed=101,
             total_iters=6_400_000,
-            max_cpu_ns=100_000,
-            max_wall_ns=5_000_000,
+            max_cpu_ns=200_000,
+            max_wall_ns=500_000,
             max_ops_per_slice=20_000_000,
             declared_ops_per_slice=20_000_000,
-            check_stride=32_768,
+            check_stride=1_048_576,
             coop_reserve_cpu_ns=0,
             coop_reserve_wall_ns=0,
             checkpoint_hex=ck_p6,

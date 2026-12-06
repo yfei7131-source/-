@@ -1,0 +1,26 @@
+[Phase A] Step 1: Verifying locked dependencies...
+[Phase A] Step 2: Compiling locked C runners in isolated scratch & auditing objdump...
+[Phase A] Step 3: Running T01.1 (R3-A isolated deterministic suite)...
+[Phase A] Step 4: Running T01.2 (R3-V2 isolated suite + A03 independent checks)...
+[Phase A] Step 5: Running T02 / R3-V2-AUD-01 (P01–P06 task identity & provenance counterexamples)...
+[Phase A] Step 6: Running T02 / R3-V2-AUD-02 (reported_cum_cpu_ns semantics)...
+[Phase A] Step 7: Running T02 / R3-V2-AUD-03 (7-component CPU & wall metering boundaries)...
+{
+  "dep_verified": true,
+  "non_elision_confirmed": true,
+  "T01_r3a_passed": true,
+  "T01_r3v2_passed": true,
+  "P01a_formal_swap_counterexample_holds": true,
+  "P01b_oplim_steal_counterexample_holds": true,
+  "P02a_tags_differ_only_by_timing_jitter": true,
+  "P02b_whitebox_collision_bricks_entry1": true,
+  "P03_cross_task_hijack_occurred": true,
+  "P04_unauth_all_rejected": true,
+  "P05a_cross_worker_ok": true,
+  "P05b_cross_ctrl_rejected_unsupported": "UNTRUSTED_CHECKPOINT_PROVENANCE",
+  "P06a_burn_without_progress": true,
+  "P06b_spawn_fail_missing_rollback_and_voucher": true,
+  "AUD02_gap_positive_and_monotonic": true,
+  "AUD03_wait4_delta_ns": 12281
+}
+Wrote full Phase A T01/T02 evidence to /mnt/d/ai新架构及算力硬件开发/OMEGA_A03/rounds/gen21-r3/validation/g4_r3_a03_01/data/phase_a_t01_t02_results.json
