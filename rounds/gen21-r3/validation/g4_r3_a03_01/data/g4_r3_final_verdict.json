@@ -1,0 +1,126 @@
+{
+  "schema": "project_omega_g4_r3_a03_01_final_verdict_v1",
+  "task_id": "G4-R3-A03-01",
+  "spec_version": "V1.0",
+  "executing_window": "Antigravity A03",
+  "candidate_commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+  "phase_a_admitted": false,
+  "phase_b_status": "NOT_RUN_STOPPED_BY_PHASE_A_GATE",
+  "final_recommendation": "BLOCKED_BY_DETERMINISTIC_DEFECT",
+  "governance_state_unchanged": {
+    "generation": "GEN-22",
+    "maturity_pct": 28,
+    "G1_G3": "PARTIAL",
+    "G4": "FAIL",
+    "OMEGA_LPM_R2": "NOT_FROZEN",
+    "M3_LM_EGBS": "RESEARCH_CANDIDATE",
+    "OMEGA_Q": "PAUSED",
+    "HC1_HC2_CONFLICT": "OPEN",
+    "PLATFORM_GENERALIZATION": "BLOCKED",
+    "blind_suite_accessed": false
+  },
+  "seventeen_dimensions": {
+    "DETERMINISTIC_CORRECTNESS": {
+      "status": "PARTIAL",
+      "denominator": "R3-A: 37/37 frozen + 6/6 SUPP + 7/7 F01_F06_EXT + D02/D03/D04(43) + 7/7 RT-P01; R3-V2: T01.2 PASS, T02 AUD-01 P01/P02/P03/P06b FAIL",
+      "evidence": "data/phase_a_t01_t02_results.json",
+      "scope_boundary": "R3-A deterministic defect closure verified PASS; R3-V2 within-task math & parser verified PASS, but multi-task identity isolation, issuance uniqueness, and spawn-failure atomicity FAIL (blocking Phase B)."
+    },
+    "NATIVE_PARAMETER_VALIDITY": {
+      "status": "PASS",
+      "denominator": "26/26 invalid RUN counterexamples + 2/2 legal-zero boundaries + CLI --formal-mode -1 + 4/4 extra A03 parser edge cases",
+      "evidence": "data/phase_a_t01_t02_results.json#T01_r3v2_deterministic",
+      "scope_boundary": "Covers syntax/domain/overflow/formal-mode enforcement of current 16-token RUN protocol; does not cover missing logical task_id field (adjudicated under CHECKPOINT_TASK_ISOLATION)."
+    },
+    "CHECKPOINT_SEMANTIC_VALIDITY": {
+      "status": "PASS",
+      "denominator": "10/10 tampered-state/progress/schema/seed/iters/slice/cum_cpu counterexamples rejected + 9/9 historical checkpoints verified vs A03 independent LCG oracle + objdump non-elision confirmed",
+      "evidence": "data/phase_a_t01_t02_results.json#T01_r3v2_deterministic; data/phase_a_t03_independent_audit.json#checkpoints_9",
+      "scope_boundary": "Strictly within-task mathematical integrity of LCG-v1 state_x = LCG(seed, completed_iters) & FNV-1a; does not establish logical task ownership."
+    },
+    "CHECKPOINT_TASK_ISOLATION": {
+      "status": "FAIL",
+      "denominator": "0/4 isolation counterexamples defended (P01a formal-matrix swap, P01b op-limit steal, P02a cross-consume, P03 pipelined hijack all succeeded silently)",
+      "evidence": "data/phase_a_t01_t02_results.json#T02_R3_V2_AUD_01_task_identity_and_provenance",
+      "scope_boundary": "Directly impacts concurrent same-(seed,total_iters) chains (CHAIN_2ms_s101 vs CHAIN_4ms_s101) inside the formal Phase B matrix itself; root cause is zero task_id/chain_id binding and write-only issued_by_episode."
+    },
+    "CHECKPOINT_PROVENANCE": {
+      "status": "FAIL",
+      "denominator": "P04 external forgery 3/3 rejected; P02a live timing-jitter-only tag differentiation; P02b white-box collision bricks unconsumed registry[1] (1/1); P01a/b task-owner binding 0/2",
+      "evidence": "data/phase_a_t01_t02_results.json#T02_R3_V2_AUD_01_task_identity_and_provenance",
+      "scope_boundary": "Single-controller session-key tag blocks external forgery (P04) but lacks issuance_id/nonce and task_id; first-match loop L751-766 bricks unconsumed entry #1 on tag equality."
+    },
+    "CHECKPOINT_RESUMABILITY": {
+      "status": "PARTIAL",
+      "denominator": "P05a cross-worker same-controller 1/1 PASS (PID 103019->103020); P05b cross-controller UNSUPPORTED (locked boundary); P06a post-consume hard-kill burns checkpoint permanently (1/1); P06b static BLOCKED_SPAWN_FAILED missing rollback",
+      "evidence": "data/phase_a_t01_t02_results.json#P05_cross_worker_vs_cross_controller,P06_post_consume_failure_and_ledger",
+      "scope_boundary": "Single-controller cross-worker recovery works on happy path; cross-controller recovery is unsupported; pre-dispatch consumed=true causes unrecovered burn on spawn failure or hard-kill."
+    },
+    "OS_ACCOUNTING": {
+      "status": "PASS",
+      "denominator": "T03 historical 31/31 episodes (23/23 live worker cg diff 0-7,000 ns; 27/27 non-V05 ctrl diff -3,076..24,364 ns; 4/4 V05 cold diff 1,990..3,513 ns after adding exclusive lifecycle parent CPU; 11/11 worker wait4 diff <=1,149 ns) + AUD-03 live 5/5 episodes",
+      "evidence": "data/phase_a_t03_independent_audit.json#per_task_os_observer_residual_audit; data/phase_a_t01_t02_results.json#T02_R3_V2_AUD_03_metering_boundaries",
+      "scope_boundary": "Phase A live + T03 historical recomputation on WSL2 only; Phase B independent timed runs NOT_RUN."
+    },
+    "LEDGER_COMPLETENESS": {
+      "status": "PARTIAL",
+      "denominator": "31/31 historical vouchers + 90,010 ns (0.1237%) session delta + 12,281 ns AUD-03 live delta + 9/9 AUD-02 gaps closed externally; P06b BLOCKED_SPAWN_FAILED omits DeliveryVoucher (1/1 static defect); MAX_VOUCHERS/MAX_EVENTS=512 silent truncation",
+      "evidence": "data/phase_a_t01_t02_results.json#P06b,AUD02,AUD03; data/phase_a_t03_independent_audit.json#session_reconciliation",
+      "scope_boundary": "Conserved on normal & watchdog-kill execution paths; incomplete on BLOCKED_SPAWN_FAILED error path and >512-event sessions."
+    },
+    "FULL_LIFECYCLE_COST": {
+      "status": "PARTIAL",
+      "denominator": "AUD-03 7-boundary live audit (5 episodes, wait4 delta 12,281 ns) + T03 historical V05 4/4 cold-start recomputation (690.7-1,070.7 us CPU); Phase B I05 NOT_RUN",
+      "evidence": "data/phase_a_t01_t02_results.json#T02_R3_V2_AUD_03_metering_boundaries; data/phase_a_t03_independent_audit.json#v05_cold_4_records",
+      "scope_boundary": "Worker cold-start excludes controller startup & D-Bus delegation (2.87 ms CPU / 21.51 ms wall); caller driver CPU (38-57 us/ep) and pipe/JSON wall gap (52-779 us/ep) occur outside controller internal accounting."
+    },
+    "CHAIN_TOTAL_COST": {
+      "status": "PARTIAL",
+      "denominator": "T03 historical 4/4 chains <= 4x across all 3 boundaries (exclusive 1.0681-1.3571x; A02 asymmetric 1.1672-1.6319x; A03 fair same-boundary both-amortized 1.1121-1.5469x); Phase B I02/I03 6 chains NOT_RUN",
+      "evidence": "data/phase_a_t03_independent_audit.json#recovery_chains_4",
+      "scope_boundary": "4x is an engineering feasibility screen (not formal G4 gate); historical A02 sample only; multi-task chain cost attribution compromised by P01a/P03 task-isolation failure."
+    },
+    "BOUNDED_OPERATION_ENFORCEMENT": {
+      "status": "PASS",
+      "denominator": "A03 T01.2 --formal-mode 1 max_ops=1024 exact 4-slice [1024,1024,1024,128]=3200 ops + declared!=max rejected + objdump non-elision verified",
+      "evidence": "data/phase_a_t01_t02_results.json#build_and_disassembly_audit,T01_r3v2_deterministic",
+      "scope_boundary": "Deterministically bounds logical LCG operation count in N1 cooperative mode ONLY; does not deterministically bound CPU nanoseconds."
+    },
+    "LIVE_CONTROL": {
+      "status": "PARTIAL",
+      "denominator": "T03 historical 17/17 warm N1 cooperative pauses + 7/8 R3-01 & 2/4 R3-V2 V02 N0 watchdog triggers within 200 us + Phase A P06a live hard-kill; Phase B I01-I05 NOT_RUN",
+      "evidence": "data/phase_a_t03_independent_audit.json#n1_warm_17_slices,n0_pressure_4_hard_kills; data/phase_a_t01_t02_results.json#P06a",
+      "scope_boundary": "Works cooperatively on constrained N1 tasks with fine stride (32,768 ops); single-CPU scheduler quantum can delay controller watchdog when check_stride is large (1,048,576 ops) under pin_cpu=True."
+    },
+    "FINAL_RESOURCE_CONTROL": {
+      "status": "FAIL",
+      "denominator": "T03 historical V02 N0 non-cooperative pressure 0/4 within +200 us CPU tol (+371.6..+3,816.9 us excess); R3-01 historical hard-kills 0/8 (+302.9..+1,220.4 us excess); Phase B NOT_RUN",
+      "evidence": "data/phase_a_t03_independent_audit.json#n0_pressure_4_hard_kills,r3_01_erratum_independent_reaudit",
+      "scope_boundary": "Reactive OS SIGKILL + reap overhead structurally exceeds +200 us final CPU tolerance under watchdog_headroom_ms=0.0; cooperative N1 results cannot extend to arbitrary or non-cooperative workloads."
+    },
+    "PRODUCTION_BUDGET": {
+      "status": "NOT_RUN",
+      "denominator": "0/61 Phase B submissions executed (Phase B stopped by Phase A admission gate); historical T03 recomputation confirms A02's 17/17 warm N1 slices met +200 us CPU / +500 us wall tol (including 2 us quant upper bound) while N0 was 0/4",
+      "evidence": "data/phase_a_admission_verdict.json; data/phase_a_t03_independent_audit.json#n1_warm_17_slices",
+      "scope_boundary": "A03 independent Phase B timed matrix NOT_RUN due to Criterion #3 blocking defect; historical A02 data is not substituted for A03 Phase B adjudication."
+    },
+    "USEFUL_WORK_EFFICIENCY": {
+      "status": "NOT_RUN",
+      "denominator": "0/6 Phase B chains executed (Phase B stopped by Phase A gate); historical T03 confirms 4/4 A02 chains executed 6,400,000 real iterative LCG ops (fair amortized ratio 1.1121-1.5469x), while P01b/P03 prove cross-task credit hijack allows false completion credit without paying slice-1 ops",
+      "evidence": "data/phase_a_t03_independent_audit.json#recovery_chains_4; data/phase_a_t01_t02_results.json#P01b,P03",
+      "scope_boundary": "Independent Phase B timing NOT_RUN; cross-task identity defect undermines multi-task useful-work attribution."
+    },
+    "THEORETICAL_BOUND_VALIDITY": {
+      "status": "PARTIAL",
+      "denominator": "3/3 inequalities audited empirically on V01-V05 (H=500us >= 0; B-H-M_fixed > 0 with 1,047.8us @ 2ms; combined overshoot <= 591.2us vs H+eps=700us leaving only 108.8us margin)",
+      "evidence": "data/phase_a_t03_independent_audit.json#math_model_audit",
+      "scope_boundary": "Worker checks worker_self_cpu only so combined budget requires H >= S_worker(H) + M_fixed_ctrl(H) - eps; max_ops_per_slice bounds ops deterministically, but S(H) in ns is empirical/host-dependent and NOT a provable hard real-time WCET guarantee."
+    },
+    "PLATFORM_GENERALIZATION": {
+      "status": "BLOCKED",
+      "denominator": "0/1 bare-metal native Linux hosts available (tested solely on WSL2 kernel 6.18.58.1-microsoft-standard-WSL2 without cpuset controller delegation)",
+      "evidence": "data/phase_a_t01_t02_results.json#T01_r3a_deterministic.d03_summary",
+      "scope_boundary": "Native bare-metal Linux host not authorized; neither WSL2 passes nor WSL2 jitter can be generalized to native Linux."
+    }
+  }
+}
