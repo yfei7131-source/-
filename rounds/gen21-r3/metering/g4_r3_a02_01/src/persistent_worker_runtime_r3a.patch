@@ -1,0 +1,452 @@
+--- rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py	2026-12-06 04:05:50.870565200 +0800
++++ rounds/gen21-r3/metering/g4_r3_a02_01/src/persistent_worker_runtime_r3a.py	2026-12-06 21:38:33.198581200 +0800
+@@ -88,6 +88,23 @@
+     """Fail-closed exception raised when real OS cgroup v2 isolation is unavailable."""
+ 
+ 
++class _PollFD(ctypes.Structure):
++    _fields_ = [("fd", ctypes.c_int), ("events", ctypes.c_short), ("revents", ctypes.c_short)]
++
++
++class _Timespec(ctypes.Structure):
++    _fields_ = [("tv_sec", ctypes.c_long), ("tv_nsec", ctypes.c_long)]
++
++
++_POLLIN_MASK = int(getattr(select, "POLLIN", 0x0001))
++_POLLERR_MASK = int(getattr(select, "POLLERR", 0x0008))
++_POLLHUP_MASK = int(getattr(select, "POLLHUP", 0x0010))
++_MAX_BUDGET_MS = 10_000_000_000.0  # 1e10 ms = 1e16 ns (well below int64 max ~9.22e18 ns)
++_MAX_POLL_SLEEP_S = 3600.0
++_MAX_OUTPUT_BYTES_LIMIT = 1_073_741_824  # 1 GiB
++_MAX_RLIMIT_AS_MB = 1_048_576  # 1 TiB
++
++
+ def _load_libc() -> Optional[ctypes.CDLL]:
+     global _LIBC, _LIBC_INITIALIZED
+     if _LIBC_INITIALIZED:
+@@ -103,12 +120,106 @@
+             ctypes.c_ulong,
+         ]
+         libc.prctl.restype = ctypes.c_int
++        if hasattr(libc, "ppoll"):
++            libc.ppoll.argtypes = [
++                ctypes.POINTER(_PollFD),
++                ctypes.c_ulong,
++                ctypes.POINTER(_Timespec),
++                ctypes.c_void_p,
++            ]
++            libc.ppoll.restype = ctypes.c_int
+         _LIBC = libc
+     except Exception:
+         _LIBC = None
+     return _LIBC
+ 
+ 
++def _validate_finite_float_param(
++    val: Any,
++    name: str,
++    *,
++    allow_zero: bool,
++    max_val: float,
++) -> float:
++    if isinstance(val, bool) or not isinstance(val, (int, float)):
++        raise ValueError(f"{name} must be finite int/float (not bool), got {val!r} ({type(val).__name__})")
++    fval = float(val)
++    if not math.isfinite(fval):
++        raise ValueError(f"{name} must be finite, got {val!r}")
++    if allow_zero:
++        if fval < 0.0:
++            raise ValueError(f"{name} must be >= 0.0, got {val!r}")
++    else:
++        if fval <= 0.0:
++            raise ValueError(f"{name} must be > 0.0 (zero/negative forbidden), got {val!r}")
++    if fval > max_val:
++        raise ValueError(f"{name}={val!r} exceeds maximum allowed bound {max_val}")
++    return fval
++
++
++def _validate_exact_int_param(
++    val: Any,
++    name: str,
++    *,
++    allow_zero: bool,
++    max_val: int,
++) -> int:
++    if type(val) is not int:
++        raise ValueError(f"{name} must be exact int (not bool/float/str), got {val!r} ({type(val).__name__})")
++    if allow_zero:
++        if val < 0:
++            raise ValueError(f"{name} must be >= 0, got {val!r}")
++    else:
++        if val <= 0:
++            raise ValueError(f"{name} must be > 0 (zero/negative forbidden), got {val!r}")
++    if val > max_val:
++        raise ValueError(f"{name}={val!r} exceeds maximum allowed bound {max_val}")
++    return val
++
++
++def _wait_for_fd_readable(fd: int, timeout_s: float) -> Tuple[int, str, int, int]:
++    """Sub-millisecond wait supporting arbitrary fd >= 1024 without busy polling (R3-A D02).
++
++    Uses Linux `ppoll(2)` (`struct timespec`, nanosecond API precision, zero FD_SETSIZE=1024 cap).
++    Fail-closed if `ppoll(2)` is unavailable and `fd >= 1024` (refuses 1 ms ceil-rounded `poll(2)`).
++    Returns `(ready_rc, wait_interface, requested_ns, actual_elapsed_ns)` to explicitly separate
++    API requested wait time from actual kernel wakeup elapsed time.
++    """
++    if type(fd) is not int or fd < 0:
++        raise ValueError(f"fd must be non-negative exact int, got {fd!r}")
++    t_s = _validate_finite_float_param(timeout_s, "timeout_s", allow_zero=True, max_val=_MAX_POLL_SLEEP_S)
++    req_ns = int(round(t_s * 1_000_000_000.0))
++
++    libc = _load_libc()
++    if libc is not None and hasattr(libc, "ppoll"):
++        pfd = _PollFD(fd=fd, events=_POLLIN_MASK | _POLLHUP_MASK | _POLLERR_MASK, revents=0)
++        ts = _Timespec(tv_sec=req_ns // 1_000_000_000, tv_nsec=req_ns % 1_000_000_000)
++        t0 = time.perf_counter_ns()
++        while True:
++            rc = int(libc.ppoll(ctypes.byref(pfd), 1, ctypes.byref(ts), None))
++            if rc < 0:
++                err = ctypes.get_errno()
++                if err == errno.EINTR:
++                    # Recompute remaining timeout without extending requested deadline
++                    elapsed = time.perf_counter_ns() - t0
++                    rem = max(0, req_ns - elapsed)
++                    ts = _Timespec(tv_sec=rem // 1_000_000_000, tv_nsec=rem % 1_000_000_000)
++                    continue
++                raise OSError(err, os.strerror(err))
++            actual_ns = max(0, time.perf_counter_ns() - t0)
++            return rc, "LINUX_PPOLL_NS", req_ns, actual_ns
++
++    if fd >= 1024:
++        raise RuntimeBlockedError(
++            f"Unsupported wait mode for fd={fd} >= 1024: Linux ppoll(2) unavailable and "
++            f"poll(2) ms-ceil rounding is rejected (D02 fail-closed)"
++        )
++    t0 = time.perf_counter_ns()
++    rlist, _, _ = select.select([fd], [], [], t_s)
++    actual_ns = max(0, time.perf_counter_ns() - t0)
++    return (1 if rlist else 0), "SELECT_US_FALLBACK", req_ns, actual_ns
++
++
+ def _is_exact_nonneg_int(val: Any) -> bool:
+     return type(val) is int and val >= 0
+ 
+@@ -597,16 +708,34 @@
+     watchdog_headroom_ms: float = 0.0
+ 
+     def __post_init__(self) -> None:
+-        if self.max_cpu_ms is not None and self.max_cpu_ms <= 0:
+-            raise ValueError(f"max_cpu_ms must be positive or None, got {self.max_cpu_ms}")
+-        if self.max_wall_ms is not None and self.max_wall_ms <= 0:
+-            raise ValueError(f"max_wall_ms must be positive or None, got {self.max_wall_ms}")
+-        if self.max_output_bytes < 0:
+-            raise ValueError(f"max_output_bytes must be >= 0, got {self.max_output_bytes}")
+-        if self.cpu_tolerance_ms < 0 or self.wall_tolerance_ms < 0:
+-            raise ValueError("tolerances must be >= 0")
+-        if self.watchdog_headroom_ms < 0:
+-            raise ValueError("watchdog_headroom_ms must be >= 0")
++        if self.max_cpu_ms is not None:
++            _validate_finite_float_param(self.max_cpu_ms, "max_cpu_ms", allow_zero=False, max_val=_MAX_BUDGET_MS)
++        if self.max_wall_ms is not None:
++            _validate_finite_float_param(self.max_wall_ms, "max_wall_ms", allow_zero=False, max_val=_MAX_BUDGET_MS)
++        _validate_exact_int_param(
++            self.max_output_bytes, "max_output_bytes", allow_zero=True, max_val=_MAX_OUTPUT_BYTES_LIMIT
++        )
++        _validate_finite_float_param(
++            self.cpu_tolerance_ms, "cpu_tolerance_ms", allow_zero=True, max_val=_MAX_BUDGET_MS
++        )
++        _validate_finite_float_param(
++            self.wall_tolerance_ms, "wall_tolerance_ms", allow_zero=True, max_val=_MAX_BUDGET_MS
++        )
++        if self.rlimit_as_mb is not None:
++            _validate_exact_int_param(
++                self.rlimit_as_mb, "rlimit_as_mb", allow_zero=False, max_val=_MAX_RLIMIT_AS_MB
++            )
++        hw = _validate_finite_float_param(
++            self.watchdog_headroom_ms, "watchdog_headroom_ms", allow_zero=True, max_val=_MAX_BUDGET_MS
++        )
++        if self.max_cpu_ms is not None and hw > float(self.max_cpu_ms):
++            raise ValueError(
++                f"watchdog_headroom_ms={hw} cannot exceed max_cpu_ms={self.max_cpu_ms}"
++            )
++        if self.max_wall_ms is not None and hw > float(self.max_wall_ms):
++            raise ValueError(
++                f"watchdog_headroom_ms={hw} cannot exceed max_wall_ms={self.max_wall_ms}"
++            )
+ 
+     @property
+     def trigger_threshold_cpu_ms(self) -> Optional[float]:
+@@ -1475,6 +1604,27 @@
+        it does NOT bound OS scheduler preemption/wakeup jitter or post-SIGKILL teardown cost on
+        non-RT Linux/WSL2.
+     """
++    _validate_finite_float_param(poll_sleep_fine_s, "poll_sleep_fine_s", allow_zero=False, max_val=_MAX_POLL_SLEEP_S)
++    _validate_finite_float_param(poll_sleep_coarse_s, "poll_sleep_coarse_s", allow_zero=False, max_val=_MAX_POLL_SLEEP_S)
++    if poll_sleep_fine_s > poll_sleep_coarse_s:
++        raise ValueError(
++            f"poll_sleep_fine_s={poll_sleep_fine_s} cannot exceed poll_sleep_coarse_s={poll_sleep_coarse_s}"
++        )
++    if trig_cpu_ns is not None and not _is_exact_nonneg_int(trig_cpu_ns):
++        raise ValueError(f"trig_cpu_ns must be None or non-negative exact int, got {trig_cpu_ns!r}")
++    if trig_wall_ns is not None and not _is_exact_nonneg_int(trig_wall_ns):
++        raise ValueError(f"trig_wall_ns must be None or non-negative exact int, got {trig_wall_ns!r}")
++    if not _is_exact_nonneg_int(cpu_metric_ns):
++        raise ValueError(f"cpu_metric_ns must be non-negative exact int, got {cpu_metric_ns!r}")
++    if not _is_exact_nonneg_int(live_wall_ns):
++        raise ValueError(f"live_wall_ns must be non-negative exact int, got {live_wall_ns!r}")
++    if type(worker_idle_this_interval) is not bool:
++        raise ValueError(f"worker_idle_this_interval must be bool, got {worker_idle_this_interval!r}")
++    if type(single_cpu_pinned) is not bool:
++        raise ValueError(f"single_cpu_pinned must be bool, got {single_cpu_pinned!r}")
++    if type(is_first_poll) is not bool:
++        raise ValueError(f"is_first_poll must be bool, got {is_first_poll!r}")
++
+     rem_cpu_s = max(0.0, (trig_cpu_ns - cpu_metric_ns) / 1e9) if trig_cpu_ns is not None else None
+     rem_wall_s = max(0.0, (trig_wall_ns - live_wall_ns) / 1e9) if trig_wall_ns is not None else None
+ 
+@@ -1525,12 +1675,36 @@
+     ) -> None:
+         if live_control_basis not in ("COMBINED_CPU_NS", "CHILD_TREE_CPU_NS"):
+             raise ValueError(f"Unsupported live_control_basis: {live_control_basis!r}")
++        if rlimit_as_mb is not None:
++            _validate_exact_int_param(rlimit_as_mb, "rlimit_as_mb", allow_zero=False, max_val=_MAX_RLIMIT_AS_MB)
++        if type(pin_same_cpu) is not bool:
++            raise ValueError(f"pin_same_cpu must be bool, got {pin_same_cpu!r}")
++        if type(recycle_on_descendants) is not bool:
++            raise ValueError(f"recycle_on_descendants must be bool, got {recycle_on_descendants!r}")
++        fine_s = _validate_finite_float_param(
++            poll_sleep_fine_s, "poll_sleep_fine_s", allow_zero=False, max_val=_MAX_POLL_SLEEP_S
++        )
++        coarse_s = _validate_finite_float_param(
++            poll_sleep_coarse_s, "poll_sleep_coarse_s", allow_zero=False, max_val=_MAX_POLL_SLEEP_S
++        )
++        if fine_s > coarse_s:
++            raise ValueError(f"poll_sleep_fine_s={fine_s} cannot exceed poll_sleep_coarse_s={coarse_s}")
++        rss_mb = _validate_exact_int_param(
++            rss_recycle_threshold_mb, "rss_recycle_threshold_mb", allow_zero=False, max_val=_MAX_RLIMIT_AS_MB
++        )
++        if max_episodes_per_worker is not None:
++            _validate_exact_int_param(
++                max_episodes_per_worker, "max_episodes_per_worker", allow_zero=False, max_val=1_000_000_000
++            )
++        if force_cgroup_root is not None and (not isinstance(force_cgroup_root, str) or not force_cgroup_root):
++            raise ValueError(f"force_cgroup_root must be non-empty str or None, got {force_cgroup_root!r}")
++
+         self.rlimit_as_mb = rlimit_as_mb
+         self.pin_same_cpu = pin_same_cpu
+-        self.poll_sleep_fine_s = float(poll_sleep_fine_s)
+-        self.poll_sleep_coarse_s = float(poll_sleep_coarse_s)
+-        self.rss_recycle_threshold_bytes = int(rss_recycle_threshold_mb) * 1024 * 1024
+-        self.recycle_on_descendants = bool(recycle_on_descendants)
++        self.poll_sleep_fine_s = fine_s
++        self.poll_sleep_coarse_s = coarse_s
++        self.rss_recycle_threshold_bytes = rss_mb * 1024 * 1024
++        self.recycle_on_descendants = recycle_on_descendants
+         self.max_episodes_per_worker = max_episodes_per_worker
+         self.live_control_basis = live_control_basis
+ 
+@@ -1551,23 +1725,53 @@
+         self._prev_subreaper = _get_child_subreaper_state()
+         _set_child_subreaper_state(1)
+ 
+-        # Pin same CPU if requested (flushes Linux 6.18 update_curr() on watchdog wakeup)
++        # Advisory CPU affinity vs enforceable kernel cpuset isolation (R3-A D03):
++        # os.sched_setaffinity() is ONLY an advisory scheduling hint (an unprivileged child can
++        # widen its own affinity mask). Single-CPU resource assumptions are strictly forbidden
++        # unless kernel `cpuset` controller is actually delegated and enforces single-CPU confinement.
+         self._prev_affinity: Optional[Set[int]] = None
+-        self._single_cpu_pinned: bool = False
++        self.advisory_affinity_single_cpu: bool = False
++        self._pinned_cpu_id: Optional[int] = None
+         if self.pin_same_cpu and hasattr(os, "sched_getaffinity") and hasattr(os, "sched_setaffinity"):
+             try:
+                 cur_aff = set(os.sched_getaffinity(0))
+                 if len(cur_aff) > 1:
+                     self._prev_affinity = cur_aff
+                     os.sched_setaffinity(0, {min(cur_aff)})
+-                self._single_cpu_pinned = (len(os.sched_getaffinity(0)) == 1)
++                after_aff = set(os.sched_getaffinity(0))
++                if len(after_aff) == 1:
++                    self.advisory_affinity_single_cpu = True
++                    self._pinned_cpu_id = next(iter(after_aff))
+             except OSError:
+-                self._single_cpu_pinned = False
++                self.advisory_affinity_single_cpu = False
++
++        self.delegated_cgroup_controllers: List[str] = []
++        self.cpuset_controller_delegated: bool = False
++        self.enforced_single_cpu_isolation: bool = False
++        try:
++            with open(os.path.join(self.cgroup_root, "cgroup.controllers"), "r", encoding="ascii") as f:
++                self.delegated_cgroup_controllers = f.read().split()
++            if "cpuset" in self.delegated_cgroup_controllers and self._pinned_cpu_id is not None:
++                try:
++                    with open(os.path.join(self.cgroup_root, "cgroup.subtree_control"), "w", encoding="ascii") as f:
++                        f.write("+cpuset\n")
++                    with open(os.path.join(self.cgroup_root, "cgroup.subtree_control"), "r", encoding="ascii") as f:
++                        if "cpuset" in f.read().split():
++                            self.cpuset_controller_delegated = True
++                except OSError:
++                    self.cpuset_controller_delegated = False
++        except OSError:
++            pass
++        # Only set True if kernel cpuset actually confines worker leaf (checked on spawn too)
++        self._single_cpu_pinned: bool = False
+ 
+         self._worker_seq = 0
+         self._worker: Optional[_ActiveWorker] = None
+         self.lifecycle_events: List[WorkerLifecycleEvent] = []
+         self.last_episode_poll_iterations: int = 0
++        self.last_episode_wait_interface: Optional[str] = None
++        self.last_episode_requested_wait_ns_sum: int = 0
++        self.last_episode_actual_wait_ns_sum: int = 0
+         self._closed = False
+ 
+     def __enter__(self) -> "PersistentCgroupWorkerRuntime":
+@@ -1676,6 +1880,18 @@
+         wid = f"w_{os.getpid()}_{self._worker_seq}_{uuid.uuid4().hex[:6]}"
+         cg_dir = os.path.join(self.cgroup_root, wid)
+         os.mkdir(cg_dir)
++        worker_cpuset_enforced = False
++        if self.cpuset_controller_delegated and self._pinned_cpu_id is not None:
++            try:
++                with open(os.path.join(cg_dir, "cpuset.cpus"), "w", encoding="ascii") as f:
++                    f.write(f"{self._pinned_cpu_id}\n")
++                with open(os.path.join(cg_dir, "cpuset.cpus.effective"), "r", encoding="ascii") as f:
++                    eff = f.read().strip()
++                worker_cpuset_enforced = (eff == str(self._pinned_cpu_id))
++            except OSError:
++                worker_cpuset_enforced = False
++        self.enforced_single_cpu_isolation = worker_cpuset_enforced
++        self._single_cpu_pinned = worker_cpuset_enforced
+         procs_fd = os.open(os.path.join(cg_dir, "cgroup.procs"), os.O_WRONLY)
+         stat_fd = os.open(os.path.join(cg_dir, "cpu.stat"), os.O_RDONLY)
+         kill_fd = os.open(os.path.join(cg_dir, "cgroup.kill"), os.O_WRONLY)
+@@ -1949,11 +2165,13 @@
+         last_obs_child_ns: Optional[int] = None
+         ipc_roundtrip_wall_ns: Optional[int] = None
+ 
+-        # 3. Watchdog + microsecond select.select() event loop (R1b sleep_kill polling candidate)
++        # 3. Watchdog + nanosecond ppoll(2) event loop (R3-A D02/D03)
+         prev_live_child_ns: Optional[int] = None
+         poll_iters = 0
++        req_wait_ns_sum = 0
++        act_wait_ns_sum = 0
++        wait_iface_used: Optional[str] = None
+         sock_fd = worker.sock.fileno()
+-        use_select_wait = (0 <= sock_fd < 1024)
+         while True:
+             frame = reader.drain_available()
+             if frame is not None:
+@@ -2006,17 +2224,20 @@
+                 cpu_metric_ns=cpu_metric_ns,
+                 live_wall_ns=live_wall_ns,
+                 worker_idle_this_interval=worker_idle,
+-                single_cpu_pinned=self._single_cpu_pinned,
++                # D03: NEVER trust advisory sched_setaffinity; require enforced kernel cpuset isolation!
++                single_cpu_pinned=self.enforced_single_cpu_isolation,
+                 poll_sleep_fine_s=self.poll_sleep_fine_s,
+                 poll_sleep_coarse_s=self.poll_sleep_coarse_s,
+                 is_first_poll=(poll_iters == 0),
+             )
+             poll_iters += 1
+-            if use_select_wait:
+-                select.select([worker.sock], [], [], timeout_s)
+-            else:
+-                worker.poller.poll(timeout_s * 1000.0)
++            _, wait_iface_used, req_ns, act_ns = _wait_for_fd_readable(sock_fd, timeout_s)
++            req_wait_ns_sum += req_ns
++            act_wait_ns_sum += act_ns
+         self.last_episode_poll_iterations = poll_iters
++        self.last_episode_wait_interface = wait_iface_used
++        self.last_episode_requested_wait_ns_sum = req_wait_ns_sum
++        self.last_episode_actual_wait_ns_sum = act_wait_ns_sum
+ 
+         # 4. Post-reply escaped-daemon security check (catches background setsid daemons on normal return!)
+         escaped_daemon_detected = False
+@@ -2633,23 +2854,39 @@
+                 f"runtime_lifecycle events mismatch: worker_kills_count={runtime_lifecycle['worker_kills_count']} != {ev_kill_cnt}"
+             )
+ 
+-    # Determine unretired worker count & lifecycle completeness status (F03 / F06)
++    # Determine unretired worker count & lifecycle completeness status (F03 / F06 / R3-A D01)
++    # D01 closure: NEVER stamp COMPLETE / full_lifecycle_amortization_valid=True when `events`
++    # and/or spawn/retire counts are absent (e.g., minimal 4-key dict omitting events & counts).
++    insufficient_metadata = False
++    unretired_workers: Optional[int]
+     if has_events:
+         unretired_workers = sum(1 for st in worker_states.values() if st == "ACTIVE")
+     elif has_spawns_cnt and has_retires_cnt:
+         unretired_workers = runtime_lifecycle["worker_spawns_count"] - runtime_lifecycle["worker_retires_count"]
++        # Without `events`, only explicit zero-worker lifecycle (spawns=0, retires=0, spawn_ns=0, teardown_ns=0)
++        # can be certified COMPLETE; non-zero workers without events cannot verify F04 FSM / F05 conservation.
++        if not (
++            runtime_lifecycle["worker_spawns_count"] == 0
++            and runtime_lifecycle["worker_retires_count"] == 0
++            and spawn_ns == 0
++            and teardown_ns == 0
++        ):
++            insufficient_metadata = True
+     elif has_spawns_cnt:
+         unretired_workers = runtime_lifecycle["worker_spawns_count"]
++        insufficient_metadata = True
+     else:
+-        unretired_workers = 0
++        unretired_workers = None
++        insufficient_metadata = True
+ 
+-    if "unretired_workers_count" in runtime_lifecycle and runtime_lifecycle["unretired_workers_count"] != unretired_workers:
+-        raise ValueError(
+-            f"runtime_lifecycle: unretired_workers_count={runtime_lifecycle['unretired_workers_count']} != "
+-            f"derived unretired_workers={unretired_workers}"
+-        )
++    if "unretired_workers_count" in runtime_lifecycle:
++        if unretired_workers is None or runtime_lifecycle["unretired_workers_count"] != unretired_workers:
++            raise ValueError(
++                f"runtime_lifecycle: unretired_workers_count={runtime_lifecycle['unretired_workers_count']} != "
++                f"derived unretired_workers={unretired_workers}"
++            )
+ 
+-    if unretired_workers > 0:
++    if unretired_workers is not None and unretired_workers > 0:
+         if declared_completeness == "COMPLETE":
+             raise ValueError(
+                 f"runtime_lifecycle: declared lifecycle_completeness_status='COMPLETE' "
+@@ -2657,6 +2894,14 @@
+             )
+         completeness_status = "PARTIAL"
+         worker_lifetime_conserved = False  # Never vacuously True while unretired workers exist (F03)
++    elif insufficient_metadata:
++        if declared_completeness == "COMPLETE":
++            raise ValueError(
++                "runtime_lifecycle: cannot declare lifecycle_completeness_status='COMPLETE' "
++                "when lifecycle events / worker spawn-retire counts are missing (D01)"
++            )
++        completeness_status = "PARTIAL"
++        worker_lifetime_conserved = False
+     else:
+         completeness_status = "PARTIAL" if declared_completeness == "PARTIAL" else "COMPLETE"
+         if completeness_status == "COMPLETE":
+@@ -2730,6 +2975,7 @@
+         "lifecycle_completeness_status": completeness_status,
+         "unretired_workers_count": unretired_workers,
+         "worker_lifetime_conserved": worker_lifetime_conserved,
++        "insufficient_lifecycle_metadata": insufficient_metadata,
+     }
+ 
+ 
+@@ -2783,8 +3029,12 @@
+             lc_status = "MEASURED"
+             tot_amort_full_lc_ns: Optional[int] = tot_comb_ns + lc_cpu_ns + learn_ns
+         else:
+-            # PARTIAL lifecycle: expose partial totals honestly, NEVER emit full-lifecycle amortization (F03 / F06)
+-            lc_status = "PARTIAL_UNRETIRED_WORKERS"
++            # PARTIAL lifecycle: expose partial totals honestly, NEVER emit full-lifecycle amortization (F03 / F06 / D01)
++            lc_status = (
++                "PARTIAL_INSUFFICIENT_LIFECYCLE_METADATA"
++                if lc_validated.get("insufficient_lifecycle_metadata")
++                else "PARTIAL_UNRETIRED_WORKERS"
++            )
+             tot_amort_full_lc_ns = None
+     else:
+         completeness_status = "UNAVAILABLE"

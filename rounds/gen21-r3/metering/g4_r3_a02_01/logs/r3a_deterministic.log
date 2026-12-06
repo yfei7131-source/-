@@ -1,0 +1,94 @@
+{
+  "work_package": "R3-A",
+  "r3a_source": "rounds/gen21-r3/metering/g4_r3_a02_01/src/persistent_worker_runtime_r3a.py",
+  "r3a_sha256": "56abcc04dfe73df8f04c415e1a92fdebe807233274c743d7b4bd2b9fe8e92cda",
+  "reused_a03_suites": {
+    "frozen_37": {
+      "R2": {
+        "passed": 37,
+        "total": 37,
+        "failed": []
+      },
+      "R3A": {
+        "passed": 37,
+        "total": 37,
+        "failed": []
+      }
+    },
+    "a03_supp_and_f01_f06_ext": {
+      "R2": {
+        "supp_passed": 6,
+        "supp_total": 6,
+        "fext_passed": 6,
+        "fext_total": 7,
+        "fext_failed": [
+          "F06_minimal_4key_dict_omitting_events_and_counts"
+        ]
+      },
+      "R3A": {
+        "supp_passed": 6,
+        "supp_total": 6,
+        "fext_passed": 7,
+        "fext_total": 7,
+        "fext_failed": [],
+        "d01_min4_detail": {
+          "arm": "R3A",
+          "commit_sha": "WORKING_R3A",
+          "suite": "F01_F06_EXT",
+          "category": "F06_NEW_PROBE",
+          "check_id": "F06_minimal_4key_dict_omitting_events_and_counts",
+          "defect_tag": "F06_EDGE",
+          "passed": true,
+          "expected_behavior": "must NOT stamp COMPLETE / full_lifecycle_amortization_valid=True when spawn/retire counts and events are all absent",
+          "observed_behavior": "RETURNED status=PARTIAL_INSUFFICIENT_LIFECYCLE_METADATA comp=PARTIAL full_valid=False",
+          "exception_type": "",
+          "detail": "Probes validate_runtime_lifecycle fallback `else: unretired_workers = 0` when events and counts are omitted"
+        }
+      }
+    }
+  },
+  "D02_high_fd_wait_precision": {
+    "passed": true,
+    "high_fd_tested": 1050,
+    "old_poll_0_05ms_median_ns": 1129757,
+    "new_ppoll_50us_requested_ns": 50000,
+    "new_ppoll_50us_actual_min_ns": 112876,
+    "new_ppoll_50us_actual_median_ns": 113693,
+    "new_ppoll_50us_actual_max_ns": 129644,
+    "fail_closed_no_ppoll_error": "RuntimeBlockedError: Unsupported wait mode for fd=1050 >= 1024: Linux ppoll(2) unavailable and poll(2) ms-ceil rounding is rejected (D02 fail-closed)",
+    "live_worker_fd_ge_1024": {
+      "worker_sock_fd": 1035,
+      "wait_interface": "LINUX_PPOLL_NS",
+      "poll_iterations": 8,
+      "requested_wait_ns_sum": 8032393,
+      "actual_wait_ns_sum": 8983669
+    }
+  },
+  "D03_affinity_vs_cpuset": {
+    "passed": true,
+    "delegated_cgroup_controllers": [
+      "cpu",
+      "memory",
+      "pids"
+    ],
+    "cpuset_controller_delegated": false,
+    "advisory_affinity_single_cpu": true,
+    "enforced_single_cpu_isolation": false,
+    "child_affinity_widen_observed": "1->12",
+    "single_cpu_poll_assumption_disabled_without_cpuset": true
+  },
+  "D04_parameter_validation": {
+    "passed": true,
+    "illegal_cases_rejected_count": 43,
+    "legal_zeros_accepted": true,
+    "old_bqc_readonly_sha256": "c21637b115a09ead741a60138cd093141f982784f432feef78c80460cb277748",
+    "old_bqc_matches_r2_anchor": true
+  },
+  "rt_p01_functional_7": {
+    "passed": true,
+    "tests_passed": 7,
+    "tests_total": 7
+  },
+  "all_r3a_passed": true
+}
+=== ALL R3-A (D01-D04 + 37 FROZEN + SUPP-01..04 + 7 F01_F06_EXT + 7 FUNCTIONAL) PASSED ===
