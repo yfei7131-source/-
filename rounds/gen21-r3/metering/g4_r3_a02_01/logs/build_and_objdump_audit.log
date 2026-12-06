@@ -1,0 +1,25 @@
+=== Compiler Version ===
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+=== Exact Build Command ===
+gcc -O2 -std=c11 -Wall -Wextra -Werror rounds/gen21-r3/metering/g4_r3_a02_01/src/omega_native_runner.c -o /tmp/omega_v3_scratch/A02/g4_r3_bin/omega_native_runner
+=== Binary Size & SHA256 ===
+-rwxr-xr-x 1 zyd zyd 51K Dec  6 21:51 /tmp/omega_v3_scratch/A02/g4_r3_bin/omega_native_runner
+0a10b496c015a24c12071c48d8dc4060a91c6e9043d1d2db4620065f654463cd  /tmp/omega_v3_scratch/A02/g4_r3_bin/omega_native_runner
+=== Disassembly Audit: omega_lcg_run_chunk (Proves Real Per-Iteration Loop, Zero Elision) ===
+0000000000006060 <omega_lcg_run_chunk>:
+    6060:	f3 0f 1e fa          	endbr64
+    6064:	89 f8                	mov    %edi,%eax
+    6066:	48 85 f6             	test   %rsi,%rsi
+    6069:	74 19                	je     6084 <omega_lcg_run_chunk+0x24>
+    606b:	31 d2                	xor    %edx,%edx
+    606d:	0f 1f 00             	nopl   (%rax)
+    6070:	69 c0 0d 66 19 00    	imul   $0x19660d,%eax,%eax
+    6076:	05 5f f3 6e 3c       	add    $0x3c6ef35f,%eax
+    607b:	48 83 c2 01          	add    $0x1,%rdx
+    607f:	48 39 d6             	cmp    %rdx,%rsi
+    6082:	75 ec                	jne    6070 <omega_lcg_run_chunk+0x10>
+    6084:	c3                   	ret
+    6085:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    608c:	00 00 00 00 
+

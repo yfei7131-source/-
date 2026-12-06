@@ -1,0 +1,89 @@
+{
+  "runner_info": {
+    "bin_sha256": "0a10b496c015a24c12071c48d8dc4060a91c6e9043d1d2db4620065f654463cd",
+    "delegation_method": "SYSTEMD_USER_DBUS_ZERO_FORK",
+    "delegated_controllers": "cpu memory pids",
+    "cpuset_enforced": false
+  },
+  "test_01_lcg_exactness": {
+    "passed": true,
+    "expected_output": "1502055253",
+    "n0_combined_ns": 95363,
+    "n1_combined_ns": 32900,
+    "indep_obs_cg_diff_n0_ns": 1000,
+    "indep_obs_cg_diff_n1_ns": 0
+  },
+  "test_02_03_multi_and_cross_process_resume": {
+    "passed": true,
+    "pause_type": "ARTIFICIAL_FORCE_PAUSE_FUNCTIONAL_ONLY",
+    "worker_pid_slice1_2": 93453,
+    "worker_pid_slice3_new_process": 93454,
+    "slices_completed_iters": [
+      20000,
+      40000,
+      60000
+    ],
+    "final_output_matches_reference": true
+  },
+  "test_04_corrupt_checkpoints_rejected": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "bitflip_checksum",
+        "reason": "CORRUPT_CHECKPOINT_CHECKSUM_MISMATCH",
+        "reject_cpu_ns": 10425
+      },
+      {
+        "case": "truncated_hex",
+        "reason": "CORRUPT_CHECKPOINT_HEX_OR_SIZE",
+        "reject_cpu_ns": 2169
+      },
+      {
+        "case": "wrong_schema_version",
+        "reason": "INVALID_CHECKPOINT_HEADER_OR_VERSION",
+        "reject_cpu_ns": 2490
+      },
+      {
+        "case": "completed_ge_total",
+        "reason": "SEMANTICALLY_INVALID_CHECKPOINT_STATE",
+        "reject_cpu_ns": 2243
+      },
+      {
+        "case": "seed_mismatch",
+        "reason": "SEMANTICALLY_INVALID_CHECKPOINT_STATE",
+        "reject_cpu_ns": 1997
+      },
+      {
+        "case": "total_iters_mismatch",
+        "reason": "SEMANTICALLY_INVALID_CHECKPOINT_STATE",
+        "reject_cpu_ns": 2526
+      }
+    ]
+  },
+  "test_05_op_cap_and_false_decl": {
+    "passed": true,
+    "over_hard_cap_rejected": true,
+    "false_declared_bound_rejected": true,
+    "enforced_op_limit_exact": 10000
+  },
+  "test_06_bclass_isolation": {
+    "passed": true,
+    "unsupported_rejected_upfront": true,
+    "spin_killed_combined_ns": 2287382,
+    "spin_trig_combined_ns": 2052852,
+    "fork_escape_killed_combined_ns": 4361946,
+    "residual_procs": 0
+  },
+  "test_07_lifecycle_and_os_reconciliation": {
+    "passed": true,
+    "lifecycle_completeness_status": "COMPLETE",
+    "spawns": 4,
+    "retires": 4,
+    "kills": 2,
+    "worker_lifetime_conservation_all_ok": true,
+    "max_abs_lifetime_cg_vs_wait4_diff_ns": 619,
+    "wait4_controller_tree_cpu_ns": 12560000,
+    "observer_overhead_cpu_ns": 570669,
+    "residual_cgroups": 0
+  }
+}

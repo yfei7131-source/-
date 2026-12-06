@@ -1,0 +1,102 @@
+{
+  "timestamp_utc": "2026-12-06T13:53:08.098758Z",
+  "bin_sha256": "0a10b496c015a24c12071c48d8dc4060a91c6e9043d1d2db4620065f654463cd",
+  "calib_seed": 901,
+  "start_iters": 400000,
+  "target_window_ns": [
+    5000000,
+    8000000
+  ],
+  "max_diag_runs": 8,
+  "actual_diag_runs": 5,
+  "status": "CALIBRATED",
+  "selected_stress_iters": 6400000,
+  "runs": [
+    {
+      "diag_idx": 1,
+      "seed": 901,
+      "total_iters": 400000,
+      "status": "COMPLETED",
+      "measured_cpu_ns": 382000,
+      "parent_monitor_cpu_ns": 70213,
+      "combined_cpu_ns": 452213,
+      "measured_wall_ns": 426236,
+      "indep_obs": {
+        "same_live_worker_observed": true,
+        "indep_worker_cg_delta_ns": 384000,
+        "indep_worker_clock_delta_ns": 384383,
+        "indep_controller_clock_delta_ns": 131315,
+        "worker_cg_vs_runner_diff_ns": 2000
+      }
+    },
+    {
+      "diag_idx": 2,
+      "seed": 901,
+      "total_iters": 800000,
+      "status": "COMPLETED",
+      "measured_cpu_ns": 745000,
+      "parent_monitor_cpu_ns": 64889,
+      "combined_cpu_ns": 809889,
+      "measured_wall_ns": 801993,
+      "indep_obs": {
+        "same_live_worker_observed": true,
+        "indep_worker_cg_delta_ns": 747000,
+        "indep_worker_clock_delta_ns": 747166,
+        "indep_controller_clock_delta_ns": 129261,
+        "worker_cg_vs_runner_diff_ns": 2000
+      }
+    },
+    {
+      "diag_idx": 3,
+      "seed": 901,
+      "total_iters": 1600000,
+      "status": "COMPLETED",
+      "measured_cpu_ns": 1630000,
+      "parent_monitor_cpu_ns": 86767,
+      "combined_cpu_ns": 1716767,
+      "measured_wall_ns": 1755389,
+      "indep_obs": {
+        "same_live_worker_observed": true,
+        "indep_worker_cg_delta_ns": 1633000,
+        "indep_worker_clock_delta_ns": 1632770,
+        "indep_controller_clock_delta_ns": 133240,
+        "worker_cg_vs_runner_diff_ns": 3000
+      }
+    },
+    {
+      "diag_idx": 4,
+      "seed": 901,
+      "total_iters": 3200000,
+      "status": "COMPLETED",
+      "measured_cpu_ns": 3004000,
+      "parent_monitor_cpu_ns": 78055,
+      "combined_cpu_ns": 3082055,
+      "measured_wall_ns": 3649565,
+      "indep_obs": {
+        "same_live_worker_observed": true,
+        "indep_worker_cg_delta_ns": 3004000,
+        "indep_worker_clock_delta_ns": 3003502,
+        "indep_controller_clock_delta_ns": 122827,
+        "worker_cg_vs_runner_diff_ns": 0
+      }
+    },
+    {
+      "diag_idx": 5,
+      "seed": 901,
+      "total_iters": 6400000,
+      "status": "COMPLETED",
+      "measured_cpu_ns": 5732000,
+      "parent_monitor_cpu_ns": 61368,
+      "combined_cpu_ns": 5793368,
+      "measured_wall_ns": 6223220,
+      "indep_obs": {
+        "same_live_worker_observed": true,
+        "indep_worker_cg_delta_ns": 5735000,
+        "indep_worker_clock_delta_ns": 5735018,
+        "indep_controller_clock_delta_ns": 88529,
+        "worker_cg_vs_runner_diff_ns": 3000
+      }
+    }
+  ],
+  "lifecycle_completeness_status": "COMPLETE"
+}

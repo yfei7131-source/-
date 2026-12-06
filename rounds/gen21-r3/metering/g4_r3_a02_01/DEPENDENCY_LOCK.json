@@ -1,0 +1,208 @@
+{
+  "task_id": "G4-R3-A02-01-V2.0-FINAL",
+  "owner": "Antigravity A02",
+  "branch": "rd/omega-a02-runtime",
+  "repository": "https://github.com/yfei7131-source/-",
+  "locked_anchors": {
+    "r2_dev_baseline": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+    "a03_independent_validation": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+    "governance_main_anchor": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+    "r3a_commit": "44d93d449227b951d234cce0a362123c300618fe"
+  },
+  "governance_inputs": {
+    "GATE_MATRIX.md": {
+      "commit": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+      "rel_path": "GATE_MATRIX.md",
+      "sha256": "84f37478b19b451808d30700ee6f54d06ff678160c62908dffba21673e2e7496",
+      "git_blob_sha1": "42604f8be0c2674fc34f88715645850c538f8cbe",
+      "bytes": 921
+    },
+    "DEFECT_MATRIX.csv": {
+      "commit": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+      "rel_path": "DEFECT_MATRIX.csv",
+      "sha256": "ad8a948ee9c0d91f070cca87a8e00c321874790894498f567162d6d4c95fa762",
+      "git_blob_sha1": "bc606ce9e65895cc3dba36e499c6abbbbae11d44",
+      "bytes": 30202
+    },
+    "FILE_OWNERSHIP.md": {
+      "commit": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+      "rel_path": "FILE_OWNERSHIP.md",
+      "sha256": "262dc73f779299720b3c01b6fd34fd7aa71873d0252eb52896a13afbb54b1952",
+      "git_blob_sha1": "92e136284a23eb2513c1705ffd80778574497105",
+      "bytes": 832
+    }
+  },
+  "a03_locked_inputs": {
+    "REPORT.md": {
+      "commit": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+      "rel_path": "rounds/gen21-r3/validation/g4_r2_a03_01/REPORT.md",
+      "sha256": "21a81f2afd9f289836c3fa71ce4efe187b808f71db71cb03fe8d066d92f1a813",
+      "git_blob_sha1": "04d8c68a02050e8d4718e185633dc5815611282a",
+      "bytes": 28055
+    },
+    "PREREGISTRATION.md": {
+      "commit": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+      "rel_path": "rounds/gen21-r3/validation/g4_r2_a03_01/PREREGISTRATION.md",
+      "sha256": "43716fe30c8bd58a35e34001fea46958dfa695fc803bd4800e5a5fd7a76699b7",
+      "git_blob_sha1": "bbf34a4aedf65c4120a376608b0c75c93f04a066",
+      "bytes": 10785
+    },
+    "run_t01_deterministic.py": {
+      "commit": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+      "rel_path": "rounds/gen21-r3/validation/g4_r2_a03_01/src/run_t01_deterministic.py",
+      "sha256": "d14bdb99cfadb9c942c74e2e50a4cbbf761bb60ee4b930ca40b0d05b9488bdb3",
+      "git_blob_sha1": "4b325038a4f841f551cea842b9d0fb962ab6091c",
+      "bytes": 50332
+    },
+    "t01_f01_f06_ext_raw.jsonl": {
+      "commit": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+      "rel_path": "rounds/gen21-r3/validation/g4_r2_a03_01/data/t01_f01_f06_ext_raw.jsonl",
+      "sha256": "3ae839f79cfd100def59261ab17ae33a94de73bcad255de934c64f7e1457ca62",
+      "git_blob_sha1": "a6d0f9acb491ab2d317eb4c8c9e4367f9e5e159f",
+      "bytes": 11136
+    },
+    "run_t02_t03_timed.py": {
+      "commit": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+      "rel_path": "rounds/gen21-r3/validation/g4_r2_a03_01/src/run_t02_t03_timed.py",
+      "sha256": "25d3d13444ee28d968ec91a47b4ff7a6065f473d4cf4ed77d8a5d98f3714c564",
+      "git_blob_sha1": "fbcb026c0b28862bd598224ed3fe39e403667116",
+      "bytes": 53452
+    },
+    "t03_bounded_quantum_27tasks_raw.jsonl": {
+      "commit": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+      "rel_path": "rounds/gen21-r3/validation/g4_r2_a03_01/data/t03_bounded_quantum_27tasks_raw.jsonl",
+      "sha256": "de3818acecb742e0233091243cf22e040ef54fec301aa1176938418aea0a0a16",
+      "git_blob_sha1": "bb23fdacbc45e7a09b1f003897ae73552c48aa97",
+      "bytes": 126193
+    }
+  },
+  "readonly_r2_baselines": {
+    "persistent_worker_runtime.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+      "sha256": "3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0",
+      "git_blob_sha1": "a3b78f3f58da88338aa94940e60c57bec4b25a62",
+      "bytes": 127341
+    },
+    "bounded_quantum_controller.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
+      "sha256": "c21637b115a09ead741a60138cd093141f982784f432feef78c80460cb277748",
+      "git_blob_sha1": "489d653b0c41144aba2afd489e3a3bcdf3dd27a7",
+      "bytes": 14926
+    },
+    "RESOURCE_BOUNDARY_MODEL.md": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r2/docs/RESOURCE_BOUNDARY_MODEL.md",
+      "sha256": "754ec08b47559d51fc98f90dbf7e10f1e16f85c66f30ca53d68acdb8263f242f",
+      "git_blob_sha1": "9706a4e9ece3f70b5a7b7ea6fd8f778611e1c80c",
+      "bytes": 16205
+    }
+  },
+  "environment": {
+    "uname": "Linux Admin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+    "gcc_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "python_version": "Python 3.11.2",
+    "heavy_bench_lock": "/tmp/omega_v3_shared/heavy_bench.lock"
+  },
+  "native_build": {
+    "compiler": "gcc",
+    "flags": [
+      "-O2",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "binary_path_scratch": "/tmp/omega_v3_scratch/A02/g4_r3_bin/omega_native_runner",
+    "binary_sha256": "0a10b496c015a24c12071c48d8dc4060a91c6e9043d1d2db4620065f654463cd",
+    "binary_bytes": 51864
+  },
+  "frozen_formal_parameters": {
+    "short_iters": 3200,
+    "stress_iters": 6400000,
+    "precheck_seed": 901,
+    "formal_seeds_short": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "formal_seeds_stress": [
+      101,
+      102,
+      103
+    ],
+    "cpu_tolerance_ns": 200000,
+    "wall_tolerance_ns": 500000,
+    "watchdog_headroom_ms": 0.0,
+    "rlimit_as_mb": 384,
+    "max_output_bytes": 64,
+    "checkpoint_max_bytes": 64,
+    "n1_check_stride": 32768,
+    "n1_hard_max_ops_per_slice": 20000000,
+    "n1_coop_reserve_cpu_ns": 500000,
+    "n1_coop_reserve_wall_ns": 1500000,
+    "e08_max_slices_per_chain": 6
+  },
+  "locked_r3_sources_and_protocol": {
+    "PREREGISTRATION.md": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/PREREGISTRATION.md",
+      "sha256": "685968d2a788cd81e25ff4bb0bc07f8f200415fcd224b2122baa46050c18e1b6",
+      "git_blob_sha1": "1aa4406004b62512ddedaf5de3009378176c27f0",
+      "bytes": 15794
+    },
+    "persistent_worker_runtime_r3a.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/persistent_worker_runtime_r3a.py",
+      "sha256": "56abcc04dfe73df8f04c415e1a92fdebe807233274c743d7b4bd2b9fe8e92cda",
+      "git_blob_sha1": "0349041d1c2702918b6d783fb39117fa903c9adc",
+      "bytes": 139967
+    },
+    "omega_native_proto.h": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/omega_native_proto.h",
+      "sha256": "1aa90563db69368f9e606c6a3d9959ba6755536a2eeca0e35b9ef2ab6a15a355",
+      "git_blob_sha1": "de52b39258c2f231f7a9b65ebdbb5a7f259497d8",
+      "bytes": 6816
+    },
+    "omega_native_runner.c": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/omega_native_runner.c",
+      "sha256": "1858de618b082fb1145ee5b40c8c75612eea6d0f8cc45f328dfc26ab4b4f7827",
+      "git_blob_sha1": "973a59a58f049d7d1646477bc12fb49acda83b92",
+      "bytes": 68231
+    },
+    "native_harness.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/native_harness.py",
+      "sha256": "38b33ee3feacf73bbf075d0248fa41f3d9698ad01273da77ef84814be8925845",
+      "git_blob_sha1": "e147698cc66a481f512f1d8381d695ba79a20c03",
+      "bytes": 14451
+    },
+    "run_precheck_calibration.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/run_precheck_calibration.py",
+      "sha256": "517dfa44b246949215dbfe2db6853bbf8bffe96f888caa57103bbb46db2f18ae",
+      "git_blob_sha1": "97ba3801562a44e7140f9e65fd734315826fc6fb",
+      "bytes": 5345
+    },
+    "run_formal_matrix.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/run_formal_matrix.py",
+      "sha256": "11303d74ed114b1c4f594c647729bad42405e628568b3371b882e3ff18615a95",
+      "git_blob_sha1": "58ee6042dac5433f9d1c659be285f372e23b3163",
+      "bytes": 24935
+    },
+    "analyze_results.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/analyze_results.py",
+      "sha256": "986dcb88dd460ae6b669fb86a4d1d38d81b87699d8a2aead9d08ccd54355650d",
+      "git_blob_sha1": "01cd6be36303e6eacd280e2ca72722f893b7bafc",
+      "bytes": 17725
+    },
+    "test_r3a_deterministic.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/tests/test_r3a_deterministic.py",
+      "sha256": "c0bd67107f3fbae340319560f311b43d5bfc4ccb9771031bf764e3cc7be84a97",
+      "git_blob_sha1": "4ce0051542452b2ba2f29802769311f1e4cc9366",
+      "bytes": 22955
+    },
+    "test_r3b_deterministic.py": {
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/tests/test_r3b_deterministic.py",
+      "sha256": "fd21bae74b477651f6ba4e3a5bc437fb9c301082dc17aae3d5781751832f27b2",
+      "git_blob_sha1": "11aa0c1c747878b27868449622f510a063140b4f",
+      "bytes": 17049
+    }
+  }
+}
