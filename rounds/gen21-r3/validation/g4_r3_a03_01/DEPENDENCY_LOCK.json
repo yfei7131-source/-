@@ -1,0 +1,158 @@
+{
+  "schema": "project_omega_g4_r3_a03_01_dependency_lock_v1",
+  "task_id": "G4-R3-A03-01",
+  "spec_version": "V1.0",
+  "executing_window": "Antigravity A03",
+  "repository_url": "https://github.com/yfei7131-source/-",
+  "validation_branch": "rd/omega-a03-validation",
+  "deliverable_root": "rounds/gen21-r3/validation/g4_r3_a03_01",
+  "exclusive_lock_path": "/tmp/omega_v3_shared/heavy_bench.lock",
+  "governance_invariants": {
+    "generation": "GEN-22",
+    "maturity_pct": 28,
+    "G1_G3": "PARTIAL",
+    "G4": "FAIL",
+    "OMEGA_LPM_R2": "NOT_FROZEN",
+    "M3_LM_EGBS": "RESEARCH_CANDIDATE",
+    "OMEGA_Q": "PAUSED",
+    "HC1_HC2_CONFLICT": "OPEN",
+    "PLATFORM_GENERALIZATION": "BLOCKED",
+    "blind_suite_access": "FORBIDDEN"
+  },
+  "locked_commits": {
+    "A03_HIST_BASE": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+    "R3_A": "44d93d449227b951d234cce0a362123c300618fe",
+    "R3_01": "3410f1a1220833a1966be6d0240b0ed0c17dc147",
+    "R3_V2_PREREG": "8bcff7c7fa1d2bafd9bbb0f95622625607e0d5ba",
+    "R3_V2": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+    "GATE_MATRIX": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+    "STAGE1_IMMUTABLE_ANCHOR": "55dd9adbd71fe36fa02d444ad22b7577d60adb0c"
+  },
+  "build_spec": {
+    "compiler": "gcc",
+    "flags": [
+      "-O2",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "checkpoint_bytes": 64,
+    "rlimit_as_mib": 384,
+    "rlimit_as_scope_note": "RLIMIT_AS applies per process virtual address space only, NOT aggregate process-tree RSS/memory hard limit."
+  },
+  "locked_files": {
+    "A03_BASE": {
+      "commit": "3d487b17b422a297731e52bd2bf7fa01ab6f4fc0",
+      "rel_path": "rounds/gen21-r3/validation/g4_r2_a03_01/REPORT.md",
+      "git_blob": "04d8c68a02050e8d4718e185633dc5815611282a",
+      "sha256": "21a81f2afd9f289836c3fa71ce4efe187b808f71db71cb03fe8d066d92f1a813",
+      "bytes": 28055
+    },
+    "GATE_MATRIX": {
+      "commit": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+      "rel_path": "GATE_MATRIX.md",
+      "git_blob": "42604f8be0c2674fc34f88715645850c538f8cbe",
+      "sha256": "84f37478b19b451808d30700ee6f54d06ff678160c62908dffba21673e2e7496",
+      "bytes": 921
+    },
+    "R3A_RUNTIME": {
+      "commit": "44d93d449227b951d234cce0a362123c300618fe",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/persistent_worker_runtime_r3a.py",
+      "git_blob": "0349041d1c2702918b6d783fb39117fa903c9adc",
+      "sha256": "56abcc04dfe73df8f04c415e1a92fdebe807233274c743d7b4bd2b9fe8e92cda",
+      "bytes": 139967
+    },
+    "R3A_TESTS": {
+      "commit": "3410f1a1220833a1966be6d0240b0ed0c17dc147",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/tests/test_r3a_deterministic.py",
+      "git_blob": "4ce0051542452b2ba2f29802769311f1e4cc9366",
+      "sha256": "c0bd67107f3fbae340319560f311b43d5bfc4ccb9771031bf764e3cc7be84a97",
+      "bytes": 22955
+    },
+    "R3_01_RUNNER_C": {
+      "commit": "3410f1a1220833a1966be6d0240b0ed0c17dc147",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/src/omega_native_runner.c",
+      "git_blob": "973a59a58f049d7d1646477bc12fb49acda83b92",
+      "sha256": "1858de618b082fb1145ee5b40c8c75612eea6d0f8cc45f328dfc26ab4b4f7827",
+      "bytes": 68231
+    },
+    "R3_01_RAW_JSONL": {
+      "commit": "3410f1a1220833a1966be6d0240b0ed0c17dc147",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_01/data/formal_e01_e08_raw.jsonl",
+      "git_blob": "f9af6f07cc1694ed3a8b61136d381782c11a7d81",
+      "sha256": "86029b8dda5de3822ff5f2f602853bc87143cd676edbe8376fd463ba4d6427a6",
+      "bytes": 124563
+    },
+    "R3_V2_PREREG": {
+      "commit": "8bcff7c7fa1d2bafd9bbb0f95622625607e0d5ba",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/PREREGISTRATION.md",
+      "git_blob": "bb56ca80d6574cc3dbf6ac5085b38b0107378e2c",
+      "sha256": "c5592d06169cbec546ff049055e8bc2e9f590fe25175dcd721da0a1a36912a7a",
+      "bytes": 7694
+    },
+    "R3_V2_PROTO_H": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_proto_v2.h",
+      "git_blob": "8cb9e9376d7d894b2168452cd1dae66a74618a0a",
+      "sha256": "9a8157df28a780909363dc0d6a2261be611a772853b90b2e4537e3bb03538c06",
+      "bytes": 11544
+    },
+    "R3_V2_RUNNER_C": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_runner_v2.c",
+      "git_blob": "ee0bf774fe8504cccae0ad0e775673c7ca0f8bd9",
+      "sha256": "8ea69e7ad3abc09de4f90cad9d452b65620aa2f2d85bc70d1d8febe8570195e4",
+      "bytes": 92188
+    },
+    "R3_V2_HARNESS": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/src/native_harness_v2.py",
+      "git_blob": "85b28dac9c21e81e1ed0e8e84dfa1e1571738464",
+      "sha256": "fd087913ce74467a515f22cf7993bbab347d89ad975c617e25d99f50db53d0e2",
+      "bytes": 20890
+    },
+    "R3_V2_TESTS": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/tests/test_r3_02_deterministic.py",
+      "git_blob": "1a1b6e67796143404f8a2de4d66efe9033934831",
+      "sha256": "ef6153db09f328822f81bf7913a9c77dc82bc530197b43b7291772d46e735847",
+      "bytes": 35407
+    },
+    "R3_V2_RAW_JSONL": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/data/formal_v01_v05_raw.jsonl",
+      "git_blob": "391a724f5efe0eb54bc159d0afcc1cf47056ee72",
+      "sha256": "a112776bc6e2dbe0e76d40ee2475359d8cfcc62a0d38313cb79229a0a5e2c18a",
+      "bytes": 82528
+    },
+    "R3_V2_LIFECYCLE": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/data/formal_v01_v05_session_lifecycle.json",
+      "git_blob": "b193ad655054f36830c5cf62463fb70157f2d181",
+      "sha256": "f3d88153670387d4cf0140e78b6f72c237fad156a7b7068171539b4484e73502",
+      "bytes": 25939
+    },
+    "R3_V2_ANALYSIS": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/data/formal_v01_v05_analysis.json",
+      "git_blob": "388eebb83616e469421d11e8190cc89de06ce999",
+      "sha256": "714e6450993efe84fd9afc6b7ee8043e1576032d3dd0c86cfa0332f15aca71f5",
+      "bytes": 71986
+    },
+    "R3_V2_ERRATUM": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/data/t04_r3_historical_erratum.json",
+      "git_blob": "a2c1aad4828e6029c0d25c13e84ae0bf5fe6e6d8",
+      "sha256": "3cc333af0fd8d8153079b5c1580e40728c961ff63a1abe5bc0fbba9bf2d0f90e",
+      "bytes": 9921
+    },
+    "R3_V2_REPORT": {
+      "commit": "30b3e18bbba7f28bb69686c2bce71bb715dbb093",
+      "rel_path": "rounds/gen21-r3/metering/g4_r3_a02_02/REPORT.md",
+      "git_blob": "72a36155f6adc2a4ce9a006ac601ff56bdc2f6c5",
+      "sha256": "599bd372253f74daadb1b9ef848a1833fe81316a22ddf5e8acc0e99cdd758379",
+      "bytes": 29415
+    }
+  }
+}
