@@ -1,0 +1,36 @@
+{
+  "schema": "g4_r3_a02_02_dependency_lock_v1",
+  "branch": "rd/omega-a02-runtime",
+  "commit_1_t01_t04_fixes_sha": "1a9e2f30bd736c74cffa009788d70182b6ec3699",
+  "locked_external_anchors": {
+    "main_governance_matrix_sha": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d",
+    "r3_final_baseline_sha": "3410f1a1220833a1966be6d0240b0ed0c17dc147",
+    "r3_preregistration_sha": "c86df1a99ffcc02f1efe9dd13786da80dd27851c"
+  },
+  "toolchain": {
+    "os_kernel": "Linux Admin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC x86_64",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "compile_flags": ["-O2", "-std=c11", "-Wall", "-Wextra", "-Werror"],
+    "objdump": "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+    "python": "/home/zyd/miniforge3/envs/omega-rd/bin/python (3.11.2)"
+  },
+  "locked_v2_source_sha256": {
+    "rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_proto_v2.h": "9a8157df28a780909363dc0d6a2261be611a772853b90b2e4537e3bb03538c06",
+    "rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_runner_v2.c": "8ea69e7ad3abc09de4f90cad9d452b65620aa2f2d85bc70d1d8febe8570195e4",
+    "rounds/gen21-r3/metering/g4_r3_a02_02/src/native_harness_v2.py": "fd087913ce74467a515f22cf7993bbab347d89ad975c617e25d99f50db53d0e2",
+    "rounds/gen21-r3/metering/g4_r3_a02_02/src/audit_r3_history_t04.py": "f884a27290d20957a4394088f3b916ad7351b280f5428bff4abbb9a49ffb03d5",
+    "rounds/gen21-r3/metering/g4_r3_a02_02/src/run_v01_v05_matrix.py": "c229071765b07ee88bb6ee3e3dec9b676d283f68a89b60875ba103a6cf0da16d",
+    "rounds/gen21-r3/metering/g4_r3_a02_02/src/analyze_v01_v05.py": "2496172da2e448652b7e41dd32d97e05d3925d4699ffb3ab646184877710f68a",
+    "rounds/gen21-r3/metering/g4_r3_a02_02/tests/test_r3_02_deterministic.py": "ef6153db09f328822f81bf7913a9c77dc82bc530197b43b7291772d46e735847"
+  },
+  "locked_v2_binary_sha256": {
+    "/tmp/omega_v3_scratch/A02/g4_r3_02_bin/omega_native_runner_v2": "afd72427aff426f215408853337c06db2cd81c6010190a7230f8bd89c14bdfff"
+  },
+  "locked_readonly_r3_dependencies_sha256": {
+    "rounds/gen21-r3/metering/g4_r3_a02_01/src/persistent_worker_runtime_r3a.py": "56abcc04dfe73df8f04c415e1a92fdebe807233274c743d7b4bd2b9fe8e92cda",
+    "rounds/gen21-r3/metering/g4_r3_a02_01/src/omega_native_proto.h": "1aa90563db69368f9e606c6a3d9959ba6755536a2eeca0e35b9ef2ab6a15a355",
+    "rounds/gen21-r3/metering/g4_r3_a02_01/src/omega_native_runner.c": "1858de618b082fb1145ee5b40c8c75612eea6d0f8cc45f328dfc26ab4b4f7827",
+    "rounds/gen21-r3/metering/g4_r3_a02_01/data/formal_e01_e08_raw.jsonl": "86029b8dda5de3822ff5f2f602853bc87143cd676edbe8376fd463ba4d6427a6",
+    "rounds/gen21-r3/metering/g4_r3_a02_01/data/formal_session_lifecycle.json": "2a07ebc5970236c767426f46a516def4f6b5ff12aca8d9ef7226aefa910fd0af"
+  }
+}
