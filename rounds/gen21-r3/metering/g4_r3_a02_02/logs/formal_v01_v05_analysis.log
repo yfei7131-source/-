@@ -1,0 +1,37 @@
+=== PROJECT OMEGA G4-R3-A02-02 — V01-V05 FORMAL ANALYSIS SUMMARY ===
+Submissions: 31/42  by_block={'V01': 8, 'V02': 8, 'V03': 9, 'V04': 2, 'V05': 4}
+Recommendation: CANDIDATE_FOR_INDEPENDENT_VALIDATION  (all_8_pass=True)
+
+--- Scope (A) Warm Single-Task (FULL Production Boundary) ---
+V01 short N0 full_cpu: {'n': 4, 'min': 123965, 'median': 141456, 'max': 185777, 'sum': 592653}
+V01 short N1 full_cpu: {'n': 4, 'min': 86006, 'median': 125902, 'max': 163046, 'sum': 500856}
+All N1 warm slices (17): cpu_tol_ok=True, wall_tol_ok=True, zero_hk=True, max_full_cpu_excess=91197 ns
+Post-delivery write CPU across all 31 eps: {'n': 31, 'min': 12849, 'median': 25513, 'max': 77799, 'sum': 928232}
+
+--- Scope (B) Worker Cold-Start (V05, NOT whole-system) ---
+V05 N0 worker_cold_full_cpu: {'n': 2, 'min': 834630, 'median': 952670, 'max': 1070709, 'sum': 1905339}
+V05 N1 worker_cold_full_cpu: {'n': 2, 'min': 690686, 'median': 701008, 'max': 711331, 'sum': 1402017}
+
+--- Scope (C) Full Session & OS Reconciliation ---
+Controller unattributed before summary print: 86255 ns
+Full accounted controller tree CPU: 72,667,990 ns
+Independent wait4 controller tree CPU: 72,758,000 ns
+wait4 - full_accounted: +90,010 ns (+0.1237%)
+D-Bus init CPU (outside controller tree): 2,873,869 ns; Full session w/ D-Bus: 75,541,859 ns
+Live worker cg max abs diff: 7000 ns; Live ctrl clock max abs diff: 475408 ns
+
+--- Scope (D) Cross-Checkpoint Chains (FULL Production + Exclusive + Amortized) ---
+  CHAIN_2ms_s101 [SAME_WORKER] slices=5 ok=True slices_full=8,501,492 (1.357x) excl_lc=0 full_excl=8,501,492 (1.357x) full_amort=10,223,011 (1.632x)
+  CHAIN_2ms_s102 [CROSS_PID(97334->97338)] slices=4 ok=True slices_full=7,180,070 (1.034x) excl_lc=946,959 full_excl=8,127,029 (1.171x) full_amort=9,504,244 (1.369x)
+  CHAIN_4ms_s101 [SAME_WORKER] slices=2 ok=True slices_full=7,018,270 (1.120x) excl_lc=0 full_excl=7,018,270 (1.120x) full_amort=7,706,878 (1.230x)
+  CHAIN_4ms_s102 [CROSS_PID(97336->97339)] slices=2 ok=True slices_full=6,626,126 (0.954x) excl_lc=789,835 full_excl=7,415,961 (1.068x) full_amort=8,104,569 (1.167x)
+
+--- Section-8 A03 Admission Criteria ---
+  1_T01_checkpoint_semantic_provenance_and_cross_process: PASS
+  2_T03_strict_parameter_validation_and_formal_mode: PASS
+  3_T02_complete_ledger_and_os_reconciliation: PASS
+  4_N1_full_production_budget_compliance: PASS
+  5_chains_full_exclusive_and_amortized_within_4x: PASS
+  6_zero_residual_and_no_zero_fill: PASS
+  7_T04_historical_erratum_recorded: PASS
+  8_prereg_locked_within_42_cap: PASS
