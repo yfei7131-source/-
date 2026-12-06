@@ -1,0 +1,107 @@
+{
+  "task_id": "G4-R2-A03-01-V2.0",
+  "window": "Antigravity A03",
+  "branch": "rd/omega-a03-validation",
+  "prereg_adapter_commit": "2c522600e632cf777783a76d56cb4eda341735fc",
+  "t01_pre_timed_commit": "625dff8cb2c12362f309c78d5835c41ac0ec1891",
+  "locked_inputs": {
+    "R1b": "bec65b8b79b445bbbd04109f073ab7a986960478",
+    "R2a": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+    "R2b_T02": "34b336071ba5ca336eac5fa0be888d32557a2497",
+    "R2": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+    "historical_a03_phase_b": "0213ec07bd6630798fe1cce12bcf9d762b8fd75c",
+    "governance_anchor": "b5d817645d6c0417e4e2ddfaed3a811f3c9b775d"
+  },
+  "gate_status": {
+    "G4": "FAIL",
+    "G1_to_G3": "PARTIAL",
+    "OMEGA_LPM_R2": "NOT_FROZEN",
+    "M3_LM_EGBS": "RESEARCH_CANDIDATE",
+    "OMEGA_Q": "PAUSED",
+    "A01": "HOLD",
+    "A06": "STANDBY",
+    "TRL_REGISTERED_PCT": 28,
+    "BLIND_SUITE_ACCESSED": false
+  },
+  "experiment_accounting": {
+    "T01_deterministic": {
+      "r2_delivery_sha256sums": "18/18 OK",
+      "frozen_37_per_arm": {"R1b": "34/37", "R2a": "37/37", "R2": "37/37"},
+      "supp_6_per_arm": {"R1b": "0/6", "R2a": "3/6", "R2": "6/6 (incl. 1352/1352 independent oracle)"},
+      "f01_f06_ext_7_per_arm": {"R1b": "0/7", "R2a": "6/7", "R2": "6/7"},
+      "rt_p01_functional_7_on_R2": "7/7 PASS"
+    },
+    "T02_core_126": {
+      "planned": 126, "submitted": 126, "executed_episodes": 126, "rejected": 0,
+      "normal_completed": 61, "hard_killed_aborted": 65,
+      "cpu_overrun_raw_ns": 56, "wall_overrun_raw_ns": 12, "unexecuted": 0
+    },
+    "T02_lifecycle_12": {
+      "planned": 12, "submitted": 12, "executed_episodes": 12, "rejected": 0,
+      "normal_completed": 7, "runtime_exception": 2, "hard_killed_aborted": 3,
+      "cpu_overrun_raw_ns": 4, "wall_overrun_raw_ns": 0, "unexecuted": 0
+    },
+    "T02_r2a_attribution_21": {
+      "planned": 21, "submitted": 21, "executed_episodes": 21, "rejected": 0,
+      "hard_killed_aborted": 21, "cpu_overrun_raw_ns": 15, "wall_overrun_raw_ns": 6, "unexecuted": 0
+    },
+    "T03_bounded_quantum_27": {
+      "planned": 27, "submitted": 27, "executed_episodes": 24, "rejected": 3,
+      "completed_correct": 3, "coop_early_stopped": 1, "hard_killed_aborted": 20,
+      "failed_exception": 0, "cpu_overrun_raw_ns": 22, "wall_overrun_raw_ns": 0, "unexecuted": 0
+    },
+    "platform_P_PLAT_1_to_4": {
+      "status": "BLOCKED", "reason": "MISSING_AUTHORIZED_NATIVE_LINUX_HOST", "executed": 0
+    }
+  },
+  "verdict_matrix_12_dimensions": {
+    "DETERMINISTIC_CORRECTNESS": {
+      "verdict": "PARTIAL",
+      "scope": "Final R2 passes 37/37 frozen checks, SUPP-01..04 (6/6, 1352/1352 oracle), and 7/7 RT-P01 functional tests; fails 3 new A03 counterexamples (F06 minimal 4-key dict, poll(2) 1ms ceiling on fd>=1024, NaN/Inf/bool reserve in CooperativeQuantumReserve)."
+    },
+    "OS_ACCOUNTING": {
+      "verdict": "PASS",
+      "scope": "Tested WSL2 cgroup v2 scope (159/159 T02 + 24/24 executed T03 episodes): 100% exact integer-ns conservation, 0 residual cgroups/procs, 0 ns median diff vs independent cpu.stat and 243-465 ns median diff vs libc clock_getcpuclockid on live reused workers (RUSAGE_CHILDREN==0); T03 admission rejections tracked outside RtP01Ledger."
+    },
+    "LEDGER_COMPLETENESS": {
+      "verdict": "PARTIAL",
+      "scope": "COMPLETE/PARTIAL/UNAVAILABLE states, F03-F06, SUPP-01..03, and live PARTIAL->COMPLETE transition verified; minimal 4-key dict omitting events & counts with teardown=0 still falsely returns COMPLETE."
+    },
+    "LIVE_CONTROL": {
+      "verdict": "PARTIAL",
+      "scope": "R2b-T02 improved B2_1 trigger accuracy to 12/12 (max +0.155 ms vs R1b 11/12 & R2a 11/12 max +3.012 ms) and kept B3_1 6/6; fails on B_SUPP_DELAYED_BURST (1/3, max +3.881 ms from +5.480 ms EEVDF wakeup starvation) and B2_2 (7/8)."
+    },
+    "FINAL_RESOURCE_CONTROL": {
+      "verdict": "FAIL",
+      "scope": "Raw integer-ns thresholds (+200,000 ns CPU / +500,000 ns wall at headroom=0.0): R2 fails B2_1 (0/12, worst +1.868 ms), B2_2 (0/8, worst +3.751 ms), B3_1 wall (0/6, worst +2.203 ms), B_SUPP_DELAYED_BURST (0/3, worst +5.296 ms), M-T03-4 (0/3), R2-AUD-01 (0/3)."
+    },
+    "PRODUCTION_BUDGET": {
+      "verdict": "FAIL",
+      "scope": "Fixed 28-episode warm production denom (B1_1): R2 24/28 (4 WATCHDOG_CPU_LIMIT kills at 2ms, worst +2.117 ms, mon_med +37% vs R1b) vs R1b 25/28; cold B1_2 R2 4/6 vs R1b 5/6."
+    },
+    "FULL_LIFECYCLE_COST": {
+      "verdict": "PARTIAL",
+      "scope": "Lifecycle (init/spawn/teardown), learn (64.8 ms), and outer imports (numpy 47.2 ms + rt 66.7 ms) transparently measured & conserved on COMPLETE runs (B3_3 R2 16.56 ms/ep); limited by F06 4-key gap and T03 rejection cost outside RtP01Ledger."
+    },
+    "BOUNDED_QUANTUM_CONTROL": {
+      "verdict": "FAIL",
+      "scope": "H-T03 falsified at 2/12 ms and 4/20 ms: M-T03-1 0/3 (3/3 hard-killed), M-T03-2-C2 0/3 within budget (1 early stop still +1.540 ms over), M-T03-2-C4 0/3 (3/3 hard-killed), R2-AUD-01 3/3 falsely admitted & uninterruptible until OS SIGKILL (+16.6x silent overshoot under 12 ms, NaN crash)."
+    },
+    "CHECKPOINT_RESUMABILITY": {
+      "verdict": "NOT_IMPLEMENTED",
+      "scope": "bounded_quantum_controller.py:L121-196,L258-330 never exports serializable state on early stop and accepts no initial_state/resume parameter."
+    },
+    "USEFUL_WORK_EFFICIENCY": {
+      "verdict": "FAIL",
+      "scope": "Head-to-head on identical algorithm/seeds/budgets: M-T03-1 PLAIN 3/3 correct (12 work units, 1.23 ms med) vs BQC 0/3 (0 work units, 3/3 killed, 3.33 ms med); M-T03-2 BQC 0/6 completed tasks (38 unresumable partial quanta on 1 over-budget run) vs PLAIN 0/6."
+    },
+    "THEORETICAL_BOUND_VALIDITY": {
+      "verdict": "PARTIAL",
+      "scope": "Core disjoint decomposition & zero-headroom teardown barrier valid, but RESOURCE_BOUNDARY_MODEL.md has 6 formal errors: Eq.2 false <=>, Eq.1 sufficient-as-necessary, L75 unenforced single-CPU pinning (1->12 escape), unprovable vs proved-unbounded conflation, L147 B1_1 budget mislabel, L152-154 final_exc vs T_kill conflation."
+    },
+    "PLATFORM_GENERALIZATION": {
+      "verdict": "BLOCKED",
+      "scope": "MISSING_AUTHORIZED_NATIVE_LINUX_HOST (WSL2 Linux 6.18.58.1-microsoft-standard-WSL2 only; P-PLAT-1..4 unexecuted)."
+    }
+  }
+}

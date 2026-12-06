@@ -1,0 +1,138 @@
+{
+  "task_id": "G4-R2-A03-01-T02-T03-TIMED",
+  "timestamp_start_utc": "2026-12-06T10:16:18.793573Z",
+  "outer_cgroup_path": "/sys/fs/cgroup/non-systemd",
+  "provenance": {
+    "all_three_arms_verified": true,
+    "rt_p01_three_way_distinct": true,
+    "v1_1_candidate_consistent_and_non_base": true,
+    "r2_delivery_sha256sums": {
+      "verified_count": 18,
+      "expected_count": 18,
+      "all_ok": true
+    },
+    "arms": {
+      "R1b": {
+        "arm": "R1b",
+        "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+        "arm_root": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b",
+        "v1_1": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_name": "g4_r2_R1b_v11_prov_86178",
+          "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+          "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+          "interface_version": "omega_metering_r3_v1.1"
+        },
+        "rt_p01": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_name": "g4_r2_R1b_rtp01_prov_86178",
+          "git_blob": "9976797cc26eea6d6d0191bd0e1e5bec578c1b33",
+          "sha256": "c56111f620453d566f0c2db6c3290000bc02777e33d4a04ee87acdd77efb1160",
+          "interface_version": "omega_metering_r3_v1.2_draft",
+          "has_compute_poll_timeout": true,
+          "has_lifecycle_completeness_states": false
+        },
+        "bqc": null,
+        "newly_loaded_module_count": 42,
+        "suspicious_dependencies": [],
+        "provenance_verified": true
+      },
+      "R2a": {
+        "arm": "R2a",
+        "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+        "arm_root": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a",
+        "v1_1": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_name": "g4_r2_R2a_v11_prov_86178",
+          "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+          "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+          "interface_version": "omega_metering_r3_v1.1"
+        },
+        "rt_p01": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_name": "g4_r2_R2a_rtp01_prov_86178",
+          "git_blob": "6840f3c7c55649fa47c2d855d2b96e8ca122ce7e",
+          "sha256": "34e55f9409e4b00972cac6f74f6997924709b0383a26d158ca57a4830e5c3892",
+          "interface_version": "omega_metering_r3_v1.2_draft",
+          "has_compute_poll_timeout": true,
+          "has_lifecycle_completeness_states": true
+        },
+        "bqc": null,
+        "newly_loaded_module_count": 2,
+        "suspicious_dependencies": [],
+        "provenance_verified": true
+      },
+      "R2": {
+        "arm": "R2",
+        "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+        "arm_root": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2",
+        "v1_1": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_name": "g4_r2_R2_v11_prov_86178",
+          "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+          "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+          "interface_version": "omega_metering_r3_v1.1"
+        },
+        "rt_p01": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_name": "g4_r2_R2_rtp01_prov_86178",
+          "git_blob": "a3b78f3f58da88338aa94940e60c57bec4b25a62",
+          "sha256": "3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0",
+          "interface_version": "omega_metering_r3_v1.2_draft",
+          "has_compute_poll_timeout": true,
+          "has_lifecycle_completeness_states": true
+        },
+        "bqc": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
+          "module_name": "g4_r2_R2_bqc_prov_86178",
+          "git_blob": "489d653b0c41144aba2afd489e3a3bcdf3dd27a7",
+          "sha256": "c21637b115a09ead741a60138cd093141f982784f432feef78c80460cb277748"
+        },
+        "newly_loaded_module_count": 4,
+        "suspicious_dependencies": [],
+        "provenance_verified": true
+      }
+    }
+  },
+  "t02_arms": {
+    "R1b": {
+      "summary_file": "t02_R1b_summary.json",
+      "cold_files": [
+        "t02_R1b_cold_c2_0.json",
+        "t02_R1b_cold_c2_1.json",
+        "t02_R1b_cold_c2_2.json",
+        "t02_R1b_cold_c4_0.json",
+        "t02_R1b_cold_c4_1.json",
+        "t02_R1b_cold_c4_2.json"
+      ]
+    },
+    "R2": {
+      "summary_file": "t02_R2_summary.json",
+      "cold_files": [
+        "t02_R2_cold_c2_0.json",
+        "t02_R2_cold_c2_1.json",
+        "t02_R2_cold_c2_2.json",
+        "t02_R2_cold_c4_0.json",
+        "t02_R2_cold_c4_1.json",
+        "t02_R2_cold_c4_2.json"
+      ]
+    },
+    "R2a": {
+      "summary_file": "t02_R2a_summary.json",
+      "cold_files": [],
+      "role": "R2A_ATTRIBUTION_21"
+    }
+  },
+  "t03": {
+    "summary_file": "t03_summary.json"
+  },
+  "timestamp_end_utc": "2026-12-06T10:16:40.281068Z",
+  "total_elapsed_wall_s": 21.4873
+}

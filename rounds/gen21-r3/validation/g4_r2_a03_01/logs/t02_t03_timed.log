@@ -1,0 +1,9 @@
+=== [T02] Launching isolated arm worker: R1b (full: 57 core + 6 lifecycle) ===
+=== [T02] Completed R1b: 57 core-in-worker + 6 cold + 6 B3_3 = 69 episodes ===
+=== [T02] Launching isolated arm worker: R2 (full: 57 core + 6 lifecycle) ===
+=== [T02] Completed R2: 57 core-in-worker + 6 cold + 6 B3_3 = 69 episodes ===
+=== [T02/ATTR] Launching isolated R2a attribution worker (21 episodes) ===
+=== [T02/ATTR] Completed R2a attribution: 21 episodes ===
+=== [T03] Launching isolated T03 worker on final R2 (27 submitted tasks) ===
+=== [T03] Completed 27 submitted tasks ===
+[T02+T03 DONE] 126 core + 12 lifecycle + 21 R2a attr + 27 T03 submitted completed in 21.4873s
