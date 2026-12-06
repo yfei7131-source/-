@@ -1,0 +1,28 @@
+=== PROJECT OMEGA G4-R3-A02-02 — T04 HISTORICAL ERRATUM & R3 GAP DIAGNOSIS ===
+Read-only R3 raw JSONL SHA256: 86029b8dda5de3822ff5f2f602853bc87143cd676edbe8376fd463ba4d6427a6
+Read-only R3 lifecycle SHA256: 2a07ebc5970236c767426f46a516def4f6b5ff12aca8d9ef7226aefa910fd0af
+
+--- T04 (R3-AUD-06): Exact 8 R3 Hard-Kill Records ---
+episode_id | budget_ns | trig_err_ns | post_trig_cpu_ns | final_exc_ns | wall_tlat_ns
+E03_N0_s101 | 2000000 | +57183 | 281614 | +338797 | 223155
+E03_N0_s102 | 2000000 | +41311 | 291636 | +332947 | 259479
+E03_N0_s103 | 2000000 | +911936 | 308495 | +1220431 | 253330
+E04_N0_s101 | 4000000 | +55233 | 269509 | +324742 | 210578
+E04_N0_s102 | 4000000 | +55590 | 292296 | +347886 | 249520
+E04_N0_s103 | 4000000 | +54892 | 261793 | +316685 | 208098
+E05_G2_2_noncoop_spin_bclass | 2000000 | +57445 | 306128 | +363573 | 224772
+E05_G2_3_fork_escape_setsid_bclass | 4000000 | +55115 | 247802 | +302917 | 201696
+
+All-8 post-trigger CPU range: 247802 .. 308495 ns (median 286625 ns); min episode = E05_G2_3_fork_escape_setsid_bclass.
+Erratum: R3 cited 261,793 ns (E03/E04 subset min) instead of true all-8 min 247,802 ns (E05_G2_3).
+All-8 final excess <= +200 us: 0/8 (verdict UNCHANGED: FAIL).
+
+--- T04 Chain Ratio Scope Erratum ---
+R3 reported 1.059-1.197x (computed: 1.059-1.197x) was SLICE-ONLY combined CPU (excluded post-delivery write CPU, cross-process swap lifecycle, and D-Bus init).
+
+--- T02 Historical Diagnosis of R3 8,790,997 ns Gap ---
+R3 wait4 controller tree CPU: 109,696,000 ns
+R3 accounted (episodes 86,525,917 + runner_lc 14,379,086): 100,905,003 ns
+R3 unattributed gap: 8,790,997 ns (8.014% of wait4)
+R3 D-Bus init CPU (outside controller wait4): 3,240,731 ns
+R3 indep_ctrl_clock sum (12,389,094) - runner parent_mon sum (6,569,917) = +5,819,177 ns (post-pcpu1 delivery + observer INFO IPC).

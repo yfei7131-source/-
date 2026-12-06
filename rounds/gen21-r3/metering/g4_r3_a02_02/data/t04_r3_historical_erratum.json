@@ -1,0 +1,231 @@
+{
+  "schema": "g4_r3_a02_02_t04_historical_erratum_v1",
+  "source_artifacts_readonly": {
+    "formal_e01_e08_raw_jsonl": "/mnt/d/ai\u65b0\u67b6\u6784\u53ca\u7b97\u529b\u786c\u4ef6\u5f00\u53d1/OMEGA_A02/rounds/gen21-r3/metering/g4_r3_a02_01/data/formal_e01_e08_raw.jsonl",
+    "formal_e01_e08_raw_sha256": "86029b8dda5de3822ff5f2f602853bc87143cd676edbe8376fd463ba4d6427a6",
+    "formal_session_lifecycle_json": "/mnt/d/ai\u65b0\u67b6\u6784\u53ca\u7b97\u529b\u786c\u4ef6\u5f00\u53d1/OMEGA_A02/rounds/gen21-r3/metering/g4_r3_a02_01/data/formal_session_lifecycle.json",
+    "formal_session_lifecycle_sha256": "2a07ebc5970236c767426f46a516def4f6b5ff12aca8d9ef7226aefa910fd0af"
+  },
+  "t04_hard_kill_erratum": {
+    "total_hard_kill_records": 8,
+    "r3_report_erroneous_lower_bound_ns": 261793,
+    "r3_report_error_root_cause": "R3 text cited E04_N0_s103 (261,793 ns) from E03/E04 A-class subset instead of the all-8 minimum 247,802 ns from E05_G2_3_fork_escape_setsid_bclass.",
+    "e03_e04_subset_post_trigger_min_ns": 261793,
+    "e03_e04_subset_post_trigger_max_ns": 308495,
+    "all8_post_trigger_min_ns": 247802,
+    "all8_post_trigger_min_episode": "E05_G2_3_fork_escape_setsid_bclass",
+    "all8_post_trigger_max_ns": 308495,
+    "all8_post_trigger_max_episode": "E03_N0_s103",
+    "all8_post_trigger_median_ns": 286625,
+    "all8_trigger_error_min_ns": 41311,
+    "all8_trigger_error_max_ns": 911936,
+    "all8_trigger_within_200us_count": 7,
+    "all8_final_excess_min_ns": 302917,
+    "all8_final_excess_max_ns": 1220431,
+    "all8_final_within_200us_count": 0,
+    "all8_wall_termination_latency_min_ns": 201696,
+    "all8_wall_termination_latency_max_ns": 259479,
+    "conclusion_unchanged": true,
+    "conclusion_note": "All 8/8 hard-kill records exceed +200 us final excess (0/8 pass); FINAL_RESOURCE_CONTROL remains FAIL.",
+    "records": [
+      {
+        "experiment": "E03",
+        "episode_id": "E03_N0_s101",
+        "budget_cpu_ns": 2000000,
+        "trigger_observed_combined_cpu_ns": 2057183,
+        "trigger_error_ns": 57183,
+        "post_trigger_additional_cpu_ns": 281614,
+        "final_combined_cpu_ns": 2338797,
+        "final_excess_ns": 338797,
+        "wall_termination_latency_ns": 223155,
+        "trigger_within_200us": true,
+        "final_within_200us": false
+      },
+      {
+        "experiment": "E03",
+        "episode_id": "E03_N0_s102",
+        "budget_cpu_ns": 2000000,
+        "trigger_observed_combined_cpu_ns": 2041311,
+        "trigger_error_ns": 41311,
+        "post_trigger_additional_cpu_ns": 291636,
+        "final_combined_cpu_ns": 2332947,
+        "final_excess_ns": 332947,
+        "wall_termination_latency_ns": 259479,
+        "trigger_within_200us": true,
+        "final_within_200us": false
+      },
+      {
+        "experiment": "E03",
+        "episode_id": "E03_N0_s103",
+        "budget_cpu_ns": 2000000,
+        "trigger_observed_combined_cpu_ns": 2911936,
+        "trigger_error_ns": 911936,
+        "post_trigger_additional_cpu_ns": 308495,
+        "final_combined_cpu_ns": 3220431,
+        "final_excess_ns": 1220431,
+        "wall_termination_latency_ns": 253330,
+        "trigger_within_200us": false,
+        "final_within_200us": false
+      },
+      {
+        "experiment": "E04",
+        "episode_id": "E04_N0_s101",
+        "budget_cpu_ns": 4000000,
+        "trigger_observed_combined_cpu_ns": 4055233,
+        "trigger_error_ns": 55233,
+        "post_trigger_additional_cpu_ns": 269509,
+        "final_combined_cpu_ns": 4324742,
+        "final_excess_ns": 324742,
+        "wall_termination_latency_ns": 210578,
+        "trigger_within_200us": true,
+        "final_within_200us": false
+      },
+      {
+        "experiment": "E04",
+        "episode_id": "E04_N0_s102",
+        "budget_cpu_ns": 4000000,
+        "trigger_observed_combined_cpu_ns": 4055590,
+        "trigger_error_ns": 55590,
+        "post_trigger_additional_cpu_ns": 292296,
+        "final_combined_cpu_ns": 4347886,
+        "final_excess_ns": 347886,
+        "wall_termination_latency_ns": 249520,
+        "trigger_within_200us": true,
+        "final_within_200us": false
+      },
+      {
+        "experiment": "E04",
+        "episode_id": "E04_N0_s103",
+        "budget_cpu_ns": 4000000,
+        "trigger_observed_combined_cpu_ns": 4054892,
+        "trigger_error_ns": 54892,
+        "post_trigger_additional_cpu_ns": 261793,
+        "final_combined_cpu_ns": 4316685,
+        "final_excess_ns": 316685,
+        "wall_termination_latency_ns": 208098,
+        "trigger_within_200us": true,
+        "final_within_200us": false
+      },
+      {
+        "experiment": "E05",
+        "episode_id": "E05_G2_2_noncoop_spin_bclass",
+        "budget_cpu_ns": 2000000,
+        "trigger_observed_combined_cpu_ns": 2057445,
+        "trigger_error_ns": 57445,
+        "post_trigger_additional_cpu_ns": 306128,
+        "final_combined_cpu_ns": 2363573,
+        "final_excess_ns": 363573,
+        "wall_termination_latency_ns": 224772,
+        "trigger_within_200us": true,
+        "final_within_200us": false
+      },
+      {
+        "experiment": "E05",
+        "episode_id": "E05_G2_3_fork_escape_setsid_bclass",
+        "budget_cpu_ns": 4000000,
+        "trigger_observed_combined_cpu_ns": 4055115,
+        "trigger_error_ns": 55115,
+        "post_trigger_additional_cpu_ns": 247802,
+        "final_combined_cpu_ns": 4302917,
+        "final_excess_ns": 302917,
+        "wall_termination_latency_ns": 201696,
+        "trigger_within_200us": true,
+        "final_within_200us": false
+      }
+    ]
+  },
+  "t04_chain_ratio_scope_erratum": {
+    "r3_reported_ratio_range": [
+      1.0593,
+      1.1972
+    ],
+    "erratum_statement": "R3's 1.059-1.197x N1/N0 chain cost ratio represents slice-only combined CPU before post-delivery JSON/stdout write and excluding cross-process worker swap lifecycle and D-Bus session initialization; it must NOT be cited as full end-to-end cost.",
+    "chains": [
+      {
+        "chain_id": "CHAIN_E03_s101",
+        "slices": 4,
+        "slice_only_combined_cpu_ns": 6572657,
+        "n0_e07_ref_combined_cpu_ns": 5764960,
+        "slice_only_ratio_vs_n0": 1.1401,
+        "note": "R3 slice-only ratio EXCLUDED post-delivery JSON/write CPU and cross-process swap lifecycle"
+      },
+      {
+        "chain_id": "CHAIN_E03_s102",
+        "slices": 4,
+        "slice_only_combined_cpu_ns": 6784811,
+        "n0_e07_ref_combined_cpu_ns": 5667298,
+        "slice_only_ratio_vs_n0": 1.1972,
+        "note": "R3 slice-only ratio EXCLUDED post-delivery JSON/write CPU and cross-process swap lifecycle"
+      },
+      {
+        "chain_id": "CHAIN_E03_s103",
+        "slices": 4,
+        "slice_only_combined_cpu_ns": 6484567,
+        "n0_e07_ref_combined_cpu_ns": 5949700,
+        "slice_only_ratio_vs_n0": 1.0899,
+        "note": "R3 slice-only ratio EXCLUDED post-delivery JSON/write CPU and cross-process swap lifecycle"
+      },
+      {
+        "chain_id": "CHAIN_E04_s101",
+        "slices": 2,
+        "slice_only_combined_cpu_ns": 6221219,
+        "n0_e07_ref_combined_cpu_ns": 5764960,
+        "slice_only_ratio_vs_n0": 1.0791,
+        "note": "R3 slice-only ratio EXCLUDED post-delivery JSON/write CPU and cross-process swap lifecycle"
+      },
+      {
+        "chain_id": "CHAIN_E04_s102",
+        "slices": 2,
+        "slice_only_combined_cpu_ns": 6011552,
+        "n0_e07_ref_combined_cpu_ns": 5667298,
+        "slice_only_ratio_vs_n0": 1.0607,
+        "note": "R3 slice-only ratio EXCLUDED post-delivery JSON/write CPU and cross-process swap lifecycle"
+      },
+      {
+        "chain_id": "CHAIN_E04_s103",
+        "slices": 2,
+        "slice_only_combined_cpu_ns": 6302384,
+        "n0_e07_ref_combined_cpu_ns": 5949700,
+        "slice_only_ratio_vs_n0": 1.0593,
+        "note": "R3 slice-only ratio EXCLUDED post-delivery JSON/write CPU and cross-process swap lifecycle"
+      }
+    ]
+  },
+  "t02_r3_unattributed_gap_diagnosis": {
+    "r3_wait4_controller_tree_cpu_ns": 109696000,
+    "r3_episodes_count": 62,
+    "r3_sum_episode_worker_cpu_ns": 79956000,
+    "r3_sum_episode_parent_monitor_cpu_ns": 6569917,
+    "r3_sum_episode_combined_cpu_ns": 86525917,
+    "r3_runner_lifecycle_cpu_ns": 14379086,
+    "r3_accounted_sum_ns": 100905003,
+    "r3_unattributed_gap_ns": 8790997,
+    "r3_unattributed_gap_pct_of_wait4": 8.014,
+    "r3_dbus_init_cpu_ns_outside_wait4": 3240731,
+    "r3_indep_controller_clock_observed_episodes": 56,
+    "r3_sum_indep_controller_clock_delta_ns": 12389094,
+    "r3_indep_ctrl_minus_runner_parent_mon_ns": 5819177,
+    "diagnosed_root_causes": [
+      {
+        "id": "GAP-CAUSE-1",
+        "name": "Unattributed command receive (fgets) and post-pcpu1 JSON/printf/fflush delivery",
+        "evidence": "Across 56 episodes, independent controller clock delta totaled 12,389,094 ns vs runner parent_monitor_cpu_ns 6,569,917 ns (+5,819,177 ns excess, combining delivery write and post-episode INFO)."
+      },
+      {
+        "id": "GAP-CAUSE-2",
+        "name": "Observer INFO IPC pollution inside controller process",
+        "evidence": "R3 native_harness.py invoked self.get_info() (sending 'INFO' over stdin/stdout) BEFORE and AFTER every episode (~112 observer commands inside controller wait4)."
+      },
+      {
+        "id": "GAP-CAUSE-3",
+        "name": "Pre-main ELF dynamic loader and libc startup CPU discarded at main() entry",
+        "evidence": "R3 computed runtime_init_cpu_ns = now_proc_cpu_ns() - init_cpu0, subtracting the controller's pre-main startup CPU instead of booking it into runtime_init_cpu_ns."
+      },
+      {
+        "id": "GAP-CAUSE-4",
+        "name": "Non-episode control command framing (WARM_START, RETIRE_WORKER, QUIT summary) and OS clock/wait4 resolution",
+        "evidence": "R3 did not record controller CPU outside RUN/spawn/retire blocks, and wait4() reports struct timeval (1 us unit / tick-adjusted cputime) vs CLOCK_PROCESS_CPUTIME_ID / cgroup cpu.stat."
+      }
+    ]
+  }
+}

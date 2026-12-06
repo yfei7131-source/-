@@ -1,0 +1,50 @@
+=== G4-R3-A02-02 V2 BUILD & OBJDUMP AUDIT ===
+DATE_UTC: 2026-12-06T14:46:27Z
+UNAME: Linux Admin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+GCC_VERSION: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+OBJDUMP_VERSION: GNU objdump (GNU Binutils for Ubuntu) 2.42
+
+=== SOURCE & BINARY SHA256 ===
+9a8157df28a780909363dc0d6a2261be611a772853b90b2e4537e3bb03538c06  /mnt/d/ai新架构及算力硬件开发/OMEGA_A02/rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_proto_v2.h
+8ea69e7ad3abc09de4f90cad9d452b65620aa2f2d85bc70d1d8febe8570195e4  /mnt/d/ai新架构及算力硬件开发/OMEGA_A02/rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_runner_v2.c
+afd72427aff426f215408853337c06db2cd81c6010190a7230f8bd89c14bdfff  /tmp/omega_v3_scratch/A02/g4_r3_02_bin/omega_native_runner_v2
+0a10b496c015a24c12071c48d8dc4060a91c6e9043d1d2db4620065f654463cd  /tmp/omega_v3_scratch/A02/g4_r3_02_bin/omega_native_runner_r3_ro
+
+=== OBJDUMP: omega_lcg_run_chunk (MUST BE ITERATIVE LOOP, ZERO CALL TO fast_forward_verify) ===
+
+/tmp/omega_v3_scratch/A02/g4_r3_02_bin/omega_native_runner_v2:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000008580 <omega_lcg_run_chunk>:
+    8580:	f3 0f 1e fa          	endbr64
+    8584:	89 f8                	mov    %edi,%eax
+    8586:	48 85 f6             	test   %rsi,%rsi
+    8589:	74 19                	je     85a4 <omega_lcg_run_chunk+0x24>
+    858b:	31 d2                	xor    %edx,%edx
+    858d:	0f 1f 00             	nopl   (%rax)
+    8590:	69 c0 0d 66 19 00    	imul   $0x19660d,%eax,%eax
+    8596:	05 5f f3 6e 3c       	add    $0x3c6ef35f,%eax
+    859b:	48 83 c2 01          	add    $0x1,%rdx
+    859f:	48 39 d6             	cmp    %rdx,%rsi
+    85a2:	75 ec                	jne    8590 <omega_lcg_run_chunk+0x10>
+    85a4:	c3                   	ret
+
+Disassembly of section .fini:
+
+=== SYMBOL CHECK: sscanf/atoi MUST NOT APPEAR IN V2 BINARY ===
+NO_SSCANF_OR_ATOI_FOUND
+
+=== SOURCE CALLSITE CHECK: omega_lcg_fast_forward_verify ===
+/mnt/d/ai新架构及算力硬件开发/OMEGA_A02/rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_runner_v2.c:331: * Strictly iterative; NEVER uses omega_lcg_fast_forward_verify().
+/mnt/d/ai新架构及算力硬件开发/OMEGA_A02/rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_proto_v2.h:209:static inline uint32_t omega_lcg_fast_forward_verify(uint32_t seed, uint64_t steps) {
+/mnt/d/ai新架构及算力硬件开发/OMEGA_A02/rounds/gen21-r3/metering/g4_r3_a02_02/src/omega_native_proto_v2.h:262:    uint32_t expected_x = omega_lcg_fast_forward_verify(ck->seed, ck->completed_iters);

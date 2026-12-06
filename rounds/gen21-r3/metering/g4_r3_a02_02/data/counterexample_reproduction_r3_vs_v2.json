@@ -1,0 +1,89 @@
+{
+  "schema": "g4_r3_a02_02_counterexample_reproduction_v1",
+  "r3_readonly_reproductions": {
+    "R3_AUD_01a_tampered_state_x": {
+      "admitted": true,
+      "status": "COMPLETED",
+      "expected_output": "1502055253",
+      "corrupt_r3_output": "847562426"
+    },
+    "R3_AUD_01b_tampered_completed_iters": {
+      "admitted": true,
+      "status": "COMPLETED",
+      "ops_executed_this_slice": 200,
+      "expected_output": "1502055253",
+      "corrupt_r3_output": "1617667037"
+    },
+    "R3_AUD_04_negative_one_wrap": {
+      "raw_cmd": "RUN r3_repro_neg_u64 0 1 101 3200 -1 12000000 0 0 0 0 0 0 0 0 NONE",
+      "admitted": true,
+      "status": "COMPLETED",
+      "parsed_budget_cpu_ns": 18446744073709551615
+    }
+  },
+  "v2_closures": {
+    "T01_checkpoint_counterexamples": {
+      "CE1_bad_state_x": "CHECKPOINT_MATH_STATE_MISMATCH",
+      "CE2_bad_completed_iters": "CHECKPOINT_MATH_STATE_MISMATCH",
+      "CE3a_seed_mismatch": "CHECKPOINT_SEED_MISMATCH",
+      "CE3b_total_iters_mismatch": "CHECKPOINT_TOTAL_ITERS_MISMATCH",
+      "CE3c_legacy_v1": "LEGACY_CHECKPOINT_V1_UNSUPPORTED",
+      "CE4_abnormal_slice_index": "INVALID_CHECKPOINT_SLICE_INDEX",
+      "CE5a_forged_zero_cum_cpu": "FORGED_CHECKPOINT_CUMULATIVE_CPU",
+      "CE5b_overflow_cum_cpu": "CHECKPOINT_CUM_CPU_OVERFLOW",
+      "CE7_math_valid_untrusted_provenance": "UNTRUSTED_CHECKPOINT_PROVENANCE",
+      "CE6_duplicate_replay": "DUPLICATE_CHECKPOINT_REPLAY"
+    },
+    "T01_cross_process_recovery": {
+      "worker_pid_before_swap": 96597,
+      "worker_pid_after_swap": 96598,
+      "slices": 3,
+      "sum_ops": 3200,
+      "output_exact_match": true
+    },
+    "T03_strict_parameter_validation": {
+      "invalid_cases_tested": 26,
+      "all_rejected_zero_worker_spawn": true,
+      "legal_zeros_preserved": true,
+      "reasons": {
+        "neg_max_cpu": "INVALID_NEGATIVE_OR_SIGNED_INTEGER",
+        "neg_max_wall": "INVALID_NEGATIVE_OR_SIGNED_INTEGER",
+        "neg_seed": "INVALID_NEGATIVE_OR_SIGNED_INTEGER",
+        "plus_sign": "INVALID_NEGATIVE_OR_SIGNED_INTEGER",
+        "u64_overflow": "INVALID_INTEGER_OVERFLOW",
+        "u32_overflow_seed": "INVALID_INTEGER_OVERFLOW",
+        "trailing_garbage": "INVALID_NON_NUMERIC_OR_TRAILING_GARBAGE",
+        "float_literal": "INVALID_NON_NUMERIC_OR_TRAILING_GARBAGE",
+        "hex_literal": "INVALID_NON_NUMERIC_OR_TRAILING_GARBAGE",
+        "missing_fields": "MISSING_COMMAND_FIELDS",
+        "extra_fields": "EXTRA_COMMAND_FIELDS",
+        "double_space": "MALFORMED_WHITESPACE_OR_DELIMITER",
+        "tab_delim": "MALFORMED_WHITESPACE_OR_DELIMITER",
+        "invalid_mode": "INVALID_EXECUTION_MODE",
+        "invalid_task_kind": "UNSUPPORTED_TASK_KIND",
+        "invalid_bool_fresh": "INVALID_BOOLEAN_FLAG",
+        "illegal_zero_cpu": "ILLEGAL_ZERO_BUDGET",
+        "illegal_zero_wall": "ILLEGAL_ZERO_BUDGET",
+        "illegal_zero_iters": "ILLEGAL_ZERO_TOTAL_ITERS",
+        "illegal_zero_n1_ops": "ILLEGAL_ZERO_MAX_OPS",
+        "illegal_zero_n1_stride": "INVALID_CHECK_STRIDE",
+        "illegal_zero_n1_decl": "FALSE_OR_MISMATCHED_DECLARED_OPS_BOUND",
+        "budget_overflow_ceil": "BUDGET_EXCEEDS_OVERFLOW_CEILING",
+        "n0_nonzero_n1_param": "N1_ONLY_PARAM_NONZERO_IN_N0",
+        "infeasible_coop_cpu": "INFEASIBLE_COOP_CPU_RESERVE",
+        "formal_forbids_force_pause": "FORBIDDEN_TEST_HOOK_IN_FORMAL_MODE"
+      }
+    },
+    "T02_accounting_smoke": {
+      "controller_pre_main_startup_cpu_ns": 829878,
+      "controller_unattributed_before_summary_print_ns": 8260,
+      "vouchers_matched": 4,
+      "full_accounted_tree_cpu_ns": 2746343,
+      "wait4_controller_tree_cpu_ns": 2755000,
+      "wait4_minus_full_accounted_ns": 8657,
+      "observer_self_cpu_ns_strictly_separate": 219323
+    }
+  },
+  "bin_v2_sha256": "afd72427aff426f215408853337c06db2cd81c6010190a7230f8bd89c14bdfff",
+  "bin_r3_ro_sha256": "0a10b496c015a24c12071c48d8dc4060a91c6e9043d1d2db4620065f654463cd"
+}
