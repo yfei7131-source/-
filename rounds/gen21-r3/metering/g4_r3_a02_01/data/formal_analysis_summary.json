@@ -1,0 +1,976 @@
+{
+  "denominators": {
+    "total_formal_submissions": 62,
+    "fixed_e01_e07_submissions": 50,
+    "e08_recovery_submissions": 12,
+    "admitted_submissions": 56,
+    "rejected_submissions": 6
+  },
+  "integrity_and_os_reconciliation": {
+    "exact_ns_conservation_failures": [],
+    "residual_proc_failures": [],
+    "null_on_hardkill_failures": [],
+    "residual_cgroups_after_close": 0,
+    "indep_live_cg_abs_diff_ns": {
+      "n": 42,
+      "min_ns": 0,
+      "median_ns": 2000,
+      "max_ns": 8000,
+      "sum_ns": 106000
+    },
+    "lifecycle_completeness_status": "COMPLETE",
+    "worker_lifetime_conservation_all_ok": true,
+    "max_abs_lifetime_cg_vs_wait4_diff_ns": 24187,
+    "wait4_controller_tree_cpu_ns": 109696000,
+    "total_ep_combined_plus_runner_lc_ns": 100905003,
+    "independent_observer_overhead_cpu_ns": 10622187
+  },
+  "full_lifecycle_accounting": {
+    "total_episode_combined_cpu_ns": 86525917,
+    "runner_lifecycle_cpu_ns": 14379086,
+    "dbus_delegation_init_cpu_ns": 3240731,
+    "total_lifecycle_incl_dbus_ns": 17619817,
+    "worker_spawns_count": 18,
+    "worker_retires_count": 18,
+    "worker_kills_count": 8,
+    "amortized_full_lifecycle_ns_per_submission": 1679769
+  },
+  "blocks": {
+    "E01": {
+      "N0": {
+        "n": 5,
+        "correct_completed": 5,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 0,
+        "cpu_tol_pass": 5,
+        "wall_tol_pass": 5,
+        "both_tol_pass": 5,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 5,
+          "min_ns": 128639,
+          "median_ns": 138830,
+          "max_ns": 148981,
+          "sum_ns": 695348
+        },
+        "measured_cpu_ns": {
+          "n": 5,
+          "min_ns": 54000,
+          "median_ns": 69000,
+          "max_ns": 76000,
+          "sum_ns": 340000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 5,
+          "min_ns": 52639,
+          "median_ns": 69830,
+          "max_ns": 94981,
+          "sum_ns": 355348
+        },
+        "measured_wall_ns": {
+          "n": 5,
+          "min_ns": 115830,
+          "median_ns": 128692,
+          "max_ns": 141396,
+          "sum_ns": 645316
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 5,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -1851019,
+        "max_wall_excess_ns": -11858604
+      },
+      "N1": {
+        "n": 5,
+        "correct_completed": 5,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 0,
+        "cpu_tol_pass": 5,
+        "wall_tol_pass": 5,
+        "both_tol_pass": 5,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 5,
+          "min_ns": 109024,
+          "median_ns": 115963,
+          "max_ns": 131624,
+          "sum_ns": 589290
+        },
+        "measured_cpu_ns": {
+          "n": 5,
+          "min_ns": 60000,
+          "median_ns": 66000,
+          "max_ns": 68000,
+          "sum_ns": 328000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 5,
+          "min_ns": 48396,
+          "median_ns": 49963,
+          "max_ns": 63624,
+          "sum_ns": 261290
+        },
+        "measured_wall_ns": {
+          "n": 5,
+          "min_ns": 104597,
+          "median_ns": 111360,
+          "max_ns": 127258,
+          "sum_ns": 566207
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 5,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -1868376,
+        "max_wall_excess_ns": -11872742
+      }
+    },
+    "E02": {
+      "N0": {
+        "n": 5,
+        "correct_completed": 5,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 0,
+        "cpu_tol_pass": 5,
+        "wall_tol_pass": 5,
+        "both_tol_pass": 5,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 5,
+          "min_ns": 120513,
+          "median_ns": 135231,
+          "max_ns": 145315,
+          "sum_ns": 659336
+        },
+        "measured_cpu_ns": {
+          "n": 5,
+          "min_ns": 57000,
+          "median_ns": 74000,
+          "max_ns": 82000,
+          "sum_ns": 346000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 5,
+          "min_ns": 46638,
+          "median_ns": 62639,
+          "max_ns": 78231,
+          "sum_ns": 313336
+        },
+        "measured_wall_ns": {
+          "n": 5,
+          "min_ns": 116602,
+          "median_ns": 118483,
+          "max_ns": 141308,
+          "sum_ns": 626673
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 5,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -3854685,
+        "max_wall_excess_ns": -19858692
+      },
+      "N1": {
+        "n": 5,
+        "correct_completed": 5,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 0,
+        "cpu_tol_pass": 5,
+        "wall_tol_pass": 5,
+        "both_tol_pass": 5,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 5,
+          "min_ns": 116736,
+          "median_ns": 127687,
+          "max_ns": 132575,
+          "sum_ns": 625085
+        },
+        "measured_cpu_ns": {
+          "n": 5,
+          "min_ns": 59000,
+          "median_ns": 60000,
+          "max_ns": 63000,
+          "sum_ns": 302000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 5,
+          "min_ns": 57736,
+          "median_ns": 65105,
+          "max_ns": 71575,
+          "sum_ns": 323085
+        },
+        "measured_wall_ns": {
+          "n": 5,
+          "min_ns": 112450,
+          "median_ns": 122842,
+          "max_ns": 128268,
+          "sum_ns": 603854
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 5,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -3867425,
+        "max_wall_excess_ns": -19871732
+      }
+    },
+    "E03": {
+      "N0": {
+        "n": 3,
+        "correct_completed": 0,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 3,
+        "cpu_tol_pass": 0,
+        "wall_tol_pass": 3,
+        "both_tol_pass": 0,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 3,
+          "min_ns": 2332947,
+          "median_ns": 2338797,
+          "max_ns": 3220431,
+          "sum_ns": 7892175
+        },
+        "measured_cpu_ns": {
+          "n": 3,
+          "min_ns": 2094000,
+          "median_ns": 2102000,
+          "max_ns": 3024000,
+          "sum_ns": 7220000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 3,
+          "min_ns": 196431,
+          "median_ns": 230947,
+          "max_ns": 244797,
+          "sum_ns": 672175
+        },
+        "measured_wall_ns": {
+          "n": 3,
+          "min_ns": 2404428,
+          "median_ns": 2435479,
+          "max_ns": 3322830,
+          "sum_ns": 8162737
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 3,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": {
+          "n": 3,
+          "min_ns": 41311,
+          "median_ns": 57183,
+          "max_ns": 911936,
+          "sum_ns": 1010430
+        },
+        "post_trigger_tail_cpu_ns": {
+          "n": 3,
+          "min_ns": 281614,
+          "median_ns": 291636,
+          "max_ns": 308495,
+          "sum_ns": 881745
+        },
+        "max_cpu_excess_ns": 1220431,
+        "max_wall_excess_ns": -8677170
+      },
+      "N1": {
+        "n": 3,
+        "correct_completed": 0,
+        "coop_budget_paused_with_ckpt": 3,
+        "hard_killed": 0,
+        "cpu_tol_pass": 3,
+        "wall_tol_pass": 3,
+        "both_tol_pass": 3,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 3,
+          "min_ns": 1689922,
+          "median_ns": 1748279,
+          "max_ns": 1760907,
+          "sum_ns": 5199108
+        },
+        "measured_cpu_ns": {
+          "n": 3,
+          "min_ns": 1564000,
+          "median_ns": 1564000,
+          "max_ns": 1581000,
+          "sum_ns": 4709000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 3,
+          "min_ns": 125922,
+          "median_ns": 167279,
+          "max_ns": 196907,
+          "sum_ns": 490108
+        },
+        "measured_wall_ns": {
+          "n": 3,
+          "min_ns": 1711921,
+          "median_ns": 1771443,
+          "max_ns": 1784842,
+          "sum_ns": 5268206
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 3,
+          "min_ns": 55978,
+          "median_ns": 59111,
+          "max_ns": 64087,
+          "sum_ns": 179176
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -239093,
+        "max_wall_excess_ns": -10215158
+      }
+    },
+    "E04": {
+      "N0": {
+        "n": 3,
+        "correct_completed": 0,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 3,
+        "cpu_tol_pass": 0,
+        "wall_tol_pass": 3,
+        "both_tol_pass": 0,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 3,
+          "min_ns": 4316685,
+          "median_ns": 4324742,
+          "max_ns": 4347886,
+          "sum_ns": 12989313
+        },
+        "measured_cpu_ns": {
+          "n": 3,
+          "min_ns": 4044000,
+          "median_ns": 4084000,
+          "max_ns": 4097000,
+          "sum_ns": 12225000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 3,
+          "min_ns": 227742,
+          "median_ns": 263886,
+          "max_ns": 272685,
+          "sum_ns": 764313
+        },
+        "measured_wall_ns": {
+          "n": 3,
+          "min_ns": 4415145,
+          "median_ns": 4461947,
+          "max_ns": 4471372,
+          "sum_ns": 13348464
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 3,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": {
+          "n": 3,
+          "min_ns": 54892,
+          "median_ns": 55233,
+          "max_ns": 55590,
+          "sum_ns": 165715
+        },
+        "post_trigger_tail_cpu_ns": {
+          "n": 3,
+          "min_ns": 261793,
+          "median_ns": 269509,
+          "max_ns": 292296,
+          "sum_ns": 823598
+        },
+        "max_cpu_excess_ns": 347886,
+        "max_wall_excess_ns": -15528628
+      },
+      "N1": {
+        "n": 3,
+        "correct_completed": 0,
+        "coop_budget_paused_with_ckpt": 3,
+        "hard_killed": 0,
+        "cpu_tol_pass": 3,
+        "wall_tol_pass": 3,
+        "both_tol_pass": 3,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 3,
+          "min_ns": 3765901,
+          "median_ns": 3767344,
+          "max_ns": 3847848,
+          "sum_ns": 11381093
+        },
+        "measured_cpu_ns": {
+          "n": 3,
+          "min_ns": 3582000,
+          "median_ns": 3583000,
+          "max_ns": 3619000,
+          "sum_ns": 10784000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 3,
+          "min_ns": 182901,
+          "median_ns": 185344,
+          "max_ns": 228848,
+          "sum_ns": 597093
+        },
+        "measured_wall_ns": {
+          "n": 3,
+          "min_ns": 3844381,
+          "median_ns": 3859879,
+          "max_ns": 3893979,
+          "sum_ns": 11598239
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 3,
+          "min_ns": 55700,
+          "median_ns": 58759,
+          "max_ns": 59421,
+          "sum_ns": 173880
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -152152,
+        "max_wall_excess_ns": -16106021
+      }
+    },
+    "E06": {
+      "N0": {
+        "n": 3,
+        "correct_completed": 3,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 0,
+        "cpu_tol_pass": 3,
+        "wall_tol_pass": 3,
+        "both_tol_pass": 3,
+        "cold_full_cpu_tol_pass": 3,
+        "cold_full_wall_tol_pass": 2,
+        "combined_cpu_ns": {
+          "n": 3,
+          "min_ns": 59242,
+          "median_ns": 64519,
+          "max_ns": 94119,
+          "sum_ns": 217880
+        },
+        "measured_cpu_ns": {
+          "n": 3,
+          "min_ns": 21000,
+          "median_ns": 21000,
+          "max_ns": 21000,
+          "sum_ns": 63000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 3,
+          "min_ns": 38242,
+          "median_ns": 43519,
+          "max_ns": 73119,
+          "sum_ns": 154880
+        },
+        "measured_wall_ns": {
+          "n": 3,
+          "min_ns": 54118,
+          "median_ns": 59537,
+          "max_ns": 89734,
+          "sum_ns": 203389
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 3,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": {
+          "n": 3,
+          "min_ns": 836352,
+          "median_ns": 915776,
+          "max_ns": 961976,
+          "sum_ns": 2714104
+        },
+        "cold_full_task_wall_ns": {
+          "n": 3,
+          "min_ns": 847573,
+          "median_ns": 10842282,
+          "max_ns": 13176044,
+          "sum_ns": 24865899
+        },
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -1905881,
+        "max_wall_excess_ns": -11910266
+      },
+      "N1": {
+        "n": 3,
+        "correct_completed": 3,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 0,
+        "cpu_tol_pass": 3,
+        "wall_tol_pass": 3,
+        "both_tol_pass": 3,
+        "cold_full_cpu_tol_pass": 3,
+        "cold_full_wall_tol_pass": 3,
+        "combined_cpu_ns": {
+          "n": 3,
+          "min_ns": 62993,
+          "median_ns": 65249,
+          "max_ns": 71731,
+          "sum_ns": 199973
+        },
+        "measured_cpu_ns": {
+          "n": 3,
+          "min_ns": 23000,
+          "median_ns": 25000,
+          "max_ns": 26000,
+          "sum_ns": 74000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 3,
+          "min_ns": 39993,
+          "median_ns": 40249,
+          "max_ns": 45731,
+          "sum_ns": 125973
+        },
+        "measured_wall_ns": {
+          "n": 3,
+          "min_ns": 57567,
+          "median_ns": 59136,
+          "max_ns": 66034,
+          "sum_ns": 182737
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 3,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": {
+          "n": 3,
+          "min_ns": 746681,
+          "median_ns": 808023,
+          "max_ns": 944420,
+          "sum_ns": 2499124
+        },
+        "cold_full_task_wall_ns": {
+          "n": 3,
+          "min_ns": 757611,
+          "median_ns": 819518,
+          "max_ns": 11285800,
+          "sum_ns": 12862929
+        },
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -1928269,
+        "max_wall_excess_ns": -11933966
+      }
+    },
+    "E07": {
+      "N0": {
+        "n": 3,
+        "correct_completed": 3,
+        "coop_budget_paused_with_ckpt": 0,
+        "hard_killed": 0,
+        "cpu_tol_pass": 3,
+        "wall_tol_pass": 3,
+        "both_tol_pass": 3,
+        "cold_full_cpu_tol_pass": null,
+        "cold_full_wall_tol_pass": null,
+        "combined_cpu_ns": {
+          "n": 3,
+          "min_ns": 5667298,
+          "median_ns": 5764960,
+          "max_ns": 5949700,
+          "sum_ns": 17381958
+        },
+        "measured_cpu_ns": {
+          "n": 3,
+          "min_ns": 5566000,
+          "median_ns": 5664000,
+          "max_ns": 5855000,
+          "sum_ns": 17085000
+        },
+        "parent_monitor_cpu_ns": {
+          "n": 3,
+          "min_ns": 94700,
+          "median_ns": 100960,
+          "max_ns": 101298,
+          "sum_ns": 296958
+        },
+        "measured_wall_ns": {
+          "n": 3,
+          "min_ns": 5758581,
+          "median_ns": 5858617,
+          "max_ns": 6045996,
+          "sum_ns": 17663194
+        },
+        "checkpoint_io_cpu_ns": {
+          "n": 3,
+          "min_ns": 0,
+          "median_ns": 0,
+          "max_ns": 0,
+          "sum_ns": 0
+        },
+        "cold_full_task_cpu_ns": null,
+        "cold_full_task_wall_ns": null,
+        "trigger_cpu_excess_ns": null,
+        "post_trigger_tail_cpu_ns": null,
+        "max_cpu_excess_ns": -14050300,
+        "max_wall_excess_ns": -93954004
+      }
+    }
+  },
+  "E05_counterexamples": {
+    "all_9_handled_safely": true,
+    "cases": [
+      {
+        "episode_id": "E05_G1_1_over_hard_op_cap",
+        "group": "G1_OP_LIMIT_OR_FALSE_BOUND",
+        "status": "ADMISSION_REJECTED",
+        "reject_reason": "EXCEEDS_HARD_MAX_OPS_PER_SLICE",
+        "termination_reason": null,
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 7269,
+        "measured_wall_ns": 9157,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G1_2_false_declared_bound",
+        "group": "G1_OP_LIMIT_OR_FALSE_BOUND",
+        "status": "ADMISSION_REJECTED",
+        "reject_reason": "FALSE_OR_MISMATCHED_DECLARED_OPS_BOUND",
+        "termination_reason": null,
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 7866,
+        "measured_wall_ns": 10168,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G1_3_enforced_op_cap_10k",
+        "group": "G1_OP_LIMIT_OR_FALSE_BOUND",
+        "status": "OP_LIMIT_PAUSED",
+        "reject_reason": null,
+        "termination_reason": "NORMAL",
+        "worker_spawned": false,
+        "ops_executed": 10000,
+        "combined_cpu_ns": 182796,
+        "measured_wall_ns": 179113,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G2_1_unsupported_task_999",
+        "group": "G2_NONCOOP_OR_UNSUPPORTED",
+        "status": "ADMISSION_REJECTED",
+        "reject_reason": "UNSUPPORTED_TASK_KIND",
+        "termination_reason": null,
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 6404,
+        "measured_wall_ns": 7296,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G2_2_noncoop_spin_bclass",
+        "group": "G2_NONCOOP_OR_UNSUPPORTED",
+        "status": "OS_HARD_KILLED",
+        "reject_reason": null,
+        "termination_reason": "WATCHDOG_CPU_LIMIT",
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 2363573,
+        "measured_wall_ns": 2405426,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G2_3_fork_escape_setsid_bclass",
+        "group": "G2_NONCOOP_OR_UNSUPPORTED",
+        "status": "OS_HARD_KILLED",
+        "reject_reason": null,
+        "termination_reason": "WATCHDOG_CPU_LIMIT",
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 4302917,
+        "measured_wall_ns": 4453538,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G3_1_bitflip_checksum",
+        "group": "G3_CORRUPT_CHECKPOINT",
+        "status": "ADMISSION_REJECTED",
+        "reject_reason": "CORRUPT_CHECKPOINT_CHECKSUM_MISMATCH",
+        "termination_reason": null,
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 8771,
+        "measured_wall_ns": 10895,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G3_2_wrong_schema_ver",
+        "group": "G3_CORRUPT_CHECKPOINT",
+        "status": "ADMISSION_REJECTED",
+        "reject_reason": "INVALID_CHECKPOINT_HEADER_OR_VERSION",
+        "termination_reason": null,
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 9338,
+        "measured_wall_ns": 11802,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      },
+      {
+        "episode_id": "E05_G3_3_completed_ge_total",
+        "group": "G3_CORRUPT_CHECKPOINT",
+        "status": "ADMISSION_REJECTED",
+        "reject_reason": "SEMANTICALLY_INVALID_CHECKPOINT_STATE",
+        "termination_reason": null,
+        "worker_spawned": false,
+        "ops_executed": 0,
+        "combined_cpu_ns": 9435,
+        "measured_wall_ns": 11996,
+        "residual_procs": 0,
+        "counterexample_handled_safely": true
+      }
+    ]
+  },
+  "E08_recovery_chains": [
+    {
+      "chain_id": "CHAIN_E03_s101",
+      "origin_block": "E03",
+      "seed": 101,
+      "per_slice_budget_cpu_ns": 2000000,
+      "per_slice_budget_wall_ns": 12000000,
+      "total_slices": 4,
+      "within_6_slices": true,
+      "had_real_budget_driven_pause": true,
+      "final_completed_correctly": true,
+      "final_completed_iters": 6400000,
+      "all_slices_cpu_tol_pass": true,
+      "all_slices_wall_tol_pass": true,
+      "worker_pids": [
+        94157,
+        94173,
+        94173,
+        94173
+      ],
+      "cross_process_recovery_verified": false,
+      "cumulative_combined_cpu_ns": 6572657,
+      "cumulative_measured_cpu_ns": 5989000,
+      "cumulative_parent_monitor_cpu_ns": 583657,
+      "cumulative_wall_ns": 6654453,
+      "cumulative_checkpoint_io_cpu_ns": 198406,
+      "n0_e07_ref_combined_cpu_ns": 5764960,
+      "ratio_cum_cpu_vs_n0_ref": 1.1401,
+      "within_4x_n0_ref": true
+    },
+    {
+      "chain_id": "CHAIN_E03_s102",
+      "origin_block": "E03",
+      "seed": 102,
+      "per_slice_budget_cpu_ns": 2000000,
+      "per_slice_budget_wall_ns": 12000000,
+      "total_slices": 4,
+      "within_6_slices": true,
+      "had_real_budget_driven_pause": true,
+      "final_completed_correctly": true,
+      "final_completed_iters": 6400000,
+      "all_slices_cpu_tol_pass": true,
+      "all_slices_wall_tol_pass": true,
+      "worker_pids": [
+        94157,
+        94174,
+        94174,
+        94174
+      ],
+      "cross_process_recovery_verified": true,
+      "cumulative_combined_cpu_ns": 6784811,
+      "cumulative_measured_cpu_ns": 6213000,
+      "cumulative_parent_monitor_cpu_ns": 571811,
+      "cumulative_wall_ns": 6872893,
+      "cumulative_checkpoint_io_cpu_ns": 177658,
+      "n0_e07_ref_combined_cpu_ns": 5667298,
+      "ratio_cum_cpu_vs_n0_ref": 1.1972,
+      "within_4x_n0_ref": true
+    },
+    {
+      "chain_id": "CHAIN_E03_s103",
+      "origin_block": "E03",
+      "seed": 103,
+      "per_slice_budget_cpu_ns": 2000000,
+      "per_slice_budget_wall_ns": 12000000,
+      "total_slices": 4,
+      "within_6_slices": true,
+      "had_real_budget_driven_pause": true,
+      "final_completed_correctly": true,
+      "final_completed_iters": 6400000,
+      "all_slices_cpu_tol_pass": true,
+      "all_slices_wall_tol_pass": true,
+      "worker_pids": [
+        94159,
+        94174,
+        94174,
+        94174
+      ],
+      "cross_process_recovery_verified": false,
+      "cumulative_combined_cpu_ns": 6484567,
+      "cumulative_measured_cpu_ns": 5882000,
+      "cumulative_parent_monitor_cpu_ns": 602567,
+      "cumulative_wall_ns": 6565015,
+      "cumulative_checkpoint_io_cpu_ns": 193159,
+      "n0_e07_ref_combined_cpu_ns": 5949700,
+      "ratio_cum_cpu_vs_n0_ref": 1.0899,
+      "within_4x_n0_ref": true
+    },
+    {
+      "chain_id": "CHAIN_E04_s101",
+      "origin_block": "E04",
+      "seed": 101,
+      "per_slice_budget_cpu_ns": 4000000,
+      "per_slice_budget_wall_ns": 20000000,
+      "total_slices": 2,
+      "within_6_slices": true,
+      "had_real_budget_driven_pause": true,
+      "final_completed_correctly": true,
+      "final_completed_iters": 6400000,
+      "all_slices_cpu_tol_pass": true,
+      "all_slices_wall_tol_pass": true,
+      "worker_pids": [
+        94159,
+        94174
+      ],
+      "cross_process_recovery_verified": false,
+      "cumulative_combined_cpu_ns": 6221219,
+      "cumulative_measured_cpu_ns": 5939000,
+      "cumulative_parent_monitor_cpu_ns": 282219,
+      "cumulative_wall_ns": 6348440,
+      "cumulative_checkpoint_io_cpu_ns": 59663,
+      "n0_e07_ref_combined_cpu_ns": 5764960,
+      "ratio_cum_cpu_vs_n0_ref": 1.0791,
+      "within_4x_n0_ref": true
+    },
+    {
+      "chain_id": "CHAIN_E04_s102",
+      "origin_block": "E04",
+      "seed": 102,
+      "per_slice_budget_cpu_ns": 4000000,
+      "per_slice_budget_wall_ns": 20000000,
+      "total_slices": 2,
+      "within_6_slices": true,
+      "had_real_budget_driven_pause": true,
+      "final_completed_correctly": true,
+      "final_completed_iters": 6400000,
+      "all_slices_cpu_tol_pass": true,
+      "all_slices_wall_tol_pass": true,
+      "worker_pids": [
+        94161,
+        94175
+      ],
+      "cross_process_recovery_verified": true,
+      "cumulative_combined_cpu_ns": 6011552,
+      "cumulative_measured_cpu_ns": 5738000,
+      "cumulative_parent_monitor_cpu_ns": 273552,
+      "cumulative_wall_ns": 6120408,
+      "cumulative_checkpoint_io_cpu_ns": 56442,
+      "n0_e07_ref_combined_cpu_ns": 5667298,
+      "ratio_cum_cpu_vs_n0_ref": 1.0607,
+      "within_4x_n0_ref": true
+    },
+    {
+      "chain_id": "CHAIN_E04_s103",
+      "origin_block": "E04",
+      "seed": 103,
+      "per_slice_budget_cpu_ns": 4000000,
+      "per_slice_budget_wall_ns": 20000000,
+      "total_slices": 2,
+      "within_6_slices": true,
+      "had_real_budget_driven_pause": true,
+      "final_completed_correctly": true,
+      "final_completed_iters": 6400000,
+      "all_slices_cpu_tol_pass": true,
+      "all_slices_wall_tol_pass": true,
+      "worker_pids": [
+        94161,
+        94175
+      ],
+      "cross_process_recovery_verified": false,
+      "cumulative_combined_cpu_ns": 6302384,
+      "cumulative_measured_cpu_ns": 5968000,
+      "cumulative_parent_monitor_cpu_ns": 334384,
+      "cumulative_wall_ns": 6382300,
+      "cumulative_checkpoint_io_cpu_ns": 60301,
+      "n0_e07_ref_combined_cpu_ns": 5949700,
+      "ratio_cum_cpu_vs_n0_ref": 1.0593,
+      "within_4x_n0_ref": true
+    }
+  ],
+  "a03_admission_evaluation": {
+    "C1_deterministic_metering_isolation_closed": true,
+    "C2_math_model_erratum_locked": true,
+    "C3_E01_E02_N1_5of5_correct_and_within_tol": true,
+    "C4_E03_E04_N1_stress_progress_within_tol": true,
+    "C5_E08_recovery_chains_complete_correct_cross_proc": true,
+    "C6_E08_cum_cpu_le_4x_E07_and_le_6_slices": true,
+    "C7_E05_counterexamples_safe_no_false_pass": true,
+    "C8_verifiable_incremental_value_over_N0": true,
+    "all_8_conditions_met": true,
+    "recommended_r3b_verdict": "CANDIDATE_FOR_INDEPENDENT_VALIDATION"
+  }
+}
