@@ -209,11 +209,17 @@ def run_supp_and_f01_f06_for_arm(
         worker_reused=False,
         measured_cpu_ns=1,
         measured_cpu_ms=0.0,
+        direct_child_cpu_ns=1,
+        descendants_cpu_ns=0,
+        child_self_clock_cpu_ns=1,
+        cgroup_cpu_stat_delta_ns=1,
+        cgroup_cpu_stat_usage_ns=1,
         combined_cpu_ns=1 + base_rec.parent_monitor_cpu_ns,
         combined_cpu_ms=round((1 + base_rec.parent_monitor_cpu_ns) / 1e6, 4),
         episode_total_with_lifecycle_cpu_ns=1 + base_rec.parent_monitor_cpu_ns + base_rec.attributed_spawn_cpu_ns + base_rec.attributed_teardown_cpu_ns,
         episode_total_with_lifecycle_cpu_ms=round((1 + base_rec.parent_monitor_cpu_ns + base_rec.attributed_spawn_cpu_ns + base_rec.attributed_teardown_cpu_ns) / 1e6, 4),
     )
+    rt.validate_record_conservation(r_1ns)  # guarantee record itself is internally valid so ONLY cross-ledger SUPP-02 is tested!
     lc_supp02 = {
         "runtime_init_cpu_ns": 1_000_000,
         "total_worker_spawn_cpu_ns": 3_500_000,
@@ -404,9 +410,18 @@ def run_supp_and_f01_f06_for_arm(
     r_over = dataclasses.replace(
         r_1ns,
         measured_cpu_ns=1_000_001,
+        measured_cpu_ms=1.0,
+        direct_child_cpu_ns=1_000_001,
+        descendants_cpu_ns=0,
+        child_self_clock_cpu_ns=1_000_001,
+        cgroup_cpu_stat_delta_ns=1_000_001,
+        cgroup_cpu_stat_usage_ns=1_000_001,
         combined_cpu_ns=1_000_001 + r_1ns.parent_monitor_cpu_ns,
+        combined_cpu_ms=round((1_000_001 + r_1ns.parent_monitor_cpu_ns) / 1e6, 4),
         episode_total_with_lifecycle_cpu_ns=1_000_001 + r_1ns.parent_monitor_cpu_ns + r_1ns.attributed_spawn_cpu_ns + r_1ns.attributed_teardown_cpu_ns,
+        episode_total_with_lifecycle_cpu_ms=round((1_000_001 + r_1ns.parent_monitor_cpu_ns + r_1ns.attributed_spawn_cpu_ns + r_1ns.attributed_teardown_cpu_ns) / 1e6, 4),
     )
+    rt.validate_record_conservation(r_over)
     ok_over, _, _ = _expect_raises(lambda: rt.aggregate_rt_p01_records([r_over], runtime_lifecycle=lc_supp02), (ValueError,))
     _rec(fext_sink, fext_out, "F01_F06_EXT", "F05", "F05_bidirectional_total_omission_and_over", "F05", ok_tot_omit and ok_over, "both reject", f"total_omission={ok_tot_omit}, over={ok_over}", "", "")
 
@@ -726,9 +741,9 @@ def run_static_and_deterministic_audits(
         probe_aff = subprocess.run(
             [
                 sys.executable, "-B", "-c",
-                "import os; all_c=set(os.sched_getaffinity(0)); os.sched_setaffinity(0, {min(all_c)}); "
-                "c1=len(os.sched_getaffinity(0)); os.sched_setaffinity(0, all_c); c2=len(os.sched_getaffinity(0)); "
-                "print(f'{c1}->{c2}')",
+                "import os; c1=len(os.sched_getaffinity(0)); "
+                "os.sched_setaffinity(0, set(range(os.cpu_count() or 1))); "
+                "c2=len(os.sched_getaffinity(0)); print(f'{c1}->{c2}')",
             ],
             capture_output=True, text=True, timeout=10,
         )
@@ -821,9 +836,9 @@ def main() -> int:
         print(f"[T01/37 {arm}] passed={res['checks_passed']}/{res['checks_total']} failed={res['failed_check_ids']}")
 
     diffs_37 = {
-        "R2a_vs_R1b": compute_differential_matrix(arms_37["R1b"]["checks"], arms_37["R2a"]["checks"]),
-        "R2_vs_R1b": compute_differential_matrix(arms_37["R1b"]["checks"], arms_37["R2"]["checks"]),
-        "R2_vs_R2a": compute_differential_matrix(arms_37["R2a"]["checks"], arms_37["R2"]["checks"]),
+        "R2a_vs_R1b": compute_differential_matrix(arms_37["R1b"], arms_37["R2a"], "R2a_vs_R1b"),
+        "R2_vs_R1b": compute_differential_matrix(arms_37["R1b"], arms_37["R2"], "R2_vs_R1b"),
+        "R2_vs_R2a": compute_differential_matrix(arms_37["R2a"], arms_37["R2"], "R2_vs_R2a"),
     }
     for k, v in diffs_37.items():
         print(f"[T01/DIFF37 {k}] counts={v['counts']} zero_regressions={v['zero_regressions']}")

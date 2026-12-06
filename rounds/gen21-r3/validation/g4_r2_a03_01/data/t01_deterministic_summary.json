@@ -1,0 +1,1218 @@
+{
+  "task_id": "G4-R2-A03-01-T01",
+  "timestamp_utc": "2026-12-06T10:15:51.424646Z",
+  "admission_provenance": {
+    "all_three_arms_verified": true,
+    "rt_p01_three_way_distinct": true,
+    "v1_1_candidate_consistent_and_non_base": true,
+    "r2_delivery_sha256sums": {
+      "verified_count": 18,
+      "expected_count": 18,
+      "all_ok": true
+    },
+    "arms": {
+      "R1b": {
+        "arm": "R1b",
+        "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+        "arm_root": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b",
+        "v1_1": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_name": "g4_r2_R1b_v11_prov_86059",
+          "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+          "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+          "interface_version": "omega_metering_r3_v1.1"
+        },
+        "rt_p01": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_name": "g4_r2_R1b_rtp01_prov_86059",
+          "git_blob": "9976797cc26eea6d6d0191bd0e1e5bec578c1b33",
+          "sha256": "c56111f620453d566f0c2db6c3290000bc02777e33d4a04ee87acdd77efb1160",
+          "interface_version": "omega_metering_r3_v1.2_draft",
+          "has_compute_poll_timeout": true,
+          "has_lifecycle_completeness_states": false
+        },
+        "bqc": null,
+        "newly_loaded_module_count": 45,
+        "suspicious_dependencies": [],
+        "provenance_verified": true
+      },
+      "R2a": {
+        "arm": "R2a",
+        "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+        "arm_root": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a",
+        "v1_1": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_name": "g4_r2_R2a_v11_prov_86059",
+          "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+          "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+          "interface_version": "omega_metering_r3_v1.1"
+        },
+        "rt_p01": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_name": "g4_r2_R2a_rtp01_prov_86059",
+          "git_blob": "6840f3c7c55649fa47c2d855d2b96e8ca122ce7e",
+          "sha256": "34e55f9409e4b00972cac6f74f6997924709b0383a26d158ca57a4830e5c3892",
+          "interface_version": "omega_metering_r3_v1.2_draft",
+          "has_compute_poll_timeout": true,
+          "has_lifecycle_completeness_states": true
+        },
+        "bqc": null,
+        "newly_loaded_module_count": 2,
+        "suspicious_dependencies": [],
+        "provenance_verified": true
+      },
+      "R2": {
+        "arm": "R2",
+        "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+        "arm_root": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2",
+        "v1_1": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
+          "module_name": "g4_r2_R2_v11_prov_86059",
+          "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
+          "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
+          "interface_version": "omega_metering_r3_v1.1"
+        },
+        "rt_p01": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+          "module_name": "g4_r2_R2_rtp01_prov_86059",
+          "git_blob": "a3b78f3f58da88338aa94940e60c57bec4b25a62",
+          "sha256": "3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0",
+          "interface_version": "omega_metering_r3_v1.2_draft",
+          "has_compute_poll_timeout": true,
+          "has_lifecycle_completeness_states": true
+        },
+        "bqc": {
+          "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
+          "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
+          "module_name": "g4_r2_R2_bqc_prov_86059",
+          "git_blob": "489d653b0c41144aba2afd489e3a3bcdf3dd27a7",
+          "sha256": "c21637b115a09ead741a60138cd093141f982784f432feef78c80460cb277748"
+        },
+        "newly_loaded_module_count": 4,
+        "suspicious_dependencies": [],
+        "provenance_verified": true
+      }
+    },
+    "outer_cgroup_path": "/sys/fs/cgroup/non-systemd",
+    "timestamp_utc": "2026-12-06T10:15:48.412933Z"
+  },
+  "arms_37": {
+    "R1b": {
+      "checks_passed": 34,
+      "checks_total": 37,
+      "failed_check_ids": [
+        "rt_hardkill_zero_fill_rusage",
+        "rt_cold_and_warm_both_true",
+        "rt_unretired_worker_not_vacuously_conserved"
+      ]
+    },
+    "R2a": {
+      "checks_passed": 37,
+      "checks_total": 37,
+      "failed_check_ids": []
+    },
+    "R2": {
+      "checks_passed": 37,
+      "checks_total": 37,
+      "failed_check_ids": []
+    }
+  },
+  "differentials_37": {
+    "R2a_vs_R1b": {
+      "FIXED": 3,
+      "REGRESSION": 0,
+      "STILL_FAILING": 0,
+      "UNCHANGED_PASS": 34
+    },
+    "R2_vs_R1b": {
+      "FIXED": 3,
+      "REGRESSION": 0,
+      "STILL_FAILING": 0,
+      "UNCHANGED_PASS": 34
+    },
+    "R2_vs_R2a": {
+      "FIXED": 0,
+      "REGRESSION": 0,
+      "STILL_FAILING": 0,
+      "UNCHANGED_PASS": 37
+    }
+  },
+  "arms_supp_and_fext": {
+    "R1b": {
+      "supp": {
+        "SUPP-01_orphan_retire": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-01",
+          "check_id": "SUPP-01_orphan_retire",
+          "defect_tag": "F04",
+          "passed": false,
+          "expected_behavior": "raises ValueError",
+          "observed_behavior": "SILENT_ACCEPT",
+          "exception_type": "",
+          "detail": "SILENT_RETURN: {'interface_version': 'omega_metering_r3_v1.2_draft', 'runtime_architecture': 'PERSISTENT_CGROUP_WORKER_RT_P01', 'total_episodes': 1, 'cold_episodes_count': 0, 'warm_episodes_count': 1, 'total_measure"
+        },
+        "SUPP-02_under_accounting_1ns_vs_1Mns": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-02",
+          "check_id": "SUPP-02_under_accounting_1ns_vs_1Mns",
+          "defect_tag": "F05",
+          "passed": false,
+          "expected_behavior": "raises ValueError",
+          "observed_behavior": "SILENT_ACCEPT",
+          "exception_type": "",
+          "detail": "SILENT_RETURN: {'interface_version': 'omega_metering_r3_v1.2_draft', 'runtime_architecture': 'PERSISTENT_CGROUP_WORKER_RT_P01', 'total_episodes': 1, 'cold_episodes_count': 1, 'warm_episodes_count': 0, 'total_measure"
+        },
+        "SUPP-03_incomplete_ledger_not_full": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-03",
+          "check_id": "SUPP-03_incomplete_ledger_not_full",
+          "defect_tag": "F06",
+          "passed": false,
+          "expected_behavior": "none_bad=False, unret_bad=False, omit_bad=False",
+          "observed_behavior": "none_bad=False, unret_bad=True, omit_bad=True",
+          "exception_type": "",
+          "detail": "none_status=UNKNOWN_OMITTED, none_comp=None"
+        },
+        "SUPP-04_50us_remaining_budget": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04",
+          "check_id": "SUPP-04_50us_remaining_budget",
+          "defect_tag": "T02",
+          "passed": false,
+          "expected_behavior": "all <= 50.0 us",
+          "observed_behavior": "idle=100.000us, busy=100.000us, first=100.000us",
+          "exception_type": "",
+          "detail": "has_is_first_poll=False"
+        },
+        "SUPP-04_expanded_8_boundaries": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04_EXPANDED",
+          "check_id": "SUPP-04_expanded_8_boundaries",
+          "defect_tag": "T02",
+          "passed": false,
+          "expected_behavior": "0 boundary violations across 8 expanded edge cases",
+          "observed_behavior": "violations=8",
+          "exception_type": "",
+          "detail": "zero_both:100.000us>0.0us; neg_over_budget:100.000us>0.0us; cpu_only_30us:100.000us>30.0us; wall_only_25us:100.000us>25.0us; dual_cpu10us_wall5ms:100.000us>10.0us; dual_cpu5ms_wall15us:100.000us>15.0us; first_poll_2ms_cap250us:864.000us>250.0us; delayed_burst_idle_cap1500us:3040.000us>1500.0us"
+        },
+        "SUPP-04_independent_1352_grid_oracle": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04_ORACLE",
+          "check_id": "SUPP-04_independent_1352_grid_oracle",
+          "defect_tag": "T02",
+          "passed": false,
+          "expected_behavior": "0/1352 oracle violations",
+          "observed_behavior": "violations=929/1352",
+          "exception_type": "",
+          "detail": "rc=0us,rw=0us,idle=False,pin=False,first=False: got=100.00us > max=0.00us"
+        }
+      },
+      "fext": {
+        "F01_hardkill_nonzero_and_zero_rusage": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "F01_F06_EXT",
+          "category": "F01",
+          "check_id": "F01_hardkill_nonzero_and_zero_rusage",
+          "defect_tag": "F01",
+          "passed": false,
+          "expected_behavior": "both reject",
+          "observed_behavior": "zero=False, pos=False",
+          "exception_type": "",
+          "detail": "SILENT_RETURN: None | SILENT_RETURN: None"
+        },
+        "F02_cold_warm_index_spawn_invariants": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "F01_F06_EXT",
+          "category": "F02",
+          "check_id": "F02_cold_warm_index_spawn_invariants",
+          "defect_tag": "F02",
+          "passed": false,
+          "expected_behavior": "all 4 reject",
+          "observed_behavior": "{'both_false': False, 'idx0_warm': False, 'idx1_cold': False, 'warm_attr_spawn': False}",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F04_fsm_out_of_order_and_count_guards": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "F01_F06_EXT",
+          "category": "F04",
+          "check_id": "F04_fsm_out_of_order_and_count_guards",
+          "defect_tag": "F04",
+          "passed": false,
+          "expected_behavior": "all 3 reject",
+          "observed_behavior": "{'retired_to_active': True, 'retires_gt_spawns': False, 'kills_gt_retires': False}",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F05_bidirectional_total_omission_and_over": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "F01_F06_EXT",
+          "category": "F05",
+          "check_id": "F05_bidirectional_total_omission_and_over",
+          "defect_tag": "F05",
+          "passed": false,
+          "expected_behavior": "both reject",
+          "observed_behavior": "total_omission=False, over=True",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F06_empty_n0_and_declared_complete_conflict": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "F01_F06_EXT",
+          "category": "F06",
+          "check_id": "F06_empty_n0_and_declared_complete_conflict",
+          "defect_tag": "F06",
+          "passed": false,
+          "expected_behavior": "n0_ok=True, conflict_reject=True",
+          "observed_behavior": "n0_ok=True, conflict_reject=False",
+          "exception_type": "",
+          "detail": "n0_basis=EMPTY_BATCH_NO_VALID_ESTIMATE"
+        },
+        "F06_minimal_4key_dict_omitting_events_and_counts": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "F01_F06_EXT",
+          "category": "F06_NEW_PROBE",
+          "check_id": "F06_minimal_4key_dict_omitting_events_and_counts",
+          "defect_tag": "F06_EDGE",
+          "passed": false,
+          "expected_behavior": "must NOT stamp COMPLETE / full_lifecycle_amortization_valid=True when spawn/retire counts and events are all absent",
+          "observed_behavior": "RETURNED status=MEASURED comp=None full_valid=True",
+          "exception_type": "",
+          "detail": "Probes validate_runtime_lifecycle fallback `else: unretired_workers = 0` when events and counts are omitted"
+        },
+        "F03_F06_live_partial_to_complete_transition": {
+          "arm": "R1b",
+          "commit_sha": "bec65b8b79b445bbbd04109f073ab7a986960478",
+          "suite": "F01_F06_EXT",
+          "category": "F03_F06_LIVE",
+          "check_id": "F03_F06_live_partial_to_complete_transition",
+          "defect_tag": "F03_F06",
+          "passed": false,
+          "expected_behavior": "before_close=PARTIAL(full_valid=False, amort=None, all_cons=False) -> after_close=COMPLETE(full_valid=True, amort!=None, all_cons=True)",
+          "observed_behavior": "before=(comp=None, full_valid=True, amort=8.5556, cons=True, exc=None) -> after=(comp=None, full_valid=True, amort=9.9626, cons=True)",
+          "exception_type": "",
+          "detail": "spawns_before=1, retires_before=0, retires_after=1"
+        }
+      }
+    },
+    "R2a": {
+      "supp": {
+        "SUPP-01_orphan_retire": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-01",
+          "check_id": "SUPP-01_orphan_retire",
+          "defect_tag": "F04",
+          "passed": true,
+          "expected_behavior": "raises ValueError",
+          "observed_behavior": "RAISED",
+          "exception_type": "ValueError",
+          "detail": "runtime_lifecycle: orphan retire count detected (worker_retires_count=1 > worker_spawns_count=0)"
+        },
+        "SUPP-02_under_accounting_1ns_vs_1Mns": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-02",
+          "check_id": "SUPP-02_under_accounting_1ns_vs_1Mns",
+          "defect_tag": "F05",
+          "passed": true,
+          "expected_behavior": "raises ValueError",
+          "observed_behavior": "RAISED",
+          "exception_type": "ValueError",
+          "detail": "Cross-ledger under-accounting / omitted episodes for retired worker 'w_supp02': sum(records.measured_cpu_ns)=1 < lifetime_ep_sum_ns=1000000"
+        },
+        "SUPP-03_incomplete_ledger_not_full": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-03",
+          "check_id": "SUPP-03_incomplete_ledger_not_full",
+          "defect_tag": "F06",
+          "passed": true,
+          "expected_behavior": "none_bad=False, unret_bad=False, omit_bad=False",
+          "observed_behavior": "none_bad=False, unret_bad=False, omit_bad=False",
+          "exception_type": "",
+          "detail": "none_status=UNKNOWN_OMITTED, none_comp=UNAVAILABLE"
+        },
+        "SUPP-04_50us_remaining_budget": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04",
+          "check_id": "SUPP-04_50us_remaining_budget",
+          "defect_tag": "T02",
+          "passed": false,
+          "expected_behavior": "all <= 50.0 us",
+          "observed_behavior": "idle=100.000us, busy=100.000us, first=100.000us",
+          "exception_type": "",
+          "detail": "has_is_first_poll=False"
+        },
+        "SUPP-04_expanded_8_boundaries": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04_EXPANDED",
+          "check_id": "SUPP-04_expanded_8_boundaries",
+          "defect_tag": "T02",
+          "passed": false,
+          "expected_behavior": "0 boundary violations across 8 expanded edge cases",
+          "observed_behavior": "violations=8",
+          "exception_type": "",
+          "detail": "zero_both:100.000us>0.0us; neg_over_budget:100.000us>0.0us; cpu_only_30us:100.000us>30.0us; wall_only_25us:100.000us>25.0us; dual_cpu10us_wall5ms:100.000us>10.0us; dual_cpu5ms_wall15us:100.000us>15.0us; first_poll_2ms_cap250us:864.000us>250.0us; delayed_burst_idle_cap1500us:3040.000us>1500.0us"
+        },
+        "SUPP-04_independent_1352_grid_oracle": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04_ORACLE",
+          "check_id": "SUPP-04_independent_1352_grid_oracle",
+          "defect_tag": "T02",
+          "passed": false,
+          "expected_behavior": "0/1352 oracle violations",
+          "observed_behavior": "violations=929/1352",
+          "exception_type": "",
+          "detail": "rc=0us,rw=0us,idle=False,pin=False,first=False: got=100.00us > max=0.00us"
+        }
+      },
+      "fext": {
+        "F01_hardkill_nonzero_and_zero_rusage": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "F01_F06_EXT",
+          "category": "F01",
+          "check_id": "F01_hardkill_nonzero_and_zero_rusage",
+          "defect_tag": "F01",
+          "passed": true,
+          "expected_behavior": "both reject",
+          "observed_behavior": "zero=True, pos=True",
+          "exception_type": "ValueError",
+          "detail": "Record t01_syn_rt_001: hard_killed episode must have worker_children_rusage_delta_ns=None (got 0; zero-filling unobservable rusage is forbidden) | Record t01_syn_rt_001: hard_killed episode must have worker_children_rusage_delta_ns=None (got 123; zero-filling unobservable rusage is forbidden)"
+        },
+        "F02_cold_warm_index_spawn_invariants": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "F01_F06_EXT",
+          "category": "F02",
+          "check_id": "F02_cold_warm_index_spawn_invariants",
+          "defect_tag": "F02",
+          "passed": true,
+          "expected_behavior": "all 4 reject",
+          "observed_behavior": "{'both_false': True, 'idx0_warm': True, 'idx1_cold': True, 'warm_attr_spawn': True}",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F04_fsm_out_of_order_and_count_guards": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "F01_F06_EXT",
+          "category": "F04",
+          "check_id": "F04_fsm_out_of_order_and_count_guards",
+          "defect_tag": "F04",
+          "passed": true,
+          "expected_behavior": "all 3 reject",
+          "observed_behavior": "{'retired_to_active': True, 'retires_gt_spawns': True, 'kills_gt_retires': True}",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F05_bidirectional_total_omission_and_over": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "F01_F06_EXT",
+          "category": "F05",
+          "check_id": "F05_bidirectional_total_omission_and_over",
+          "defect_tag": "F05",
+          "passed": true,
+          "expected_behavior": "both reject",
+          "observed_behavior": "total_omission=True, over=True",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F06_empty_n0_and_declared_complete_conflict": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "F01_F06_EXT",
+          "category": "F06",
+          "check_id": "F06_empty_n0_and_declared_complete_conflict",
+          "defect_tag": "F06",
+          "passed": true,
+          "expected_behavior": "n0_ok=True, conflict_reject=True",
+          "observed_behavior": "n0_ok=True, conflict_reject=True",
+          "exception_type": "",
+          "detail": "n0_basis=EMPTY_BATCH_NO_VALID_ESTIMATE"
+        },
+        "F06_minimal_4key_dict_omitting_events_and_counts": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "F01_F06_EXT",
+          "category": "F06_NEW_PROBE",
+          "check_id": "F06_minimal_4key_dict_omitting_events_and_counts",
+          "defect_tag": "F06_EDGE",
+          "passed": false,
+          "expected_behavior": "must NOT stamp COMPLETE / full_lifecycle_amortization_valid=True when spawn/retire counts and events are all absent",
+          "observed_behavior": "RETURNED status=MEASURED comp=COMPLETE full_valid=True",
+          "exception_type": "",
+          "detail": "Probes validate_runtime_lifecycle fallback `else: unretired_workers = 0` when events and counts are omitted"
+        },
+        "F03_F06_live_partial_to_complete_transition": {
+          "arm": "R2a",
+          "commit_sha": "dbd9a31f0feac2d35a7a469ba1210d6be766d23c",
+          "suite": "F01_F06_EXT",
+          "category": "F03_F06_LIVE",
+          "check_id": "F03_F06_live_partial_to_complete_transition",
+          "defect_tag": "F03_F06",
+          "passed": true,
+          "expected_behavior": "before_close=PARTIAL(full_valid=False, amort=None, all_cons=False) -> after_close=COMPLETE(full_valid=True, amort!=None, all_cons=True)",
+          "observed_behavior": "before=(comp=PARTIAL, full_valid=False, amort=None, cons=False, exc=None) -> after=(comp=COMPLETE, full_valid=True, amort=8.2516, cons=True)",
+          "exception_type": "",
+          "detail": "spawns_before=1, retires_before=0, retires_after=1"
+        }
+      }
+    },
+    "R2": {
+      "supp": {
+        "SUPP-01_orphan_retire": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-01",
+          "check_id": "SUPP-01_orphan_retire",
+          "defect_tag": "F04",
+          "passed": true,
+          "expected_behavior": "raises ValueError",
+          "observed_behavior": "RAISED",
+          "exception_type": "ValueError",
+          "detail": "runtime_lifecycle: orphan retire count detected (worker_retires_count=1 > worker_spawns_count=0)"
+        },
+        "SUPP-02_under_accounting_1ns_vs_1Mns": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-02",
+          "check_id": "SUPP-02_under_accounting_1ns_vs_1Mns",
+          "defect_tag": "F05",
+          "passed": true,
+          "expected_behavior": "raises ValueError",
+          "observed_behavior": "RAISED",
+          "exception_type": "ValueError",
+          "detail": "Cross-ledger under-accounting / omitted episodes for retired worker 'w_supp02': sum(records.measured_cpu_ns)=1 < lifetime_ep_sum_ns=1000000"
+        },
+        "SUPP-03_incomplete_ledger_not_full": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-03",
+          "check_id": "SUPP-03_incomplete_ledger_not_full",
+          "defect_tag": "F06",
+          "passed": true,
+          "expected_behavior": "none_bad=False, unret_bad=False, omit_bad=False",
+          "observed_behavior": "none_bad=False, unret_bad=False, omit_bad=False",
+          "exception_type": "",
+          "detail": "none_status=UNKNOWN_OMITTED, none_comp=UNAVAILABLE"
+        },
+        "SUPP-04_50us_remaining_budget": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04",
+          "check_id": "SUPP-04_50us_remaining_budget",
+          "defect_tag": "T02",
+          "passed": true,
+          "expected_behavior": "all <= 50.0 us",
+          "observed_behavior": "idle=50.000us, busy=50.000us, first=50.000us",
+          "exception_type": "",
+          "detail": "has_is_first_poll=True"
+        },
+        "SUPP-04_expanded_8_boundaries": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04_EXPANDED",
+          "check_id": "SUPP-04_expanded_8_boundaries",
+          "defect_tag": "T02",
+          "passed": true,
+          "expected_behavior": "0 boundary violations across 8 expanded edge cases",
+          "observed_behavior": "violations=0",
+          "exception_type": "",
+          "detail": "all 8 passed"
+        },
+        "SUPP-04_independent_1352_grid_oracle": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "GPT_SUPP",
+          "category": "SUPP-04_ORACLE",
+          "check_id": "SUPP-04_independent_1352_grid_oracle",
+          "defect_tag": "T02",
+          "passed": true,
+          "expected_behavior": "0/1352 oracle violations",
+          "observed_behavior": "violations=0/1352",
+          "exception_type": "",
+          "detail": "all 1352 matched independent A03 oracle"
+        }
+      },
+      "fext": {
+        "F01_hardkill_nonzero_and_zero_rusage": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "F01_F06_EXT",
+          "category": "F01",
+          "check_id": "F01_hardkill_nonzero_and_zero_rusage",
+          "defect_tag": "F01",
+          "passed": true,
+          "expected_behavior": "both reject",
+          "observed_behavior": "zero=True, pos=True",
+          "exception_type": "ValueError",
+          "detail": "Record t01_syn_rt_001: hard_killed episode must have worker_children_rusage_delta_ns=None (got 0; zero-filling unobservable rusage is forbidden) | Record t01_syn_rt_001: hard_killed episode must have worker_children_rusage_delta_ns=None (got 123; zero-filling unobservable rusage is forbidden)"
+        },
+        "F02_cold_warm_index_spawn_invariants": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "F01_F06_EXT",
+          "category": "F02",
+          "check_id": "F02_cold_warm_index_spawn_invariants",
+          "defect_tag": "F02",
+          "passed": true,
+          "expected_behavior": "all 4 reject",
+          "observed_behavior": "{'both_false': True, 'idx0_warm': True, 'idx1_cold': True, 'warm_attr_spawn': True}",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F04_fsm_out_of_order_and_count_guards": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "F01_F06_EXT",
+          "category": "F04",
+          "check_id": "F04_fsm_out_of_order_and_count_guards",
+          "defect_tag": "F04",
+          "passed": true,
+          "expected_behavior": "all 3 reject",
+          "observed_behavior": "{'retired_to_active': True, 'retires_gt_spawns': True, 'kills_gt_retires': True}",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F05_bidirectional_total_omission_and_over": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "F01_F06_EXT",
+          "category": "F05",
+          "check_id": "F05_bidirectional_total_omission_and_over",
+          "defect_tag": "F05",
+          "passed": true,
+          "expected_behavior": "both reject",
+          "observed_behavior": "total_omission=True, over=True",
+          "exception_type": "",
+          "detail": ""
+        },
+        "F06_empty_n0_and_declared_complete_conflict": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "F01_F06_EXT",
+          "category": "F06",
+          "check_id": "F06_empty_n0_and_declared_complete_conflict",
+          "defect_tag": "F06",
+          "passed": true,
+          "expected_behavior": "n0_ok=True, conflict_reject=True",
+          "observed_behavior": "n0_ok=True, conflict_reject=True",
+          "exception_type": "",
+          "detail": "n0_basis=EMPTY_BATCH_NO_VALID_ESTIMATE"
+        },
+        "F06_minimal_4key_dict_omitting_events_and_counts": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "F01_F06_EXT",
+          "category": "F06_NEW_PROBE",
+          "check_id": "F06_minimal_4key_dict_omitting_events_and_counts",
+          "defect_tag": "F06_EDGE",
+          "passed": false,
+          "expected_behavior": "must NOT stamp COMPLETE / full_lifecycle_amortization_valid=True when spawn/retire counts and events are all absent",
+          "observed_behavior": "RETURNED status=MEASURED comp=COMPLETE full_valid=True",
+          "exception_type": "",
+          "detail": "Probes validate_runtime_lifecycle fallback `else: unretired_workers = 0` when events and counts are omitted"
+        },
+        "F03_F06_live_partial_to_complete_transition": {
+          "arm": "R2",
+          "commit_sha": "0fefd813cd9fca0100407d62248a29bf7a9e023a",
+          "suite": "F01_F06_EXT",
+          "category": "F03_F06_LIVE",
+          "check_id": "F03_F06_live_partial_to_complete_transition",
+          "defect_tag": "F03_F06",
+          "passed": true,
+          "expected_behavior": "before_close=PARTIAL(full_valid=False, amort=None, all_cons=False) -> after_close=COMPLETE(full_valid=True, amort!=None, all_cons=True)",
+          "observed_behavior": "before=(comp=PARTIAL, full_valid=False, amort=None, cons=False, exc=None) -> after=(comp=COMPLETE, full_valid=True, amort=7.8692, cons=True)",
+          "exception_type": "",
+          "detail": "spawns_before=1, retires_before=0, retires_after=1"
+        }
+      }
+    }
+  },
+  "wait_interface_audit": {
+    "select_select_us_precision": {
+      "50us": {
+        "requested_ns": 50000,
+        "min_ns": 109300,
+        "median_ns": 115428,
+        "max_ns": 134310,
+        "median_overshoot_ns": 65428,
+        "ratio_med_to_req": 2.309
+      },
+      "100us": {
+        "requested_ns": 100000,
+        "min_ns": 162210,
+        "median_ns": 177652,
+        "max_ns": 290763,
+        "median_overshoot_ns": 77652,
+        "ratio_med_to_req": 1.777
+      },
+      "250us": {
+        "requested_ns": 250000,
+        "min_ns": 309379,
+        "median_ns": 313173,
+        "max_ns": 389033,
+        "median_overshoot_ns": 63173,
+        "ratio_med_to_req": 1.253
+      },
+      "1500us": {
+        "requested_ns": 1500000,
+        "min_ns": 1560168,
+        "median_ns": 1624513,
+        "max_ns": 1749108,
+        "median_overshoot_ns": 124513,
+        "ratio_med_to_req": 1.083
+      },
+      "6000us": {
+        "requested_ns": 6000000,
+        "min_ns": 6106987,
+        "median_ns": 6190105,
+        "max_ns": 6298222,
+        "median_overshoot_ns": 190105,
+        "ratio_med_to_req": 1.032
+      }
+    },
+    "select_poll_ms_fallback_fd_ge_1024": {
+      "1us": {
+        "requested_ms_arg": 0.001,
+        "requested_ns": 1000,
+        "min_ns": 1076742,
+        "median_ns": 1171449,
+        "max_ns": 1255620,
+        "median_overshoot_ns": 1170449,
+        "ratio_med_to_req": 1171.449,
+        "ms_ceil_rounding_detected": true
+      },
+      "50us": {
+        "requested_ms_arg": 0.05,
+        "requested_ns": 50000,
+        "min_ns": 1066249,
+        "median_ns": 1137893,
+        "max_ns": 1271009,
+        "median_overshoot_ns": 1087893,
+        "ratio_med_to_req": 22.758,
+        "ms_ceil_rounding_detected": true
+      },
+      "100us": {
+        "requested_ms_arg": 0.1,
+        "requested_ns": 100000,
+        "min_ns": 1070237,
+        "median_ns": 1161918,
+        "max_ns": 1234622,
+        "median_overshoot_ns": 1061918,
+        "ratio_med_to_req": 11.619,
+        "ms_ceil_rounding_detected": true
+      },
+      "500us": {
+        "requested_ms_arg": 0.5,
+        "requested_ns": 500000,
+        "min_ns": 1084929,
+        "median_ns": 1141208,
+        "max_ns": 1243382,
+        "median_overshoot_ns": 641208,
+        "ratio_med_to_req": 2.282,
+        "ms_ceil_rounding_detected": true
+      },
+      "1000us": {
+        "requested_ms_arg": 1.0,
+        "requested_ns": 1000000,
+        "min_ns": 1063757,
+        "median_ns": 1135343,
+        "max_ns": 1242939,
+        "median_overshoot_ns": 135343,
+        "ratio_med_to_req": 1.135,
+        "ms_ceil_rounding_detected": false
+      }
+    },
+    "finding": "select.select() uses microsecond struct timeval (still subject to ~80-100us Linux timer_slack/WSL2 hrtimer floor on 50us); select.poll().poll(timeout_s * 1000.0) on the fd>=1024 fallback rounds ANY 0 < ms < 1.0 UP to 1 ms (>= 1,000 us) inside CPython/Linux poll(2), re-introducing a >=20x overshoot at 50us despite R2b-T02 removing max(1.0, ...)."
+  },
+  "rt_p01_functional_7_on_r2": {
+    "returncode": 0,
+    "passed": true,
+    "tests_passed_count": 7,
+    "expected_tests_count": 7,
+    "verified_r2_rt_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
+    "verified_r2_rt_sha256": "3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0",
+    "stdout": "[PASS] test_01_fail_closed_and_zero_fork_delegation (method=EXISTING_DELEGATED_PARENT_CGROUP)\n[PASS] test_02_warm_reuse_and_lifetime_conservation (spawns=1, warm_eps=2, lifetime_cg_vs_w4_diff=24449ns)\n[PASS] test_03_state_pollution_detection_and_auto_recycle (8/8 vectors isolated & auto-recycled)\n[PASS] test_04_descendant_differential_and_escape_containment (S3a/S3b/S3c1/S3c2/EscapedDaemon all contained, 0 orphans)\n[PASS] test_05_non_zero_fill_and_v1_1_compatibility\n[PASS] test_06_empty_and_full_lifecycle_ledger_conservation (full_amort=13.7746ms, ep_only_amort=12.4861ms, 0ns drift)\n[PASS] test_07_unmodified_omega_lpm_r2_callable_invariance (3/3 byte-identical, conserved=True)\n=== ALL 7 RT-P01 DETERMINISTIC FUNCTIONAL & ISOLATION TESTS PASSED ===\nVERIFIED_RT_SHA256=3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0\n",
+    "stderr": ""
+  },
+  "static_and_deterministic_audits": {
+    "R2_AUD_01": {
+      "parameter_boundary_checks": [
+        {
+          "case": "neg_reserve_cpu",
+          "should_reject_at_init": true,
+          "constructed": false,
+          "construct_exc": "ValueError: coop_reserve_* must be >= 0",
+          "admitted_on_4_20ms": false,
+          "admission_reject_reason": null,
+          "passed_strict_validation": true
+        },
+        {
+          "case": "zero_reserve_allowed",
+          "should_reject_at_init": false,
+          "constructed": true,
+          "construct_exc": null,
+          "admitted_on_4_20ms": true,
+          "admission_reject_reason": null,
+          "passed_strict_validation": true
+        },
+        {
+          "case": "zero_declared_q_cpu",
+          "should_reject_at_init": true,
+          "constructed": false,
+          "construct_exc": "ValueError: declared_max_quantum_* must be > 0",
+          "admitted_on_4_20ms": false,
+          "admission_reject_reason": null,
+          "passed_strict_validation": true
+        },
+        {
+          "case": "neg_declared_q_wall",
+          "should_reject_at_init": true,
+          "constructed": false,
+          "construct_exc": "ValueError: declared_max_quantum_* must be > 0",
+          "admitted_on_4_20ms": false,
+          "admission_reject_reason": null,
+          "passed_strict_validation": true
+        },
+        {
+          "case": "nan_reserve_cpu",
+          "should_reject_at_init": true,
+          "constructed": true,
+          "construct_exc": null,
+          "admitted_on_4_20ms": true,
+          "admission_reject_reason": null,
+          "passed_strict_validation": false
+        },
+        {
+          "case": "nan_declared_q_cpu",
+          "should_reject_at_init": true,
+          "constructed": true,
+          "construct_exc": null,
+          "admitted_on_4_20ms": true,
+          "admission_reject_reason": null,
+          "passed_strict_validation": false
+        },
+        {
+          "case": "pos_inf_reserve_cpu",
+          "should_reject_at_init": true,
+          "constructed": true,
+          "construct_exc": null,
+          "admitted_on_4_20ms": false,
+          "admission_reject_reason": "INFEASIBLE_CPU_BUDGET: usable_cpu=-infms (B=4.0 - H_coop=inf) < Q_max=0.25ms",
+          "passed_strict_validation": false
+        },
+        {
+          "case": "pos_inf_declared_q_cpu",
+          "should_reject_at_init": true,
+          "constructed": true,
+          "construct_exc": null,
+          "admitted_on_4_20ms": false,
+          "admission_reject_reason": "INFEASIBLE_CPU_BUDGET: usable_cpu=3.500ms (B=4.0 - H_coop=0.5) < Q_max=infms",
+          "passed_strict_validation": false
+        },
+        {
+          "case": "neg_inf_reserve_cpu",
+          "should_reject_at_init": true,
+          "constructed": false,
+          "construct_exc": "ValueError: coop_reserve_* must be >= 0",
+          "admitted_on_4_20ms": false,
+          "admission_reject_reason": null,
+          "passed_strict_validation": true
+        },
+        {
+          "case": "bool_reserve_cpu",
+          "should_reject_at_init": true,
+          "constructed": true,
+          "construct_exc": null,
+          "admitted_on_4_20ms": true,
+          "admission_reject_reason": null,
+          "passed_strict_validation": false
+        }
+      ],
+      "nan_reserve_bypassed_init_and_admission": true,
+      "nan_reserve_live_outcome": {
+        "status": "RUNTIME_EXCEPTION",
+        "admitted": true,
+        "exception_type": "ValueError",
+        "exception_message": "cannot convert float NaN to integer"
+      },
+      "silent_finite_overlong_under_12ms": {
+        "declared_max_quantum_cpu_ns": 100000,
+        "observed_max_quantum_cpu_ns": 1664230,
+        "violation_factor": 16.64,
+        "admitted": true,
+        "status": "COMPLETED",
+        "hard_killed": false,
+        "runtime_enforced_declared_bound": false
+      }
+    },
+    "R2_AUD_02": {
+      "historical_b31_trigger_wall_raw_ns": {
+        "BASE": {
+          "trigger_within_tol_count": 2,
+          "total": 6,
+          "episodes": [
+            {
+              "episode_id": "BASE_b31_sleep_kill_c5_w25_0",
+              "budget_wall_ns": 25000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 25608166,
+              "trigger_wall_excess_ns": 608166,
+              "trigger_within_tol_raw_ns": false,
+              "final_wall_ns": 28006431,
+              "final_wall_excess_ns": 3006431,
+              "post_trigger_wall_ns": 2398265,
+              "termination_latency_ns": 2148251
+            },
+            {
+              "episode_id": "BASE_b31_sleep_kill_c5_w25_1",
+              "budget_wall_ns": 25000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 25478347,
+              "trigger_wall_excess_ns": 478347,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 27194159,
+              "final_wall_excess_ns": 2194159,
+              "post_trigger_wall_ns": 1715812,
+              "termination_latency_ns": 1514258
+            },
+            {
+              "episode_id": "BASE_b31_sleep_kill_c20_w10_0",
+              "budget_wall_ns": 10000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 11186389,
+              "trigger_wall_excess_ns": 1186389,
+              "trigger_within_tol_raw_ns": false,
+              "final_wall_ns": 13742041,
+              "final_wall_excess_ns": 3742041,
+              "post_trigger_wall_ns": 2555652,
+              "termination_latency_ns": 2195928
+            },
+            {
+              "episode_id": "BASE_b31_sleep_kill_c20_w10_1",
+              "budget_wall_ns": 10000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 11007329,
+              "trigger_wall_excess_ns": 1007329,
+              "trigger_within_tol_raw_ns": false,
+              "final_wall_ns": 12737598,
+              "final_wall_excess_ns": 2737598,
+              "post_trigger_wall_ns": 1730269,
+              "termination_latency_ns": 1495503
+            },
+            {
+              "episode_id": "BASE_b31_sleep_kill_c20_w40_0",
+              "budget_wall_ns": 40000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 40218472,
+              "trigger_wall_excess_ns": 218472,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 41761747,
+              "final_wall_excess_ns": 1761747,
+              "post_trigger_wall_ns": 1543275,
+              "termination_latency_ns": 1309125
+            },
+            {
+              "episode_id": "BASE_b31_sleep_kill_c20_w40_1",
+              "budget_wall_ns": 40000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 41141784,
+              "trigger_wall_excess_ns": 1141784,
+              "trigger_within_tol_raw_ns": false,
+              "final_wall_ns": 42641657,
+              "final_wall_excess_ns": 2641657,
+              "post_trigger_wall_ns": 1499873,
+              "termination_latency_ns": 1291020
+            }
+          ]
+        },
+        "R1a": {
+          "trigger_within_tol_count": 4,
+          "total": 6,
+          "episodes": [
+            {
+              "episode_id": "R1a_b31_sleep_kill_c5_w25_0",
+              "budget_wall_ns": 25000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 25285782,
+              "trigger_wall_excess_ns": 285782,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 26975221,
+              "final_wall_excess_ns": 1975221,
+              "post_trigger_wall_ns": 1689439,
+              "termination_latency_ns": 1304500
+            },
+            {
+              "episode_id": "R1a_b31_sleep_kill_c5_w25_1",
+              "budget_wall_ns": 25000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 25617038,
+              "trigger_wall_excess_ns": 617038,
+              "trigger_within_tol_raw_ns": false,
+              "final_wall_ns": 27271568,
+              "final_wall_excess_ns": 2271568,
+              "post_trigger_wall_ns": 1654530,
+              "termination_latency_ns": 1403099
+            },
+            {
+              "episode_id": "R1a_b31_sleep_kill_c20_w10_0",
+              "budget_wall_ns": 10000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 10262518,
+              "trigger_wall_excess_ns": 262518,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 13395576,
+              "final_wall_excess_ns": 3395576,
+              "post_trigger_wall_ns": 3133058,
+              "termination_latency_ns": 2713600
+            },
+            {
+              "episode_id": "R1a_b31_sleep_kill_c20_w10_1",
+              "budget_wall_ns": 10000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 10276636,
+              "trigger_wall_excess_ns": 276636,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 12190165,
+              "final_wall_excess_ns": 2190165,
+              "post_trigger_wall_ns": 1913529,
+              "termination_latency_ns": 1661475
+            },
+            {
+              "episode_id": "R1a_b31_sleep_kill_c20_w40_0",
+              "budget_wall_ns": 40000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 41052767,
+              "trigger_wall_excess_ns": 1052767,
+              "trigger_within_tol_raw_ns": false,
+              "final_wall_ns": 43142758,
+              "final_wall_excess_ns": 3142758,
+              "post_trigger_wall_ns": 2089991,
+              "termination_latency_ns": 1707887
+            },
+            {
+              "episode_id": "R1a_b31_sleep_kill_c20_w40_1",
+              "budget_wall_ns": 40000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 40107145,
+              "trigger_wall_excess_ns": 107145,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 42257146,
+              "final_wall_excess_ns": 2257146,
+              "post_trigger_wall_ns": 2150001,
+              "termination_latency_ns": 1836321
+            }
+          ]
+        },
+        "R1b": {
+          "trigger_within_tol_count": 6,
+          "total": 6,
+          "episodes": [
+            {
+              "episode_id": "R1b_b31_sleep_kill_c5_w25_0",
+              "budget_wall_ns": 25000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 25199130,
+              "trigger_wall_excess_ns": 199130,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 26744640,
+              "final_wall_excess_ns": 1744640,
+              "post_trigger_wall_ns": 1545510,
+              "termination_latency_ns": 1346768
+            },
+            {
+              "episode_id": "R1b_b31_sleep_kill_c5_w25_1",
+              "budget_wall_ns": 25000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 25149163,
+              "trigger_wall_excess_ns": 149163,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 26571288,
+              "final_wall_excess_ns": 1571288,
+              "post_trigger_wall_ns": 1422125,
+              "termination_latency_ns": 1240449
+            },
+            {
+              "episode_id": "R1b_b31_sleep_kill_c20_w10_0",
+              "budget_wall_ns": 10000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 10176310,
+              "trigger_wall_excess_ns": 176310,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 11868894,
+              "final_wall_excess_ns": 1868894,
+              "post_trigger_wall_ns": 1692584,
+              "termination_latency_ns": 1447350
+            },
+            {
+              "episode_id": "R1b_b31_sleep_kill_c20_w10_1",
+              "budget_wall_ns": 10000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 10375834,
+              "trigger_wall_excess_ns": 375834,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 12252849,
+              "final_wall_excess_ns": 2252849,
+              "post_trigger_wall_ns": 1877015,
+              "termination_latency_ns": 1640186
+            },
+            {
+              "episode_id": "R1b_b31_sleep_kill_c20_w40_0",
+              "budget_wall_ns": 40000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 40216398,
+              "trigger_wall_excess_ns": 216398,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 41761848,
+              "final_wall_excess_ns": 1761848,
+              "post_trigger_wall_ns": 1545450,
+              "termination_latency_ns": 1298426
+            },
+            {
+              "episode_id": "R1b_b31_sleep_kill_c20_w40_1",
+              "budget_wall_ns": 40000000,
+              "wall_tol_ns": 500000,
+              "trigger_wall_ns": 40203411,
+              "trigger_wall_excess_ns": 203411,
+              "trigger_within_tol_raw_ns": true,
+              "final_wall_ns": 42379832,
+              "final_wall_excess_ns": 2379832,
+              "post_trigger_wall_ns": 2176421,
+              "termination_latency_ns": 1903043
+            }
+          ]
+        }
+      },
+      "historical_b11_actual_budget_distribution_n28": {
+        "cpu=2.0ms_wall=8.0ms": 8,
+        "cpu=4.0ms_wall=12.0ms": 5,
+        "cpu=8.0ms_wall=20.0ms": 5,
+        "cpu=12.0ms_wall=28.0ms": 5,
+        "cpu=20.0ms_wall=44.0ms": 5
+      },
+      "historical_r1b_final_excess_vs_post_trigger_tail_ns": {
+        "B2_1": {
+          "n": 12,
+          "trig_excess_ns_min_med_max": [
+            17848,
+            99021,
+            2917874
+          ],
+          "post_trigger_cpu_ns_min_med_max": [
+            1161615,
+            1331018,
+            1515642
+          ],
+          "final_excess_ns_min_med_max": [
+            1179463,
+            1424459,
+            4377537
+          ]
+        },
+        "B2_2": {
+          "n": 8,
+          "trig_excess_ns_min_med_max": [
+            11398,
+            62083,
+            275778
+          ],
+          "post_trigger_cpu_ns_min_med_max": [
+            1287177,
+            1911092,
+            5151815
+          ],
+          "final_excess_ns_min_med_max": [
+            1327628,
+            1932728,
+            5427593
+          ]
+        }
+      },
+      "single_cpu_pinning_enforcement": {
+        "cgroup_controllers": "cpu memory pids",
+        "cpuset_enforced": false,
+        "unprivileged_child_can_widen_sched_setaffinity": "1->12"
+      }
+    },
+    "R2_AUD_05": {
+      "verdict": "BLOCKED",
+      "reason": "MISSING_AUTHORIZED_NATIVE_LINUX_HOST",
+      "systemd_detect_virt": "wsl",
+      "uname": "Linux Admin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "native_linux_host_provisioned": false
+    },
+    "R2_AUD_06": {
+      "verdict": "NOT_IMPLEMENTED",
+      "source_location": "rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py:L121-196,L258-330",
+      "outcome_dataclass_fields": [
+        "episode_id",
+        "status",
+        "admitted",
+        "admission_reject_reason",
+        "effective_work_units",
+        "quanta_executed",
+        "max_observed_quantum_cpu_ns",
+        "hard_killed",
+        "worker_recycled",
+        "combined_cpu_ms",
+        "measured_wall_ms",
+        "output",
+        "record"
+      ],
+      "run_task_parameters": [
+        "self",
+        "task",
+        "budget",
+        "reserve",
+        "episode_id",
+        "category",
+        "expected_output"
+      ],
+      "has_state_in_outcome": false,
+      "has_resume_param": false,
+      "worker_returns_serializable_state": false
+    }
+  }
+}

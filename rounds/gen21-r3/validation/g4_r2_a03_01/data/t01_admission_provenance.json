@@ -15,7 +15,7 @@
       "v1_1": {
         "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
         "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
-        "module_name": "g4_r2_R1b_v11_prov_85347",
+        "module_name": "g4_r2_R1b_v11_prov_86059",
         "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
         "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
         "interface_version": "omega_metering_r3_v1.1"
@@ -23,7 +23,7 @@
       "rt_p01": {
         "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
         "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R1b/rounds/gen21-r3/metering/g4_r1/rt_p01_candidate/persistent_worker_runtime.py",
-        "module_name": "g4_r2_R1b_rtp01_prov_85347",
+        "module_name": "g4_r2_R1b_rtp01_prov_86059",
         "git_blob": "9976797cc26eea6d6d0191bd0e1e5bec578c1b33",
         "sha256": "c56111f620453d566f0c2db6c3290000bc02777e33d4a04ee87acdd77efb1160",
         "interface_version": "omega_metering_r3_v1.2_draft",
@@ -42,7 +42,7 @@
       "v1_1": {
         "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
         "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
-        "module_name": "g4_r2_R2a_v11_prov_85347",
+        "module_name": "g4_r2_R2a_v11_prov_86059",
         "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
         "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
         "interface_version": "omega_metering_r3_v1.1"
@@ -50,7 +50,7 @@
       "rt_p01": {
         "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
         "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2a/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
-        "module_name": "g4_r2_R2a_rtp01_prov_85347",
+        "module_name": "g4_r2_R2a_rtp01_prov_86059",
         "git_blob": "6840f3c7c55649fa47c2d855d2b96e8ca122ce7e",
         "sha256": "34e55f9409e4b00972cac6f74f6997924709b0383a26d158ca57a4830e5c3892",
         "interface_version": "omega_metering_r3_v1.2_draft",
@@ -69,7 +69,7 @@
       "v1_1": {
         "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
         "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r1/v1_1_candidate/resource_meter_r3.py",
-        "module_name": "g4_r2_R2_v11_prov_85347",
+        "module_name": "g4_r2_R2_v11_prov_86059",
         "git_blob": "6a2639b52590f047fbc5b8c10b135b1d45cde983",
         "sha256": "2dabe6ed1d33a114244ca00598dd4d882e284221c6b41a0eb9aecdb09f7a1f23",
         "interface_version": "omega_metering_r3_v1.1"
@@ -77,7 +77,7 @@
       "rt_p01": {
         "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
         "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/rt_p01_candidate/persistent_worker_runtime.py",
-        "module_name": "g4_r2_R2_rtp01_prov_85347",
+        "module_name": "g4_r2_R2_rtp01_prov_86059",
         "git_blob": "a3b78f3f58da88338aa94940e60c57bec4b25a62",
         "sha256": "3b827f6abba662ccecec82d4a4a501a97c43569b2cb8ea01d2807821d0cebde0",
         "interface_version": "omega_metering_r3_v1.2_draft",
@@ -87,7 +87,7 @@
       "bqc": {
         "abs_path": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
         "module_file": "/tmp/omega_v3_scratch/A03/g4_r2_a03_01/deps/R2/rounds/gen21-r3/metering/g4_r2/prototype/bounded_quantum_controller.py",
-        "module_name": "g4_r2_R2_bqc_prov_85347",
+        "module_name": "g4_r2_R2_bqc_prov_86059",
         "git_blob": "489d653b0c41144aba2afd489e3a3bcdf3dd27a7",
         "sha256": "c21637b115a09ead741a60138cd093141f982784f432feef78c80460cb277748"
       },
@@ -97,5 +97,5 @@
     }
   },
   "outer_cgroup_path": "/sys/fs/cgroup/non-systemd",
-  "timestamp_utc": "2026-12-06T10:11:00.150830Z"
+  "timestamp_utc": "2026-12-06T10:15:48.412933Z"
 }

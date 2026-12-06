@@ -1,0 +1,17 @@
+[T01.1 ADMISSION] all_verified=True rt_3way_distinct=True v11_non_base=True r2_sums=18/18
+[T01/37 R1b] passed=34/37 failed=['rt_hardkill_zero_fill_rusage', 'rt_cold_and_warm_both_true', 'rt_unretired_worker_not_vacuously_conserved']
+[T01/37 R2a] passed=37/37 failed=[]
+[T01/37 R2] passed=37/37 failed=[]
+[T01/DIFF37 R2a_vs_R1b] counts={'FIXED': 3, 'REGRESSION': 0, 'STILL_FAILING': 0, 'UNCHANGED_PASS': 34} zero_regressions=True
+[T01/DIFF37 R2_vs_R1b] counts={'FIXED': 3, 'REGRESSION': 0, 'STILL_FAILING': 0, 'UNCHANGED_PASS': 34} zero_regressions=True
+[T01/DIFF37 R2_vs_R2a] counts={'FIXED': 0, 'REGRESSION': 0, 'STILL_FAILING': 0, 'UNCHANGED_PASS': 37} zero_regressions=True
+[T01/SUPP R1b] 0/6 failed=['SUPP-01_orphan_retire', 'SUPP-02_under_accounting_1ns_vs_1Mns', 'SUPP-03_incomplete_ledger_not_full', 'SUPP-04_50us_remaining_budget', 'SUPP-04_expanded_8_boundaries', 'SUPP-04_independent_1352_grid_oracle']
+[T01/FEXT R1b] 0/7 failed=['F01_hardkill_nonzero_and_zero_rusage', 'F02_cold_warm_index_spawn_invariants', 'F04_fsm_out_of_order_and_count_guards', 'F05_bidirectional_total_omission_and_over', 'F06_empty_n0_and_declared_complete_conflict', 'F06_minimal_4key_dict_omitting_events_and_counts', 'F03_F06_live_partial_to_complete_transition']
+[T01/SUPP R2a] 3/6 failed=['SUPP-04_50us_remaining_budget', 'SUPP-04_expanded_8_boundaries', 'SUPP-04_independent_1352_grid_oracle']
+[T01/FEXT R2a] 6/7 failed=['F06_minimal_4key_dict_omitting_events_and_counts']
+[T01/SUPP R2] 6/6 failed=[]
+[T01/FEXT R2] 6/7 failed=['F06_minimal_4key_dict_omitting_events_and_counts']
+[T01/WAIT_API] select(50us) med=115.4us | poll(0.05ms=50us) med=1137.9us (ms_ceil=True)
+[T01/FUNC7 R2] passed=True (7/7) rc=0
+[T01/AUDITS] AUD01_nan_bypass=True AUD01_silent_overlong_enforced=False AUD02_BASE_B3_1=2/6 AUD05=BLOCKED AUD06=NOT_IMPLEMENTED
+[T01 DONE] Summary written to /tmp/omega_v3_scratch/A03/g4_r2_a03_01/work/t01/t01_deterministic_summary.json
